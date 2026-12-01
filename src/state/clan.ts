@@ -15,6 +15,7 @@ import {
   DONATIONS,
   bossElement,
   bossSpec,
+  bossHp,
   chestReward,
   chestTier,
   clanLevel,
@@ -388,7 +389,9 @@ export async function startClanBoss(): Promise<boolean> {
     scene: 'cathedral',
     setup: {
       allies: teamSpecs(save),
-      waves: [[bossSpec(att.level, element, att.hp)]],
+      // Каждая попытка — против Стража с полным здоровьем: засчитывается весь урон,
+      // а сверх остатка общего Стража он переходит в следующего (на сервере).
+      waves: [[bossSpec(att.level, element, bossHp(att.level))]],
       seed: att.seed,
       bossTurns: CLAN.bossTurns,
     },

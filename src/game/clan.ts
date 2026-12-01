@@ -41,6 +41,8 @@ export const CLAN = {
   checkinReward: { gold: 2_000, coins: 20 },
   /** Лимит урона за попытку на сервере: max(floor, сила × mult). */
   damageCap: { floor: 60_000, powerMult: 60 },
+  /** Урон попытки сверх остатка Стража переходит в следующих — не больше стольких Стражей за раз. */
+  maxCarry: 3,
 } as const;
 
 export type ClanRole = 'leader' | 'officer' | 'member';

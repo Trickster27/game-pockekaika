@@ -59,6 +59,14 @@ select (boss_begin()->>'attempt_id') as batt \gset
 select 'b finish capped (power 1000 -> 60000)' as step, boss_finish(:batt, 500000)->>'damage';
 select 'b finish other attempt' as step, t_err('select boss_finish(' || :att || ', 5)');
 select 'b claim kill (not participant)' as step, t_err('select claim_clan_kill(1)');
+reset role;
+update clans set boss_hp = 1000;
+set role authenticated;
+select (boss_begin()->>'attempt_id') as catt \gset
+select 'b carry over (1000 left, 60000 dealt)' as step, boss_finish(:catt, 60000) - 'boss_hp';
+select 'b boss hp after carry (468750 - 59000)' as step, clan_state()->'boss'->>'hp';
+select 'b pending kills (carried)' as step, clan_state()->'pending_kills';
+select 'b claim kill 2' as step, t_err('select claim_clan_kill(2)');
 select 'b kick a (rights)' as step, t_err($$select kick_clan_member('00000000-0000-0000-0000-00000000000a')$$);
 select 'b chat' as step, send_clan_message('Привет клан')->>'body';
 select 'b messages' as step, jsonb_array_length(clan_messages_list(50));

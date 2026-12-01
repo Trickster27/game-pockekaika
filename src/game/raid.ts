@@ -15,12 +15,35 @@ import { grantReward, periodKey, type ShopReward } from './shop';
  *  - благословлённую фракцию: её герои получают +25% атаки;
  *  - мутацию босса (ярость, панцирь, стремительность или голод).
  * Попыток 3 в день (не копятся) + одна покупная за осколки. Бой длится 25 ходов босса.
- * Урон за неделю складывается и открывает 8 ступеней наград; за каждую попытку — золото и руда.
- * Баланс (симуляция без снаряжения): ~20 тыс. урона за попытку в начале, ~100 тыс. к 80-му уровню героев;
- * за неделю это 0,4–2 млн — первые 4 ступени доступны новичку, последние требуют снаряжения и подбора состава.
+ *
+ * Сложности I–VI (как у кланового босса в лучших играх жанра): у каждой свой уровень босса и
+ * множитель очков. Следующая открывается уроном за одну попытку на предыдущей — навсегда.
+ * Очки недели = урон × множитель; 14 ступеней наград.
+ * Баланс по симуляции (без снаряжения): легендарные 6★ без пробуждения — ~350 тыс. на II;
+ * пробуждённые до III — ~1 млн на I и ~440 тыс. на VI (≈4 млн очков). Вершина недели (80 млн очков) —
+ * это 21 попытка на VI полностью пробуждённым отрядом со снаряжением.
  */
 
 export const RAID_BOSS_ID = 'star_devourer';
+
+export interface RaidDifficulty {
+  /** Уровень босса. */
+  level: number;
+  /** Множитель очков недели. */
+  mult: number;
+  /** Урон за одну попытку на этой сложности, открывающий следующую. */
+  unlockNext: number;
+  /** Ярость ×. */
+  rage: number;
+}
+export const RAID_DIFFICULTIES: RaidDifficulty[] = [
+  { level: 30, mult: 1, unlockNext: 100_000, rage: 1 },
+  { level: 60, mult: 1.6, unlockNext: 200_000, rage: 1 },
+  { level: 100, mult: 2.6, unlockNext: 320_000, rage: 1 },
+  { level: 150, mult: 4, unlockNext: 450_000, rage: 1.15 },
+  { level: 210, mult: 6, unlockNext: 520_000, rage: 1.3 },
+  { level: 280, mult: 9, unlockNext: Infinity, rage: 1.5 },
+];
 export const RAID = {
   attemptsPerDay: 3,
   extraCost: 60,
@@ -42,16 +65,22 @@ export const RAID_MUTATIONS: RaidMutation[] = [
   { id: 'hunger', name: 'Голод', desc: 'Ярость растёт вдвое быстрее: +6% атаки за ход.' },
 ];
 
-/** Ступени недельного урона. */
+/** Ступени недельных очков (урон × множитель сложности). */
 export const RAID_MILESTONES: { damage: number; reward: ShopReward }[] = [
-  { damage: 60_000, reward: { gold: 15_000, materials: { ore: 30 } } },
-  { damage: 150_000, reward: { shards: 40, materials: { xpTome: 5 } } },
-  { damage: 300_000, reward: { gold: 40_000, materials: { skillBook: 1 } } },
-  { damage: 500_000, reward: { shards: 80, materials: { starDust: 25 } } },
-  { damage: 800_000, reward: { materials: { ancientScroll: 1, skillBook: 1 } } },
-  { damage: 1_200_000, reward: { shards: 150, materials: { awakenStone: 2, awakenSigil: 1 } } },
-  { damage: 1_800_000, reward: { materials: { voidScroll: 1, skillBook: 2 } } },
-  { damage: 2_600_000, reward: { shards: 250, materials: { goldScroll: 1, awakenSigil: 2 } } },
+  { damage: 150_000, reward: { gold: 20_000, materials: { ore: 30 } } },
+  { damage: 400_000, reward: { shards: 40, materials: { xpTome: 6 } } },
+  { damage: 800_000, reward: { gold: 50_000, materials: { skillBook: 1 } } },
+  { damage: 1_500_000, reward: { shards: 80, materials: { starDust: 30 } } },
+  { damage: 2_500_000, reward: { materials: { ancientScroll: 1, soulEssence: 60 } } },
+  { damage: 4_000_000, reward: { shards: 120, materials: { awakenStone: 3 } } },
+  { damage: 6_000_000, reward: { gold: 120_000, materials: { skillBook: 2, soulEssence: 100 } } },
+  { damage: 9_000_000, reward: { shards: 160, materials: { awakenSigil: 1, starDust: 60 } } },
+  { damage: 13_000_000, reward: { materials: { voidScroll: 1, soulEssence: 150 } } },
+  { damage: 18_000_000, reward: { shards: 220, materials: { awakenStone: 6, awakenSigil: 1 } } },
+  { damage: 26_000_000, reward: { gold: 250_000, materials: { skillBook: 3, soulEssence: 250 } } },
+  { damage: 38_000_000, reward: { shards: 300, materials: { awakenSigil: 2, ancientScroll: 2 } } },
+  { damage: 55_000_000, reward: { materials: { goldScroll: 1, soulEssence: 400 } } },
+  { damage: 80_000_000, reward: { shards: 500, materials: { goldScroll: 1, awakenSigil: 3 } } },
 ];
 
 export interface RaidState {
@@ -62,10 +91,18 @@ export interface RaidState {
   day: string;
   used: number;
   extra: number;
+  /** Сколько сложностей открыто (0 — только I). Не сбрасывается. */
+  unlocked?: number;
+  /** Сложность идущей попытки. */
+  diff?: number;
 }
 
 export function emptyRaid(): RaidState {
-  return { week: '', damage: 0, best: 0, claimed: [], day: '', used: 0, extra: 0 };
+  return { week: '', damage: 0, best: 0, claimed: [], day: '', used: 0, extra: 0, unlocked: 0 };
+}
+
+export function raidUnlocked(save: SaveData): number {
+  return Math.max(0, Math.min(RAID_DIFFICULTIES.length - 1, save.raid.unlocked ?? 0));
 }
 
 export interface RaidWeek {
@@ -119,31 +156,37 @@ export function buyRaidAttempt(save: SaveData, now = Date.now()): true | 'noShar
   return true;
 }
 
-/** Уровень босса идёт за уровнем игрока, чтобы бой оставался вызовом всю игру. */
-export function raidBossLevel(save: SaveData): number {
-  return Math.max(15, Math.min(100, save.player.level + 8));
+/** Уровень босса выбранной сложности. */
+export function raidBossLevel(diff: number): number {
+  return RAID_DIFFICULTIES[Math.max(0, Math.min(RAID_DIFFICULTIES.length - 1, diff))]!.level;
 }
 
-export function raidBossSpec(save: SaveData, now: number): UnitSpec {
+export function raidBossSpec(diff: number, now: number): UnitSpec {
   const w = raidWeek(now);
   const m = w.mutation.id;
+  const d = RAID_DIFFICULTIES[Math.max(0, Math.min(RAID_DIFFICULTIES.length - 1, diff))]!;
   return {
     defId: RAID_BOSS_ID,
     kind: 'enemy',
-    level: raidBossLevel(save),
+    level: d.level,
     boss: true,
     hpMax: RAID.hp,
     hpNow: RAID.hp,
     element: w.element,
     ccImmune: true,
-    enrage: m === 'hunger' ? RAID.enrage * 2 : RAID.enrage,
+    enrage: (m === 'hunger' ? RAID.enrage * 2 : RAID.enrage) * d.rage,
     bonusPct:
       m === 'fury' ? { atk: 0.25 } : m === 'carapace' ? { def: 0.4 } : m === 'haste' ? { spd: 0.15 } : {},
   };
 }
 
 /** Состав на рейд: герои благословлённой фракции получают +25% атаки. */
-export function raidSetup(save: SaveData, now: number, seed: number): BattleSetup {
+export function raidSetup(
+  save: SaveData,
+  now: number,
+  seed: number,
+  diff = save.raid.diff ?? 0,
+): BattleSetup {
   const w = raidWeek(now);
   const team = teamHeroes(save);
   const allies = teamSpecs(save).map((s, i) => {
@@ -151,22 +194,28 @@ export function raidSetup(save: SaveData, now: number, seed: number): BattleSetu
       s.bonusPct = { ...s.bonusPct, atk: (s.bonusPct?.atk ?? 0) + RAID.blessing };
     return s;
   });
-  return { allies, waves: [[raidBossSpec(save, now)]], seed, bossTurns: RAID.bossTurns };
+  return { allies, waves: [[raidBossSpec(diff, now)]], seed, bossTurns: RAID.bossTurns };
 }
 
 /** Начать попытку: списывает её сразу (сдача боя попытку не возвращает). */
-export function beginRaid(save: SaveData, now = Date.now()): { seed: number } | 'noAttempts' | 'noTeam' {
+export function beginRaid(
+  save: SaveData,
+  now = Date.now(),
+  diff = 0,
+): { seed: number } | 'noAttempts' | 'noTeam' | 'locked' {
   rollRaid(save, now);
   if (teamHeroes(save).length === 0) return 'noTeam';
+  if (diff > raidUnlocked(save) || diff < 0) return 'locked';
   if (raidAttemptsLeft(save, now) <= 0) return 'noAttempts';
   save.raid.used += 1;
+  save.raid.diff = diff;
   return { seed: hashSeed(`${save.saveId}:raid:${save.raid.day}:${save.raid.used}`) };
 }
 
-export function attemptReward(damage: number): ShopReward {
+export function attemptReward(score: number): ShopReward {
   return {
-    gold: Math.round(Math.min(25_000, 3_000 + damage * 0.15) / 100) * 100,
-    materials: { ore: Math.min(40, 5 + Math.floor(damage / 5_000)) },
+    gold: Math.round(Math.min(60_000, 3_000 + score * 0.02) / 100) * 100,
+    materials: { ore: Math.min(60, 5 + Math.floor(score / 50_000)) },
   };
 }
 
@@ -175,16 +224,25 @@ export function finishRaid(
   save: SaveData,
   damage: number,
   now = Date.now(),
-): { reward: ShopReward; newBest: boolean } {
+): { reward: ShopReward; newBest: boolean; score: number; unlocked: boolean } {
   rollRaid(save, now);
   const dmg = Math.max(0, Math.floor(damage));
-  save.raid.damage += dmg;
+  const diff = Math.max(0, Math.min(RAID_DIFFICULTIES.length - 1, save.raid.diff ?? 0));
+  const d = RAID_DIFFICULTIES[diff]!;
+  const score = Math.floor(dmg * d.mult);
+  save.raid.damage += score;
+  // Сильная попытка открывает следующую сложность навсегда.
+  let unlocked = false;
+  if (dmg >= d.unlockNext && raidUnlocked(save) === diff && diff < RAID_DIFFICULTIES.length - 1) {
+    save.raid.unlocked = diff + 1;
+    unlocked = true;
+  }
   const newBest = dmg > save.raid.best;
   if (newBest) save.raid.best = dmg;
   save.stats.raidBest = Math.max(save.stats.raidBest ?? 0, dmg);
-  const reward = attemptReward(dmg);
+  const reward = attemptReward(score);
   grantReward(save, reward, now);
-  return { reward, newBest };
+  return { reward, newBest, score, unlocked };
 }
 
 export function raidClaimable(save: SaveData, now: number): number {

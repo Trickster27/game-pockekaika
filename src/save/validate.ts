@@ -356,6 +356,8 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         day: typeof r.day === 'string' ? r.day : '',
         used: Math.floor(num(r.used, 0, 0, 10)),
         extra: Math.floor(num(r.extra, 0, 0, 10)),
+        unlocked: Math.floor(num(r.unlocked, 0, 0, 5)),
+        ...(typeof r.diff === 'number' ? { diff: Math.floor(num(r.diff, 0, 0, 5)) } : {}),
       };
     })(),
     story: {
@@ -406,7 +408,7 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
     dungeons: Object.fromEntries(
       Object.entries(isObj(raw.dungeons) ? raw.dungeons : {})
         .filter(([, v]) => typeof v === 'number')
-        .map(([k, v]) => [k, Math.round(num(v, 0, 0, 10))]),
+        .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
     stats: {

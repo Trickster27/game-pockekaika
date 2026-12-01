@@ -1,5 +1,6 @@
 import { enemyDef } from '@/content';
-import { towerLevel, towerReward, towerWaves } from '@/game';
+import { TOWER_MILESTONES, towerAffix, towerLevel, towerReward, towerWaves } from '@/game';
+import { RewardChips } from '../components/RewardChips';
 import { formatNumber, useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { startTower } from '@/state/actions';
@@ -24,6 +25,11 @@ export default function TowerScreen() {
           <span>{t('tower.subtitle')}</span>
           <br />
           <span>{t('tower.best', { n: save.tower.floor })}</span>
+          {towerAffix(next) !== 'none' && (
+            <span className="tower-affix">
+              {t('tower.affixTitle')}: <b>{t(`tower.affix.${towerAffix(next)}`)}</b>
+            </span>
+          )}
         </div>
         <svg viewBox="0 0 80 120" aria-hidden="true">
           <g stroke="#0a0710" strokeWidth="2.6" strokeLinejoin="round">
@@ -36,6 +42,17 @@ export default function TowerScreen() {
           </g>
         </svg>
       </section>
+      {(() => {
+        const ms = Object.keys(TOWER_MILESTONES)
+          .map(Number)
+          .find((f) => f >= next);
+        return ms ? (
+          <div className="tower-ms">
+            <span>🎁 {t('tower.milestone', { n: ms })}</span>
+            <RewardChips r={TOWER_MILESTONES[ms]!} />
+          </div>
+        ) : null;
+      })()}
       <div className="floors">
         {floors.map((f) => {
           const waves = towerWaves(f);

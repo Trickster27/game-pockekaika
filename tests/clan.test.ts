@@ -284,6 +284,37 @@ describe('ClanSim: ежедневное и босс', () => {
     expect(code(() => s.claimKill('b', 1))).toBe('not_found');
   });
 
+  it('честный счёт: урон сверх остатка Стража переходит в следующего и засчитывается целиком', () => {
+    const { s, ps } = sim();
+    const id = s.create('a', input(), T0);
+    s.join('b', id, T0);
+    ps.get('b')!.power = 1_000_000;
+    // «а» почти добивает Стража: остаётся 1000 здоровья.
+    const a1 = s.bossBegin('a', T0);
+    s.bossFinish('a', a1.attemptId, bossHp(1) - 1000, T0);
+    // «б» бьёт на 200 000: 1000 добивают первого Стража, 199 000 уходят во второго.
+    const b1 = s.bossBegin('b', T0);
+    const r = s.bossFinish('b', b1.attemptId, 200_000, T0);
+    expect(r.damage).toBe(200_000);
+    expect(r).toMatchObject({ killed: true, bossLevel: 2, bossHp: bossHp(2) - 199_000 });
+    // Весь урон «б» — в счёт дня, и награда за убийство первого Стража у обоих.
+    expect(s.state('b', T0)!.me.today.damage).toBe(200_000);
+    expect(s.state('a', T0)!.pendingKills).toEqual([1]);
+    expect(s.state('b', T0)!.pendingKills).toEqual([1]);
+    s.claimKill('b', 1);
+  });
+
+  it('огромный урон добивает не больше трёх Стражей за попытку', () => {
+    const { s, ps } = sim();
+    s.create('a', input(), T0);
+    ps.get('a')!.power = 100_000_000;
+    const a = s.bossBegin('a', T0);
+    s.db.clans[0]!.bossHp = 10;
+    const r = s.bossFinish('a', a.attemptId, bossHp(1), T0);
+    expect(r.bossLevel).toBeLessThanOrEqual(1 + CLAN.maxCarry);
+    expect(r.bossHp).toBeGreaterThan(0);
+  });
+
   it('урон ограничен силой; просроченная попытка не засчитывается', () => {
     const { s, ps } = sim();
     s.create('a', input(), T0);

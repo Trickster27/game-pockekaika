@@ -77,6 +77,9 @@ interface AttemptRow {
   seed: number;
   startedAt: number;
   damage: number | null;
+  /** Каких уровней Стража коснулся урон попытки (с переносом в следующих). */
+  fromLevel?: number;
+  toLevel?: number;
 }
 export interface ClanDB {
   clans: ClanRow[];
@@ -113,6 +116,12 @@ export const ATTEMPT_TTL_MS = 30 * 60_000;
 const ROLE_ORDER: Record<ClanRole, number> = { leader: 0, officer: 1, member: 2 };
 
 const err = (code: ConstructorParameters<typeof OnlineError>[0]) => new OnlineError(code);
+
+/** Попытка задела этот уровень Стража (с учётом переноса урона в следующих). */
+function touched(a: AttemptRow, level: number): boolean {
+  if ((a.damage ?? 0) <= 0) return false;
+  return level >= (a.fromLevel ?? a.level) && level <= (a.toLevel ?? a.level);
+}
 
 export class ClanSim {
   constructor(
@@ -234,9 +243,7 @@ export class ClanSim {
     const pendingKills = this.db.kills
       .filter((k) => k.clanId === c.id)
       .filter((k) =>
-        this.db.attempts.some(
-          (a) => a.clanId === c.id && a.userId === userId && a.level === k.level && (a.damage ?? 0) > 0,
-        ),
+        this.db.attempts.some((a) => a.clanId === c.id && a.userId === userId && touched(a, k.level)),
       )
       .filter((k) => !this.db.claims.includes(`kill:${c.id}:${k.level}:${userId}`))
       .map((k) => k.level)
@@ -519,10 +526,15 @@ export class ClanSim {
     w.attacks += 1;
     this.addXp(c, m?.clanId === c.id ? m : undefined, CLAN.xp.attack, now);
     let killed = false;
-    // Урон идёт в текущего босса; если его уже добили, в следующего.
-    c.bossHp -= dmg;
-    if (c.bossHp <= 0) {
+    // Урон идёт в текущего Стража; лишний — в следующего (весь урон засчитывается, сколько бы здоровья
+    // ни осталось у общего Стража). Не больше CLAN.maxCarry Стражей за попытку.
+    let left = dmg;
+    a.fromLevel = c.bossLevel;
+    let kills = 0;
+    while (left > 0 && left >= c.bossHp && kills < CLAN.maxCarry) {
+      left -= c.bossHp;
       killed = true;
+      kills += 1;
       this.db.kills.push({ clanId: c.id, level: c.bossLevel, at: now, killer: userId });
       this.sys(c.id, { k: 'kill', a: { level: c.bossLevel, name: this.nick(userId) } }, now);
       c.bossKills += 1;
@@ -531,6 +543,8 @@ export class ClanSim {
       w.kills += 1;
       this.addXp(c, undefined, CLAN.xp.kill, now);
     }
+    if (left > 0) c.bossHp = Math.max(1, c.bossHp - left);
+    a.toLevel = left > 0 ? c.bossLevel : c.bossLevel - 1;
     return { damage: dmg, level: a.level, killed, bossLevel: c.bossLevel, bossHp: c.bossHp };
   }
 
@@ -540,9 +554,7 @@ export class ClanSim {
     if (this.db.claims.includes(key)) throw err('already');
     const ok =
       this.db.kills.some((k) => k.clanId === c.id && k.level === level) &&
-      this.db.attempts.some(
-        (a) => a.clanId === c.id && a.userId === userId && a.level === level && (a.damage ?? 0) > 0,
-      );
+      this.db.attempts.some((a) => a.clanId === c.id && a.userId === userId && touched(a, level));
     if (!ok) throw err('not_found');
     this.db.claims.push(key);
   }

@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { heroDef } from '@/content';
 import {
   RAID,
   RAID_MILESTONES,
+  RAID_DIFFICULTIES,
+  raidUnlocked,
   buyRaidAttempt,
   canBuyRaidAttempt,
   claimRaidMilestone,
@@ -23,6 +26,8 @@ import { formatDuration, useNow } from '../hooks';
 import './screens.css';
 import './expeditions.css';
 
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
 export default function RaidScreen() {
   const t = useT();
   const save = useGame((s) => s.save)!;
@@ -39,6 +44,8 @@ export default function RaidScreen() {
   const team = teamHeroes(save);
   const blessedInTeam = team.filter((h) => heroDef(h.heroId).faction === w.blessed).length;
   const maxDmg = RAID_MILESTONES.at(-1)!.damage;
+  const open = raidUnlocked(save);
+  const [diff, setDiff] = useState(open);
 
   const buy = () => {
     let r: ReturnType<typeof buyRaidAttempt> = 'limit';
@@ -67,7 +74,7 @@ export default function RaidScreen() {
         <div>
           <h2 className="screen-title">{t('raid.title')}</h2>
           <small>
-            {t('raid.level', { n: raidBossLevel(save) })} ·{' '}
+            {t('raid.level', { n: raidBossLevel(diff) })} ·{' '}
             {t('raid.ends', { time: formatDuration(w.endsAt - now) })}
           </small>
         </div>
@@ -108,13 +115,42 @@ export default function RaidScreen() {
         </div>
       </section>
 
+      <h3 className="rd-h">{t('raid.diffTitle')}</h3>
+      <div className="rd-diffs">
+        {RAID_DIFFICULTIES.map((d, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-pressed={diff === i}
+            disabled={i > open}
+            className="rd-diff"
+            onClick={() => setDiff(i)}
+          >
+            <b>{ROMAN[i]}</b>
+            <small>{i > open ? '🔒' : `×${d.mult}`}</small>
+          </button>
+        ))}
+      </div>
+      <p className="screen-sub" style={{ margin: '0 0 10px' }}>
+        {t('raid.diffInfo', { lv: RAID_DIFFICULTIES[diff]!.level, m: RAID_DIFFICULTIES[diff]!.mult })}
+        {diff === open && open < RAID_DIFFICULTIES.length - 1 && (
+          <>
+            {' '}
+            {t('raid.unlockHint', {
+              n: ROMAN[diff + 1]!,
+              dmg: formatNumber(RAID_DIFFICULTIES[diff]!.unlockNext),
+            })}
+          </>
+        )}
+      </p>
+
       <div className="rd-actions">
         <button type="button" className="btn" onClick={() => go('team')}>
           {t('raid.team')}
           <small>⚔ {formatNumber(teamPower(save))}</small>
         </button>
         {left > 0 ? (
-          <button type="button" className="btn btn--gold" onClick={() => startRaid()}>
+          <button type="button" className="btn btn--gold" onClick={() => startRaid(diff)}>
             {t('raid.fight')}
           </button>
         ) : canBuyRaidAttempt(save, now) ? (

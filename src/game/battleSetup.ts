@@ -37,7 +37,16 @@ export function teamHeroes(save: SaveData): OwnedHero[] {
 }
 
 export function enemySpec(e: StageEnemy): UnitSpec {
-  return { defId: e.id, kind: 'enemy', level: e.level, boss: e.boss, tier: e.tier };
+  return {
+    defId: e.id,
+    kind: 'enemy',
+    level: e.level,
+    boss: e.boss,
+    tier: e.tier,
+    ...(e.ccImmune ? { ccImmune: true } : {}),
+    ...(e.enrage ? { enrage: e.enrage } : {}),
+    ...(e.thorns ? { thorns: e.thorns } : {}),
+  };
 }
 
 export function makeSetup(allies: UnitSpec[], waves: StageEnemy[][], seed: number): BattleSetup {

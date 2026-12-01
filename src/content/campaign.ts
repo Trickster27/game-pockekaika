@@ -5,6 +5,10 @@ export interface StageEnemy {
   level: number;
   boss?: boolean;
   tier?: 'normal' | 'elite' | 'champion';
+  /** Механики босса: иммунитет к контролю, ярость за ход, шипы. */
+  ccImmune?: boolean;
+  enrage?: number;
+  thorns?: number;
 }
 
 export interface StageDef {

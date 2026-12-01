@@ -508,7 +508,21 @@
     "gearDrop": "Gear sets: {sets}",
     "fight": "Fight",
     "locked": "Clear the previous level",
-    "cleared": "Cleared"
+    "cleared": "Cleared",
+    "tier": {
+      "normal": "Normal",
+      "heroic": "Heroic",
+      "nightmare": "Nightmare"
+    },
+    "tierLocked": "lv. {n}+",
+    "needLevel": "This tier unlocks at player level {n}.",
+    "bossMech": "Boss:",
+    "mech": {
+      "cc": "immune to control",
+      "enrage": "+{p}% attack per turn",
+      "thorns": "thorns {p}%"
+    },
+    "milestone": "Milestone {n}: first-clear chest"
   },
   "tower": {
     "title": "Trial Tower",
@@ -520,7 +534,16 @@
     "chest": "Chest on floor {n}",
     "enemies": "Enemies lv. {n}",
     "boss": "Floor boss",
-    "reward": "Floor reward"
+    "reward": "Floor reward",
+    "affixTitle": "Floor trait",
+    "affix": {
+      "none": "none",
+      "thorns": "thorns — enemies reflect part of the damage",
+      "enrage": "rage — bosses grow stronger every turn",
+      "stalwart": "stalwart — bosses are immune to control",
+      "horde": "horde — more elites and champions"
+    },
+    "milestone": "Floor {n} milestone"
   },
   "arena": {
     "title": "Arena",
@@ -1345,7 +1368,7 @@
     "blessed": "Blessing",
     "blessedHint": "+{p}% attack · in team: {n}",
     "mutation": "Mutation",
-    "weekDamage": "Weekly damage",
+    "weekDamage": "Weekly score",
     "best": "Best attempt",
     "attempts": "Attempts today",
     "team": "Team",
@@ -1362,7 +1385,14 @@
     "err": {
       "noShards": "Not enough shards",
       "limit": "No more today"
-    }
+    },
+    "diffTitle": "Difficulty",
+    "diffInfo": "Level {lv} boss, weekly score ×{m}.",
+    "unlockHint": "Deal {dmg} damage in one attempt to unlock difficulty {n}.",
+    "locked": "This difficulty is still locked",
+    "diffN": "Difficulty {n}",
+    "score": "Weekly score",
+    "unlockedNext": "Difficulty {n} unlocked!"
   },
   "fx": {
     "status": {

@@ -2,11 +2,15 @@ import { useState } from 'react';
 import {
   DUNGEONS,
   DUNGEON_LEVELS,
+  DUNGEON_TIERS,
   SETS,
+  dungeonMilestone,
+  dungeonTier,
   dungeonEnemyLevel,
   dungeonEnergy,
   enemyDef,
   type DungeonId,
+  type DungeonTier,
 } from '@/content';
 import {
   TRIAL_ATTEMPTS,
@@ -50,9 +54,15 @@ export default function DungeonsScreen() {
   const [level, setLevel] = useState(Math.min(DUNGEON_LEVELS, maxDone + 1));
   const pick = (nid: DungeonId) => {
     setId(nid);
-    setLevel(Math.min(DUNGEON_LEVELS, (save.dungeons[nid] ?? 0) + 1));
+    const nl = Math.min(DUNGEON_LEVELS, (save.dungeons[nid] ?? 0) + 1);
+    setLevel(nl);
+    setView(dungeonTier(nl));
   };
   const unlocked = isDungeonLevelUnlocked(save, id, level);
+  const tier = dungeonTier(level);
+  const tierDef = DUNGEON_TIERS.find((x) => x.id === tier)!;
+  const mech = d.mechanics[tier];
+  const [view, setView] = useState<DungeonTier>(tier);
   return (
     <>
       <h2 className="screen-title">{t('dungeons.title')}</h2>
@@ -89,20 +99,59 @@ export default function DungeonsScreen() {
       </div>
       <section className="stage-panel" style={{ position: 'static', marginTop: 12 }}>
         <small>{d.name}</small>
-        <div className="dlevels">
-          {Array.from({ length: DUNGEON_LEVELS }, (_, i) => i + 1).map((n) => (
+        <div className="dtiers" role="tablist">
+          {DUNGEON_TIERS.map((x) => (
             <button
-              key={n}
+              key={x.id}
               type="button"
-              aria-pressed={n === level}
-              className={n <= maxDone ? 'done' : undefined}
-              disabled={!isDungeonLevelUnlocked(save, id, n)}
-              onClick={() => setLevel(n)}
+              role="tab"
+              aria-pressed={view === x.id}
+              className={`dtier dtier--${x.id}`}
+              onClick={() => setView(x.id)}
             >
-              {n}
+              <b>{t(`dungeons.tier.${x.id}`)}</b>
+              <small>
+                {save.player.level < x.playerLevel
+                  ? t('dungeons.tierLocked', { n: x.playerLevel })
+                  : `${Math.max(0, Math.min(10, maxDone - x.from + 1))}/10`}
+              </small>
             </button>
           ))}
         </div>
+        <div className="dlevels">
+          {(() => {
+            const tv = DUNGEON_TIERS.find((x) => x.id === view)!;
+            return Array.from({ length: tv.to - tv.from + 1 }, (_, i) => tv.from + i).map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={n === level}
+                className={`${n <= maxDone ? 'done' : ''}${dungeonMilestone(n) ? ' ms' : ''}`}
+                disabled={!isDungeonLevelUnlocked(save, id, n)}
+                onClick={() => setLevel(n)}
+              >
+                {n}
+              </button>
+            ));
+          })()}
+        </div>
+        {save.player.level < tierDef.playerLevel && (
+          <p className="tr-note">{t('dungeons.needLevel', { n: tierDef.playerLevel })}</p>
+        )}
+        {(mech.ccImmune || mech.enrage || mech.thorns) && (
+          <div className="dmech">
+            <b>{t('dungeons.bossMech')}</b>
+            {mech.ccImmune && <span>{t('dungeons.mech.cc')}</span>}
+            {mech.enrage && <span>{t('dungeons.mech.enrage', { p: Math.round(mech.enrage * 100) })}</span>}
+            {mech.thorns && <span>{t('dungeons.mech.thorns', { p: Math.round(mech.thorns * 100) })}</span>}
+          </div>
+        )}
+        {dungeonMilestone(level) && level > maxDone && (
+          <div className="dms">
+            🎁 {t('dungeons.milestone', { n: level })}
+            <RewardChips r={dungeonMilestone(level)!} />
+          </div>
+        )}
         <div className="foes">
           {[...d.minions, d.boss].map((e) => (
             <span key={e} className={`foe${e === d.boss ? ' foe--boss' : ''}`} title={enemyDef(e).name}>
@@ -123,9 +172,12 @@ export default function DungeonsScreen() {
                 .map((m) => t(`labels.material.${m}`))
                 .join(', ')}
         </div>
-        {d.materials && (
+        {(d.materials || (tier !== 'normal' && d.hardMaterials)) && (
           <div className="rw-inline">
-            {Object.keys(d.materials).map((m) => (
+            {Object.keys({
+              ...(d.materials ?? {}),
+              ...(tier !== 'normal' ? (d.hardMaterials ?? {}) : {}),
+            }).map((m) => (
               <span key={m}>
                 <MaterialIcon id={m as MaterialId} />
                 {t(`labels.material.${m}`)}
