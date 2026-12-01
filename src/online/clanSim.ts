@@ -1,3 +1,5 @@
+import { ZONES, zoneDef } from '@/content/territory';
+import { WAR, canAttackZone, resolveWarDay, warIncome, warPoints } from '@/game/war';
 import {
   CLAN,
   CLAN_COLORS,
@@ -30,6 +32,9 @@ import type {
   ClanState,
   ClanSystemBody,
   ClanToday,
+  WarAttempt,
+  WarOutcome,
+  WarState,
 } from './clanTypes';
 
 /**
@@ -93,6 +98,23 @@ export interface ClanDB {
   messages: ClanMessage[];
   leftAt: Record<string, number>;
   seq: number;
+  /** Война кланов: владельцы зон, очки по дням, попытки, атаки за день и последний подсчитанный день. */
+  war?: {
+    owners: Record<string, string | null>;
+    points: { day: number; zone: string; clan: string; atk: number; def: number }[];
+    attempts: {
+      id: string;
+      userId: string;
+      clanId: string;
+      day: number;
+      zone: string;
+      seed: number;
+      startedAt: number;
+      done: boolean;
+    }[];
+    used: Record<string, number>;
+    resolved: number;
+  };
 }
 
 export function emptyClanDB(): ClanDB {
@@ -601,6 +623,110 @@ export class ClanSim {
     return msg;
   }
 
+  // ———————————————————— война кланов ————————————————————
+
+  private warDb(today: number) {
+    this.db.war ??= { owners: {}, points: [], attempts: [], used: {}, resolved: today - 1 };
+    const w = this.db.war;
+    // Ленивый подсчёт: все дни до сегодняшнего, которые ещё не подведены.
+    while (w.resolved < today - 1) {
+      w.resolved += 1;
+      w.owners = resolveWarDay(
+        w.owners,
+        w.points.filter((p) => p.day === w.resolved),
+      );
+    }
+    w.points = w.points.filter((p) => p.day >= today - 2);
+    return w;
+  }
+
+  warState(userId: string, now: number): WarState {
+    const { c } = this.need(userId);
+    const day = dayIndex(now);
+    const w = this.warDb(day);
+    const used = w.used[`${userId}:${day}`] ?? 0;
+    const today: WarState['today'] = [];
+    for (const z of ZONES) {
+      const rows = w.points.filter((p) => p.day === day && p.zone === z.id);
+      if (!rows.length) continue;
+      const mine = rows.find((p) => p.clan === c.id);
+      const rival = rows.filter((p) => p.clan !== c.id).sort((a, b) => b.atk + b.def - a.atk - a.def)[0];
+      for (const r of [mine, rival])
+        if (r) today.push({ zone: r.zone, clan: r.clan, atk: r.atk, def: r.def });
+    }
+    const clans: WarState['clans'] = {};
+    for (const x of this.db.clans)
+      if (Object.values(w.owners).includes(x.id) || today.some((t) => t.clan === x.id) || x.id === c.id)
+        clans[x.id] = { id: x.id, name: x.name, tag: x.tag, color: x.color, emblem: x.emblem };
+    return {
+      day,
+      owners: { ...w.owners },
+      clans,
+      today,
+      attacksLeft: Math.max(0, WAR.attacksPerDay - used),
+      incomeClaimed: this.db.claims.includes(`war:${day}:${userId}`),
+      myClan: c.id,
+    };
+  }
+
+  warBegin(userId: string, zone: string, now: number): WarAttempt {
+    const { c } = this.need(userId);
+    const day = dayIndex(now);
+    const w = this.warDb(day);
+    if (!zoneDef(zone)) throw err('not_found');
+    const key = `${userId}:${day}`;
+    if ((w.used[key] ?? 0) >= WAR.attacksPerDay) throw err('no_keys');
+    if (!canAttackZone(zone, c.id, w.owners)) throw err('invalid');
+    w.used[key] = (w.used[key] ?? 0) + 1;
+    const a = {
+      id: this.id('war'),
+      userId,
+      clanId: c.id,
+      day,
+      zone,
+      seed: Math.floor(this.rnd() * 0x7fffffff) >>> 0,
+      startedAt: now,
+      done: false,
+    };
+    w.attempts.push(a);
+    if (w.attempts.length > 500) w.attempts.splice(0, w.attempts.length - 500);
+    return { attemptId: a.id, seed: a.seed, zone, day };
+  }
+
+  warFinish(userId: string, attemptId: string, damage: number, win: boolean, now: number): WarOutcome {
+    const day = dayIndex(now);
+    const w = this.warDb(day);
+    const a = w.attempts.find((x) => x.id === attemptId && x.userId === userId);
+    if (!a) throw err('not_found');
+    if (a.done) throw err('already');
+    a.done = true;
+    if (now - a.startedAt > ATTEMPT_TTL_MS || a.day !== day) throw err('expired');
+    const power = this.profiles(userId)?.power ?? 0;
+    const points = warPoints(damage, win, damageCap(power));
+    const kind: WarOutcome['kind'] = w.owners[a.zone] === a.clanId ? 'def' : 'atk';
+    let row = w.points.find((p) => p.day === day && p.zone === a.zone && p.clan === a.clanId);
+    if (!row) w.points.push((row = { day, zone: a.zone, clan: a.clanId, atk: 0, def: 0 }));
+    row[kind] += points;
+    return { points, kind };
+  }
+
+  claimWarIncome(userId: string, now: number) {
+    const { c } = this.need(userId);
+    const day = dayIndex(now);
+    const w = this.warDb(day);
+    const key = `war:${day}:${userId}`;
+    if (this.db.claims.includes(key)) return null;
+    const zones = ZONES.filter((z) => w.owners[z.id] === c.id);
+    if (!zones.length) return null;
+    this.db.claims.push(key);
+    const r = warIncome(zones);
+    return {
+      gold: r.gold ?? 0,
+      coins: r.coins,
+      ...(r.materials ? { materials: r.materials as Record<string, number> } : {}),
+    };
+  }
+
   // ———————————————————— демо: боты ————————————————————
 
   /**
@@ -629,6 +755,27 @@ export class ClanSim {
             const att = this.bossBegin(b.userId, at);
             const p = this.profiles(b.userId)?.power ?? 5000;
             this.bossFinish(b.userId, att.attemptId, Math.round(p * (5 + this.rnd() * 5)), at);
+          }
+          // Война: боты бьют край карты или соседей своих земель.
+          if (day === today && hour >= 10) {
+            try {
+              const w = this.warDb(today);
+              while ((w.used[`${b.userId}:${today}`] ?? 0) < WAR.attacksPerDay) {
+                const options = ZONES.filter((z) => canAttackZone(z.id, c.id, w.owners) && z.tier <= 2);
+                const z = options[Math.floor(this.rnd() * options.length)]!;
+                const att = this.warBegin(b.userId, z.id, now);
+                const p = this.profiles(b.userId)?.power ?? 5000;
+                this.warFinish(
+                  b.userId,
+                  att.attemptId,
+                  Math.round(p * (4 + this.rnd() * 6)),
+                  this.rnd() < 0.5,
+                  now,
+                );
+              }
+            } catch {
+              /* бот без клана или без атак — пропускаем */
+            }
           }
         }
       }

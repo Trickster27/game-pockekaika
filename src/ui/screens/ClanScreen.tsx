@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ClanWar } from '../components/ClanWar';
 import {
   CHEST_TIERS,
   CLAN,
@@ -71,7 +72,7 @@ import './heroes.css';
 import './codex.css';
 import './clan.css';
 
-type Tab = 'overview' | 'boss' | 'members' | 'chat' | 'shop';
+type Tab = 'overview' | 'boss' | 'war' | 'members' | 'chat' | 'shop';
 
 export default function ClanScreen() {
   const t = useT();
@@ -401,7 +402,7 @@ function InClan({ st }: { st: ClanState }) {
         </div>
       </section>
       <nav className="clan-tabs" role="tablist">
-        {(['overview', 'boss', 'members', 'chat', 'shop'] as Tab[]).map((x) => (
+        {(['overview', 'boss', 'war', 'members', 'chat', 'shop'] as Tab[]).map((x) => (
           <button key={x} type="button" role="tab" aria-selected={tab === x} onClick={() => setTab(x)}>
             {t(`clan.tabs.${x}`)}
             {x === 'chat' && unread > 0 && <i className="clan-badge">{unread}</i>}
@@ -413,6 +414,7 @@ function InClan({ st }: { st: ClanState }) {
       </nav>
       {tab === 'overview' && <Overview st={st} />}
       {tab === 'boss' && <Boss st={st} />}
+      {tab === 'war' && <ClanWar />}
       {tab === 'members' && <Members st={st} />}
       {tab === 'chat' && <Chat />}
       {tab === 'shop' && <Shop st={st} />}

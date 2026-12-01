@@ -1,6 +1,10 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { DonationId, JoinMode, ClanRole, WeeklyGoalId } from '@/game/clan';
 import type {
+  WarAttempt,
+  WarClanInfo,
+  WarOutcome,
+  WarState,
   BossAttempt,
   BossOutcome,
   ClanBrowse,
@@ -525,6 +529,45 @@ export class SupabaseOnlineBackend implements OnlineBackend {
       bossLevel: j.boss_level,
       bossHp: Number(j.boss_hp),
     };
+  }
+  async warState(): Promise<WarState> {
+    const j = await this.rpc<{
+      day: number;
+      owners: Record<string, string | null>;
+      clans: Record<string, WarClanInfo>;
+      today: { zone: string; clan: string; atk: number; def: number }[];
+      attacks_left: number;
+      income_claimed: boolean;
+      my_clan: string;
+    }>('war_state');
+    return {
+      day: j.day,
+      owners: j.owners ?? {},
+      clans: j.clans ?? {},
+      today: (j.today ?? []).map((t) => ({ ...t, atk: Number(t.atk), def: Number(t.def) })),
+      attacksLeft: j.attacks_left,
+      incomeClaimed: j.income_claimed,
+      myClan: j.my_clan,
+    };
+  }
+  async warBegin(zone: string): Promise<WarAttempt> {
+    const j = await this.rpc<{ attempt_id: number; seed: number; zone: string; day: number }>('war_begin', {
+      p_zone: zone,
+    });
+    return { attemptId: String(j.attempt_id), seed: Number(j.seed) >>> 0, zone: j.zone, day: j.day };
+  }
+  async warFinish(attemptId: string, damage: number, win: boolean): Promise<WarOutcome> {
+    const j = await this.rpc<{ points: number; kind: 'atk' | 'def' }>('war_finish', {
+      p_attempt: Number(attemptId),
+      p_damage: Math.max(0, Math.floor(damage)),
+      p_win: win,
+    });
+    return { points: Number(j.points), kind: j.kind };
+  }
+  async claimWarIncome() {
+    return await this.rpc<{ gold: number; coins: number; materials?: Record<string, number> } | null>(
+      'claim_war_income',
+    );
   }
   async claimClanKill(level: number) {
     await this.rpc('claim_clan_kill', { p_level: level });

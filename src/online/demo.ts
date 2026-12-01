@@ -586,6 +586,18 @@ export class DemoOnlineBackend implements OnlineBackend {
   async bossFinish(attemptId: string, damage: number) {
     return this.clan((sim, me) => sim.bossFinish(me, attemptId, damage, this.now()));
   }
+  async warState() {
+    return this.clan((sim, me) => sim.warState(me, this.now()));
+  }
+  async warBegin(zone: string) {
+    return this.clan((sim, me) => sim.warBegin(me, zone, this.now()));
+  }
+  async warFinish(attemptId: string, damage: number, win: boolean) {
+    return this.clan((sim, me) => sim.warFinish(me, attemptId, damage, win, this.now()));
+  }
+  async claimWarIncome() {
+    return this.clan((sim, me) => sim.claimWarIncome(me, this.now()));
+  }
   async claimClanKill(level: number) {
     this.clan((sim, me) => sim.claimKill(me, level));
   }

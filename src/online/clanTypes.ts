@@ -110,6 +110,37 @@ export interface BossOutcome {
   bossHp: number;
 }
 
+/** Война кланов: карта мира на сегодня. */
+export interface WarClanInfo {
+  id: string;
+  name: string;
+  tag: string;
+  color: string;
+  emblem: string;
+}
+export interface WarState {
+  day: number;
+  /** Владельцы зон на начало дня (после подсчёта вчерашних боёв). */
+  owners: Record<string, string | null>;
+  clans: Record<string, WarClanInfo>;
+  /** Очки сегодня: по каждой зоне — мой клан и самый сильный соперник. */
+  today: { zone: string; clan: string; atk: number; def: number }[];
+  attacksLeft: number;
+  /** Доход за сегодня уже забран. */
+  incomeClaimed: boolean;
+  myClan: string;
+}
+export interface WarAttempt {
+  attemptId: string;
+  seed: number;
+  zone: string;
+  day: number;
+}
+export interface WarOutcome {
+  points: number;
+  kind: 'atk' | 'def';
+}
+
 export interface ClanCreateInput {
   name: string;
   tag: string;
@@ -144,5 +175,10 @@ export interface ClanApi {
   claimClanWeekly(goal: WeeklyGoalId, step: number): Promise<void>;
   claimClanRank(): Promise<{ rank: number; damage: number; of: number } | null>;
   clanMessages(limit?: number): Promise<ClanMessage[]>;
+  warState(): Promise<WarState>;
+  warBegin(zone: string): Promise<WarAttempt>;
+  warFinish(attemptId: string, damage: number, win: boolean): Promise<WarOutcome>;
+  /** Доход с зон клана за сегодня: золото, монеты клана, материалы. null — уже забран или зон нет. */
+  claimWarIncome(): Promise<{ gold: number; coins: number; materials?: Record<string, number> } | null>;
   sendClanMessage(body: string): Promise<ClanMessage>;
 }

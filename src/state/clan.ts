@@ -1,4 +1,8 @@
 import type { MaterialId } from '@/save/schema';
+import { zoneDef, type RegionId } from '@/content/territory';
+import { garrisonWaves, makeSetup } from '@/game';
+import type { WarState } from '@/online/clanTypes';
+import { useI18n } from '@/i18n';
 import { create } from 'zustand';
 import type {
   BossAttempt,
@@ -439,3 +443,75 @@ export async function startClanBoss(): Promise<boolean> {
   });
   return true;
 }
+
+// ———————————————————— война кланов ————————————————————
+
+/** Карта войны на сегодня (null — не в клане или нет сети). */
+export async function loadWar(): Promise<WarState | null> {
+  try {
+    return await be().warState();
+  } catch (e) {
+    useGame.getState().showToast(errorText(e));
+    return null;
+  }
+}
+
+/** Бой за зону: сервер списывает атаку и выдаёт seed; урон уходит в очки осады или обороны. */
+export async function startWarBattle(zone: string, onDone: () => void): Promise<boolean> {
+  const g = useGame.getState();
+  const save = g.save!;
+  if (teamHeroes(save).length === 0) {
+    g.showToast(tr('campaign.noTeam'));
+    return false;
+  }
+  const att = await act('war', () => be().warBegin(zone), false);
+  if (!att) return false;
+  const z = zoneDef(zone)!;
+  const locale = useI18n.getState().locale;
+  g.startBattle({
+    title: tr('war.battleTitle', { name: locale === 'en' ? z.name.en : z.name.ru }),
+    subtitle: tr('war.tier', { n: z.tier }),
+    scene: WAR_SCENE[z.region],
+    setup: makeSetup(teamSpecs(save), garrisonWaves(zone, att.day), att.seed),
+    returnTo: 'clan',
+    finish: async (r: BattleResult) => {
+      const damage = r.damage ?? 0;
+      try {
+        const out = await be().warFinish(att.attemptId, damage, r.winner === 'ally');
+        onDone();
+        return [
+          {
+            icon: 'star',
+            label: tr(out.kind === 'def' ? 'war.defPoints' : 'war.atkPoints'),
+            value: `+${formatNumber(out.points)}`,
+          },
+        ];
+      } catch (e) {
+        return [{ icon: 'star', label: errorText(e), value: '' }];
+      }
+    },
+  });
+  return true;
+}
+
+/** Забрать доход с земель клана за сегодня. */
+export async function claimWarIncomeAction(onDone: () => void) {
+  const r = await act('warIncome', () => be().claimWarIncome(), false);
+  if (r === undefined) return;
+  if (!r) {
+    useGame.getState().showToast(tr('war.noIncome'));
+    return;
+  }
+  give(tr('war.income'), { gold: r.gold, coins: r.coins, materials: r.materials as ClanReward['materials'] });
+  onDone();
+}
+
+const WAR_SCENE: Record<RegionId, 'mist' | 'cathedral' | 'forge' | 'dusk' | 'sky' | 'glass' | 'roots'> = {
+  mist: 'mist',
+  lake: 'cathedral',
+  forge: 'forge',
+  dusk: 'dusk',
+  glass: 'glass',
+  sky: 'sky',
+  roots: 'roots',
+};

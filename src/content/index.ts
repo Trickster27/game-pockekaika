@@ -79,3 +79,4 @@ export function validateContent(): string[] {
 }
 export * from './gear';
 export * from './dungeons';
+export * from './territory';
