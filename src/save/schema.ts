@@ -6,7 +6,7 @@ import type { RaidState } from '@/game/raid';
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 19;
+export const SAVE_VERSION = 20;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -230,8 +230,21 @@ export interface SaveData {
   tutorial: { step: number; done: boolean; rewarded?: boolean };
   /** Текущее событие: его ключ, очки и полученные ступени. */
   events: { key: string; points: number; claimed: number[] };
-  /** Сезонный пропуск: сезон, опыт, премиум и полученные награды по уровням. */
-  pass: { season: number; xp: number; premium: boolean; free: number[]; prem: number[] };
+  /**
+   * Сезонный пропуск: сезон, опыт, премиум и полученные награды по уровням;
+   * недельные задания (ключ недели, прогресс, выполненные) и открытые бонусные сундуки.
+   */
+  pass: {
+    season: number;
+    xp: number;
+    premium: boolean;
+    free: number[];
+    prem: number[];
+    week: string;
+    wprog: Record<string, number>;
+    wdone: string[];
+    bonus: number;
+  };
   /** Полученные достижения: «id:ступень». */
   achievements: string[];
   /** Уровень лагеря (1..10). */
@@ -242,7 +255,14 @@ export interface SaveData {
   expeditions: ExpeditionState;
   /** Еженедельный рейд: урон за неделю, лучшая попытка, попытки сегодня. */
   raid: RaidState;
-  stats: { battlesWon: number; battlesLost: number; expeditions?: number; raidBest?: number };
+  stats: {
+    battlesWon: number;
+    battlesLost: number;
+    expeditions?: number;
+    raidBest?: number;
+    /** Бои в клане: Страж Разлома и война за зоны. */
+    clan?: number;
+  };
   /**
    * Сюжет: просмотренные сцены, флаги выборов, Путь (Заря > 0, Пепел < 0)
    * и что выбрано в каждой сцене с выбором.
@@ -341,7 +361,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     tutorial: { step: 0, done: false },
     camp: { level: 1 },
     events: { key: '', points: 0, claimed: [] },
-    pass: { season: -1, xp: 0, premium: false, free: [], prem: [] },
+    pass: { season: -1, xp: 0, premium: false, free: [], prem: [], week: '', wprog: {}, wdone: [], bonus: 0 },
     achievements: [],
     training: { slots: [] },
     expeditions: { day: '', freeUsed: false, paid: 0, seq: 0, board: [] },

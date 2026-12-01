@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 246 тестов, ~2 с
+npx vitest run         # 307 тестов, ~3 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -47,7 +47,7 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 
 ## Важные места в коде
 
-- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 19` (v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
+- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 20` (v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
   нормализация в `validate.ts`, тест на миграцию. v18: `OwnedHero.awaken` (0–3, вместо флага `awakened`),
   `awakenAt` (идёт ритуал), `bond` (узы 0–5), `locked`; `sanctum`; материалы `soulEssence`, `awakenSigil`.
   Импорта/экспорта сейва в настройках больше нет — прогресс только в аккаунте.
@@ -82,6 +82,10 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - **Война кланов** (блок 6): карта — `content/territory.ts` (37 зон), правила — `game/war.ts`, демо — `ClanSim.war*`,
   сервер — раздел 3 в `0006_rework.sql` (генератор `tools/sql/gen0006.py`, тест сверяет карту), 3D — `WorldMap3D.tsx`
   (three.js, лениво), вкладка «Война» — `ClanWar.tsx`.
+- **Пропуск и достижения** (`game/liveops.ts`): пропуск — 50 уровней, недельные задания сезона (`PASS_MISSIONS`, 6 в неделю,
+  опыт сразу), бонусные сундуки после 50-го; облик сезона `astral` в премиуме. Достижения — 34 вида по категориям
+  (`cat`), трофеи = полученные ступени, рубежи `TROPHY_MILESTONES` (облик `ember`). Облики-награды — `reward` в
+  `content/skins.ts`, в сейве `*:id`. События `raid/expedition/clan` для заданий идут через `trackQuest`.
 - **Онлайн**: `src/online/supabase.ts` (настоящий), `demo.ts` + `*Sim.ts` (демо). Статистику для арены и
   рейтингов сервер собирает из облачного сейва триггером `saves_to_stats` (миграция 0005).
 - **Арт**: генерируется Python-скриптами `tools/art/` (`kit.py` — система риггинга, модули фракций/мобов).

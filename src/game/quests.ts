@@ -1,8 +1,20 @@
 import type { SaveData } from '@/save/schema';
 import { grantReward, periodKey, type ShopReward } from './shop';
-import { addPassXp, trackEvent } from './liveops';
+import { addPassXp, trackEvent, trackPassMission } from './liveops';
 
-export type QuestEvent = 'login' | 'campaign' | 'dungeon' | 'summon' | 'arena' | 'tower' | 'upgrade' | 'idle';
+export type QuestEvent =
+  | 'login'
+  | 'campaign'
+  | 'dungeon'
+  | 'summon'
+  | 'arena'
+  | 'tower'
+  | 'upgrade'
+  | 'idle'
+  // Только для недельных заданий пропуска и событий:
+  | 'raid'
+  | 'expedition'
+  | 'clan';
 
 export interface QuestDef {
   id: string;
@@ -38,6 +50,8 @@ function roll(save: SaveData, now: number) {
 export function trackQuest(save: SaveData, event: QuestEvent, n = 1, now = Date.now()) {
   roll(save, now);
   trackEvent(save, event, n, now);
+  trackPassMission(save, event, n, now);
+  if (event === 'clan') save.stats.clan = (save.stats.clan ?? 0) + n;
   for (const q of DAILY_QUESTS)
     if (q.event === event)
       save.quests.progress[q.id] = Math.min(q.goal, (save.quests.progress[q.id] ?? 0) + n);

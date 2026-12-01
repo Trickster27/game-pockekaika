@@ -257,3 +257,170 @@
   background: var(--red, #e0503a);
   border: 2px solid var(--lead, #0a0710);
 }
+
+/* ——— пропуск: действия, недельные задания, бонусный сундук ——— */
+.ev-pass__acts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.ev-week {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ev-week__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.ev-week__head b {
+  font: 700 15px var(--display);
+}
+.ev-week__head small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.ev-mis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.ev-mis small {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 58px;
+  text-align: right;
+}
+.ev-mis.is-done span {
+  color: #8fd18b;
+}
+.ev-mis.is-done small {
+  color: #8fd18b;
+}
+.ev-bonus {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.ev-bonus.is-ready {
+  border-color: var(--gold);
+}
+.ev-row.is-big .ev-cell {
+  min-height: 58px;
+  border-width: 2px;
+}
+.ev-row.is-big .ev-lv {
+  font-size: 16px;
+  color: var(--gold);
+}
+.ev-skin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #d9c8ff;
+  font-weight: 700;
+}
+.ev-skin img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+/* ——— достижения: трофеи и категории ——— */
+.ev-trophy {
+  display: grid;
+  gap: 8px;
+}
+.ev-trophy__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ev-trophy__top b {
+  font: 700 15px var(--display);
+}
+.ev-trophy__line {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.ev-tm {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: #15111d;
+  color: inherit;
+}
+.ev-tm b {
+  font: 700 13px var(--display);
+  color: var(--muted);
+}
+.ev-tm i {
+  font-style: normal;
+  font-size: 15px;
+}
+.ev-tm.ready {
+  border-color: var(--gold);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.ev-tm.ready b,
+.ev-tm.on b {
+  color: var(--gold);
+}
+.ev-tm:disabled:not(.ready) {
+  opacity: 0.6;
+}
+.ev-tm__skin {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.ev-cats {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ev-cats button {
+  position: relative;
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: #15111d;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.ev-cats button.on {
+  color: #1a1206;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.ev-cats em {
+  margin-left: 5px;
+  font-style: normal;
+  font-size: 10.5px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: var(--red, #e0503a);
+  color: #fff;
+}
+.ev-a__desc {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: -3px;
+}

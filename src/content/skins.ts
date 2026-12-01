@@ -10,9 +10,14 @@ export type SkinOp =
   | { op: 'brightness'; v: number };
 
 export interface SkinDef {
-  id: 'dusk' | 'gilded';
-  /** Нужно звёзд у героя, чтобы открыть облик. */
+  id: 'dusk' | 'gilded' | 'astral' | 'ember';
+  /** Нужно звёзд у героя, чтобы открыть облик (у обликов-наград — 0). */
   stars: number;
+  /**
+   * Облик-награда: открывается сразу для всех героев — премиум-линия пропуска сезона
+   * или рубеж трофеев достижений. В сейве — запись «*:id».
+   */
+  reward?: 'pass' | 'trophy';
   /** Цепочка фильтров: из неё строится и CSS-фильтр интерфейса, и матрица Pixi в бою — выглядят одинаково. */
   ops: SkinOp[];
 }
@@ -36,6 +41,30 @@ export const SKINS: SkinDef[] = [
       { op: 'saturate', v: 1.7 },
       { op: 'hue', v: -8 },
       { op: 'brightness', v: 1.06 },
+    ],
+  },
+  {
+    // Звёздная ночь: глубокий фиолетово-синий с холодным свечением.
+    id: 'astral',
+    stars: 0,
+    reward: 'pass',
+    ops: [
+      { op: 'sepia', v: 0.4 },
+      { op: 'hue', v: 245 },
+      { op: 'saturate', v: 2.1 },
+      { op: 'brightness', v: 1.04 },
+    ],
+  },
+  {
+    // Угли: тёмно-алый, как раскалённый металл.
+    id: 'ember',
+    stars: 0,
+    reward: 'trophy',
+    ops: [
+      { op: 'sepia', v: 0.7 },
+      { op: 'hue', v: -28 },
+      { op: 'saturate', v: 2.4 },
+      { op: 'brightness', v: 0.92 },
     ],
   },
 ];

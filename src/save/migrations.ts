@@ -151,6 +151,18 @@ export const MIGRATIONS: Record<number, Migration> = {
       picks: {},
     },
   }),
+  // v20: пропуск на 50 уровней — недельные задания и бонусные сундуки; счётчик боёв в клане.
+  20: (s) => ({
+    ...s,
+    version: 20,
+    pass: {
+      ...((s.pass as object | undefined) ?? { season: -1, xp: 0, premium: false, free: [], prem: [] }),
+      week: '',
+      wprog: {},
+      wdone: [],
+      bonus: 0,
+    },
+  }),
 };
 
 export class SaveVersionError extends Error {}

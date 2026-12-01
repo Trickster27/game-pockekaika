@@ -340,6 +340,14 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         premium: p.premium === true,
         free: nums(p.free),
         prem: nums(p.prem),
+        week: typeof p.week === 'string' ? p.week : '',
+        wprog: Object.fromEntries(
+          Object.entries(isObj(p.wprog) ? p.wprog : {})
+            .filter(([, v]) => typeof v === 'number')
+            .map(([k, v]) => [k, Math.floor(num(v, 0, 0))]),
+        ),
+        wdone: Array.isArray(p.wdone) ? p.wdone.filter((x): x is string => typeof x === 'string') : [],
+        bonus: Math.floor(num(p.bonus, 0, 0)),
       };
     })(),
     achievements: Array.isArray(raw.achievements)
@@ -425,6 +433,7 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
       battlesLost: Math.floor(num(st.battlesLost, 0, 0)),
       ...(typeof st.expeditions === 'number' ? { expeditions: Math.floor(num(st.expeditions, 0, 0)) } : {}),
       ...(typeof st.raidBest === 'number' ? { raidBest: Math.floor(num(st.raidBest, 0, 0)) } : {}),
+      ...(typeof st.clan === 'number' ? { clan: Math.floor(num(st.clan, 0, 0)) } : {}),
     },
     settings: {
       sound: bool(s.sound, DEFAULT_SETTINGS.sound),

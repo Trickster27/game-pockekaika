@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createNewSave, migrate, normalizeSave } from '@/save';
+import { createNewSave, SAVE_VERSION, migrate, normalizeSave } from '@/save';
 import {
   craftItem,
   CRAFT_COST,
@@ -87,7 +87,7 @@ describe('трофеи', () => {
   });
   it('миграция до v7 добавляет руду', () => {
     const s = normalizeSave(migrate({ version: 6, materials: { xpTome: 1 } }), NOW);
-    expect(s.version).toBe(19);
+    expect(s.version).toBe(SAVE_VERSION);
     expect(s.materials.ore).toBe(20);
   });
 });

@@ -5,6 +5,7 @@ import { maxStarsOf } from '@/core/stats';
 import type { Element, Faction, HeroRarity, Role } from '@/core/types';
 import {
   setHeroSkin,
+  skinOpen,
   capOf,
   busyKind,
   setTeam,
@@ -281,7 +282,7 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
       <div className="skins">
         <small>{t('skin.title')}</small>
         {[undefined, ...SKINS].map((sk) => {
-          const locked = !!sk && hero.stars < sk.stars;
+          const locked = !!sk && !skinOpen(save, hero, sk);
           const on = (hero.skin ?? undefined) === sk?.id;
           return (
             <button
@@ -289,7 +290,13 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
               type="button"
               className={`skin${on ? ' is-on' : ''}`}
               disabled={locked}
-              title={locked ? t('skin.locked', { n: sk!.stars }) : undefined}
+              title={
+                locked
+                  ? sk!.reward
+                    ? t(`skin.from.${sk!.reward}`)
+                    : t('skin.locked', { n: sk!.stars })
+                  : undefined
+              }
               onClick={() => {
                 updateSave((s) => {
                   setHeroSkin(s, hero.uid, sk?.id);
@@ -299,7 +306,11 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
             >
               <img src={unitStillUrl(d.art)} alt="" style={{ filter: skinCss(sk?.id) }} />
               <span>{sk ? t(`skin.${sk.id}`) : t('skin.default')}</span>
-              {locked && <em>🔒 {t('skin.need', { n: sk!.stars })}</em>}
+              {locked && (
+                <em>
+                  🔒 {sk!.reward ? t(`skin.fromShort.${sk!.reward}`) : t('skin.need', { n: sk!.stars })}
+                </em>
+              )}
             </button>
           );
         })}

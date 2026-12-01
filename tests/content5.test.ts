@@ -29,7 +29,7 @@ import {
   startTraining,
   teamHeroes,
 } from '@/game';
-import { createNewSave } from '@/save/schema';
+import { SAVE_VERSION, createNewSave } from '@/save/schema';
 import { migrate } from '@/save/migrations';
 import { normalizeSave } from '@/save/validate';
 
@@ -250,7 +250,7 @@ describe('рейд: Пожиратель звёзд', () => {
     delete old.expeditions;
     delete old.raid;
     const m = migrate(old) as unknown as ReturnType<typeof createNewSave>;
-    expect(m.version).toBe(19);
+    expect(m.version).toBe(SAVE_VERSION);
     expect(m.expeditions.board).toEqual([]);
     expect(m.raid.damage).toBe(0);
   });

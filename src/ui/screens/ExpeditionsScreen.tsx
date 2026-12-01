@@ -13,6 +13,7 @@ import {
   expeditionReward,
   heroPower,
   recallExpedition,
+  trackQuest,
   refreshCost,
   refreshExpeditions,
   rollExpeditions,
@@ -101,6 +102,7 @@ export default function ExpeditionsScreen() {
     let r: ReturnType<typeof claimExpedition> = null;
     updateSave((s) => {
       r = claimExpedition(s, id, Date.now());
+      if (r) trackQuest(s, 'expedition');
     });
     if (!r) return;
     showToast(t('exp.claimed'));

@@ -1,6 +1,6 @@
 import type { MaterialId } from '@/save/schema';
 import { zoneDef, type RegionId } from '@/content/territory';
-import { garrisonWaves, makeSetup } from '@/game';
+import { garrisonWaves, makeSetup, trackQuest } from '@/game';
 import type { WarState } from '@/online/clanTypes';
 import { useI18n } from '@/i18n';
 import { create } from 'zustand';
@@ -424,6 +424,7 @@ export async function startClanBoss(): Promise<boolean> {
       let item: Item | undefined;
       useGame.getState().updateSave((s) => {
         item = grantClanReward(s, reward).item;
+        trackQuest(s, 'clan');
       });
       const lines: RewardLine[] = [
         { icon: 'star', label: tr('clan.damage'), value: formatNumber(out.damage) },
@@ -478,6 +479,7 @@ export async function startWarBattle(zone: string, onDone: () => void): Promise<
       const damage = r.damage ?? 0;
       try {
         const out = await be().warFinish(att.attemptId, damage, r.winner === 'ally');
+        useGame.getState().updateSave((s) => trackQuest(s, 'clan'));
         onDone();
         return [
           {

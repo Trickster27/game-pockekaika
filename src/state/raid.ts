@@ -1,4 +1,4 @@
-import { beginRaid, finishRaid, raidSetup, raidWeek } from '@/game';
+import { beginRaid, finishRaid, raidSetup, raidWeek, trackQuest } from '@/game';
 import type { BattleResult } from '@/core/battle';
 import { formatNumber, tr } from '@/i18n';
 import { useGame, type RewardLine } from './store';
@@ -35,6 +35,7 @@ export function startRaid(diff = 0): boolean {
       let out: ReturnType<typeof finishRaid> | null = null;
       useGame.getState().updateSave((s) => {
         out = finishRaid(s, damage, Date.now());
+        trackQuest(s, 'raid');
       });
       const o = out as ReturnType<typeof finishRaid> | null;
       const lines: RewardLine[] = [{ icon: 'star', label: tr('raid.damage'), value: formatNumber(damage) }];
