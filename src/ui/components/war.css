@@ -24,11 +24,12 @@
 }
 .war__map {
   position: relative;
-  height: min(62vh, 420px);
+  height: min(64vh, 520px);
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--line-2);
-  background: radial-gradient(90% 70% at 50% 35%, #2a2040, #0b0812 80%);
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line-2));
+  background: radial-gradient(90% 70% at 50% 40%, #1f5f84, #0d1b2c 85%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
 }
 .wmap {
   position: absolute;
@@ -105,4 +106,131 @@
 .war__rules summary {
   cursor: pointer;
   color: var(--fg);
+}
+
+/* ——— флажки зон и подписи областей поверх 3D-карты ——— */
+.wmap__ov {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wpin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  pointer-events: auto;
+  translate: -50% -100%;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.wpin__flag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px 6px 6px 1px;
+  background: color-mix(in srgb, var(--pc) 85%, #000);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  font-style: normal;
+}
+.wpin__flag::after {
+  content: '';
+  position: absolute;
+  left: -1.5px;
+  top: 100%;
+  width: 2px;
+  height: 9px;
+  background: #e8dcc0;
+}
+.wpin__flag b {
+  font: 800 10.5px/1 var(--body);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.wpin:not(.is-own) .wpin__flag {
+  background: rgba(30, 24, 40, 0.78);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.wpin:not(.is-own) .wpin__flag b {
+  color: #d8d0e8;
+  font-size: 9.5px;
+}
+.wpin.t4 .wpin__flag {
+  border-color: #ffe08a;
+}
+.wpin.is-mine .wpin__flag {
+  border-color: #ffe08a;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(255, 224, 138, 0.8);
+}
+.wpin.is-atk:not(.is-mine) .wpin__flag {
+  animation: wpin-pulse 1.4s ease-in-out infinite;
+}
+@keyframes wpin-pulse {
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 200, 80, 0.45);
+  }
+}
+.wpin.is-sel .wpin__flag {
+  transform: scale(1.25);
+  border-color: #fff;
+  z-index: 2;
+}
+.wpin__name {
+  margin-top: 9px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(10, 8, 16, 0.72);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: none;
+}
+.wpin.show-name .wpin__name,
+.wpin.is-sel .wpin__name {
+  display: block;
+}
+.wpin.is-sel {
+  z-index: 3;
+}
+.wreg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  font: italic 700 13px var(--display);
+  color: #fff6dc;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--rc) 80%, #000),
+    0 2px 4px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+.war__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.war__legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: -1px;
 }

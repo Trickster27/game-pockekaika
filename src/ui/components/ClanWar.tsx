@@ -31,6 +31,7 @@ export function ClanWar() {
       out[z.id] = {
         owner,
         color: owner ? (st.clans[owner]?.color ?? '#ffffff') : null,
+        tag: owner ? st.clans[owner]?.tag : undefined,
         mine: owner === st.myClan,
         attackable: canAttackZone(z.id, st.myClan, st.owners) && owner !== st.myClan,
       };
@@ -67,6 +68,22 @@ export function ClanWar() {
           <WorldMap3D looks={looks} selected={sel} onSelect={setSel} />
         </Suspense>
         <small className="war__hint">{t('war.hint')}</small>
+      </div>
+      <div className="war__legend">
+        <span>
+          <i
+            style={{ background: st.myClan ? (st.clans[st.myClan]?.color ?? 'var(--gold)') : 'var(--gold)' }}
+          />
+          {t('war.lgMine')}
+        </span>
+        <span>
+          <i style={{ background: 'transparent', boxShadow: '0 0 0 2px #ffc850' }} />
+          {t('war.lgAtk')}
+        </span>
+        <span>
+          <i style={{ background: '#3a3046' }} />
+          {t('war.lgFree')}
+        </span>
       </div>
 
       {z ? (

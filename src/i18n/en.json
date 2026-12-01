@@ -1744,7 +1744,7 @@
     "title": "War for Kaelmor",
     "loading": "Loading the world map…",
     "reset": "Day results in {time}",
-    "hint": "Drag to rotate, pinch to zoom, tap to select a zone",
+    "hint": "Drag to move, pinch to zoom, tap to pick a zone",
     "tier": "tier {n}",
     "owner": "Held by",
     "free": "No-man’s land — held by a garrison",
@@ -1767,6 +1767,9 @@
     "atkPoints": "Siege points",
     "defPoints": "Defense points",
     "rulesTitle": "How the war works",
-    "rules": "Each member has {n} attacks per day. You can strike the map edge, your own zones (defense) and zones next to your clan’s lands. Damage to the garrison becomes points; a win adds 25%. Once a day (00:00 UTC) a zone goes to the clan with the strongest siege, if it beats the garrison and the owner’s defense. Lands give income to all members — from at most {max} zones; the Heart of the World gives an awakening sigil."
+    "rules": "Each member has {n} attacks per day. You can strike the map edge, your own zones (defense) and zones next to your clan’s lands. Damage to the garrison becomes points; a win adds 25%. Once a day (00:00 UTC) a zone goes to the clan with the strongest siege, if it beats the garrison and the owner’s defense. Lands give income to all members — from at most {max} zones; the Heart of the World gives an awakening sigil.",
+    "lgMine": "our lands",
+    "lgAtk": "can be attacked",
+    "lgFree": "free (garrison)"
   }
 }
