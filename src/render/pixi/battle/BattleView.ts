@@ -8,7 +8,7 @@ import {
   Text,
   type Texture,
 } from 'pixi.js';
-import { skinDef } from '@/content/skins';
+import { skinPixiMatrix } from '@/content/skins';
 import type { Battle, BattleEvent, BattleUnit } from '@/core/battle';
 import type { Element } from '@/core/types';
 import type { StatusId } from '@/core/content';
@@ -199,9 +199,7 @@ export class BattleView {
     host.appendChild(app.canvas);
     v.app = app;
     const bg = new Sprite(sceneTexture(opts.scene));
-    bg.width = FIELD.width + 16;
-    bg.height = FIELD.height + 16;
-    bg.position.set(-8, -8);
+    v.bg = bg;
     v.world.addChild(bg, v.layerFxUnder, v.layerUnits, v.layerFx, v.layerUi);
     app.stage.addChild(v.world, v.flashG);
     v.layout();
@@ -224,12 +222,39 @@ export class BattleView {
     this.app.destroy({ removeView: true }, { children: true });
   }
 
+  private bg!: Sprite;
+  private insets = { top: 0, bottom: 0 };
+
+  /** Сколько пикселей сверху и снизу закрыто панелями интерфейса: поле ставится между ними. */
+  setInsets(top: number, bottom: number) {
+    if (this.destroyed) return;
+    if (Math.abs(top - this.insets.top) < 1 && Math.abs(bottom - this.insets.bottom) < 1) return;
+    this.insets = { top, bottom };
+    this.layout();
+  }
+
   private layout() {
     const w = this.app.screen.width,
       h = this.app.screen.height;
-    const k = Math.min(w / FIELD.width, h / FIELD.height);
+    const top = Math.min(this.insets.top, h * 0.4),
+      bottom = Math.min(this.insets.bottom, h * 0.45);
+    const band = Math.max(120, h - top - bottom);
+    // Запас над полем: полоски здоровья и цифры урона у верхнего ряда врагов не уходят под шапку.
+    const HEAD = 44;
+    const k = Math.min(w / FIELD.width, band / (FIELD.height + HEAD));
+    const wx = (w - FIELD.width * k) / 2;
+    const wy = top + HEAD * k + (band - (FIELD.height + HEAD) * k) / 2;
     this.world.scale.set(k);
-    this.world.position.set((w - FIELD.width * k) / 2, (h - FIELD.height * k) / 2);
+    this.world.position.set(wx, wy);
+    // Фон закрывает весь экран (в том числе под полупрозрачными панелями): низ фона — у низа видимой полосы.
+    const tw = FIELD.width + 16,
+      th = FIELD.height + 16;
+    const floor = Math.max(FIELD.height + 8, (h - bottom - wy) / k + 8);
+    const sky = -wy / k - 8;
+    const sb = Math.max(1, (w / k + 24) / tw, (floor - sky) / th);
+    this.bg.width = tw * sb;
+    this.bg.height = th * sb;
+    this.bg.position.set(FIELD.width / 2 - (tw * sb) / 2, floor - th * sb);
   }
 
   // ———————————————————— время ————————————————————
@@ -333,13 +358,10 @@ export class BattleView {
       body.addChild(sprite, rc, flashSprite);
     } else body.addChild(sprite, flashSprite);
     // Облик: перекраска модели цветовой матрицей (те же параметры, что у CSS-фильтра в интерфейсе).
-    const skin = skinDef(u.skin);
-    if (skin) {
+    const skinM = skinPixiMatrix(u.skin);
+    if (skinM) {
       const f = new ColorMatrixFilter();
-      if (skin.sepia) f.sepia(true);
-      f.hue(skin.hue, true);
-      f.saturate(skin.saturate, true);
-      if (skin.brightness) f.brightness(skin.brightness, true);
+      f.matrix = skinM as ColorMatrixFilter['matrix'];
       body.filters = [f];
     }
     const aura = new Graphics();

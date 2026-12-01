@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { LOCALES, useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { restartTutorial } from '@/game';
@@ -24,9 +24,7 @@ export default function SettingsScreen() {
   const save = useGame((s) => s.save)!;
   const updateSave = useGame((s) => s.updateSave);
   const showToast = useGame((s) => s.showToast);
-  const [json, setJson] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
   const p = platform();
   const st = save.settings;
 
@@ -34,41 +32,6 @@ export default function SettingsScreen() {
     updateSave((s) => {
       s.settings[key] = value;
     });
-
-  const doExport = async () => {
-    const text = saves().exportJson();
-    setJson(text);
-    if (!p.isNative) {
-      // В браузере отдаём файл; в WebView скачивание не работает, там остаётся текст для копирования.
-      const blob = new Blob([text], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `kaelmor-save-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      showToast(t('settings.exportDone'));
-    }
-  };
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(json);
-      showToast(t('settings.copied'));
-    } catch {
-      /* пользователь скопирует из поля вручную */
-    }
-  };
-
-  const doImport = async (text: string) => {
-    try {
-      await saves().importJson(text);
-      showToast(t('settings.importDone'));
-      p.haptics.notify('success');
-    } catch (e) {
-      showToast(t('settings.importError', { error: e instanceof Error ? e.message : String(e) }));
-      p.haptics.notify('error');
-    }
-  };
 
   const testNotify = async () => {
     if (!p.notifications.supported) {
@@ -201,43 +164,7 @@ export default function SettingsScreen() {
 
       <h3>{t('settings.save')}</h3>
       <div className="card set">
-        <div className="btns">
-          <button type="button" className="btn btn--gold" onClick={doExport}>
-            {t('settings.export')}
-          </button>
-          <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
-            {t('settings.import')}
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              if (f) await doImport(await f.text());
-              e.target.value = '';
-            }}
-          />
-        </div>
-        <label htmlFor="s-json" className="row">
-          <small>{t('settings.importPaste')}</small>
-        </label>
-        <textarea
-          id="s-json"
-          className="json-box"
-          value={json}
-          onChange={(e) => setJson(e.target.value)}
-          spellCheck={false}
-        />
-        <div className="btns">
-          <button type="button" className="btn" disabled={!json} onClick={copy}>
-            {t('settings.copy')}
-          </button>
-          <button type="button" className="btn" disabled={!json} onClick={() => doImport(json)}>
-            {t('settings.importApply')}
-          </button>
-        </div>
+        <p className="set-note">{t('settings.cloudOnly')}</p>
         <button
           type="button"
           className="btn btn--danger"

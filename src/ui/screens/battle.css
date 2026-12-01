@@ -2,8 +2,24 @@
   position: relative;
   height: 100%;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto 1fr auto;
   background: #0a0810;
+}
+/* Сцена — под всем экраном; шапка и панель навыков лежат поверх, поле боя ставится между ними. */
+.bs__hud {
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(10, 8, 16, 0.92) 0%, rgba(10, 8, 16, 0.6) 70%, transparent);
+  pointer-events: none;
+}
+.bs__hud > * {
+  pointer-events: auto;
+}
+.bs__bottom {
+  grid-row: 3;
+  position: relative;
+  z-index: 2;
 }
 .bs__top {
   display: flex;
@@ -72,8 +88,9 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent);
 }
 .bs__stage {
-  position: relative;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 .bs__stage canvas {
   display: block;

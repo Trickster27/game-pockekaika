@@ -108,6 +108,24 @@ export default function BattleScreen() {
     [finishPending],
   );
 
+  // Сцена занимает весь экран, а поле боя ставится между шапкой и панелью навыков.
+  const topRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const syncInsets = useCallback(() => {
+    const v = viewRef.current,
+      st = host.current;
+    if (!v || !st) return;
+    const box = st.getBoundingClientRect();
+    const t = topRef.current?.getBoundingClientRect();
+    const b = bottomRef.current?.getBoundingClientRect();
+    v.setInsets(t ? Math.max(0, t.bottom - box.top) : 0, b ? Math.max(0, box.bottom - b.top) : 0);
+  }, []);
+  useEffect(() => {
+    const ro = new ResizeObserver(() => syncInsets());
+    for (const el of [host.current, topRef.current, bottomRef.current]) if (el) ro.observe(el);
+    return () => ro.disconnect();
+  }, [syncInsets]);
+
   useEffect(() => {
     if (!req || !host.current) return;
     let alive = true;
@@ -144,6 +162,7 @@ export default function BattleScreen() {
       }
       view.speed = speed;
       viewRef.current = view;
+      syncInsets();
       const battle = new Battle(req.setup, db);
       battleRef.current = battle;
       setWave({ n: 1, max: req.setup.waves.length });
@@ -307,95 +326,102 @@ export default function BattleScreen() {
 
   return (
     <div className="bs">
-      <div className="bs__top">
-        <button className="chip" type="button" aria-label={t('battle.exit')} onClick={() => setAskExit(true)}>
-          ✕
-        </button>
-        <div className="bs__title">
-          <b>{req.title}</b>
-          <span>
-            {req.subtitle} ·{' '}
-            {req.mode === 'boss'
-              ? t('battle.bossHud', {
-                  turn: bossHud.turn,
-                  max: req.setup.bossTurns ?? 0,
-                  dmg: formatNumber(bossHud.dmg),
-                })
-              : t('battle.wave', { n: wave.n, max: wave.max })}
-          </span>
-        </div>
-        <button
-          className={`chip${auto ? ' is-on' : ''}`}
-          type="button"
-          aria-pressed={auto}
-          onClick={toggleAuto}
-        >
-          {t('battle.auto')}
-        </button>
-        {auto && (
-          <button
-            className={`chip${ults ? ' is-on' : ''}`}
-            type="button"
-            aria-pressed={ults}
-            title={t('battle.manualUltsHint')}
-            aria-label={t('battle.manualUlts')}
-            onClick={toggleUlts}
-          >
-            ⚡
-          </button>
-        )}
-        <button
-          className="chip"
-          type="button"
-          onClick={() => {
-            const v = (speed >= 3 ? 1 : speed + 1) as 1 | 2 | 3;
-            setSpeed(v);
-            updateSave((s) => {
-              s.settings.battleSpeed = v;
-            });
-          }}
-        >
-          ×{speed}
-        </button>
-        <button
-          className="chip"
-          type="button"
-          aria-label={paused ? t('battle.resume') : t('battle.pause')}
-          onClick={() => setPaused((p) => !p)}
-        >
-          {paused ? '▶' : 'II'}
-        </button>
-      </div>
-      {repeat && !repeat.stop && (
-        <div className="rep-bar">
-          <span>{t('repeat.progress', { n: repeat.done + 1, total: repeat.total })}</span>
-          <button
-            type="button"
-            className="chip"
-            disabled={repeat.stopRequested}
-            onClick={() => setRepeat({ ...repeat, stopRequested: true })}
-          >
-            {repeat.stopRequested ? t('repeat.stopping') : t('repeat.stopBtn')}
-          </button>
-        </div>
-      )}
-      <div className="bs__order" aria-label={t('ui.turnOrder')}>
-        {order.map((u, i) => (
-          <span
-            key={`${u.uid}-${i}`}
-            className={`ord${i === 0 ? ' is-now' : ''}`}
-            style={{
-              ['--c' as string]:
-                u.side === 'enemy' ? '#a37cff' : (FACTION_COLOR[u.faction ?? ''] ?? '#d9a94a'),
-            }}
-            title={u.name}
-          >
-            <img src={unitStillUrl(u.art)} alt="" />
-          </span>
-        ))}
-      </div>
       <div className="bs__stage" ref={host} />
-      <div className="bs__bottom">
+      <div className="bs__hud" ref={topRef}>
+        <div className="bs__top">
+          <button
+            className="chip"
+            type="button"
+            aria-label={t('battle.exit')}
+            onClick={() => setAskExit(true)}
+          >
+            ✕
+          </button>
+          <div className="bs__title">
+            <b>{req.title}</b>
+            <span>
+              {req.subtitle} ·{' '}
+              {req.mode === 'boss'
+                ? t('battle.bossHud', {
+                    turn: bossHud.turn,
+                    max: req.setup.bossTurns ?? 0,
+                    dmg: formatNumber(bossHud.dmg),
+                  })
+                : t('battle.wave', { n: wave.n, max: wave.max })}
+            </span>
+          </div>
+          <button
+            className={`chip${auto ? ' is-on' : ''}`}
+            type="button"
+            aria-pressed={auto}
+            onClick={toggleAuto}
+          >
+            {t('battle.auto')}
+          </button>
+          {auto && (
+            <button
+              className={`chip${ults ? ' is-on' : ''}`}
+              type="button"
+              aria-pressed={ults}
+              title={t('battle.manualUltsHint')}
+              aria-label={t('battle.manualUlts')}
+              onClick={toggleUlts}
+            >
+              ⚡
+            </button>
+          )}
+          <button
+            className="chip"
+            type="button"
+            onClick={() => {
+              const v = (speed >= 3 ? 1 : speed + 1) as 1 | 2 | 3;
+              setSpeed(v);
+              updateSave((s) => {
+                s.settings.battleSpeed = v;
+              });
+            }}
+          >
+            ×{speed}
+          </button>
+          <button
+            className="chip"
+            type="button"
+            aria-label={paused ? t('battle.resume') : t('battle.pause')}
+            onClick={() => setPaused((p) => !p)}
+          >
+            {paused ? '▶' : 'II'}
+          </button>
+        </div>
+        {repeat && !repeat.stop && (
+          <div className="rep-bar">
+            <span>{t('repeat.progress', { n: repeat.done + 1, total: repeat.total })}</span>
+            <button
+              type="button"
+              className="chip"
+              disabled={repeat.stopRequested}
+              onClick={() => setRepeat({ ...repeat, stopRequested: true })}
+            >
+              {repeat.stopRequested ? t('repeat.stopping') : t('repeat.stopBtn')}
+            </button>
+          </div>
+        )}
+        <div className="bs__order" aria-label={t('ui.turnOrder')}>
+          {order.map((u, i) => (
+            <span
+              key={`${u.uid}-${i}`}
+              className={`ord${i === 0 ? ' is-now' : ''}`}
+              style={{
+                ['--c' as string]:
+                  u.side === 'enemy' ? '#a37cff' : (FACTION_COLOR[u.faction ?? ''] ?? '#d9a94a'),
+              }}
+              title={u.name}
+            >
+              <img src={unitStillUrl(u.art)} alt="" />
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="bs__bottom" ref={bottomRef}>
         <div className="bs__who">
           <b>{shown ? shown.name : '…'}</b>
           <span>

@@ -11,6 +11,14 @@ body,
   height: 100%;
   margin: 0;
 }
+/* На телефоне 100% в браузере доходит под нижнюю панель браузера, и кнопки внизу шторок не видно.
+   dvh — видимая сейчас высота. */
+@supports (height: 100dvh) {
+  body,
+  #root {
+    height: 100dvh;
+  }
+}
 body {
   background: #07050b;
   color: var(--fg);

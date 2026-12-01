@@ -137,15 +137,6 @@
     "language": "Language",
     "languageSoon": "soon",
     "save": "Save data",
-    "export": "Export save",
-    "exportDone": "Save file downloaded",
-    "copy": "Copy",
-    "copied": "Copied",
-    "import": "Import from file",
-    "importPaste": "Paste JSON",
-    "importApply": "Load this save",
-    "importDone": "Save loaded",
-    "importError": "Couldn't load the save: {error}",
     "reset": "Reset progress",
     "resetConfirm": "Are you sure? Tap again",
     "resetDone": "Progress reset",
@@ -153,7 +144,8 @@
     "saveVersion": "Save version: {version}",
     "tutorial": "Replay the tutorial",
     "music": "Music",
-    "musicVolume": "Music volume"
+    "musicVolume": "Music volume",
+    "cloudOnly": "Your progress is stored in your account on the game server and loads on any device after you sign in."
   },
   "campaign": {
     "title": "Campaign",

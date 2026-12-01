@@ -8,6 +8,7 @@
   background: rgba(6, 4, 10, 0.72);
 }
 .cu {
+  grid-auto-rows: max-content;
   width: 100%;
   max-width: 480px;
   box-sizing: border-box;

@@ -281,7 +281,7 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
                 showToast(t('skin.set'));
               }}
             >
-              <img src={unitStillUrl(d.art)} alt="" style={{ filter: sk?.css }} />
+              <img src={unitStillUrl(d.art)} alt="" style={{ filter: skinCss(sk?.id) }} />
               <span>{sk ? t(`skin.${sk.id}`) : t('skin.default')}</span>
               {locked && <em>🔒 {t('skin.need', { n: sk!.stars })}</em>}
             </button>

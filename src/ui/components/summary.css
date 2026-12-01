@@ -8,6 +8,7 @@
   font-size: 13px;
 }
 .sum-list {
+  grid-auto-rows: max-content;
   display: grid;
   gap: 6px;
   max-height: 46vh;

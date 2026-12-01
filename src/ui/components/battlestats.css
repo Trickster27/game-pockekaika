@@ -83,6 +83,7 @@
   flex: 1.2;
 }
 .bst-rows {
+  grid-auto-rows: max-content;
   display: grid;
   gap: 6px;
   max-height: 38vh;

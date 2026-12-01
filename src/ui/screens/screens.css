@@ -180,18 +180,10 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.json-box {
-  width: 100%;
-  min-height: 120px;
-  border-radius: 10px;
-  border: 1px solid var(--line-2);
-  background: #0d0a12;
-  padding: 10px;
-  font:
-    12px/1.4 ui-monospace,
-    Menlo,
-    monospace;
-  resize: vertical;
+.set-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
 }
 .about {
   color: var(--muted);

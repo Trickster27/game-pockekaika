@@ -1,6 +1,9 @@
 .hgrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  /* у плитки overflow: hidden — без этого в списке с ограниченной высотой строки сжимаются в полоски */
+  grid-auto-rows: max-content;
+  align-content: start;
   gap: 8px;
 }
 .htile {
@@ -272,9 +275,19 @@
   padding: 16px max(14px, var(--safe-r)) calc(var(--safe-b) + 16px) max(14px, var(--safe-l));
   display: grid;
   gap: 10px;
-  max-height: 80%;
+  max-height: min(86%, calc(100dvh - 40px));
   overflow-y: auto;
+  overscroll-behavior: contain;
+  grid-auto-rows: max-content;
   animation: sheet-up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+/* Главная кнопка шторки всегда на виду, даже когда содержимое длиннее экрана. */
+.sheet2 > .btn--gold:last-child,
+.sheet2 > .tr-plan > .btn--gold:last-child {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  box-shadow: 0 -10px 16px 6px #17121f;
 }
 @keyframes sheet-up {
   from {
