@@ -2,6 +2,7 @@ import { duoRank, duosOf, heroDef } from '@/content';
 import type { Role } from '@/core/types';
 import type { BattleSetup, UnitSpec } from '@/core/battle';
 import type { StageEnemy } from '@/content/campaign';
+import { CHAPTER_MECH, type MechId } from '@/content/mechanics';
 import type { OwnedHero, SaveData } from '@/save/schema';
 import { gearBonus, heroItems } from './gear';
 import { depthBonus, mergeBonus } from './depth';
@@ -54,8 +55,20 @@ export function enemySpec(e: StageEnemy): UnitSpec {
   };
 }
 
-export function makeSetup(allies: UnitSpec[], waves: StageEnemy[][], seed: number): BattleSetup {
-  return { allies, waves: waves.map((w) => w.map(enemySpec)), seed };
+export function makeSetup(
+  allies: UnitSpec[],
+  waves: StageEnemy[][],
+  seed: number,
+  mech?: MechId,
+): BattleSetup {
+  return { allies, waves: waves.map((w) => w.map(enemySpec)), seed, ...(mech ? { mech } : {}) };
+}
+
+/** Закон боя этапа кампании (по главе; тропы — по главе своего босса). */
+export function stageMech(stage: { chapter: number; index?: number }): MechId | undefined {
+  // Первые бои игры (обучение) — без закона главы.
+  if (stage.chapter === 1 && (stage.index ?? 99) < 3) return undefined;
+  return CHAPTER_MECH[stage.chapter];
 }
 
 // ———————————————————— аура лидера ————————————————————

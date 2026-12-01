@@ -18,6 +18,7 @@ import {
   isDungeonLevelUnlocked,
   isStageUnlocked,
   makeSetup,
+  stageMech,
   spendEnergy,
   teamHeroes,
   teamSpecs,
@@ -76,7 +77,7 @@ export function startCampaignStage(stageId: string, opts: { skipStory?: boolean 
     title: `${stage.id} · ${stage.name}`,
     subtitle: chapter.name,
     scene: SCENES[stage.chapter - 1] ?? 'mist',
-    setup: makeSetup(teamSpecs(save), stage.waves, newSeed()),
+    setup: makeSetup(teamSpecs(save), stage.waves, newSeed(), stageMech(stage)),
     returnTo: 'campaign',
     repeatable: true,
     finish: (result) => campaignFinish(stageId, result),
@@ -245,7 +246,7 @@ export function sweepCampaignStage(stageId: string, times: number) {
     stage.energy,
     (seed) => {
       const sv = useGame.getState().save!;
-      const { result } = simulate(makeSetup(teamSpecs(sv), stage.waves, seed), db);
+      const { result } = simulate(makeSetup(teamSpecs(sv), stage.waves, seed, stageMech(stage)), db);
       return { result, lines: campaignFinish(stageId, result) };
     },
     tr('sweep.title', { name: `${stage.id} · ${stage.name}` }),

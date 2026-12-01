@@ -28,6 +28,10 @@ import { glowTexture, statusLabel, statusTexture } from './textures';
 import { SIGNATURE_FX, playSignature, type Kit } from './signatures';
 import { tr, useI18n } from '@/i18n';
 import { duoDef } from '@/content/duos';
+import { mechDef, type MechId } from '@/content/mechanics';
+
+/** События, на которых заканчивается «пачка» последствий навыка или механики. */
+const STOP: string[] = ['turn', 'skill', 'duo', 'mech', 'wave', 'end', 'start'];
 
 const LEAD = 0x0a0710;
 const FONT = 'Philosopher, Georgia, serif';
@@ -164,6 +168,8 @@ export interface BattleViewOptions {
 export class BattleView {
   speed = 1;
   private app!: Application;
+  /** Название закона главы уже показали в этом бою. */
+  private mechShown = false;
   private world = new Container();
   private layerUnits = new Container();
   private layerFxUnder = new Container();
@@ -515,12 +521,55 @@ export class BattleView {
         case 'skill': {
           const chunk: BattleEvent[] = [];
           let j = i + 1;
-          while (
-            j < events.length &&
-            !['turn', 'skill', 'duo', 'wave', 'end', 'start'].includes(events[j]!.t)
-          )
-            chunk.push(events[j++]!);
+          while (j < events.length && !STOP.includes(events[j]!.t)) chunk.push(events[j++]!);
           await this.playSkill(e, chunk, battle);
+          i = j;
+          break;
+        }
+        case 'mech': {
+          // Закон главы: подпись механики и её последствия (щиты, молнии, взрывы, вставшие враги).
+          const chunk: BattleEvent[] = [];
+          let j = i + 1;
+          while (j < events.length && !STOP.includes(events[j]!.t)) chunk.push(events[j++]!);
+          const v = this.views.get(e.uid);
+          const md = mechDef(e.mech as MechId);
+          const name = md ? (useI18n.getState().locale === 'en' ? md.name.en : md.name.ru) : '';
+          if (e.what === 'veil' && !this.mechShown) {
+            this.mechShown = true;
+            this.banner(`${md?.icon ?? ''} ${name}`, '#cdb8ff');
+          }
+          if (e.what === 'phase') this.banner(`${md?.icon ?? ''} ${tr('fx.phase')}`, '#ff8a6a');
+          if (v) {
+            if (e.what === 'rise') this.label(v, tr('fx.rise'), '#7fd8ff');
+            if (e.what === 'storm') {
+              this.burst(v.x, v.y - v.top - 40, 18, ['#cfe6ff', '#ffffff', '#8ab8ff'], {
+                sp: [80, 240],
+                life: [200, 420],
+                size: [3, 6],
+                g: 400,
+                glow: true,
+              });
+              this.ring(v.x, v.y - v.top * 0.5, '#cfe6ff', 60 * v.scale, 4, 300);
+            }
+            if (e.what === 'blast')
+              this.burst(v.x, v.y - v.top * 0.5, 26, ['#c88aff', '#ffffff', '#ff8ad8'], {
+                sp: [120, 320],
+                life: [300, 600],
+                size: [4, 8],
+                glow: true,
+              });
+            if (e.what === 'phase') this.ring(v.x, v.y - v.top * 0.5, '#ff8a6a', 90 * v.scale, 6, 600);
+          }
+          const byUid = new Map<string, BattleEvent[]>();
+          for (const ev of chunk) {
+            if (!('uid' in ev)) continue;
+            byUid.set(ev.uid, [...(byUid.get(ev.uid) ?? []), ev]);
+          }
+          if (e.what !== 'veil') await this.wait(e.what === 'phase' ? 500 : 220);
+          for (const [uid, evs] of byUid) {
+            const tv = this.views.get(uid);
+            if (tv) await this.applyTo(tv, evs, v ?? tv);
+          }
           i = j;
           break;
         }
@@ -528,11 +577,7 @@ export class BattleView {
           // Совместный приём связки: золотая нить между напарниками, название связки, затем удар/помощь напарника.
           const chunk: BattleEvent[] = [];
           let j = i + 1;
-          while (
-            j < events.length &&
-            !['turn', 'skill', 'duo', 'wave', 'end', 'start'].includes(events[j]!.t)
-          )
-            chunk.push(events[j++]!);
+          while (j < events.length && !STOP.includes(events[j]!.t)) chunk.push(events[j++]!);
           const a = this.views.get(e.from);
           const b = this.views.get(e.uid);
           if (a && b) {

@@ -55,6 +55,8 @@ export interface BattleSetup {
   factionBonus?: boolean;
   /** Парные связки героев (по умолчанию включены). */
   duos?: boolean;
+  /** Закон боя главы/области (механика врагов). */
+  mech?: import('@/content/mechanics').MechId;
 }
 
 export interface StatusInst {
@@ -106,6 +108,10 @@ export interface BattleUnit {
   /** Прирост атаки за ход и сколько раз он уже сработал. */
   enrage: number;
   enrageStacks: number;
+  /** Босс уже во второй фазе (механика главы). */
+  phased?: boolean;
+  /** Враг уже вставал (утопленники). */
+  rose?: boolean;
 }
 
 export type BattleEvent =
@@ -138,6 +144,8 @@ export type BattleEvent =
   | { t: 'death'; uid: string }
   | { t: 'immune'; uid: string; what: 'stun' | 'tm' }
   | { t: 'enrage'; uid: string; stacks: number; atk: number }
+  /** Механика врагов сработала (закон главы, фаза босса): uid — кто, what — что именно. */
+  | { t: 'mech'; mech: string; uid: string; what: 'veil' | 'rise' | 'storm' | 'blast' | 'phase' }
   /** Совместный приём парной связки: напарник (uid) отвечает на ульту героя from. */
   | { t: 'duo'; duo: string; uid: string; from: string; targets: string[]; fx: string }
   | { t: 'end'; winner: Side | 'draw'; stars: number; turns: number };

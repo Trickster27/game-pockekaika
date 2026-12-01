@@ -1520,7 +1520,9 @@
     "tmDown": "Turn meter −",
     "thorns": "Thorns",
     "dispel": "Buffs removed",
-    "revive": "Revived!"
+    "revive": "Revived!",
+    "phase": "Second phase!",
+    "rise": "Rises!"
   },
   "time": {
     "dh": "{d}d {h}h",
@@ -1782,5 +1784,10 @@
     "need": "You need the other hero",
     "active": "Duos in the team",
     "rankN": "affinity {n}"
+  },
+  "mech": {
+    "law": "Law of these lands",
+    "boss": "Boss at half HP:",
+    "tip": "How to handle it:"
   }
 }

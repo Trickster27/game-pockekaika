@@ -1,6 +1,7 @@
 import type { MaterialId } from '@/save/schema';
 import { zoneDef, type RegionId } from '@/content/territory';
 import { garrisonWaves, makeSetup, trackQuest } from '@/game';
+import { REGION_MECH } from '@/content/mechanics';
 import type { WarState } from '@/online/clanTypes';
 import { useI18n } from '@/i18n';
 import { create } from 'zustand';
@@ -473,7 +474,7 @@ export async function startWarBattle(zone: string, onDone: () => void): Promise<
     title: tr('war.battleTitle', { name: locale === 'en' ? z.name.en : z.name.ru }),
     subtitle: tr('war.tier', { n: z.tier }),
     scene: WAR_SCENE[z.region],
-    setup: makeSetup(teamSpecs(save), garrisonWaves(zone, att.day), att.seed),
+    setup: makeSetup(teamSpecs(save), garrisonWaves(zone, att.day), att.seed, REGION_MECH[z.region]),
     returnTo: 'clan',
     finish: async (r: BattleResult) => {
       const damage = r.damage ?? 0;

@@ -6,6 +6,8 @@ import { claimWarIncomeAction, loadWar, startWarBattle } from '@/state/clan';
 import type { WarState } from '@/online/clanTypes';
 import type { MapZoneLook } from './WorldMap3D';
 import { RewardChips } from './RewardChips';
+import { MechCard } from './MechCard';
+import { REGION_MECH } from '@/content/mechanics';
 import { formatDuration, useNow } from '../hooks';
 import './war.css';
 
@@ -123,6 +125,7 @@ export function ClanWar() {
               </span>
             )}
           </div>
+          <MechCard id={REGION_MECH[z.region]} compact />
           <div className="war__yield">
             <small>{t('war.yield')}:</small>
             <RewardChips r={warIncome([z])} />

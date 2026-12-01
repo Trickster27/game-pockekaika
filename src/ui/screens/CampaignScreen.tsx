@@ -31,6 +31,8 @@ import { RewardIcon } from '../components/RewardIcon';
 import './screens.css';
 import './campaign.css';
 import { SheetBg } from '../components/SheetBg';
+import { MechCard } from '../components/MechCard';
+import { CHAPTER_MECH } from '@/content/mechanics';
 
 const CHAPTER_COLOR = [
   '#a37cff',
@@ -105,6 +107,7 @@ export default function CampaignScreen() {
           📜 {t('story.chronicle')}
         </button>
       </section>
+      <MechCard id={CHAPTER_MECH[ch.id]} compact />
       <PathMeter />
       {chron && <Chronicle onClose={() => setChron(false)} />}
       <div className="path">

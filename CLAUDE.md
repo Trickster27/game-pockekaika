@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 315 тестов, ~3 с
+npx vitest run         # 321 тест, ~3 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -67,6 +67,9 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - **Парные связки** (`content/duos.ts`, 22 пары по сюжету): оба в отряде — бонус обоим; ульта одного → совместный
   приём напарника (`duoFollowUp` в `engine.ts`, событие `duo`, раз в `DUO_COOLDOWN` ходов). Близость 1–5 от побед вместе
   (`countWin` в `game/duos.ts` — все победы считать через него), передаётся в бой через `UnitSpec.duo`. UI — `HeroDuos.tsx`.
+- **Законы глав** (`content/mechanics.ts`): у каждой главы/области своя механика врагов (`CHAPTER_MECH`, `REGION_MECH`) +
+  вторая фаза босса на 50% (`initMech`, `bossPhase`, хуки в `dealDamage`/`kill`/`afterTurn` движка, событие `mech`).
+  Включается полем `BattleSetup.mech` (`makeSetup(..., mech)`, `stageMech(stage)` — первые 2 этапа без закона). UI — `MechCard`.
 - **Автоподбор снаряжения**: стиль героя выводится из навыков (`heroStyle` в `gearPlus.ts`), веса — `STYLE_WEIGHTS`.
 - **Облик сетов**: узор и эмблема сета — `src/ui/components/SetArt.tsx`.
 - **Состав в бой**: всегда `teamSpecs(save)` из `src/game/battleSetup.ts` — он добавляет ауру лидера

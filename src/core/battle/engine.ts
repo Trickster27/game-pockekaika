@@ -1,5 +1,6 @@
 import { affinity } from '../elements';
 import { applyBonus, activeFactionBonus, factionCounts } from '../factions';
+import { MECH } from '@/content/mechanics';
 import { DUOS, DUO_COOLDOWN, duoComboMult, duoStatMult, type DuoDef } from '@/content/duos';
 import { debuffChance, rollDamage } from '../formulas';
 import { Rng } from '../rng';
@@ -234,6 +235,7 @@ export class Battle {
     this.spawnWave(0);
     this.emit({ t: 'start', wave: 1, waves: setup.waves.length });
     this.initPassives(allies);
+    this.initMech(this.enemies);
   }
 
   get allies() {
@@ -268,6 +270,7 @@ export class Battle {
     if (index > 0) this.emit({ t: 'wave', wave: index + 1, spawned: spawned.map((u) => u.uid) });
     // Пассивы врагов-героев (арена, PvP); у первой волны — после события start.
     if (index > 0) this.initPassives(spawned);
+    if (index > 0) this.initMech(spawned);
     else this.pendingPassives = spawned;
   }
 
@@ -795,7 +798,23 @@ export class Battle {
     amount: number,
     crit: boolean,
     reflect = false,
+    chained = false,
   ): number {
+    const mech = this.setup.mech;
+    // Стеклянные панцири: обычные удары по врагам слабее, критические — сильнее.
+    if (mech === 'glass' && !reflect && !chained && dst.side === 'enemy' && src.side === 'ally')
+      amount = Math.max(1, Math.round(amount * (crit ? MECH.glassCrit : MECH.glassNormal)));
+    // Сплетённые корни: часть урона расходится на остальных врагов.
+    if (mech === 'roots' && !reflect && !chained && dst.side === 'enemy' && src.side === 'ally') {
+      const others = this.aliveOf('enemy').filter((x) => x !== dst);
+      if (others.length) {
+        const share = Math.floor((amount * MECH.split) / others.length);
+        if (share > 0) {
+          amount -= share * others.length;
+          for (const o of others) this.dealDamage(src, o, share, false, false, true);
+        }
+      }
+    }
     if (!reflect && src.side !== dst.side) {
       const g = this.guardOf(dst);
       if (g > 0) amount = Math.max(1, Math.round(amount * (1 - g)));
@@ -824,7 +843,17 @@ export class Battle {
       hp: dst.hp,
       ...(reflect ? { reflect: true } : {}),
     });
+    if (dst.hp <= 0 && mech === 'drowned' && dst.side === 'enemy' && !dst.boss && !dst.rose) {
+      // Утопленник встаёт снова.
+      dst.rose = true;
+      dst.hp = Math.max(1, Math.round(dst.stats.hp * MECH.rise));
+      dst.statuses = [];
+      this.emit({ t: 'mech', mech, uid: dst.uid, what: 'rise' });
+      this.emit({ t: 'revive', uid: dst.uid, hp: dst.hp });
+    }
     if (dst.hp <= 0) this.kill(dst);
+    if (mech && dst.boss && dst.side === 'enemy' && dst.alive && !dst.phased && dst.hp / dst.stats.hp < 0.5)
+      this.bossPhase(dst);
     // «Последний рубеж»: впервые ниже 35% — щит и ярость.
     const ls = dst.passive;
     if (ls?.kind === 'lastStand' && !dst.lastStandUsed && dst.alive && dst.hp / dst.stats.hp < 0.35) {
@@ -841,7 +870,7 @@ export class Battle {
       this.emit({ t: 'tm', uid: src.uid, delta: src.tm - before, tm: src.tm });
     }
     // Шипы: часть урона возвращается атакующему (не бесконечно — отражённый урон не отражается снова).
-    if (!reflect && dst.thorns > 0 && src.alive && src.side !== dst.side && lost + absorbed > 0) {
+    if (!reflect && !chained && dst.thorns > 0 && src.alive && src.side !== dst.side && lost + absorbed > 0) {
       const back = Math.max(1, Math.round((lost + absorbed) * dst.thorns));
       this.dealDamage(dst, src, back, false, true);
     }
@@ -896,6 +925,16 @@ export class Battle {
 
   /** После хода: ярость босса и лимит ходов босса. */
   private afterTurn(u: BattleUnit) {
+    // Буря: после хода врага молния может ударить случайного героя.
+    if (this.setup.mech === 'storm' && u.side === 'enemy' && !this.result) {
+      const heroes = this.aliveOf('ally');
+      if (heroes.length && this.rng.chance(MECH.stormChance)) {
+        const h = this.rng.pick(heroes);
+        this.emit({ t: 'mech', mech: 'storm', uid: h.uid, what: 'storm' });
+        this.dealDamage(u, h, Math.max(1, Math.round(h.stats.hp * MECH.storm)), false, false, true);
+        this.checkEnd();
+      }
+    }
     if (u.side !== 'enemy' || !u.boss) return;
     this.bossTurns += 1;
     if (u.alive && u.enrage > 0) {
@@ -913,6 +952,79 @@ export class Battle {
     this.finish('enemy', true);
   }
 
+  /** Закон главы для новых врагов: вуаль, шипы, восстановление. */
+  private initMech(list: BattleUnit[]) {
+    const mech = this.setup.mech;
+    if (!mech) return;
+    for (const u of list) {
+      if (!u.alive || u.side !== 'enemy') continue;
+      if (mech === 'veil') {
+        u.shield = Math.max(u.shield, Math.round(u.stats.hp * MECH.veil * (u.boss ? 0.7 : 1)));
+        u.shieldTurns = 99;
+        this.emit({ t: 'mech', mech, uid: u.uid, what: 'veil' });
+        this.emit({ t: 'shield', uid: u.uid, amount: u.shield });
+      }
+      if (mech === 'molten' && !u.boss) u.thorns = Math.max(u.thorns, MECH.thorns);
+      if (mech === 'dusk') this.applyStatus(u, u, 'regen', 99, 1);
+    }
+  }
+
+  /** Вторая фаза босса на половине здоровья. */
+  private bossPhase(b: BattleUnit) {
+    const mech = this.setup.mech;
+    if (!mech) return;
+    b.phased = true;
+    this.emit({ t: 'mech', mech, uid: b.uid, what: 'phase' });
+    const heroes = this.aliveOf('ally');
+    const raise = (pct: number) => {
+      for (const m of this.units)
+        if (m.side === 'enemy' && !m.alive && !m.boss && !m.pooled) {
+          m.alive = true;
+          m.hp = Math.max(1, Math.round(m.stats.hp * pct));
+          m.tm = 0;
+          m.statuses = [];
+          this.stat(m).alive = true;
+          this.emit({ t: 'revive', uid: m.uid, hp: m.hp });
+        }
+    };
+    switch (mech) {
+      case 'veil':
+      case 'rift':
+        b.shield = Math.max(
+          b.shield,
+          Math.round(b.stats.hp * (mech === 'veil' ? MECH.veilPhase : MECH.riftPhase)),
+        );
+        b.shieldTurns = 99;
+        this.emit({ t: 'shield', uid: b.uid, amount: b.shield });
+        return;
+      case 'drowned':
+        return raise(MECH.raise);
+      case 'roots':
+        return raise(MECH.rootsRaise);
+      case 'molten':
+        this.applyStatus(b, b, 'atkUp', 3, 1);
+        for (const h of heroes) this.applyStatus(b, h, 'burn', 2, 0.8);
+        return;
+      case 'dusk': {
+        const removed = b.statuses.filter((s) => DEBUFFS.includes(s.id)).map((s) => s.id);
+        b.statuses = b.statuses.filter((s) => !DEBUFFS.includes(s.id));
+        if (removed.length) this.emit({ t: 'cleanse', uid: b.uid, removed });
+        const before = b.hp;
+        b.hp = Math.min(b.stats.hp, b.hp + Math.round(b.stats.hp * MECH.duskPhaseHeal));
+        this.emit({ t: 'heal', uid: b.uid, amount: b.hp - before, hp: b.hp });
+        return;
+      }
+      case 'storm':
+        this.applyStatus(b, b, 'haste', 3, 1);
+        for (const h of heroes)
+          this.dealDamage(b, h, Math.max(1, Math.round(h.stats.hp * MECH.storm)), false, false, true);
+        return;
+      case 'glass':
+        b.stats = { ...b.stats, def: Math.round(b.stats.def * 0.6), atk: Math.round(b.stats.atk * 1.3) };
+        return;
+    }
+  }
+
   private kill(u: BattleUnit) {
     if (!u.alive) return;
     u.diedAt = this.turn * 100 + this.log.length;
@@ -922,6 +1034,15 @@ export class Battle {
     u.shield = 0;
     u.tm = 0;
     this.emit({ t: 'death', uid: u.uid });
+    // Нестабильность Разлома: павший враг взрывается.
+    if (this.setup.mech === 'rift' && u.side === 'enemy' && !u.boss && !this.result) {
+      const heroes = this.aliveOf('ally');
+      if (heroes.length) {
+        this.emit({ t: 'mech', mech: 'rift', uid: u.uid, what: 'blast' });
+        for (const h of heroes)
+          this.dealDamage(u, h, Math.max(1, Math.round(h.stats.hp * MECH.blast)), false, false, true);
+      }
+    }
   }
 
   /** Конец хода: тикают длительности статусов, щита и перезарядки. */
