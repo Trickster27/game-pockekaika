@@ -49,9 +49,9 @@ export const RAID_MILESTONES: { damage: number; reward: ShopReward }[] = [
   { damage: 300_000, reward: { gold: 40_000, materials: { skillBook: 1 } } },
   { damage: 500_000, reward: { shards: 80, materials: { starDust: 25 } } },
   { damage: 800_000, reward: { materials: { ancientScroll: 1, skillBook: 1 } } },
-  { damage: 1_200_000, reward: { shards: 150, materials: { awakenStone: 2 } } },
+  { damage: 1_200_000, reward: { shards: 150, materials: { awakenStone: 2, awakenSigil: 1 } } },
   { damage: 1_800_000, reward: { materials: { voidScroll: 1, skillBook: 2 } } },
-  { damage: 2_600_000, reward: { shards: 250, materials: { goldScroll: 1 } } },
+  { damage: 2_600_000, reward: { shards: 250, materials: { goldScroll: 1, awakenSigil: 2 } } },
 ];
 
 export interface RaidState {

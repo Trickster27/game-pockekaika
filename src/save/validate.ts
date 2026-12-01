@@ -8,6 +8,7 @@ import {
   type Item,
   type MailItem,
   type OwnedHero,
+  type SanctumState,
   type SaveData,
   type TeamPreset,
 } from './schema';
@@ -155,7 +156,10 @@ function normalizeHeroes(v: unknown, now: number): OwnedHero[] | null {
       level: Math.round(num(h.level, 1, 1, 60)),
       xp: Math.floor(num(h.xp, 0, 0)),
       stars: Math.round(num(h.stars, 1, 1, 6)),
-      awakened: bool(h.awakened, false),
+      awaken: Math.round(num(h.awaken, 0, 0, 3)),
+      ...(typeof h.awakenAt === 'number' && h.awakenAt > 0 ? { awakenAt: h.awakenAt } : {}),
+      ...(typeof h.bond === 'number' && h.bond > 0 ? { bond: Math.round(num(h.bond, 0, 0, 5)) } : {}),
+      ...(h.locked === true ? { locked: true } : {}),
       obtainedAt: num(h.obtainedAt, now, 0),
       ...(Array.isArray(h.skillLv)
         ? { skillLv: h.skillLv.slice(0, 4).map((x) => Math.round(num(x, 1, 1, 4))) }
@@ -376,6 +380,19 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
     skins: (Array.isArray(raw.skins) ? raw.skins : [])
       .filter((x): x is string => typeof x === 'string')
       .slice(0, 200),
+    sanctum: (() => {
+      const sc = isObj(raw.sanctum) ? raw.sanctum : {};
+      const sb: SanctumState['bought'] = {};
+      for (const [k, v] of Object.entries(isObj(sc.bought) ? sc.bought : {}))
+        if (isObj(v) && typeof v.period === 'string')
+          sb[k] = { period: v.period, count: Math.floor(num(v.count, 0, 0)) };
+      return {
+        heat: counters(sc.heat),
+        bought: sb,
+        released: Math.floor(num(sc.released, 0, 0)),
+        forged: Math.floor(num(sc.forged, 0, 0)),
+      };
+    })(),
     camp: { level: Math.round(num(isObj(raw.camp) ? raw.camp.level : 1, 1, 1, 10)) },
     tutorial: (() => {
       const tu = isObj(raw.tutorial) ? raw.tutorial : {};

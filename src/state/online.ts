@@ -261,7 +261,9 @@ export function statsOf(s: SaveData) {
         defId: spec.defId,
         level: spec.level,
         stars: spec.stars ?? 1,
-        awakened: spec.awakened,
+        awakened: (spec.awaken ?? 0) > 0,
+        awaken: spec.awaken ?? 0,
+        ...(spec.bond ? { bond: spec.bond } : {}),
         bonus: spec.bonus as Record<string, number> | undefined,
         bonusPct: spec.bonusPct as Record<string, number> | undefined,
       };

@@ -126,7 +126,7 @@ function ArenaAi() {
                     level: u.level,
                     xp: 0,
                     stars: u.stars ?? 1,
-                    awakened: false,
+                    awaken: 0,
                     obtainedAt: 0,
                   }}
                 />

@@ -99,6 +99,28 @@
 }
 .stars-row.is-aw {
   color: #ff7ad9;
+  align-items: center;
+}
+.stars-row.aw2 {
+  color: #ff5d7a;
+  filter: drop-shadow(0 0 3px rgba(255, 93, 122, 0.6));
+}
+.stars-row.aw3 {
+  color: #fff0a8;
+  filter: drop-shadow(0 0 4px rgba(255, 120, 220, 0.9));
+}
+.stars-aw {
+  margin-left: 3px;
+  font: 800 10px/1 var(--display);
+  color: inherit;
+  text-shadow: 0 1px 0 #0a0710;
+}
+.htile__lock {
+  position: absolute;
+  top: 52px;
+  right: 6px;
+  font-size: 12px;
+  filter: drop-shadow(0 1px 1px #000);
 }
 .filters {
   display: grid;

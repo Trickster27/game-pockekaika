@@ -51,6 +51,8 @@ export interface SkillDef {
   effects: EffectDef[];
   /** Визуальный тип для рендера анимации. */
   fx?: string;
+  /** Навык усилен пробуждением II. */
+  awakened?: boolean;
 }
 
 /** Пассивная способность (описание параметров; тексты — в content/passives). */

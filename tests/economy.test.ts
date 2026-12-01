@@ -112,9 +112,11 @@ describe('призыв', () => {
       for (const x of r.rarities) counts[x] = (counts[x] ?? 0) + 1;
     }
     const total = 4000;
-    expect(counts.common! / total).toBeGreaterThan(0.38);
-    expect(counts.legendary! / total).toBeGreaterThan(0.03);
-    expect(counts.legendary! / total).toBeLessThan(0.08);
+    // 0,5% + гарантия на 200-м и мягкая с 150-го: в среднем около 0,8%.
+    expect(counts.common! / total).toBeGreaterThan(0.5);
+    expect(counts.epic! / total).toBeGreaterThan(0.06);
+    expect(counts.legendary! / total).toBeGreaterThan(0.004);
+    expect(counts.legendary! / total).toBeLessThan(0.015);
   });
 
   it('один и тот же сейв даёт одинаковый результат (перезагрузка не помогает)', () => {

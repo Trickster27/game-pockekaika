@@ -25,7 +25,7 @@ describe('сейв v2', () => {
   it('миграция v1 → v2 выдаёт стартовых героев', () => {
     const v1 = { version: 1, player: { name: 'Старый' }, currencies: { gold: 50 } };
     const s = normalizeSave(migrate(v1), NOW);
-    expect(s.version).toBe(17);
+    expect(s.version).toBe(18);
     expect(s.player.name).toBe('Старый');
     expect(s.heroes.length).toBe(5);
     expect(s.team.length).toBe(5);
@@ -39,7 +39,7 @@ describe('сейв v2', () => {
 
 describe('опыт героя', () => {
   it('повышает уровень и упирается в потолок звёзд', () => {
-    const h = { uid: 'x', heroId: 'rikht', level: 1, xp: 0, stars: 1, awakened: false, obtainedAt: 0 };
+    const h = { uid: 'x', heroId: 'rikht', level: 1, xp: 0, stars: 1, awaken: 0, obtainedAt: 0 };
     const up = addHeroXp(h, heroXpToNext(1) + heroXpToNext(2));
     expect(up).toEqual({ uid: 'x', from: 1, to: 3 });
     addHeroXp(h, 10_000_000);
@@ -101,7 +101,8 @@ describe('кампания', () => {
   });
 });
 
-import { addHero, spendXpTomes, starUp, starUpCost, awaken, setTeam, AWAKEN_COST } from '@/game';
+import { addHero, spendXpTomes, starUp, starUpCost, setTeam } from '@/game';
+import { heroDef } from '@/content';
 import { maxLevel } from '@/core';
 
 describe('прокачка героев', () => {
@@ -113,7 +114,7 @@ describe('прокачка героев', () => {
 
   it('миграция до v3 добавляет материалы и составы', () => {
     const s = normalizeSave(migrate({ version: 2, heroes: [], team: [] }), NOW);
-    expect(s.version).toBe(17);
+    expect(s.version).toBe(18);
     expect(s.materials.xpTome).toBe(5);
     expect(s.presets.length).toBe(3);
   });
@@ -141,7 +142,7 @@ describe('прокачка героев', () => {
     expect(starUp(s, 'h1')).toBe('notMaxLevel');
     s.heroes[0]!.level = 10;
     expect(starUp(s, 'h1')).toBe('noDust');
-    s.materials.starDust = starUpCost(1).dust;
+    s.materials.starDust = starUpCost(1, heroDef(s.heroes[0]!.heroId).rarity).dust;
     expect(starUp(s, 'h1')).toEqual({ stars: 2 });
     expect(s.materials.starDust).toBe(0);
   });
@@ -163,17 +164,5 @@ describe('прокачка героев', () => {
     t.level = maxLevel(4);
     const weak = ['h1', 'h2', 'h3', 'h4'];
     expect(starUp(s, t.uid, weak)).toBe('badFodder');
-  });
-
-  it('пробуждение только на 6 звёздах и 60 уровне', () => {
-    const s = fresh();
-    const h = s.heroes[0]!;
-    expect(awaken(s, h.uid)).toBe('notSixStar');
-    h.stars = 6;
-    h.level = 60;
-    expect(awaken(s, h.uid)).toBe('noStones');
-    s.materials.awakenStone = AWAKEN_COST.stones;
-    expect(awaken(s, h.uid)).toBe(true);
-    expect(h.awakened).toBe(true);
   });
 });

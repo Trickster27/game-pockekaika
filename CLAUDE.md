@@ -47,9 +47,15 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 
 ## Важные места в коде
 
-- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 17`. Новое поле → поднять версию, шаг в `migrations.ts`,
-  нормализация в `validate.ts`, тест на миграцию. Поля v17: `story.seen`, `mail`, `trial`, `skins`,
-  `OwnedHero.skin`, `arena.season/seasonBest`, `settings.manualUlts`.
+- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 18`. Новое поле → поднять версию, шаг в `migrations.ts`,
+  нормализация в `validate.ts`, тест на миграцию. v18: `OwnedHero.awaken` (0–3, вместо флага `awakened`),
+  `awakenAt` (идёт ритуал), `bond` (узы 0–5), `locked`; `sanctum`; материалы `soulEssence`, `awakenSigil`.
+  Импорта/экспорта сейва в настройках больше нет — прогресс только в аккаунте.
+- **Прогрессия** (переделана в блоке 2): множители редкости и потолок звёзд по редкости — `src/core/stats.ts`
+  (обычный 4★, редкий 5★); пробуждение I–III — ритуал на часы, `src/game/heroes.ts` (`AWAKEN_STAGES`),
+  в бою II усиливает ульту (`awakenSkill`), III — пассивку (`awakenPassive`) в `engine.ts`.
+  Святилище душ (растворение, горнило с «жаром», лавка эссенции) — `src/game/sanctum.ts`.
+  Призыв: мягкая гарантия и вторая гарантия редкости (`soft`, `floor` в `content/scrolls.ts`, `ratesAt`).
 - **Движок боя**: `src/core/battle/engine.ts` — детерминирован по seed. Пассивки героев (`initPassives`,
   `passiveMult`, `guardOf`, lifesteal/onHit/healBoost/lastStand/killRush), шипы (`thorns`, событие с `reflect`,
   отражение не цепляется). Яд от пассивок вдвое слабее (`PASSIVE_POISON`) и по боссам считается от атаки.

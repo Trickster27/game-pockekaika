@@ -11,7 +11,11 @@ export interface UnitSpec {
   kind: 'hero' | 'enemy';
   level: number;
   stars?: number;
+  /** Ступень пробуждения 0..3. Старые защитные команды с сервера присылают только флаг awakened. */
+  awaken?: number;
   awakened?: boolean;
+  /** Узы 0..5 (копии героя). */
+  bond?: number;
   /** Плоские прибавки (снаряжение и т. п.). */
   bonus?: Partial<Stats>;
   /** Процентные прибавки к hp/atk/def (0.1 = +10%). */

@@ -96,9 +96,9 @@ describe('повышенный шанс', () => {
     expect(heroDef(f).rarity).toBe('mythic');
     const mythics = HEROES.filter((h) => h.pool === 'gold');
     const sum = mythics.reduce((a, h) => a + heroChance(h, 'gold', undefined, now), 0);
-    expect(sum).toBeCloseTo(0.12, 9);
+    expect(sum).toBeCloseTo(0.015, 9);
     const fc = heroChance(heroDef(f), 'gold', undefined, now);
-    expect(fc).toBeCloseTo(0.12 * (RATE_UP_SHARE + RATE_UP_SHARE / mythics.length), 9);
+    expect(fc).toBeCloseTo(0.015 * (RATE_UP_SHARE + RATE_UP_SHARE / mythics.length), 9);
     expect(featuredHero('gold', now + 7 * DAY)).not.toBe(f);
     expect(featuredHero('basic', now)).toBeNull();
   });

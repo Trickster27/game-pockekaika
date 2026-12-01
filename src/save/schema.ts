@@ -6,7 +6,7 @@ import type { RaidState } from '@/game/raid';
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 17;
+export const SAVE_VERSION = 18;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -48,7 +48,14 @@ export interface OwnedHero {
   level: number;
   xp: number;
   stars: number;
-  awakened: boolean;
+  /** Ступень пробуждения 0..3 (только эпические и выше, на 6★ и 60 уровне). */
+  awaken: number;
+  /** Идёт ритуал следующей ступени пробуждения: до этого момента герой занят. */
+  awakenAt?: number;
+  /** Узы 0..5: скормленные копии этого же героя. */
+  bond?: number;
+  /** Под замком: не растворяется, не уходит в горнило и на корм. */
+  locked?: boolean;
   obtainedAt: number;
   /** Уровни навыков 1..4 (по порядку навыков героя). */
   skillLv?: number[];
@@ -74,7 +81,11 @@ export type MaterialId =
   | 'factionScroll'
   | 'voidScroll'
   | 'goldScroll'
-  | 'skillBook';
+  | 'skillBook'
+  /** Эссенция душ — из растворённых героев; тратится в Святилище душ. */
+  | 'soulEssence'
+  /** Печать пробуждения — для II и III ступени пробуждения. */
+  | 'awakenSigil';
 export const MATERIAL_IDS: readonly MaterialId[] = [
   'xpTome',
   'starDust',
@@ -86,6 +97,8 @@ export const MATERIAL_IDS: readonly MaterialId[] = [
   'goldScroll',
   'skillBook',
   'ore',
+  'soulEssence',
+  'awakenSigil',
 ];
 
 export interface TeamPreset {
@@ -238,6 +251,20 @@ export interface SaveData {
   trial: { day: string; used: number; best: Record<string, number> };
   /** Открытые облики героев. */
   skins: string[];
+  /** Святилище душ: жар горнила по редкостям (растёт от неудач) и покупки в лавке эссенции. */
+  sanctum: SanctumState;
+}
+
+export interface SanctumState {
+  heat: Record<string, number>;
+  bought: Record<string, { period: string; count: number }>;
+  /** Сколько героев растворено и переплавлено (для достижений). */
+  released: number;
+  forged: number;
+}
+
+export function newSanctum(): SanctumState {
+  return { heat: {}, bought: {}, released: 0, forged: 0 };
 }
 
 export const MAX_TEAM = 5;
@@ -251,7 +278,7 @@ export function starterHeroes(now: number): OwnedHero[] {
     level: 1,
     xp: 0,
     stars: 1,
-    awakened: false,
+    awaken: 0,
     obtainedAt: now,
   }));
 }
@@ -303,7 +330,10 @@ export function createNewSave(now: number = Date.now()): SaveData {
       voidScroll: 0,
       goldScroll: 0,
       skillBook: 2,
+      soulEssence: 0,
+      awakenSigil: 0,
     },
+    sanctum: newSanctum(),
     clan: { coins: 0, bought: {} },
     tutorial: { step: 0, done: false },
     camp: { level: 1 },

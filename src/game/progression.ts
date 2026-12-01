@@ -2,9 +2,12 @@ import { heroLevelCap } from '@/core/stats';
 import { heroDef } from '@/content';
 import type { OwnedHero, SaveData } from '@/save/schema';
 
-/** Опыт до следующего уровня героя. */
+/**
+ * Опыт до следующего уровня героя. Кривая крутая: первые 20 уровней — день игры,
+ * 50→60 — уже недели (и потолок держат звёзды).
+ */
 export function heroXpToNext(level: number): number {
-  return Math.round(60 * Math.pow(level, 1.45));
+  return Math.round(80 * Math.pow(level, 1.7));
 }
 
 /** Опыт до следующего уровня аккаунта. */

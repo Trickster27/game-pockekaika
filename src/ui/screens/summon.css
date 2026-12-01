@@ -461,3 +461,13 @@
   font-size: 11px;
   color: var(--muted);
 }
+.pity__soft {
+  color: #f0c860;
+  font-weight: 600;
+  animation: soft-glow 2.4s ease-in-out infinite;
+}
+@keyframes soft-glow {
+  50% {
+    text-shadow: 0 0 8px rgba(240, 200, 96, 0.6);
+  }
+}

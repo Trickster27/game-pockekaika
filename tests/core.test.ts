@@ -113,7 +113,9 @@ describe('рост и фракции', () => {
     const l10s3 = statsAt(b, 10, 3);
     expect(l10.atk).toBeGreaterThan(b.atk);
     expect(l10s3.atk).toBeGreaterThan(l10.atk);
-    expect(statsAt(b, 60, 6, true).spd).toBe(b.spd + 5 + 6);
+    expect(statsAt(b, 60, 6, true).spd).toBe(b.spd + 5 + 4);
+    expect(statsAt(b, 60, 6, 3).spd).toBe(b.spd + 5 + 14);
+    expect(statsAt(b, 60, 6, 3).atk).toBeGreaterThan(statsAt(b, 60, 6, 1).atk * 1.3);
     expect(maxLevel(1)).toBe(10);
     expect(maxLevel(6)).toBe(60);
   });

@@ -8,6 +8,7 @@ import {
   STATUS_POWER,
   type ContentDb,
   type EffectDef,
+  type PassiveSpec,
   type Scope,
   type SkillDef,
   type StatusId,
@@ -34,12 +35,14 @@ export const TIER_MULT = {
 function buildUnit(spec: UnitSpec, side: Side, slot: number, db: ContentDb, uid: string): BattleUnit {
   const def = spec.kind === 'hero' ? db.hero(spec.defId) : db.enemy(spec.defId);
   if (!def) throw new Error(`Нет описания бойца: ${spec.kind}/${spec.defId}`);
-  const rarity = 'rarity' in def ? def.rarity : 'common';
+  const rarity = 'rarity' in def ? def.rarity : null;
+  const awaken = spec.kind === 'hero' ? Math.max(0, Math.min(3, spec.awaken ?? (spec.awakened ? 1 : 0))) : 0;
   let stats = statsAt(
     baseStats(def.role, rarity, def.mod),
     spec.level,
     spec.stars ?? 1,
-    spec.awakened ?? false,
+    awaken,
+    spec.bond ?? 0,
   );
   const boss = spec.boss ?? ('boss' in def && def.boss === true);
   if (boss) {
@@ -74,8 +77,14 @@ function buildUnit(spec: UnitSpec, side: Side, slot: number, db: ContentDb, uid:
   const skills = def.skills.map((id, i) => {
     const s = db.skill(id);
     if (!s) throw new Error(`Нет навыка ${id} у ${def.id}`);
-    return levelSkill(s, spec.skillLv?.[i] ?? 1);
+    const lv = levelSkill(s, spec.skillLv?.[i] ?? 1);
+    // Пробуждение II: сильнейший навык (последний) становится пробуждённым.
+    return awaken >= 2 && i === def.skills.length - 1 && def.skills.length > 1
+      ? awakenSkill(lv, def.role)
+      : lv;
   });
+  const passive =
+    'passive' in def && def.passive ? (awaken >= 3 ? awakenPassive(def.passive) : def.passive) : undefined;
   if (spec.hpMax) stats = { ...stats, hp: Math.round(spec.hpMax) };
   return {
     uid,
@@ -105,11 +114,44 @@ function buildUnit(spec: UnitSpec, side: Side, slot: number, db: ContentDb, uid:
     alive: true,
     ccImmune: spec.ccImmune ?? false,
     thorns: Math.max(0, Math.min(0.8, spec.thorns ?? ('thorns' in def ? (def.thorns ?? 0) : 0))),
-    ...('passive' in def && def.passive ? { passive: def.passive } : {}),
+    ...(passive ? { passive } : {}),
     ...(spec.skin ? { skin: spec.skin } : {}),
     pooled: spec.hpMax != null,
     enrage: spec.enrage ?? 0,
     enrageStacks: 0,
+  };
+}
+
+/**
+ * Пробуждённый навык (ступень II): сила ×1,3, перезарядка на 1 короче и добавка по роли —
+ * атакующий пробивает 30% защиты, защитник прикрывает отряд щитом, поддержка ускоряет союзников,
+ * лекарь снимает с них ослабления.
+ */
+export function awakenSkill(s: SkillDef, role: string): SkillDef {
+  const effects: EffectDef[] = s.effects.map((e) =>
+    e.kind === 'damage'
+      ? {
+          ...e,
+          mult: e.mult * 1.3,
+          ...(role === 'attacker' ? { defIgnore: Math.min(0.6, (e.defIgnore ?? 0) + 0.3) } : {}),
+        }
+      : e.kind === 'heal' || e.kind === 'shield'
+        ? { ...e, pct: e.pct * 1.3 }
+        : e,
+  );
+  if (role === 'defender') effects.push({ kind: 'shield', to: 'allAllies', pct: 0.12, turns: 2 });
+  if (role === 'support') effects.push({ kind: 'turnMeter', to: 'allAllies', amount: 0.15 });
+  if (role === 'healer') effects.push({ kind: 'cleanse', to: 'allAllies' });
+  return { ...s, cooldown: s.cooldown > 1 ? s.cooldown - 1 : s.cooldown, effects, awakened: true };
+}
+
+/** Пробуждение III: пассивка в полтора раза сильнее (шанс — до 100%). */
+export function awakenPassive(p: PassiveSpec): PassiveSpec {
+  return {
+    ...p,
+    ...(p.value != null ? { value: p.kind === 'thorns' ? Math.min(0.6, p.value * 1.5) : p.value * 1.5 } : {}),
+    ...(p.chance != null ? { chance: Math.min(1, p.chance * 1.5) } : {}),
+    ...(p.turns != null ? { turns: p.turns + 1 } : {}),
   };
 }
 

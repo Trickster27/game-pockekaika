@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { SCROLLS, heroDef, scrollDef, type ScrollId } from '@/content';
 import {
   trackQuest,
-  PITY_EPIC,
+  pitySince,
+  ratesAt,
   SUMMON_COST,
   heroChance,
   pityLeft,
@@ -68,12 +69,12 @@ export default function SummonScreen() {
 
   const pool = useMemo(() => scrollPool(scroll, faction ?? undefined), [scroll, faction]);
   const left = pityLeft(save, scroll);
-  const epicLeft =
-    scroll === 'basic'
-      ? PITY_EPIC - save.summon.sinceEpic
-      : def.epicEvery
-        ? def.epicEvery - (save.summon.epicPity[scroll] ?? 0)
-        : null;
+  const floorLeft = def.floor
+    ? def.floor.every - (scroll === 'basic' ? save.summon.sinceEpic : (save.summon.epicPity[scroll] ?? 0))
+    : null;
+  // Мягкая гарантия: после порога шанс лучшей редкости растёт с каждым призывом.
+  const since = pitySince(save, scroll);
+  const softNow = since + 1 >= def.soft.from ? (ratesAt(def, since + 1)[def.pity.rarity] ?? 0) : 0;
   const needFaction = def.chooseFaction && !faction;
 
   return (
@@ -131,7 +132,19 @@ export default function SummonScreen() {
           <div className="bar">
             <i style={{ width: `${((def.pity.at - left) / def.pity.at) * 100}%` }} />
           </div>
-          {epicLeft != null && <span>{t('summon.pityEpic', { n: epicLeft })}</span>}
+          {floorLeft != null && def.floor && (
+            <span>
+              {t('summon.pityFloor', { rarity: t(`labels.rarity.${def.floor.rarity}`), n: floorLeft })}
+            </span>
+          )}
+          {softNow > 0 && (
+            <span className="pity__soft">
+              {t('summon.pitySoft', {
+                rarity: t(`labels.rarity.${def.pity.rarity}`),
+                p: Math.round(softNow * 1000) / 10,
+              })}
+            </span>
+          )}
         </div>
       </section>
 

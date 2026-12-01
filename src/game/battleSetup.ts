@@ -14,8 +14,9 @@ export function heroSpec(h: OwnedHero, save?: SaveData): UnitSpec {
     kind: 'hero',
     level: h.level,
     stars: h.stars,
-    awakened: h.awakened,
+    awaken: h.awaken,
   };
+  if (h.bond) spec.bond = h.bond;
   if (save) {
     const b = mergeBonus(gearBonus(heroItems(save, h.uid)), depthBonus(save, h));
     spec.bonus = b.flat;

@@ -12,6 +12,7 @@ import {
   FACTION_BONUS,
 } from '@/core';
 import type { HeroDef } from '@/core/content';
+import { maxLevel, maxStarsOf } from '@/core/stats';
 import type { Element, Faction, HeroRarity, Role, Stats } from '@/core/types';
 import {
   analyzeTeam,
@@ -21,6 +22,7 @@ import {
   heroPower,
   heroTags,
   RARITY_START_STARS,
+  canAwakenRarity,
   setTeam,
   summonChance,
   heroSources,
@@ -229,7 +231,10 @@ function CodexCard(props: {
   const o = ownedInfo(save, d.id);
   const base = baseStats(d.role, d.rarity, d.mod);
   const s1 = statsAt(base, 1, RARITY_START_STARS[d.rarity]);
-  const sMax = statsAt(base, 60, 6);
+  // Предел героя: потолок звёзд его редкости и, если можно, полное пробуждение.
+  const topStars = maxStarsOf(d.rarity);
+  const topAwaken = canAwakenRarity(d.rarity) ? 3 : 0;
+  const sMax = statsAt(base, maxLevel(topStars), topStars, topAwaken);
   const m = elementMatchups(d.element);
   const foes = enemyElements();
   const prey = [...new Set(m.strong.flatMap((e) => foes[e]))];
@@ -353,7 +358,13 @@ function CodexCard(props: {
               <th>
                 {t('codex.lvl1')} · {RARITY_START_STARS[d.rarity]}★
               </th>
-              <th>{t('codex.lvlMax')}</th>
+              <th>
+                {t('codex.lvlMax', {
+                  lv: maxLevel(topStars),
+                  stars: topStars,
+                  aw: topAwaken ? ' · III' : '',
+                })}
+              </th>
             </tr>
           </thead>
           <tbody>

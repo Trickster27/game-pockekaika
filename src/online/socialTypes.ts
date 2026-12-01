@@ -6,6 +6,9 @@ export interface DefenseUnit {
   level: number;
   stars: number;
   awakened?: boolean;
+  /** Ступень пробуждения 0..3 (новые версии игры). */
+  awaken?: number;
+  bond?: number;
   bonus?: Record<string, number>;
   bonusPct?: Record<string, number>;
 }

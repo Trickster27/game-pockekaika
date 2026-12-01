@@ -231,7 +231,9 @@
       "factionScroll": "Faction Scroll",
       "voidScroll": "Twilight Scroll",
       "goldScroll": "Golden Scroll",
-      "skillBook": "Skill Book"
+      "skillBook": "Skill Book",
+      "soulEssence": "Soul essence",
+      "awakenSigil": "Awakening sigil"
     }
   },
   "heroes": {
@@ -261,8 +263,6 @@
     "tomes": "Tomes: {n}",
     "toMax": "To max",
     "starUp": "Raise stars",
-    "awaken": "Awakening",
-    "awakened": "Awakened",
     "starUpTitle": "Raise to {n}★",
     "starUpNeedMax": "First raise the hero to level {n}",
     "payDust": "Star Dust: {have}/{need}",
@@ -272,7 +272,6 @@
     "toTeam": "Add to team",
     "fromTeam": "Remove from team",
     "teamFull": "The team already has 5 heroes",
-    "awakenHint": "Available at 6★ and level 60: {stones} Awakening Stones and {gold} gold",
     "back": "Back",
     "err": {
       "noGold": "Not enough gold",
@@ -284,11 +283,25 @@
       "noStones": "Not enough Awakening Stones",
       "notSixStar": "Needs 6★ and level 60",
       "maxStars": "Max stars",
-      "notMaxLevel": "Needs max level"
+      "notMaxLevel": "Needs max level",
+      "noSigils": "Not enough awakening sigils",
+      "noEssence": "Not enough soul essence",
+      "noCopy": "Choose a copy of the hero",
+      "badCopy": "This copy doesn't fit",
+      "cantAwaken": "Only epic and above can awaken",
+      "inRitual": "The ritual is already running",
+      "notReady": "The ritual isn't finished yet",
+      "noShards": "Not enough shards",
+      "busy": "The hero is busy",
+      "locked": "The hero is locked",
+      "maxBond": "Bond is already maxed",
+      "awakened": "Fully awakened"
     },
     "starDone": "Now {n}★!",
-    "awakenDone": "Hero awakened!",
-    "passive": "Passive ability"
+    "passive": "Passive ability",
+    "lock": "Lock: won't be released or used as fodder",
+    "unlock": "Unlock",
+    "starsMax": "{n}★ is the cap for this rarity"
   },
   "team": {
     "title": "Team",
@@ -333,7 +346,6 @@
     "scroll1": "Scroll ×1",
     "scroll10": "Scrolls ×10",
     "pityLeg": "Legendary guaranteed in {n}",
-    "pityEpic": "Epic or better in {n}",
     "rates": "Rates",
     "total": "Total summons: {n}",
     "noShards": "Not enough shards",
@@ -357,7 +369,9 @@
     "pool": "Possible heroes ({n})",
     "noFaction": "Pick a faction first",
     "rateUp": "Rate up: {name}",
-    "rateUpEnds": "Half of the rarity's chance goes to this hero · {time} left"
+    "rateUpEnds": "Half of the rarity's chance goes to this hero · {time} left",
+    "pityFloor": "{rarity} or better within {n}",
+    "pitySoft": "{rarity} chance is now {p}% and rises with every summon"
   },
   "shop": {
     "title": "Caravan Store",
@@ -656,7 +670,7 @@
     "noBonus": "none",
     "statsAt": "Stats",
     "lvl1": "Lv. 1",
-    "lvlMax": "Lv. 60 · 6★",
+    "lvlMax": "Lv. {lv} · {stars}★{aw}",
     "tags": "What it brings to the team",
     "chance": "Summon chance",
     "chanceVal": "{p}% per summon",
@@ -1434,5 +1448,98 @@
     "need": "{n}★+",
     "set": "Appearance set",
     "locked": "Requires {n}★"
+  },
+  "awaken": {
+    "badge": "Ritual",
+    "fromEpic": "Awakening: epic and above",
+    "claim": "Claim awakening {n}",
+    "inRitual": "Ritual: {time}",
+    "inRitualShort": "The hero is in an awakening ritual",
+    "max": "Fully awakened",
+    "button": "Awakening {n}",
+    "ritualTitle": "{name}: ritual {n}",
+    "ready": "Ready!",
+    "ritualHint": "During the ritual the hero can't fight. You can speed it up with shards.",
+    "done": "Awakening {n} complete!",
+    "rush": "Speed up for {n} shards",
+    "title": "{name}: awakening {n}",
+    "need": {
+      "level": "6★ and level 60",
+      "stones": "Awakening stones",
+      "gold": "Gold",
+      "sigils": "Awakening sigils",
+      "essence": "Soul essence",
+      "copy": "A copy of the hero, level {lv}+"
+    },
+    "time": "The ritual takes {h} h — the hero won't fight all that time.",
+    "pickCopy": "A copy of this hero (level {lv}+) will be consumed:",
+    "noCopies": "No free copy of this hero at level {lv}+",
+    "confirmText": "Resources are spent right away and the hero leaves the squad for {h} h. The ritual can't be cancelled.",
+    "notEnough": "Not enough resources",
+    "confirm": "Yes, start the ritual",
+    "start": "Start awakening {n}",
+    "started": "The ritual has begun",
+    "perkStats": "+{pct}% HP, attack and defense, +{spd} speed",
+    "perkUlt": "Awakened skill: the strongest skill gets ×1.3 power, 1 turn shorter cooldown and a role bonus (attackers pierce 30% defense, defenders shield the squad, supports speed up allies, healers cleanse debuffs)",
+    "perkPassive": "Passive ability 1.5× stronger"
+  },
+  "bond": {
+    "button": "Bond {n}/5",
+    "title": "{name}: bond",
+    "perkStats": "Now: +{pct}% HP, attack and defense (+4% per rank)",
+    "perk3": "Rank 3: +4% crit chance",
+    "perk5": "Rank 5: +15% crit damage and +4 speed",
+    "max": "Bond is maxed.",
+    "pick": "Feed a copy of this same hero — its XP comes back as tomes:",
+    "feed": "Strengthen the bond",
+    "done": "Bond: rank {n}",
+    "noCopies": "No free copies of this hero. Copies from summons can go here instead of being released."
+  },
+  "sanctum": {
+    "title": "Soul Sanctum",
+    "button": "Sanctum",
+    "hint": "Turn spare heroes into essence, crucible rolls or bonds. Locked and squad heroes are never touched.",
+    "tab": {
+      "release": "Release",
+      "crucible": "Crucible",
+      "shop": "Shop"
+    },
+    "releaseHint": "A released hero gives soul essence (by rarity, stars and bond) and half of the invested XP as tomes.",
+    "mass": "Mass release",
+    "nobody": "No free heroes: all are in the squad, busy or locked.",
+    "gain": "{n} selected:",
+    "sureRare": "There's a legendary — sure?",
+    "release": "Release",
+    "released": "Released {n}: +{e} essence, +{tomes} tomes",
+    "massHint": "Awakened, locked, squad and busy heroes are skipped.",
+    "massRarity": "Rarity up to",
+    "massStars": "Stars at most: {n}",
+    "keepOne": "Keep the best copy of each hero",
+    "massGo": "Release {n} · +{e} essence",
+    "massNone": "Nobody matches the filter",
+    "crucibleHint": "Put heroes of one rarity into the crucible to get one new hero. It may come out a rarity higher; every failure heats the crucible and raises the chance until you succeed.",
+    "chance": "Chance of {rarity}",
+    "heat": "Crucible heat: {n} (+{p}% per failure)",
+    "heatCold": "The crucible is cold. Each failure: +{p}%",
+    "forge": "Smelt {n}/{of}",
+    "nobodyRarity": "No free heroes of this rarity",
+    "win": "Breakthrough!",
+    "lose": "The crucible heats up…",
+    "loseGain": "+{e} soul essence",
+    "leftDay": "Today: {n}",
+    "leftWeek": "This week: {n}",
+    "bought": "Purchased",
+    "err": {
+      "empty": "Nobody selected",
+      "inTeam": "The hero is in the squad",
+      "busy": "The hero is busy",
+      "locked": "The hero is locked",
+      "notFound": "Hero not found",
+      "mixed": "Heroes must share a rarity",
+      "count": "Exact number of heroes needed",
+      "top": "Nothing higher",
+      "soldOut": "Limit reached",
+      "noEssence": "Not enough essence"
+    }
   }
 }

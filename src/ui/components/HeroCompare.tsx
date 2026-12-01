@@ -38,7 +38,7 @@ function Head({
     >
       <img src={unitArtUrl(d.art)} alt="" />
       <b>{d.name}</b>
-      <Stars n={h.stars} awakened={h.awakened} />
+      <Stars n={h.stars} awaken={h.awaken} />
       <span>
         {t('heroes.level', { n: h.level })} ·{' '}
         <span style={{ color: ELEMENT_COLOR[d.element] }}>{t(`labels.element.${d.element}`)}</span>

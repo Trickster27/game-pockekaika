@@ -42,6 +42,7 @@ const MailScreen = lazy(() => import('./screens/MailScreen'));
 const TrialScreen = lazy(() => import('./screens/TrialScreen'));
 const LeadersScreen = lazy(() => import('./screens/LeadersScreen'));
 const FusionScreen = lazy(() => import('./screens/FusionScreen'));
+const SanctumScreen = lazy(() => import('./screens/SanctumScreen'));
 const EventsScreen = lazy(() => import('./screens/EventsScreen'));
 const ChatScreen = lazy(() => import('./screens/ChatScreen'));
 const PlaceholderScreen = lazy(() => import('./screens/PlaceholderScreen'));
@@ -117,6 +118,8 @@ function Screen() {
       return <EventsScreen />;
     case 'fusion':
       return <FusionScreen />;
+    case 'sanctum':
+      return <SanctumScreen />;
     case 'leaders':
       return <LeadersScreen />;
     case 'training':

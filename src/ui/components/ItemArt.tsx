@@ -149,6 +149,65 @@ export function MaterialArt({ id }: { id: MaterialId }) {
           <Sparkle x={38} y={10} r={2.2} c="#e8fdff" />
         </Svg>
       );
+    case 'soulEssence':
+      return (
+        <Svg
+          defs={
+            <>
+              {lin('se-f', '#e9d8ff', '#7a4ad8', 0, 1)}
+              {rad('se-g', '#ffe8ff', '#b07cff')}
+              {rad('se-s', '#ffffff', '#c9a8ff')}
+            </>
+          }
+        >
+          <circle cx="24" cy="26" r="20" fill="url(#se-g)" opacity=".4" />
+          <path d="M18 6 L30 6 L28 12 L20 12 Z" fill="#5a4a70" {...sk} strokeWidth={1.6} />
+          <path
+            d="M20 12 L28 12 L28 16 Q40 20 38 32 Q36 44 24 44 Q12 44 10 32 Q8 20 20 16 Z"
+            fill="url(#se-f)"
+            {...sk}
+          />
+          <path
+            d="M24 40 Q16 36 18 28 Q20 22 26 24 Q31 26 28 31 Q25 34 22 31"
+            fill="none"
+            stroke="url(#se-s)"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <circle cx="27" cy="22" r="2.4" fill="#ffffff" opacity=".9" />
+          <path d="M14 22 Q14 18 18 17" fill="none" stroke="#ffffff" strokeWidth="1.6" opacity=".7" />
+          <Sparkle x={38} y={10} r={2.2} c="#f3e2ff" />
+          <Sparkle x={8} y={14} r={1.6} c="#e0c8ff" />
+        </Svg>
+      );
+    case 'awakenSigil':
+      return (
+        <Svg
+          defs={
+            <>
+              {lin('as-r', '#ffd6f2', '#c03a8a', 1, 1)}
+              {rad('as-g', '#ffe4f6', '#ff6ad0')}
+              {lin('as-c', '#fff3c0', '#d99a2a', 0, 1)}
+            </>
+          }
+        >
+          <circle cx="24" cy="24" r="21" fill="url(#as-g)" opacity=".45" />
+          <path
+            d="M24 3 L29 9 L37 8 L37 16 L44 21 L39 27 L42 35 L34 37 L31 44 L24 40 L17 44 L14 37 L6 35 L9 27 L4 21 L11 16 L11 8 L19 9 Z"
+            fill="url(#as-c)"
+            {...sk}
+          />
+          <circle cx="24" cy="24" r="11" fill="url(#as-r)" {...sk} />
+          <path
+            d="M24 15 L26.5 21.5 L33 24 L26.5 26.5 L24 33 L21.5 26.5 L15 24 L21.5 21.5 Z"
+            fill="#fff6fb"
+            stroke="#7a1a52"
+            strokeWidth="1.2"
+          />
+          <circle cx="24" cy="24" r="2" fill="#c03a8a" />
+          <path d="M16 13 L19 16" stroke="#ffffff" strokeWidth="1.8" opacity=".8" />
+        </Svg>
+      );
     case 'ore':
       return (
         <Svg defs={<>{lin('or-a', '#8a8094', '#3a3440', 1, 1)}</>}>

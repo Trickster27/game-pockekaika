@@ -126,6 +126,20 @@ export const MIGRATIONS: Record<number, Migration> = {
     trial: { day: '', used: 0, best: {} },
     skins: [],
   }),
+  // v18: ступени пробуждения вместо флага, узы и замок героев, Святилище душ, новые материалы.
+  18: (s) => ({
+    ...s,
+    version: 18,
+    heroes: Array.isArray(s.heroes)
+      ? s.heroes.map((h) => {
+          if (!h || typeof h !== 'object') return h;
+          const { awakened, ...rest } = h as Record<string, unknown>;
+          return { ...rest, awaken: awakened === true ? 1 : 0 };
+        })
+      : s.heroes,
+    materials: { ...(s.materials as Record<string, number>), soulEssence: 0, awakenSigil: 0 },
+    sanctum: { heat: {}, bought: {}, released: 0, forged: 0 },
+  }),
 };
 
 export class SaveVersionError extends Error {}

@@ -10,7 +10,7 @@ import { depthBonus, mergeBonus } from './depth';
 /** Характеристики героя; если передан сейв — вместе со снаряжением. */
 export function heroStats(h: OwnedHero, save?: SaveData) {
   const d = heroDef(h.heroId);
-  const s = statsAt(baseStats(d.role, d.rarity, d.mod), h.level, h.stars, h.awakened);
+  const s = statsAt(baseStats(d.role, d.rarity, d.mod), h.level, h.stars, h.awaken, h.bond ?? 0);
   return save ? applyGear(s, mergeBonus(gearBonus(heroItems(save, h.uid)), depthBonus(save, h))) : s;
 }
 
@@ -31,7 +31,7 @@ export function stagePower(stage: StageDef): number {
       const d = enemyDef(e.id);
       const t = TIER_MULT[e.tier ?? 'normal'];
       sum +=
-        power(statsAt(baseStats(d.role, 'common', d.mod), e.level)) *
+        power(statsAt(baseStats(d.role, null, d.mod), e.level)) *
         (e.boss ? 2.2 : 1) *
         ((t.hp + t.atk + t.def) / 3);
     }

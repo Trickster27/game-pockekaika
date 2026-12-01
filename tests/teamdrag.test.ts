@@ -12,7 +12,7 @@ function withHeroes(n: number, team: number): SaveData {
     level: 1,
     xp: 0,
     stars: 3,
-    awakened: false,
+    awaken: 0,
     obtainedAt: NOW,
   }));
   s.team = s.heroes.slice(0, team).map((h) => h.uid);

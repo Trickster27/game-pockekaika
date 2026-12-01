@@ -8,7 +8,7 @@ import { RARITY_START_STARS } from './heroes';
 import { periodKey } from './shop';
 import { teamHeroes } from './battleSetup';
 import { teamPower } from './power';
-import { baseStats, power, statsAt, maxLevel } from '@/core/stats';
+import { baseStats, power, statsAt, maxLevel, maxStarsOf } from '@/core/stats';
 
 export const ARENA_DAILY_BATTLES = 5;
 
@@ -143,7 +143,10 @@ export function arenaOpponents(save: SaveData): ArenaOpponent[] {
     let level = Math.max(1, Math.round(avgLevel * mult));
     const specs = () =>
       picks.map((d) => {
-        const stars = Math.min(6, Math.max(RARITY_START_STARS[d.rarity], Math.ceil(level / 10)));
+        const stars = Math.min(
+          maxStarsOf(d.rarity),
+          Math.max(RARITY_START_STARS[d.rarity], Math.ceil(level / 10)),
+        );
         return { defId: d.id, kind: 'hero' as const, level: Math.min(level, maxLevel(stars)), stars };
       });
     const pw = () =>

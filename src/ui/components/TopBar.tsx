@@ -15,6 +15,9 @@ import { heroDef } from '@/content';
 import { formatDuration, useNow } from '../hooks';
 import { useOnline } from '@/state/online';
 
+/** Экраны, которые открываются из «Героев»: «назад» ведёт туда. */
+const HERO_SUBSCREENS = new Set(['fusion', 'sanctum', 'codex']);
+
 export function TopBar() {
   const t = useT();
   const save = useGame((s) => s.save);
@@ -44,6 +47,7 @@ export function TopBar() {
     trial: 'trial.title',
     leaders: 'social.leaders',
     fusion: 'fusion.title',
+    sanctum: 'sanctum.title',
     events: 'events.title',
   };
   const titleKey = titled[screen];
@@ -52,7 +56,12 @@ export function TopBar() {
       <div className="topbar__row">
         {titleKey ? (
           <>
-            <button className="icon-btn" type="button" aria-label={t('nav.back')} onClick={() => go('camp')}>
+            <button
+              className="icon-btn"
+              type="button"
+              aria-label={t('nav.back')}
+              onClick={() => go(HERO_SUBSCREENS.has(screen) ? 'heroes' : 'camp')}
+            >
               <IconBack />
             </button>
             <h1 className="topbar__title">{t(titleKey)}</h1>

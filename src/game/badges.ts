@@ -1,4 +1,4 @@
-import { heroLevelCap, maxLevel, MAX_STARS } from '@/core/stats';
+import { heroLevelCap, maxLevel, maxStarsOf, MAX_STARS } from '@/core/stats';
 import { heroDef } from '@/content';
 import { SLOTS } from '@/content/gear';
 import type { SaveData } from '@/save/schema';
@@ -54,15 +54,17 @@ export function computeBadges(save: SaveData, now: number): Badges {
   const heroes = team.some((h) => {
     const cap = heroLevelCap(heroDef(h.heroId).rarity, h.stars);
     if (h.level < cap && save.materials.xpTome > 0) return true;
-    if (h.level >= maxLevel(h.stars) && h.stars < MAX_STARS) {
-      const c = starUpCost(h.stars);
+    const r = heroDef(h.heroId).rarity;
+    if (h.level >= maxLevel(h.stars) && h.stars < Math.min(MAX_STARS, maxStarsOf(r))) {
+      const c = starUpCost(h.stars, r);
       if (save.currencies.gold >= c.gold && save.materials.starDust >= c.dust) return true;
     }
     const worn = new Set(heroItems(save, h.uid).map((i) => i.slot));
     return SLOTS.some((s) => !worn.has(s) && freeSlots.has(s));
   });
   return {
-    heroes,
+    // Ритуал пробуждения закончился — пора забрать.
+    heroes: heroes || save.heroes.some((h) => h.awakenAt && now >= h.awakenAt),
     team: save.team.length < Math.min(5, save.heroes.length),
     summon: save.materials.scroll > 0,
     quests: questsReady(save, now) > 0 || canClaimLogin(save, now),

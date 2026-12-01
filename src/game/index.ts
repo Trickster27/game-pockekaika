@@ -30,3 +30,4 @@ export * from './trial';
 export * from './skins';
 export * from './depth';
 export * from './liveops';
+export * from './sanctum';

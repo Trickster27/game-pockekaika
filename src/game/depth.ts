@@ -218,7 +218,7 @@ export function fuse(save: SaveData, result: string, now = Date.now()): OwnedHer
     level: 1,
     xp: 0,
     stars: r.stars,
-    awakened: false,
+    awaken: 0,
     obtainedAt: now,
   };
   save.heroes.push(h);

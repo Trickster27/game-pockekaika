@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { CHAPTERS, HEROES, SCROLLS, db, heroDef, validateContent } from '@/content';
+import { CHAPTERS, HEROES, SCROLLS, db, heroDef, scrollDef, validateContent } from '@/content';
 import { FACTIONS, HERO_RARITY_ORDER } from '@/core/types';
 import { baseStats, power, statsAt } from '@/core/stats';
 import { simulate } from '@/core/battle';
-import { addHeroXp, capOf, heroChance, makeSetup, scrollPool, summon } from '@/game';
+import { addHeroXp, capOf, heroChance, makeSetup, ratesAt, scrollPool, summon } from '@/game';
 import { createNewSave } from '@/save/schema';
 import { migrate } from '@/save/migrations';
 
@@ -60,23 +60,36 @@ describe('свитки призыва', () => {
     expect(summon(s, 1, 'gold', NOW)).toBe('noScrolls');
   });
 
-  it('гарантии: мифический не позже 12-го золотого, легендарка в Сумраке не позже 20-го', () => {
-    for (let seed = 1; seed <= 20; seed++) {
+  it('гарантии: мифический не позже 50-го золотого, легендарка в каждых 10 золотых, в Сумраке — не позже 90-го', () => {
+    for (let seed = 1; seed <= 12; seed++) {
       const s = rich();
       s.summon.rng = seed;
-      let got = false;
-      for (let i = 0; i < 12; i++) {
+      let mythAt = -1;
+      let sinceLeg = 0;
+      for (let i = 0; i < 50; i++) {
         const r = summon(s, 1, 'gold', NOW);
-        if (typeof r === 'object' && r.rarities[0] === 'mythic') got = true;
+        if (typeof r !== 'object') throw new Error('нет призыва');
+        const x = r.rarities[0]!;
+        if (x === 'mythic' && mythAt < 0) mythAt = i;
+        sinceLeg = x === 'legendary' || x === 'mythic' ? 0 : sinceLeg + 1;
+        expect(sinceLeg, `seed ${seed}`).toBeLessThan(10);
       }
-      expect(got, `seed ${seed}`).toBe(true);
+      expect(mythAt, `seed ${seed}`).toBeGreaterThanOrEqual(0);
       let leg = false;
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 90; i++) {
         const r = summon(s, 1, 'void', NOW);
         if (typeof r === 'object' && r.rarities[0] === 'legendary') leg = true;
       }
       expect(leg, `seed ${seed}`).toBe(true);
     }
+  });
+
+  it('мягкая гарантия: после порога шанс лучшей редкости растёт, сумма шансов — 1', () => {
+    const gold = scrollDef('gold');
+    expect(ratesAt(gold, 10)).toBe(gold.rates);
+    const r40 = ratesAt(gold, 40);
+    expect(r40.mythic!).toBeCloseTo(0.015 + 6 * 0.06, 9);
+    expect(Object.values(r40).reduce((a, b) => a + (b ?? 0), 0)).toBeCloseTo(1, 9);
   });
 
   it('золотой свиток примерно держит шансы', () => {
@@ -89,35 +102,47 @@ describe('свитки призыва', () => {
     }
     expect(c.common ?? 0).toBe(0);
     expect(c.rare ?? 0).toBe(0);
-    expect((c.mythic ?? 0) / 1000).toBeGreaterThan(0.1);
-    expect((c.legendary ?? 0) / 1000).toBeGreaterThan(0.3);
+    // 1,5% + мягкая гарантия с 35-го: около 3%. Легендарных — не меньше одного на 10.
+    expect((c.mythic ?? 0) / 1000).toBeGreaterThan(0.015);
+    expect((c.mythic ?? 0) / 1000).toBeLessThan(0.06);
+    expect((c.legendary ?? 0) / 1000).toBeGreaterThan(0.12);
+    expect((c.legendary ?? 0) / 1000).toBeLessThan(0.3);
   });
 });
 
-describe('мифические герои', () => {
-  it('приходят с 1★ и качаются сразу до 60', () => {
+describe('редкость решает', () => {
+  it('мифические приходят с 5★ и упираются в потолок звёзд, как все', () => {
     const s = rich();
-    s.summon.pity.gold = 11;
+    s.summon.pity.gold = 49;
     const r = summon(s, 1, 'gold', NOW);
     if (typeof r !== 'object') throw new Error('нет призыва');
     const h = r.heroes[0]!;
     expect(heroDef(h.heroId).rarity).toBe('mythic');
-    expect(h.stars).toBe(1);
-    expect(capOf(h)).toBe(60);
-    addHeroXp(h, 10_000_000);
-    expect(h.level).toBe(60);
+    expect(h.stars).toBe(5);
+    expect(capOf(h)).toBe(50);
+    addHeroXp(h, 100_000_000);
+    expect(h.level).toBe(50);
   });
 
-  it('сильнее легендарных: и при равных звёздах, и 1★ против 4★ на их потолке', () => {
-    for (const m of HEROES.filter((h) => h.rarity === 'mythic')) {
-      const leg =
-        HEROES.find((h) => h.rarity === 'legendary' && h.role === m.role) ??
-        HEROES.find((h) => h.rarity === 'legendary')!;
-      const pm = (lv: number, st: number) => power(statsAt(baseStats(m.role, m.rarity, m.mod), lv, st));
-      const pl = (lv: number, st: number) => power(statsAt(baseStats(leg.role, leg.rarity, leg.mod), lv, st));
-      expect(pm(60, 6), m.id).toBeGreaterThan(pl(60, 6));
-      expect(pm(60, 1), m.id).toBeGreaterThan(pl(40, 4));
+  it('каждая редкость заметно сильнее прошлой на одинаковых уровне и звёздах', () => {
+    const order = ['common', 'rare', 'epic', 'legendary', 'mythic'] as const;
+    for (let i = 1; i < order.length; i++) {
+      const a = power(statsAt(baseStats('attacker', order[i - 1]!), 60, 4));
+      const b = power(statsAt(baseStats('attacker', order[i]!), 60, 4));
+      expect(b / a, order[i]).toBeGreaterThan(1.2);
     }
+  });
+
+  it('эпический на максимуме уступает легендарному на максимуме, даже пробуждённый на I', () => {
+    const ep = HEROES.find((h) => h.rarity === 'epic' && h.role === 'attacker')!;
+    const lg = HEROES.find((h) => h.rarity === 'legendary' && h.role === 'attacker')!;
+    const pe = power(statsAt(baseStats(ep.role, ep.rarity, ep.mod), 60, 6, 1));
+    const pl = power(statsAt(baseStats(lg.role, lg.rarity, lg.mod), 60, 6, 0));
+    expect(pl).toBeGreaterThan(pe);
+    // А обычный на своём потолке (4★, 40 ур.) далеко позади эпического.
+    const cm = HEROES.find((h) => h.rarity === 'common' && h.role === 'attacker')!;
+    const pc = power(statsAt(baseStats(cm.role, cm.rarity, cm.mod), 40, 4));
+    expect(pe / pc).toBeGreaterThan(2);
   });
 });
 

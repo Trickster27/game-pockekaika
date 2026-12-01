@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { HEROES, heroDef } from '@/content';
 import { maxLevel, STAT_KEYS, HERO_RARITY_ORDER, ELEMENTS, FACTIONS, ROLES } from '@/core';
+import { maxStarsOf } from '@/core/stats';
 import type { Element, Faction, HeroRarity, Role } from '@/core/types';
 import {
   setHeroSkin,
-  AWAKEN_COST,
   capOf,
   busyKind,
   setTeam,
-  awaken,
+  setLocked,
   heroPower,
   heroStats,
   heroXpToNext,
@@ -31,8 +31,11 @@ import { ELEMENT_COLOR, FACTION_COLOR, RARITY_COLOR } from '../colors';
 import { HeroGear } from '../components/HeroGear';
 import { HeroSkills, HeroTalents } from '../components/HeroDepth';
 import { HeroCompare } from '../components/HeroCompare';
+import { AwakenButton, AwakenSheet, BondSheet } from '../components/HeroAscend';
+import { busyUids } from '@/game';
 import './screens.css';
 import './heroes.css';
+import './sanctum.css';
 
 type Sort = 'power' | 'level' | 'rarity';
 
@@ -79,18 +82,16 @@ export default function HeroesScreen() {
 
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <h2 className="screen-title">{t('heroes.title')}</h2>
-        <button
-          type="button"
-          className="btn btn--gold"
-          style={{ marginLeft: 'auto' }}
-          onClick={() => go('codex')}
-        >
+      <h2 className="screen-title">{t('heroes.title')}</h2>
+      <div className="heroes-tools">
+        <button type="button" className="btn btn--gold" onClick={() => go('codex')}>
           📖 {t('codex.button')}
         </button>
         <button type="button" className="btn" onClick={() => go('fusion')}>
           ⚗ {t('fusion.button')}
+        </button>
+        <button type="button" className="btn" onClick={() => go('sanctum')}>
+          ✧ {t('sanctum.button')}
         </button>
       </div>
       <p className="screen-sub">{t('heroes.owned', { n: distinct, total: HEROES.length })}</p>
@@ -189,6 +190,8 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
   const updateSave = useGame((s) => s.updateSave);
   const showToast = useGame((s) => s.showToast);
   const [starSheet, setStarSheet] = useState(false);
+  const [awakenSheet, setAwakenSheet] = useState(false);
+  const [bondSheet, setBondSheet] = useState(false);
   const [comparing, setComparing] = useState(false);
   const d = heroDef(hero.heroId);
   const stats = heroStats(hero, save);
@@ -235,7 +238,20 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
         <div>
           <h2>{d.name}</h2>
           <p className="hd__title">{d.title}</p>
-          <Stars n={hero.stars} awakened={hero.awakened} />
+          <Stars n={hero.stars} awaken={hero.awaken} />
+          <button
+            type="button"
+            className={`hd__lock${hero.locked ? ' is-on' : ''}`}
+            aria-pressed={!!hero.locked}
+            title={t(hero.locked ? 'heroes.unlock' : 'heroes.lock')}
+            onClick={() =>
+              updateSave((s) => {
+                setLocked(s, hero.uid, !hero.locked);
+              })
+            }
+          >
+            {hero.locked ? '🔒' : '🔓'}
+          </button>
           <div className="tags" style={{ marginTop: 6 }}>
             <span className="tag" style={{ color: RARITY_COLOR[d.rarity] }}>
               {t(`labels.rarity.${d.rarity}`)}
@@ -310,19 +326,16 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
         <button
           type="button"
           className="btn btn--gold"
-          disabled={hero.stars >= 6}
+          disabled={hero.stars >= maxStarsOf(d.rarity)}
           onClick={() => setStarSheet(true)}
         >
-          {t('heroes.starUp')}
+          {hero.stars >= maxStarsOf(d.rarity)
+            ? t('heroes.starsMax', { n: maxStarsOf(d.rarity) })
+            : t('heroes.starUp')}
         </button>
-        <button
-          type="button"
-          className="btn"
-          disabled={hero.awakened}
-          title={t('heroes.awakenHint', { stones: AWAKEN_COST.stones, gold: formatNumber(AWAKEN_COST.gold) })}
-          onClick={() => run((s) => awaken(s, hero.uid), t('heroes.awakenDone'))}
-        >
-          {hero.awakened ? t('heroes.awakened') : t('heroes.awaken')}
+        <AwakenButton hero={hero} onOpen={() => setAwakenSheet(true)} />
+        <button type="button" className="btn" onClick={() => setBondSheet(true)}>
+          {t('bond.button', { n: hero.bond ?? 0 })}
         </button>
         <button
           type="button"
@@ -331,7 +344,13 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
           onClick={() => {
             if (!inTeam && busyKind(save, hero.uid))
               return showToast(
-                t(busyKind(save, hero.uid) === 'training' ? 'training.inTraining' : 'exp.inExpedition'),
+                t(
+                  busyKind(save, hero.uid) === 'training'
+                    ? 'training.inTraining'
+                    : busyKind(save, hero.uid) === 'awaken'
+                      ? 'awaken.inRitualShort'
+                      : 'exp.inExpedition',
+                ),
               );
             if (!inTeam && save.team.length >= 5) return showToast(t('heroes.teamFull'));
             updateSave((s) =>
@@ -373,6 +392,8 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
 
       {comparing && <HeroCompare base={hero} onClose={() => setComparing(false)} />}
       {starSheet && <StarSheet hero={hero} onClose={() => setStarSheet(false)} onRun={run} />}
+      {awakenSheet && <AwakenSheet hero={hero} onClose={() => setAwakenSheet(false)} onRun={run} />}
+      {bondSheet && <BondSheet hero={hero} onClose={() => setBondSheet(false)} onRun={run} />}
     </div>
   );
 }
@@ -385,11 +406,14 @@ function StarSheet(props: {
   const t = useT();
   const save = useGame((s) => s.save)!;
   const { hero } = props;
-  const cost = starUpCost(hero.stars);
+  const cost = starUpCost(hero.stars, heroDef(hero.heroId).rarity);
   const [picked, setPicked] = useState<string[]>([]);
   // Для повышения звёзд нужен потолок по звёздам (у мифических он ниже их потолка уровня).
   const cap = maxLevel(hero.stars);
-  const fodder = save.heroes.filter((f) => isValidFodder(hero, f) && !save.team.includes(f.uid));
+  const busy = busyUids(save);
+  const fodder = save.heroes.filter(
+    (f) => isValidFodder(hero, f) && !save.team.includes(f.uid) && !busy.has(f.uid),
+  );
   const ready = hero.level >= cap;
   const toggle = (uid: string) =>
     setPicked((p) =>

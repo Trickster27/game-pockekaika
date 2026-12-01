@@ -13,11 +13,11 @@ export const SUMMON_RATES = scrollDef('basic').rates as Record<
   number
 >;
 /** Жёсткая гарантия: легендарный не позже этого призыва (обычный пул). */
-export const PITY_LEGENDARY = 60;
+export const PITY_LEGENDARY = scrollDef('basic').pity.at;
 /** Эпический или лучше хотя бы раз за столько призывов. */
-export const PITY_EPIC = 10;
-/** С этого призыва шанс легендарного растёт на +2% за призыв (мягкая гарантия). */
-export const SOFT_PITY_FROM = 45;
+export const PITY_EPIC = scrollDef('basic').floor!.every;
+/** С этого призыва шанс легендарного растёт (мягкая гарантия). */
+export const SOFT_PITY_FROM = scrollDef('basic').soft.from;
 
 export const SUMMON_COST = { shards: 100, shards10: 900, scroll: 1 };
 
@@ -31,24 +31,29 @@ export interface SummonResult {
 
 const rank = (r: HeroRarity) => HERO_RARITY_ORDER.indexOf(r);
 
-function rollBasic(rng: Rng, sinceLegendary: number, sinceEpic: number): HeroRarity {
-  if (sinceLegendary + 1 >= PITY_LEGENDARY) return 'legendary';
-  const soft = sinceLegendary + 1 >= SOFT_PITY_FROM ? (sinceLegendary + 1 - SOFT_PITY_FROM + 1) * 0.02 : 0;
-  const leg = SUMMON_RATES.legendary + soft;
-  const roll = rng.next();
-  if (roll < leg) return 'legendary';
-  if (sinceEpic + 1 >= PITY_EPIC) return 'epic';
-  if (roll < leg + SUMMON_RATES.epic) return 'epic';
-  if (roll < leg + SUMMON_RATES.epic + SUMMON_RATES.rare) return 'rare';
-  return 'common';
+/** Шансы редкостей на n-м призыве без лучшей редкости (с мягкой гарантией). */
+export function ratesAt(def: ScrollDef, n: number): Partial<Record<HeroRarity, number>> {
+  const top = def.pity.rarity;
+  const base = def.rates[top] ?? 0;
+  const extra = n >= def.soft.from ? (n - def.soft.from + 1) * def.soft.step : 0;
+  if (!extra) return def.rates;
+  const now = Math.min(1, base + extra);
+  const k = base >= 1 ? 0 : (1 - now) / (1 - base);
+  const out: Partial<Record<HeroRarity, number>> = {};
+  for (const [r, v] of Object.entries(def.rates) as [HeroRarity, number][]) out[r] = r === top ? now : v * k;
+  return out;
 }
 
-function rollScroll(rng: Rng, def: ScrollDef, since: number, sinceEpic: number): HeroRarity {
+function roll(rng: Rng, def: ScrollDef, since: number, sinceFloor: number): HeroRarity {
   if (since + 1 >= def.pity.at) return def.pity.rarity;
+  const rates = ratesAt(def, since + 1);
   const r = rng.weighted(
-    (Object.entries(def.rates) as [HeroRarity, number][]).map(([item, weight]) => ({ item, weight })),
+    (Object.entries(rates) as [HeroRarity, number][])
+      .filter(([, w]) => w > 0)
+      .map(([item, weight]) => ({ item, weight })),
   );
-  if (def.epicEvery && sinceEpic + 1 >= def.epicEvery && rank(r) < rank('epic')) return 'epic';
+  if (def.floor && sinceFloor + 1 >= def.floor.every && rank(r) < rank(def.floor.rarity))
+    return def.floor.rarity;
   return r;
 }
 
@@ -72,11 +77,14 @@ function pickHero(rng: Rng, pool: HeroDef[], r: HeroRarity): HeroDef {
 
 export type SummonError = 'noShards' | 'noScrolls' | 'noFaction';
 
+/** Сколько призывов уже сделано без лучшей редкости свитка. */
+export function pitySince(save: SaveData, id: ScrollId): number {
+  return id === 'basic' ? save.summon.sinceLegendary : (save.summon.pity[id] ?? 0);
+}
+
 /** Сколько призывов осталось до гарантии лучшей редкости свитка. */
 export function pityLeft(save: SaveData, id: ScrollId): number {
-  const def = scrollDef(id);
-  const since = id === 'basic' ? save.summon.sinceLegendary : (save.summon.pity[id] ?? 0);
-  return Math.max(1, def.pity.at - since);
+  return Math.max(1, scrollDef(id).pity.at - pitySince(save, id));
 }
 
 /** Призыв count героев. Детерминирован через RNG в сейве. */
@@ -104,17 +112,17 @@ export function summon(
   const featured = featuredHero(id, now);
   const out: SummonResult = { heroes: [], rarities: [] };
   for (let i = 0; i < count; i++) {
-    let rarity: HeroRarity;
+    const since = pitySince(save, id);
+    const sinceFloor = id === 'basic' ? save.summon.sinceEpic : (save.summon.epicPity[id] ?? 0);
+    const rarity = roll(rng, def, since, sinceFloor);
+    const gotTop = rank(rarity) >= rank(def.pity.rarity);
+    const gotFloor = def.floor ? rank(rarity) >= rank(def.floor.rarity) : false;
     if (id === 'basic') {
-      rarity = rollBasic(rng, save.summon.sinceLegendary, save.summon.sinceEpic);
-      save.summon.sinceLegendary = rarity === 'legendary' ? 0 : save.summon.sinceLegendary + 1;
-      save.summon.sinceEpic = rank(rarity) >= rank('epic') ? 0 : save.summon.sinceEpic + 1;
+      save.summon.sinceLegendary = gotTop ? 0 : since + 1;
+      save.summon.sinceEpic = gotFloor ? 0 : sinceFloor + 1;
     } else {
-      const since = save.summon.pity[id] ?? 0;
-      const sinceEpic = save.summon.epicPity[id] ?? 0;
-      rarity = rollScroll(rng, def, since, sinceEpic);
-      save.summon.pity[id] = rank(rarity) >= rank(def.pity.rarity) ? 0 : since + 1;
-      if (def.epicEvery) save.summon.epicPity[id] = rank(rarity) >= rank('epic') ? 0 : sinceEpic + 1;
+      save.summon.pity[id] = gotTop ? 0 : since + 1;
+      if (def.floor) save.summon.epicPity[id] = gotFloor ? 0 : sinceFloor + 1;
     }
     // Герой недели забирает половину шанса своей редкости.
     const feat = featured ? pool.find((h) => h.id === featured && h.rarity === rarity) : undefined;

@@ -47,7 +47,7 @@ function rich() {
     level: 40,
     xp: 0,
     stars: 4,
-    awakened: false,
+    awaken: 0,
     obtainedAt: NOW,
   }));
   s.team = s.heroes.slice(0, 5).map((h) => h.uid);
@@ -250,7 +250,7 @@ describe('рейд: Пожиратель звёзд', () => {
     delete old.expeditions;
     delete old.raid;
     const m = migrate(old) as unknown as ReturnType<typeof createNewSave>;
-    expect(m.version).toBe(17);
+    expect(m.version).toBe(18);
     expect(m.expeditions.board).toEqual([]);
     expect(m.raid.damage).toBe(0);
   });

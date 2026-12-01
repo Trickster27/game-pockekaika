@@ -79,6 +79,8 @@ export function towerReward(floor: number): ShopReward {
     if (floor % 20 === 0) m.voidScroll = 1;
     if (floor % 50 === 0) m.goldScroll = 1;
     if (tier >= 2) m.awakenStone = 1 + Math.floor(tier / 2);
+    // С 30 этажа — печать пробуждения в каждом крупном сундуке.
+    if (tier >= 3) m.awakenSigil = 1 + Math.floor(tier / 10);
     r.materials = m;
   }
   return r;
