@@ -31,6 +31,7 @@ import { FilterBar, FilterGroup } from '../components/FilterBar';
 import { ELEMENT_COLOR, FACTION_COLOR, RARITY_COLOR } from '../colors';
 import { HeroGear } from '../components/HeroGear';
 import { HeroSkills, HeroTalents } from '../components/HeroDepth';
+import { HeroDuos } from '../components/HeroDuos';
 import { HeroCompare } from '../components/HeroCompare';
 import { AwakenButton, AwakenSheet, BondSheet } from '../components/HeroAscend';
 import { busyUids } from '@/game';
@@ -390,6 +391,8 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
       </section>
 
       <HeroSkills hero={hero} />
+
+      <HeroDuos heroId={hero.heroId} />
 
       <HeroTalents hero={hero} />
 

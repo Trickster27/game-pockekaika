@@ -1,7 +1,17 @@
 import { heroDef } from '@/content';
 import { activeFactionBonus, factionCounts } from '@/core';
 import type { Faction } from '@/core/types';
-import { busyKind, heroPower, leaderAura, moveTeamSlot, placeInTeam, setTeam, teamPower } from '@/game';
+import {
+  busyKind,
+  heroPower,
+  leaderAura,
+  moveTeamSlot,
+  placeInTeam,
+  setTeam,
+  teamDuos,
+  teamPower,
+} from '@/game';
+import { TeamDuos } from '../components/HeroDuos';
 import { formatNumber, useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { platform } from '@/state/services';
@@ -138,6 +148,8 @@ export default function TeamScreen() {
           </span>
         </section>
       )}
+
+      <TeamDuos duos={teamDuos(save)} />
 
       <section className="card bonus" style={{ marginTop: 10 }}>
         <b>{t('team.bonus')}</b>

@@ -1771,5 +1771,16 @@
     "lgMine": "our lands",
     "lgAtk": "can be attacked",
     "lgFree": "free (garrison)"
+  },
+  "duo": {
+    "title": "Duos",
+    "hint": "Bring both heroes: both get a bonus, and one’s ultimate triggers the other’s follow-up. Affinity grows with wins together.",
+    "bonus": "Bonus for both:",
+    "combo": "Partner follow-up:",
+    "max": "Max affinity",
+    "progress": "Wins together: {n} / {need}",
+    "need": "You need the other hero",
+    "active": "Duos in the team",
+    "rankN": "affinity {n}"
   }
 }

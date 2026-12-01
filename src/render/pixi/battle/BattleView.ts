@@ -26,7 +26,8 @@ import type { IdleStyle } from '@/assets/art/meta';
 import { FIELD, sceneTexture, SCENE_TINT, type SceneKey } from './background';
 import { glowTexture, statusLabel, statusTexture } from './textures';
 import { SIGNATURE_FX, playSignature, type Kit } from './signatures';
-import { tr } from '@/i18n';
+import { tr, useI18n } from '@/i18n';
+import { duoDef } from '@/content/duos';
 
 const LEAD = 0x0a0710;
 const FONT = 'Philosopher, Georgia, serif';
@@ -514,9 +515,69 @@ export class BattleView {
         case 'skill': {
           const chunk: BattleEvent[] = [];
           let j = i + 1;
-          while (j < events.length && !['turn', 'skill', 'wave', 'end', 'start'].includes(events[j]!.t))
+          while (
+            j < events.length &&
+            !['turn', 'skill', 'duo', 'wave', 'end', 'start'].includes(events[j]!.t)
+          )
             chunk.push(events[j++]!);
           await this.playSkill(e, chunk, battle);
+          i = j;
+          break;
+        }
+        case 'duo': {
+          // Совместный приём связки: золотая нить между напарниками, название связки, затем удар/помощь напарника.
+          const chunk: BattleEvent[] = [];
+          let j = i + 1;
+          while (
+            j < events.length &&
+            !['turn', 'skill', 'duo', 'wave', 'end', 'start'].includes(events[j]!.t)
+          )
+            chunk.push(events[j++]!);
+          const a = this.views.get(e.from);
+          const b = this.views.get(e.uid);
+          if (a && b) {
+            for (const v of [a, b]) {
+              this.ring(v.x, v.y - v.top * 0.5, '#ffe08a', 64 * v.scale, 4, 520);
+              this.burst(v.x, v.y - v.top * 0.55, 12, ['#ffe08a', '#ffffff'], {
+                sp: [40, 140],
+                life: [300, 600],
+                size: [3, 6],
+                glow: true,
+              });
+            }
+            const n = 8;
+            for (let k = 1; k < n; k++) {
+              const t = k / n;
+              this.burst(
+                a.x + (b.x - a.x) * t,
+                a.y - a.top * 0.5 + (b.y - b.top * 0.5 - (a.y - a.top * 0.5)) * t,
+                2,
+                ['#ffe08a'],
+                {
+                  sp: [5, 20],
+                  life: [380, 560],
+                  size: [4, 6],
+                  glow: true,
+                },
+              );
+            }
+          }
+          const dd = duoDef(e.duo);
+          const name = dd ? (useI18n.getState().locale === 'en' ? dd.name.en : dd.name.ru) : '';
+          this.banner(`⚭ ${name}`, '#ffe08a');
+          await this.wait(380);
+          await this.playSkill(
+            {
+              t: 'skill',
+              uid: e.uid,
+              skill: 'duo',
+              skillIndex: 0,
+              targets: e.targets,
+              fx: e.fx === 'strike' || e.fx === 'hex' ? undefined : 'buff',
+            },
+            chunk,
+            battle,
+          );
           i = j;
           break;
         }

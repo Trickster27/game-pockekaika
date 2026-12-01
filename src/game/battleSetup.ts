@@ -1,4 +1,4 @@
-import { heroDef } from '@/content';
+import { duoRank, duosOf, heroDef } from '@/content';
 import type { Role } from '@/core/types';
 import type { BattleSetup, UnitSpec } from '@/core/battle';
 import type { StageEnemy } from '@/content/campaign';
@@ -24,6 +24,11 @@ export function heroSpec(h: OwnedHero, save?: SaveData): UnitSpec {
   }
   if (h.skillLv?.some((x) => x > 1)) spec.skillLv = [...h.skillLv];
   if (h.skin) spec.skin = h.skin;
+  if (save) {
+    const duo: Record<string, number> = {};
+    for (const d of duosOf(h.heroId)) if (save.duos?.[d.id]) duo[d.id] = duoRank(save.duos[d.id]!);
+    if (Object.keys(duo).length) spec.duo = duo;
+  }
   return spec;
 }
 

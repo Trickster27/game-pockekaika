@@ -13,6 +13,7 @@ export * from './clanBoss';
 export * from './story';
 export * from './skins';
 export * from './passives';
+export * from './duos';
 
 // Пассивы героев: прикрепляем к описаниям, чтобы движок видел их через db.hero().
 for (const h of HEROES) {

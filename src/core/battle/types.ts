@@ -40,6 +40,8 @@ export interface UnitSpec {
   enrage?: number;
   /** Уровни навыков 1..4 (книги навыков): +10% силы за уровень, на 4-м перезарядка на 1 короче. */
   skillLv?: number[];
+  /** Близость парных связок героя (id связки → 1..5). Нет записи — близость 1. */
+  duo?: Record<string, number>;
 }
 
 export interface BattleSetup {
@@ -51,6 +53,8 @@ export interface BattleSetup {
   /** Бой с боссом на время: после стольких ходов босса бой заканчивается (ничья, урон засчитывается). */
   bossTurns?: number;
   factionBonus?: boolean;
+  /** Парные связки героев (по умолчанию включены). */
+  duos?: boolean;
 }
 
 export interface StatusInst {
@@ -134,6 +138,8 @@ export type BattleEvent =
   | { t: 'death'; uid: string }
   | { t: 'immune'; uid: string; what: 'stun' | 'tm' }
   | { t: 'enrage'; uid: string; stacks: number; atk: number }
+  /** Совместный приём парной связки: напарник (uid) отвечает на ульту героя from. */
+  | { t: 'duo'; duo: string; uid: string; from: string; targets: string[]; fx: string }
   | { t: 'end'; winner: Side | 'draw'; stars: number; turns: number };
 
 export interface BattleResult {

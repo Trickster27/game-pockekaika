@@ -6,7 +6,7 @@ import type { RaidState } from '@/game/raid';
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 20;
+export const SAVE_VERSION = 21;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -276,6 +276,8 @@ export interface SaveData {
   skins: string[];
   /** Святилище душ: жар горнила по редкостям (растёт от неудач) и покупки в лавке эссенции. */
   sanctum: SanctumState;
+  /** Парные связки: число побед, где пара сражалась вместе (id связки → победы). */
+  duos: Record<string, number>;
 }
 
 export interface SanctumState {
@@ -382,6 +384,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     quests: { day: '', progress: {}, claimed: [], chests: [] },
     login: { lastClaimDay: '', claimed: 0 },
     stats: { battlesWon: 0, battlesLost: 0 },
+    duos: {},
   };
 }
 

@@ -9,6 +9,7 @@ import { periodKey } from './shop';
 import { teamHeroes } from './battleSetup';
 import { teamPower } from './power';
 import { baseStats, power, statsAt, maxLevel, maxStarsOf } from '@/core/stats';
+import { countWin } from './duos';
 
 export const ARENA_DAILY_BATTLES = 5;
 
@@ -214,7 +215,7 @@ export function applyArenaResult(
   save.currencies.gold += gold;
   if (win) {
     save.arena.wins += 1;
-    save.stats.battlesWon += 1;
+    countWin(save);
   } else {
     save.arena.losses += 1;
     save.stats.battlesLost += 1;

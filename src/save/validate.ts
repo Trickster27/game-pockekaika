@@ -428,6 +428,11 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
+    duos: Object.fromEntries(
+      Object.entries(isObj(raw.duos) ? raw.duos : {})
+        .filter(([, v]) => typeof v === 'number')
+        .map(([k, v]) => [k, Math.floor(num(v, 0, 0))]),
+    ),
     stats: {
       battlesWon: Math.floor(num(st.battlesWon, 0, 0)),
       battlesLost: Math.floor(num(st.battlesLost, 0, 0)),

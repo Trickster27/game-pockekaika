@@ -1,5 +1,6 @@
 import { affinity } from '../elements';
 import { applyBonus, activeFactionBonus, factionCounts } from '../factions';
+import { DUOS, DUO_COOLDOWN, duoComboMult, duoStatMult, type DuoDef } from '@/content/duos';
 import { debuffChance, rollDamage } from '../formulas';
 import { Rng } from '../rng';
 import { baseStats, statsAt } from '../stats';
@@ -228,6 +229,7 @@ export class Battle {
       }
     }
     this.units = allies;
+    if (setup.duos !== false) this.initDuos(allies, setup.allies);
     for (const a of allies) this.track(a);
     this.spawnWave(0);
     this.emit({ t: 'start', wave: 1, waves: setup.waves.length });
@@ -258,6 +260,11 @@ export class Battle {
     this.units.push(...spawned);
     for (const u of spawned) this.track(u);
     this.wave = index;
+    // Связки врагов-героев (защита арены): только текущей волны.
+    if (this.setup.duos !== false && spawned.some((u) => u.kind === 'hero')) {
+      this.duos = this.duos.filter((d) => d.a.side === 'ally');
+      this.initDuos(spawned, specs);
+    }
     if (index > 0) this.emit({ t: 'wave', wave: index + 1, spawned: spawned.map((u) => u.uid) });
     // Пассивы врагов-героев (арена, PvP); у первой волны — после события start.
     if (index > 0) this.initPassives(spawned);
@@ -267,6 +274,78 @@ export class Battle {
   private pendingPassives: BattleUnit[] = [];
   /** Индекс навыка, который сейчас применяется (для пассивов «при обычной атаке»). */
   private curSkill = -1;
+  /** Активные парные связки: оба героя, близость, ход, с которого приём снова доступен. */
+  private duos: { def: DuoDef; a: BattleUnit; b: BattleUnit; rank: number; readyAt: number }[] = [];
+
+  /** Парные связки: бонус обоим и готовность совместного приёма. Защитные команды арены — тоже. */
+  private initDuos(units: BattleUnit[], specs: UnitSpec[]) {
+    for (const d of DUOS) {
+      const a = units.find((u) => u.kind === 'hero' && u.defId === d.heroes[0]);
+      const b = units.find((u) => u.kind === 'hero' && u.defId === d.heroes[1]);
+      if (!a || !b || a.side !== b.side) continue;
+      const rank = Math.max(specs[a.slot]?.duo?.[d.id] ?? 1, specs[b.slot]?.duo?.[d.id] ?? 1);
+      const v = d.value * duoStatMult(rank);
+      for (const u of [a, b]) {
+        const frac = u.hp / Math.max(1, u.stats.hp);
+        if (d.stat === 'spd') u.stats = { ...u.stats, spd: u.stats.spd + Math.round(v) };
+        else if (d.stat === 'critRate') u.stats = { ...u.stats, critRate: u.stats.critRate + v };
+        else u.stats = applyBonus(u.stats, { [d.stat]: v });
+        u.hp = Math.round(u.stats.hp * frac);
+      }
+      this.duos.push({ def: d, a, b, rank, readyAt: 0 });
+    }
+  }
+
+  /** Активные связки (для интерфейса боя). */
+  activeDuos(): { id: string; a: string; b: string; rank: number }[] {
+    return this.duos.map((d) => ({ id: d.def.id, a: d.a.uid, b: d.b.uid, rank: d.rank }));
+  }
+
+  /** После ульты героя из пары напарник отвечает совместным приёмом. */
+  private duoFollowUp(u: BattleUnit, target: BattleUnit | undefined) {
+    for (const d of this.duos) {
+      if (this.result) return;
+      if (d.a !== u && d.b !== u) continue;
+      const partner = d.a === u ? d.b : d.a;
+      if (!partner.alive || this.turn < d.readyAt) continue;
+      if (partner.statuses.some((s) => s.id === 'stun')) continue;
+      d.readyAt = this.turn + DUO_COOLDOWN;
+      const k = duoComboMult(d.rank);
+      const foes = this.aliveOf(partner.side === 'ally' ? 'enemy' : 'ally');
+      const focus =
+        target && target.alive && target.side !== partner.side
+          ? target
+          : foes.length
+            ? foes.reduce((x, y) => (x.hp <= y.hp ? x : y))
+            : undefined;
+      const scaled = d.def.effects.map((e): EffectDef => {
+        if (e.kind === 'damage') return { ...e, mult: e.mult * k };
+        if (e.kind === 'heal' || e.kind === 'shield' || e.kind === 'revive') return { ...e, pct: e.pct * k };
+        return e;
+      });
+      const touched = new Set<string>();
+      for (const e of scaled)
+        for (const x of this.resolveScope(partner, e.to ?? 'target', focus)) touched.add(x.uid);
+      if (!touched.size && !scaled.some((e) => e.to === 'self')) continue;
+      this.emit({
+        t: 'duo',
+        duo: d.def.id,
+        uid: partner.uid,
+        from: u.uid,
+        targets: [...touched],
+        fx: d.def.fx,
+      });
+      const prev = this.curSkill;
+      this.curSkill = -1;
+      for (const e of scaled)
+        for (const x of this.resolveScope(partner, e.to ?? 'target', focus)) {
+          if (!x.alive && e.kind !== 'heal' && e.kind !== 'revive') continue;
+          this.applyEffect(partner, x, e);
+        }
+      this.curSkill = prev;
+      this.checkEnd();
+    }
+  }
   /** Статус наложен пассивкой: яд слабее, а по боссу считается от атаки, а не от его запаса здоровья. */
   private fromPassive = false;
 
@@ -464,6 +543,9 @@ export class Battle {
         this.applyEffect(u, x, eff);
       }
     }
+    // Ульта героя из пары — напарник отвечает совместным приёмом.
+    if (skillIndex > 0 && skillIndex === u.skills.length - 1 && u.kind === 'hero' && !this.result)
+      this.duoFollowUp(u, target);
     u.cooldowns[skillIndex] = skill.cooldown;
     this.endTurn(u);
     this.checkEnd();

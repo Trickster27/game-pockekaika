@@ -13,6 +13,7 @@ import type { SetId } from '@/content/gear';
 import type { Item, MaterialId, SaveData } from '@/save/schema';
 import { generateItem, INVENTORY_LIMIT } from './gear';
 import { addPlayerXp } from './progression';
+import { countWin } from './duos';
 
 /** Уровень игрока, с которого открывается ступень этого уровня подземелья. */
 export function dungeonLevelNeed(level: number): number {
@@ -44,7 +45,7 @@ export function applyDungeonResult(
     save.stats.battlesLost += 1;
     return drop;
   }
-  save.stats.battlesWon += 1;
+  countWin(save);
   const d = dungeonDef(id);
   const rng = Rng.fromState(save.gearRng);
   drop.gold = Math.round((400 + 220 * level) * (level > 20 ? 1.8 : level > 10 ? 1.35 : 1));

@@ -9,6 +9,7 @@ import { addHeroXp, addPlayerXp, type LevelUp } from './progression';
 import { teamHeroes } from './battleSetup';
 import { campaignDropWeights, rollGearDrop } from './forge';
 import type { Item } from '@/save/schema';
+import { countWin } from './duos';
 
 /** Тропа открыта выбором в сюжете и победой над боссом главы. */
 export function isBranchOpen(save: SaveData, b: BranchDef): boolean {
@@ -106,7 +107,7 @@ export function applyStageResult(save: SaveData, stageId: string, result: Battle
     ore = 2 + stage.chapter * 2 + (stage.boss ? 10 : 0);
     save.materials.ore += ore;
   }
-  if (win) save.stats.battlesWon += 1;
+  if (win) countWin(save);
   else save.stats.battlesLost += 1;
   // Конец тропы: её награда и, на тропе Зари, герой в отряд.
   let branch: StageRewards['branch'];

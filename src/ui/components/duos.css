@@ -1,0 +1,116 @@
+.duos {
+  display: grid;
+  gap: 8px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line-2));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--gold) 10%, #1c1725), #14101b);
+}
+.duo.is-locked {
+  border-color: var(--line-2);
+  background: #15111d;
+}
+.duo__pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  align-content: start;
+}
+.duo__ava {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.duo__ava img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 60%, #2e2640, #17121f);
+  border: 1px solid var(--line-2);
+}
+.duo__ava small {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.1;
+}
+.duo__ava.no img {
+  filter: grayscale(1) brightness(0.45);
+}
+.duo__link {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  translate: -50% 0;
+  font-style: normal;
+  font-size: 15px;
+  color: var(--gold);
+  text-shadow: 0 0 6px rgba(240, 200, 96, 0.8);
+}
+.duo__body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.duo__body > b {
+  font: 700 14.5px var(--display);
+  color: var(--gold);
+}
+.duo__lore {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.35;
+}
+.duo__line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.duo__line em {
+  font-style: normal;
+  color: #d8c8ff;
+  font-weight: 700;
+}
+.duo__boost {
+  color: #8fd18b;
+  font-weight: 700;
+}
+.duo__rank {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.duo__rank span {
+  display: flex;
+  gap: 3px;
+}
+.duo__rank i {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #2a2236;
+  border: 1px solid #0a0710;
+}
+.duo__rank i.on {
+  background: var(--gold);
+}
+.duo__rank small,
+.duo__need {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.duo__need {
+  color: #e0a070;
+}
+.duos-team span b {
+  color: var(--gold);
+}

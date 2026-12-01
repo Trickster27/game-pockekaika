@@ -163,6 +163,8 @@ export const MIGRATIONS: Record<number, Migration> = {
       bonus: 0,
     },
   }),
+  // v21: парные связки героев — победы вместе.
+  21: (s) => ({ ...s, version: 21, duos: {} }),
 };
 
 export class SaveVersionError extends Error {}

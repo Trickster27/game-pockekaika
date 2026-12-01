@@ -41,6 +41,7 @@ import {
   applyArenaResult,
   type ArenaOpponent,
 } from '@/game';
+import { countWin } from '@/game';
 
 const SCENES = ['mist', 'cathedral', 'forge', 'dusk', 'sky', 'rift'] as const;
 
@@ -402,7 +403,7 @@ export async function startPvp(defenderId: string, onDone?: () => void): Promise
         useGame.getState().updateSave((s) => {
           s.currencies.gold += r.gold;
           s.currencies.shards += r.shards;
-          if (won) s.stats.battlesWon += 1;
+          if (won) countWin(s);
           else s.stats.battlesLost += 1;
           trackQuest(s, 'arena');
         });

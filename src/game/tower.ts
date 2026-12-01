@@ -5,6 +5,7 @@ import type { MaterialId, SaveData } from '@/save/schema';
 import { grantReward, type ShopReward } from './shop';
 import { rollGearDrop } from './forge';
 import type { Item } from '@/save/schema';
+import { countWin } from './duos';
 
 const MINIONS = [
   'wraith',
@@ -145,7 +146,7 @@ export function applyTowerResult(
     save.stats.battlesLost += 1;
     return null;
   }
-  save.stats.battlesWon += 1;
+  countWin(save);
   if (floor !== save.tower.floor + 1) return null;
   save.tower.floor = floor;
   const r: ShopReward & { item?: Item } = towerReward(floor);
