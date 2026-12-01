@@ -11,7 +11,7 @@ import {
   type Profile,
 } from '@/online';
 import { SAVE_VERSION, type SaveData } from '@/save';
-import { heroSpec, teamHeroes, teamPower } from '@/game';
+import { heroSpec, resetMail, systemMail, teamHeroes, teamPower } from '@/game';
 import { heroDef } from '@/content';
 import { tr } from '@/i18n';
 import { platform, saves } from './services';
@@ -78,6 +78,8 @@ let syncing = false;
 
 const set = useOnline.setState;
 const syncKey = (uid: string) => `online.lastSync.${uid}`;
+/** Чей сейв лежит на устройстве: прогресс привязан к аккаунту и не переходит к другому. */
+const OWNER_KEY = 'save.owner';
 
 export function errorText(e: unknown): string {
   if (e instanceof OnlineError) {
@@ -104,7 +106,13 @@ function isFresh(s: SaveData): boolean {
 
 /** Запуск онлайна после загрузки сейва. */
 export async function initOnline() {
-  backend = await createOnlineBackend();
+  try {
+    backend = await createOnlineBackend();
+  } catch (e) {
+    // Без онлайна в игру не войти: экран входа покажет «нужен интернет» и «Повторить».
+    set({ ready: true, kind: null, error: errorText(e) });
+    return;
+  }
   set({ kind: backend.kind, ready: true });
   const uid = await backend.currentUserId().catch(() => null);
   if (uid) await afterLogin(uid);
@@ -114,7 +122,31 @@ export async function initOnline() {
   });
 }
 
+/**
+ * Сейв на устройстве принадлежит аккаунту. Если на устройстве чужой (или ничей — до обязательного входа)
+ * прогресс, начинаем с чистого сейва: облачный подтянется при синхронизации. После обнуления
+ * прогресса на сервере — тоже чистый сейв и письмо-извинение с подарком.
+ */
+async function bindSave(uid: string) {
+  const p = platform();
+  const gift = await backend!.claimResetGift().catch(() => null);
+  const owner = await p.storage.get(OWNER_KEY).catch(() => null);
+  if (gift || owner !== uid) {
+    const keep = saves().data.settings;
+    await saves().reset();
+    saves().update((s) => {
+      s.settings = { ...keep };
+      systemMail(s, 0, Date.now());
+      if (gift) resetMail(s, gift, Date.now());
+    });
+    await p.storage.remove(syncKey(uid));
+    await saves().flushNow();
+  }
+  await p.storage.set(OWNER_KEY, uid);
+}
+
 async function afterLogin(uid: string) {
+  await bindSave(uid);
   set({ userId: uid, error: null });
   try {
     set({ profile: await backend!.myProfile() });
@@ -156,6 +188,10 @@ export async function signIn(email: string, password: string) {
   await backend!.signIn(email, password);
   const uid = await backend!.currentUserId();
   if (uid) await afterLogin(uid);
+}
+
+export async function resetPassword(email: string) {
+  await backend!.resetPassword(email);
 }
 
 export async function signOut() {

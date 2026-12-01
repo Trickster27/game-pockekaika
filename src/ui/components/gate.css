@@ -1,0 +1,53 @@
+.app.gate {
+  min-height: 100dvh;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  padding: max(28px, env(safe-area-inset-top)) 16px 24px;
+  gap: 10px;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f0c860 14%, transparent), transparent 60%),
+    var(--bg, #0d0a14);
+  overflow-y: auto;
+}
+.gate__gem {
+  width: 54px;
+  height: 80px;
+  filter: drop-shadow(0 0 18px rgba(240, 200, 96, 0.45));
+}
+.gate__title {
+  margin: 0;
+  font: 800 30px var(--display);
+  color: var(--gold, #f0c860);
+  letter-spacing: 0.04em;
+}
+.gate__sub {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.45;
+}
+.gate__card {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 10px;
+}
+.linkbtn {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-decoration: underline;
+  padding: 4px;
+  justify-self: center;
+}
+.linkbtn:disabled {
+  opacity: 0.5;
+}
+.form .ok {
+  margin: 0;
+  color: #8fd18b;
+  font-size: 13px;
+}

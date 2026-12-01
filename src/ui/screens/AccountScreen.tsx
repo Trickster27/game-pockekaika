@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useT } from '@/i18n';
 import { useGame } from '@/state/store';
-import { errorText, rename, signIn, signOut, signUp, syncNow, useOnline } from '@/state/online';
+import { errorText, rename, signOut, syncNow, useOnline } from '@/state/online';
+import { AuthForm } from '../components/AuthForm';
 import { unitStillUrl } from '@/assets/art';
 import { formatDuration, useNow } from '../hooks';
 import './screens.css';
@@ -13,10 +14,6 @@ export default function AccountScreen() {
   const o = useOnline();
   const now = useNow(30_000);
   const showToast = useGame((s) => s.showToast);
-  const [mode, setMode] = useState<'in' | 'up'>('up');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [nick, setNick] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [newNick, setNewNick] = useState('');
@@ -42,64 +39,7 @@ export default function AccountScreen() {
           <p className="screen-sub" style={{ margin: 0 }}>
             {t('online.why')}
           </p>
-          <div className="chips">
-            <button type="button" aria-pressed={mode === 'up'} onClick={() => setMode('up')}>
-              {t('online.signUp')}
-            </button>
-            <button type="button" aria-pressed={mode === 'in'} onClick={() => setMode('in')}>
-              {t('online.signIn')}
-            </button>
-          </div>
-          <form
-            className="form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void run(() => (mode === 'up' ? signUp(email, password, nick) : signIn(email, password)));
-            }}
-          >
-            <label className="field" htmlFor="acc-email">
-              {t('online.email')}
-              <input
-                id="acc-email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </label>
-            <label className="field" htmlFor="acc-pass">
-              {t('online.password')}
-              <input
-                id="acc-pass"
-                type="password"
-                autoComplete={mode === 'up' ? 'new-password' : 'current-password'}
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </label>
-            {mode === 'up' && (
-              <label className="field" htmlFor="acc-nick">
-                {t('online.nickname')}
-                <input
-                  id="acc-nick"
-                  type="text"
-                  autoComplete="nickname"
-                  maxLength={20}
-                  value={nick}
-                  onChange={(e) => setNick(e.target.value)}
-                  required
-                />
-              </label>
-            )}
-            {err && <p className="err">{err}</p>}
-            <button type="submit" className="btn btn--gold" disabled={busy}>
-              {mode === 'up' ? t('online.doSignUp') : t('online.doSignIn')}
-            </button>
-          </form>
+          <AuthForm />
         </section>
       ) : (
         <>

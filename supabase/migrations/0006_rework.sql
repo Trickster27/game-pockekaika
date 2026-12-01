@@ -6,8 +6,17 @@
 --    (не больше трёх Стражей за попытку). Награду за убийство получают все, чей урон пришёлся
 --    на этот уровень, — в том числе перенесённый.
 -- 3) Война кланов за карту мира (раздел 3 ниже).
+-- 4) Обнуление прогресса всех игроков (раздел 4 в конце): аккаунты, ники, друзья и кланы остаются,
+--    игровой прогресс начинается заново; каждому — письмо с извинением и подарком (выдаёт игра).
 -- 2) Защитная команда арены знает ступени пробуждения (0–3) и узы героев; потолок силы выше,
 --    потому что редкость и пробуждение теперь дают в разы больше.
+
+-- Подарки за обнуление (раздел 4): пока строка есть, сервер не принимает сейв и статистику игрока.
+create table if not exists public.reset_gifts (
+  user_id uuid primary key references public.profiles (id) on delete cascade,
+  reset_id text not null
+);
+alter table public.reset_gifts enable row level security;
 
 alter table public.clan_attempts add column if not exists from_level int;
 alter table public.clan_attempts add column if not exists to_level int;
@@ -172,6 +181,8 @@ create or replace function public.submit_stats(p_power int, p_level int, p_tower
 returns void language plpgsql security definer set search_path = public as $$
 declare r player_stats := _stats_row(auth.uid()); d int := floor(extract(epoch from now()) / 86400)::int; base int; pw int;
 begin
+  -- Пока игрок не забрал подарок за обнуление, старый клиент не должен вернуть старый прогресс.
+  if exists (select 1 from reset_gifts where user_id = auth.uid()) then return; end if;
   base := case when r.tower_day = d then r.tower_base else r.tower end;
   pw := greatest(0, least(p_power, 400000));
   update player_stats set
@@ -445,3 +456,78 @@ revoke execute on function public.war_state(), public.war_begin(text), public.wa
   public.claim_war_income() from public, anon;
 grant execute on function public.war_state(), public.war_begin(text), public.war_finish(bigint, bigint, boolean),
   public.claim_war_income() to authenticated;
+
+-- ———————————————————— 4. Обнуление прогресса ————————————————————
+-- Выполняется один раз (метка в game_resets): повторный запуск файла ничего не обнулит.
+-- Аккаунты, ники, коды друзей, друзья, переписка, кланы и состав кланов остаются.
+-- Сейвы, статистика, арена, прогресс кланов (уровень, Страж, недели, награды) и карта войны — с нуля.
+
+create table if not exists public.game_resets (id text primary key, at timestamptz not null default now());
+alter table public.game_resets enable row level security;
+
+do $$
+begin
+  if exists (select 1 from game_resets where id = '2026-12') then return; end if;
+  insert into game_resets (id) values ('2026-12');
+  -- Сначала профили: после выдачи подарков защита профиля не даст их менять.
+  update profiles set level = 1, power = 0, arena_rating = 1000;
+  insert into reset_gifts (user_id, reset_id) select id, '2026-12' from profiles on conflict (user_id) do update set reset_id = excluded.reset_id;
+  delete from saves;
+  delete from player_stats;
+  delete from pvp_battles;
+  delete from clan_attempts;
+  delete from clan_kills;
+  delete from clan_week;
+  delete from clan_claims;
+  delete from clan_daily;
+  delete from clan_requests;
+  update clan_members set contribution = 0;
+  update clans set xp = 0, boss_level = 1, boss_hp = _boss_hp(1), boss_kills = 0;
+  delete from war_points;
+  delete from war_attempts;
+  delete from war_used;
+  delete from war_owners;
+  delete from war_meta;
+end $$;
+
+-- Забрать подарок: вернёт id обнуления один раз. Игра после этого начинает с чистого сейва и кладёт письмо.
+create or replace function public.claim_reset_gift() returns text
+language plpgsql security definer set search_path = public as $$
+declare r text;
+begin
+  delete from reset_gifts where user_id = auth.uid() returning reset_id into r;
+  return r;
+end $$;
+
+-- Сейв старой версии игры (до переработки) или до получения подарка не принимается.
+create or replace function public._saves_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.version < 20 then raise exception 'outdated' using errcode = 'P0001'; end if;
+  if exists (select 1 from reset_gifts where user_id = new.user_id) then
+    raise exception 'reset_pending' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+drop trigger if exists saves_guard on public.saves;
+create trigger saves_guard before insert or update on public.saves
+  for each row execute function public._saves_guard();
+
+-- Профиль: до получения подарка уровень, сила и рейтинг не меняются (старый клиент не вернёт старые цифры).
+create or replace function public._profiles_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from reset_gifts where user_id = new.id) then
+    new.level := old.level;
+    new.power := old.power;
+    new.arena_rating := old.arena_rating;
+  end if;
+  return new;
+end $$;
+drop trigger if exists profiles_guard on public.profiles;
+create trigger profiles_guard before update on public.profiles
+  for each row execute function public._profiles_guard();
+
+revoke execute on function public._saves_guard(), public._profiles_guard() from public, anon, authenticated;
+revoke execute on function public.claim_reset_gift() from public, anon;
+grant execute on function public.claim_reset_gift() to authenticated;

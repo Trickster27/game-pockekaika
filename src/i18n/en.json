@@ -661,7 +661,13 @@
     },
     "justNow": "just now",
     "statsErr": "Leaderboards and arena: couldn't send your data ({err}). Other players can't see you yet.",
-    "conflictPending": "Your save is waiting for the “device or cloud” choice — open the choice window to resume syncing."
+    "conflictPending": "Your save is waiting for the “device or cloud” choice — open the choice window to resume syncing.",
+    "gateTitle": "Kaelmor",
+    "gateSub": "A collectible RPG about the Keepers of the Rift. Sign in or create an account — progress is stored on the server and available on any device.",
+    "forgot": "Forgot password?",
+    "resetSent": "A password reset link was sent to your email",
+    "needNet": "Signing in needs an internet connection",
+    "gateLoading": "Connecting…"
   },
   "forge": {
     "title": "Clan Forge",
@@ -1585,6 +1591,10 @@
     "season": {
       "title": "Arena season results",
       "body": "The arena season is over. Your best league: {league}. Here is your season reward. Rating partially reset — a new season begins!"
+    },
+    "reset": {
+      "title": "Forgive us, Keeper",
+      "body": "Keeper, we have deeply reworked Kaelmor: hero rarity matters again, awakening became a ritual, dungeons and the tower are deeper, the story now has choices, and clans fight for the world map.\n\nTo keep things fair, every Keeper's progress had to start over. We are sorry it came to this. Your account, nickname, friends and clan stay with you — and here is a gift to make the new journey easier.\n\nSee you by the fire!"
     }
   },
   "trial": {

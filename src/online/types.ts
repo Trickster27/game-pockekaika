@@ -103,6 +103,13 @@ export interface OnlineBackend extends ClanApi, SocialApi {
   signUp(email: string, password: string, nickname: string): Promise<void>;
   signIn(email: string, password: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Письмо со ссылкой для смены пароля. */
+  resetPassword(email: string): Promise<void>;
+  /**
+   * Подарок за обнуление прогресса: сервер отдаёт id обнуления один раз (потом null).
+   * Пока подарок не забран, сервер не принимает сейв и статистику — старый прогресс не вернётся.
+   */
+  claimResetGift(): Promise<string | null>;
   myProfile(): Promise<Profile>;
   updateProfile(
     p: Partial<Pick<Profile, 'nickname' | 'avatar' | 'level' | 'power' | 'arenaRating'>>,

@@ -329,6 +329,15 @@ export class DemoOnlineBackend implements OnlineBackend {
     this.save(db);
   }
 
+  async resetPassword(email: string) {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) throw new OnlineError('invalid', 'Почта не подходит');
+  }
+
+  /** В демо обнуления не было. */
+  async claimResetGift() {
+    return null;
+  }
+
   async myProfile() {
     const db = this.load();
     const p = db.profiles.find((x) => x.id === this.me(db));

@@ -104,3 +104,20 @@ export function systemMail(save: SaveData, lastSeen: number, now = Date.now()) {
       now,
     );
 }
+
+/** Подарок за обнуление прогресса: хороший старт, но без готовых легендарных героев. */
+export const RESET_GIFT: ShopReward = {
+  gold: 150_000,
+  shards: 2_000,
+  energy: 120,
+  materials: { ancientScroll: 10, goldScroll: 1, xpTome: 30, skillBook: 5, starDust: 30, soulEssence: 300 },
+};
+
+/** Письмо-извинение после обнуления прогресса на сервере (id обнуления — от сервера). */
+export function resetMail(save: SaveData, resetId: string, now = Date.now()) {
+  sendMail(
+    save,
+    { key: `reset-${resetId}`, title: 'mail.reset.title', body: 'mail.reset.body', reward: RESET_GIFT },
+    now,
+  );
+}

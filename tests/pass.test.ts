@@ -152,3 +152,17 @@ describe('сейв v20', () => {
     expect(n.pass.wprog).toEqual({ raid: 2 });
   });
 });
+
+describe('обнуление прогресса', () => {
+  it('письмо-извинение с подарком приходит один раз на обнуление', async () => {
+    const { resetMail, RESET_GIFT, claimMail } = await import('@/game');
+    const s = createNewSave(T0);
+    resetMail(s, '2026-12', T0);
+    resetMail(s, '2026-12', T0);
+    const m = s.mail.items.filter((x) => x.title === 'mail.reset.title');
+    expect(m).toHaveLength(1);
+    const shards = s.currencies.shards;
+    expect(claimMail(s, m[0]!.id, T0)).toEqual(RESET_GIFT);
+    expect(s.currencies.shards - shards).toBe(RESET_GIFT.shards);
+  });
+});

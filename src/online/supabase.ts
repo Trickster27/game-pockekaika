@@ -222,6 +222,20 @@ export class SupabaseOnlineBackend implements OnlineBackend {
     await this.sb.auth.signOut();
   }
 
+  async resetPassword(email: string) {
+    const { error } = await this.sb.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: location.origin + location.pathname,
+    });
+    if (error) throw new OnlineError('invalid', error.message);
+  }
+
+  async claimResetGift() {
+    const { data, error } = await this.sb.rpc('claim_reset_gift');
+    // Пока миграция 0006 не выполнена, функции нет — подарка тоже.
+    if (error) return null;
+    return typeof data === 'string' ? data : null;
+  }
+
   async myProfile() {
     const id = await this.uid();
     const { data, error } = await this.sb.from('profiles').select('*').eq('id', id).single();

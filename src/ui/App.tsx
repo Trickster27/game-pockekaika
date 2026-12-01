@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import { AuthGate } from './components/AuthGate';
 import { useOnline } from '@/state/online';
 import { refreshClan } from '@/state/clan';
 import { SummaryModal } from './components/SummaryModal';
@@ -183,6 +184,8 @@ export function App() {
   }, [userId]);
 
   if (!ready) return <BootSplash />;
+  // Играть можно только в своём аккаунте: прогресс живёт на сервере.
+  if (!userId) return <AuthGate />;
   const full = screen === 'battle' || screen === 'chat';
   return (
     <div className="app">
