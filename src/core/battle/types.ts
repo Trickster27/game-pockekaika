@@ -42,6 +42,8 @@ export interface UnitSpec {
   skillLv?: number[];
   /** Близость парных связок героя (id связки → 1..5). Нет записи — близость 1. */
   duo?: Record<string, number>;
+  /** Осколки Зари отряда (несёт лидер — первый в отряде). */
+  relics?: import('@/content/relics').ActiveRelic[];
 }
 
 export interface BattleSetup {

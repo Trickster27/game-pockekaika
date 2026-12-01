@@ -33,3 +33,4 @@ export * from './liveops';
 export * from './sanctum';
 export * from './war';
 export * from './duos';
+export * from './relics';

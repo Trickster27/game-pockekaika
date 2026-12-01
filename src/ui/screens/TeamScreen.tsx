@@ -12,6 +12,7 @@ import {
   teamPower,
 } from '@/game';
 import { TeamDuos } from '../components/HeroDuos';
+import { TeamRelics } from '../components/TeamRelics';
 import { formatNumber, useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { platform } from '@/state/services';
@@ -148,6 +149,8 @@ export default function TeamScreen() {
           </span>
         </section>
       )}
+
+      <TeamRelics />
 
       <TeamDuos duos={teamDuos(save)} />
 

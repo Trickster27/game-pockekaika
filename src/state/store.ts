@@ -30,6 +30,7 @@ export type ScreenId =
   | 'leaders'
   | 'fusion'
   | 'sanctum'
+  | 'relics'
   | 'events'
   | 'chat'
   | 'settings'

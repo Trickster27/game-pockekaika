@@ -1,6 +1,7 @@
 import { affinity } from '../elements';
 import { applyBonus, activeFactionBonus, factionCounts } from '../factions';
 import { MECH } from '@/content/mechanics';
+import type { ActiveRelic } from '@/content/relics';
 import { DUOS, DUO_COOLDOWN, duoComboMult, duoStatMult, type DuoDef } from '@/content/duos';
 import { debuffChance, rollDamage } from '../formulas';
 import { Rng } from '../rng';
@@ -235,6 +236,7 @@ export class Battle {
     this.spawnWave(0);
     this.emit({ t: 'start', wave: 1, waves: setup.waves.length });
     this.initPassives(allies);
+    this.initRelics(setup.allies.find((s) => s.relics?.length)?.relics ?? []);
     this.initMech(this.enemies);
   }
 
@@ -598,6 +600,10 @@ export class Battle {
         let pm = this.passiveMult(src, dst);
         if (dst.statuses.some((s) => s.id === 'mark')) pm *= 1 + STATUS_POWER.mark;
         if (eff.execute && dst.hp / dst.stats.hp < 0.35) pm *= 1 + eff.execute;
+        if (src.side === 'ally' && dst.side === 'enemy') {
+          if (dst.boss && this.relic.bossDmg) pm *= 1 + this.relic.bossDmg;
+          if (this.relic.execute && dst.hp / dst.stats.hp < 0.35) pm *= 1 + this.relic.execute;
+        }
         if (eff.perDebuff) {
           const n = Math.min(4, dst.statuses.filter((s) => DEBUFFS.includes(s.id)).length);
           pm *= 1 + eff.perDebuff * n;
@@ -617,6 +623,14 @@ export class Battle {
             this.rng,
           );
           dealt += this.dealDamage(src, dst, r.amount, r.crit);
+        }
+        if (this.relic.lifesteal && src.side === 'ally' && dst.side === 'enemy' && dealt > 0 && src.alive) {
+          const before = src.hp;
+          src.hp = Math.min(src.stats.hp, src.hp + this.healAmount(src, dealt * this.relic.lifesteal));
+          if (src.hp > before) {
+            this.stat(src).healed += src.hp - before;
+            this.emit({ t: 'heal', uid: src.uid, amount: src.hp - before, hp: src.hp });
+          }
         }
         if (eff.lifesteal && dealt > 0 && src.alive) {
           const before = src.hp;
@@ -854,6 +868,20 @@ export class Battle {
     if (dst.hp <= 0) this.kill(dst);
     if (mech && dst.boss && dst.side === 'enemy' && dst.alive && !dst.phased && dst.hp / dst.stats.hp < 0.5)
       this.bossPhase(dst);
+    if (src.side === 'ally' && dst.side === 'enemy' && !reflect && !chained) {
+      // Осколки: крит поджигает, добивание лечит отряд.
+      if (crit && dst.alive && this.relic.critBurn)
+        this.applyStatus(src, dst, 'burn', 2, Math.min(1, this.relic.critBurn));
+      if (!dst.alive && this.relic.killHeal)
+        for (const a of this.aliveOf('ally')) {
+          const before = a.hp;
+          a.hp = Math.min(a.stats.hp, a.hp + this.healAmount(a, a.stats.hp * this.relic.killHeal));
+          if (a.hp > before) {
+            this.stat(src).healed += a.hp - before;
+            this.emit({ t: 'heal', uid: a.uid, amount: a.hp - before, hp: a.hp });
+          }
+        }
+    }
     // «Последний рубеж»: впервые ниже 35% — щит и ярость.
     const ls = dst.passive;
     if (ls?.kind === 'lastStand' && !dst.lastStandUsed && dst.alive && dst.hp / dst.stats.hp < 0.35) {
@@ -952,6 +980,49 @@ export class Battle {
     this.finish('enemy', true);
   }
 
+  /** Действующие в бою грани Осколков Зари (суммарно). */
+  private relic = { bossDmg: 0, killHeal: 0, guardian: 0, critBurn: 0, execute: 0, lifesteal: 0 };
+  private guardianUsed = false;
+
+  /** Осколки Зари: характеристики и стартовые эффекты отряда, остальное — во время боя. */
+  private initRelics(list: ActiveRelic[]) {
+    const allies = this.allies;
+    for (const r of list) {
+      const e = r.effect;
+      const v = e.v * r.power;
+      switch (e.kind) {
+        case 'stat':
+          for (const a of allies) {
+            const frac = a.hp / Math.max(1, a.stats.hp);
+            if (e.stat === 'spd') a.stats = { ...a.stats, spd: a.stats.spd + Math.round(v) };
+            else if (e.stat === 'critRate' || e.stat === 'critDmg')
+              a.stats = { ...a.stats, [e.stat]: a.stats[e.stat] + v };
+            else a.stats = applyBonus(a.stats, { [e.stat]: v });
+            a.hp = Math.round(a.stats.hp * frac);
+          }
+          break;
+        case 'startShield':
+          for (const a of allies) {
+            a.shield = Math.max(a.shield, Math.round(a.stats.hp * v));
+            a.shieldTurns = Math.max(a.shieldTurns, 2);
+            this.emit({ t: 'shield', uid: a.uid, amount: a.shield });
+          }
+          break;
+        case 'startTm':
+          for (const a of allies) a.tm = Math.min(TM_FULL, a.tm + v * TM_FULL);
+          break;
+        case 'startRegen':
+          for (const a of allies) this.applyStatus(a, a, 'regen', Math.round(e.v + (r.power - 1) * 2), 1);
+          break;
+        case 'thorns':
+          for (const a of allies) a.thorns = Math.min(0.8, a.thorns + v);
+          break;
+        default:
+          this.relic[e.kind] += v;
+      }
+    }
+  }
+
   /** Закон главы для новых врагов: вуаль, шипы, восстановление. */
   private initMech(list: BattleUnit[]) {
     const mech = this.setup.mech;
@@ -1034,6 +1105,15 @@ export class Battle {
     u.shield = 0;
     u.tm = 0;
     this.emit({ t: 'death', uid: u.uid });
+    // Осколок-хранитель: первый павший герой встаёт снова.
+    if (u.side === 'ally' && this.relic.guardian && !this.guardianUsed && !u.revived) {
+      this.guardianUsed = true;
+      u.alive = true;
+      u.revived = true;
+      u.hp = Math.max(1, Math.round(u.stats.hp * Math.min(1, this.relic.guardian)));
+      this.stat(u).alive = true;
+      this.emit({ t: 'revive', uid: u.uid, hp: u.hp });
+    }
     // Нестабильность Разлома: павший враг взрывается.
     if (this.setup.mech === 'rift' && u.side === 'enemy' && !u.boss && !this.result) {
       const heroes = this.aliveOf('ally');

@@ -18,12 +18,14 @@ import {
   isDungeonLevelUnlocked,
   isStageUnlocked,
   makeSetup,
+  ownedRelics,
+  relicSlotsOpen,
   stageMech,
   spendEnergy,
   teamHeroes,
   teamSpecs,
 } from '@/game';
-import { formatNumber, tr } from '@/i18n';
+import { formatNumber, tr, useI18n } from '@/i18n';
 import { simulate, type BattleResult } from '@/core/battle';
 import { branchDef, db, heroDef } from '@/content';
 import { rewardLines } from './clan';
@@ -138,8 +140,20 @@ function itemLine(it: { slot: string; set: string; rarity: string }): RewardLine
 export function campaignFinish(stageId: string, result: BattleResult): RewardLine[] {
   const lines: RewardLine[] = [];
   useGame.getState().updateSave((s) => {
+    const relicsBefore = new Set(ownedRelics(s).map((x) => x.id));
+    const slotsBefore = relicSlotsOpen(s);
     const r = applyStageResult(s, stageId, result);
     if (result.winner === 'ally') trackQuest(s, 'campaign');
+    // Новый Осколок Зари или гнездо реликвария.
+    for (const rel of ownedRelics(s))
+      if (!relicsBefore.has(rel.id))
+        lines.push({
+          icon: 'star',
+          label: tr('relic.found'),
+          value: useI18n.getState().locale === 'en' ? rel.name.en : rel.name.ru,
+        });
+    if (relicSlotsOpen(s) > slotsBefore)
+      lines.push({ icon: 'level', label: tr('relic.slotOpened'), value: '✦' });
     if (r.gold) lines.push({ icon: 'gold', label: tr('rewards.gold'), value: `+${formatNumber(r.gold)}` });
     if (r.shards) lines.push({ icon: 'shards', label: tr('rewards.shards'), value: `+${r.shards}` });
     lines.push({ icon: 'xp', label: tr('rewards.heroXp'), value: `+${formatNumber(r.heroXp)}` });

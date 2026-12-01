@@ -165,6 +165,8 @@ export const MIGRATIONS: Record<number, Migration> = {
   }),
   // v21: парные связки героев — победы вместе.
   21: (s) => ({ ...s, version: 21, duos: {} }),
+  // v22: Осколки Зари — реликварий.
+  22: (s) => ({ ...s, version: 22, relics: { levels: {}, facet: {}, slots: [null, null, null] } }),
 };
 
 export class SaveVersionError extends Error {}

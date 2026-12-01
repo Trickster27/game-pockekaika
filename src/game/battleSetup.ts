@@ -7,6 +7,7 @@ import type { OwnedHero, SaveData } from '@/save/schema';
 import { gearBonus, heroItems } from './gear';
 import { depthBonus, mergeBonus } from './depth';
 import { busyUids } from './busy';
+import { activeRelics } from './relics';
 
 /** Боец для движка: уровень, звёзды и бонусы надетого снаряжения. */
 export function heroSpec(h: OwnedHero, save?: SaveData): UnitSpec {
@@ -95,9 +96,12 @@ export function leaderAura(
 /** Боевые описания команды с аурой лидера. */
 export function teamSpecs(save: SaveData): UnitSpec[] {
   const aura = leaderAura(save);
-  return teamHeroes(save).map((h) => {
+  const relics = save.relics ? activeRelics(save) : [];
+  return teamHeroes(save).map((h, i) => {
     const s = heroSpec(h, save);
     if (aura) s.bonusPct = { ...s.bonusPct, [aura.stat]: (s.bonusPct?.[aura.stat] ?? 0) + aura.pct };
+    // Осколки Зари несёт лидер — так они попадают во все бои отряда.
+    if (i === 0 && relics.length) s.relics = relics;
     return s;
   });
 }

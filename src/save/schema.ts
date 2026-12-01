@@ -6,7 +6,7 @@ import type { RaidState } from '@/game/raid';
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 21;
+export const SAVE_VERSION = 22;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -278,6 +278,8 @@ export interface SaveData {
   sanctum: SanctumState;
   /** Парные связки: число побед, где пара сражалась вместе (id связки → победы). */
   duos: Record<string, number>;
+  /** Осколки Зари: сияние, выбранная грань и гнёзда реликвария. Сами осколки открываются по условиям. */
+  relics: { levels: Record<string, number>; facet: Record<string, 'dawn' | 'ash'>; slots: (string | null)[] };
 }
 
 export interface SanctumState {
@@ -385,6 +387,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     login: { lastClaimDay: '', claimed: 0 },
     stats: { battlesWon: 0, battlesLost: 0 },
     duos: {},
+    relics: { levels: {}, facet: {}, slots: [null, null, null] },
   };
 }
 

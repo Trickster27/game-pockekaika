@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 321 тест, ~3 с
+npx vitest run         # 326 тестов, ~3 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -48,7 +48,7 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 
 ## Важные места в коде
 
-- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 21` (v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
+- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 22` (v22: `relics` — реликварий; v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
   нормализация в `validate.ts`, тест на миграцию. v18: `OwnedHero.awaken` (0–3, вместо флага `awakened`),
   `awakenAt` (идёт ритуал), `bond` (узы 0–5), `locked`; `sanctum`; материалы `soulEssence`, `awakenSigil`.
   Импорта/экспорта сейва в настройках больше нет — прогресс только в аккаунте.
@@ -70,6 +70,9 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - **Законы глав** (`content/mechanics.ts`): у каждой главы/области своя механика врагов (`CHAPTER_MECH`, `REGION_MECH`) +
   вторая фаза босса на 50% (`initMech`, `bossPhase`, хуки в `dealDamage`/`kill`/`afterTurn` движка, событие `mech`).
   Включается полем `BattleSetup.mech` (`makeSetup(..., mech)`, `stageMech(stage)` — первые 2 этапа без закона). UI — `MechCard`.
+- **Осколки Зари** (`content/relics.ts`, `game/relics.ts`, экран `RelicsScreen`): 12 реликвий отряда, грани Заря/Пепел
+  (резонанс с Путём ×1,4), сияние 1–5, созвездия, 3 гнезда по главам 1/3/5. Осколок «открыт» по условию (босс главы,
+  тропа, этаж башни) — отдельной выдачи нет. В бой попадают через лидера: `teamSpecs` → `UnitSpec.relics` → `initRelics`.
 - **Автоподбор снаряжения**: стиль героя выводится из навыков (`heroStyle` в `gearPlus.ts`), веса — `STYLE_WEIGHTS`.
 - **Облик сетов**: узор и эмблема сета — `src/ui/components/SetArt.tsx`.
 - **Состав в бой**: всегда `teamSpecs(save)` из `src/game/battleSetup.ts` — он добавляет ауру лидера

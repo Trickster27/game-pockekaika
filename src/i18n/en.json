@@ -1789,5 +1789,60 @@
     "law": "Law of these lands",
     "boss": "Boss at half HP:",
     "tip": "How to handle it:"
+  },
+  "relic": {
+    "title": "Reliquary",
+    "hint": "Shards of the broken Sun. Set them into the sockets and they will be with the team in every battle. Each shard has two facets: Dawn protects, Ash burns. The facet that matches your story Path resonates (+40%).",
+    "path": "Your Path",
+    "dawn": "Dawn",
+    "ash": "Ash",
+    "noPath": "not chosen",
+    "slotNeed": "chapter {n}",
+    "empty": "Empty socket",
+    "fullSet": "constellation shines: facets +20%",
+    "collection": "Shards: {n} of {max}",
+    "pickTitle": "Socket {n}: pick a shard",
+    "none": "No shards yet: defeat the boss of chapter one.",
+    "socketed": "Shard socketed",
+    "level": "radiance {n}/{max}",
+    "facetHint": "Pick a facet — you can change it at any time.",
+    "resonance": "resonance",
+    "active": "active",
+    "remove": "Remove from socket",
+    "toSlot": "To socket {n}",
+    "upgrade": "Radiance {n}",
+    "upgraded": "The shard shines brighter",
+    "src": {
+      "chapter": "Chapter {n} boss",
+      "dawn": "Complete a Dawn path",
+      "ash": "Complete an Ash path",
+      "tower": "Tower, floor {n}"
+    },
+    "err": {
+      "locked": "Shard not found yet",
+      "slot": "Socket is locked",
+      "max": "Max radiance",
+      "gold": "Not enough gold",
+      "starDust": "Not enough star dust",
+      "awakenSigil": "Not enough awakening sigils"
+    },
+    "fx": {
+      "stat": "{stat} {v} for the whole team",
+      "startShield": "Shield of {v} HP for all at battle start",
+      "startTm": "+{v} turn meter for all at battle start",
+      "bossDmg": "Damage to bosses +{v}",
+      "killHeal": "Killing an enemy heals the team by {v}",
+      "guardian": "The first fallen hero rises with {v} HP",
+      "startRegen": "Regeneration for all for {n} turns",
+      "critBurn": "Crits set the target ablaze ({v})",
+      "execute": "Damage to the wounded (<35%) +{v}",
+      "lifesteal": "Team lifesteal {v}",
+      "thorns": "Thorns {v} for the whole team"
+    },
+    "team": "Shards of Dawn",
+    "teamNone": "Sockets are empty",
+    "teamOpen": "Open",
+    "found": "Shard of Dawn found",
+    "slotOpened": "Reliquary socket unlocked"
   }
 }

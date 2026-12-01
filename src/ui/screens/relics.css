@@ -1,0 +1,229 @@
+.rel {
+  display: grid;
+  gap: 10px;
+}
+.rel__crown {
+  padding: 14px 12px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line-2));
+  background:
+    radial-gradient(80% 70% at 50% 30%, rgba(240, 200, 96, 0.16), transparent 70%),
+    linear-gradient(180deg, #221a30, #14101b);
+  display: grid;
+  gap: 10px;
+}
+.rel__path {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.rel__path b.dawn {
+  color: #ffe08a;
+}
+.rel__path b.ash {
+  color: #ff8a5a;
+}
+.rel__slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+.rel__slot {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 112px;
+  padding: 6px 4px;
+  border-radius: 50% 50% 14px 14px;
+  border: 2px dashed rgba(240, 200, 96, 0.4);
+  background: radial-gradient(circle at 50% 40%, rgba(240, 200, 96, 0.08), transparent 70%);
+  color: inherit;
+}
+.rel__slot:nth-child(2) {
+  min-height: 128px;
+}
+.rel__slot.is-full {
+  border-style: solid;
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(240, 200, 96, 0.3);
+}
+.rel__slot.is-locked {
+  opacity: 0.55;
+}
+.rel__slot small {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--muted);
+}
+.rel__slot small.dawn {
+  color: #ffe08a;
+}
+.rel__slot small.ash {
+  color: #ff9a6a;
+}
+.rel__cons {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rel__cons span.on {
+  color: var(--fg);
+}
+.rel__cons em {
+  font-style: normal;
+  color: #8fd18b;
+}
+.rel__h {
+  margin: 4px 0 0;
+  font: 700 15px var(--display);
+}
+.rel__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.rel__card {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: #17121f;
+  color: inherit;
+  text-align: center;
+}
+.rel__card b {
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+.rel__card small {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.rel__card.is-on {
+  border-color: var(--gold);
+}
+.rel__card.is-locked b {
+  color: var(--muted);
+}
+.rel__lv {
+  display: flex;
+  gap: 3px;
+}
+.rel__lv i {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #2a2236;
+}
+.rel__lv i.on {
+  background: var(--gold);
+}
+.rel__top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.rel__top small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rel__lore {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--muted);
+}
+.rel__src {
+  margin: 0;
+  color: #e0a070;
+  font-size: 13px;
+}
+.rel__facets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rel__facet {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: #17121f;
+  color: inherit;
+  text-align: left;
+  align-content: start;
+}
+.rel__facet b {
+  font-size: 13px;
+}
+.rel__facet.dawn b {
+  color: #ffe08a;
+}
+.rel__facet.ash b {
+  color: #ff9a6a;
+}
+.rel__facet em {
+  font-style: normal;
+  color: #8fd18b;
+  font-size: 11.5px;
+}
+.rel__facet span {
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.rel__facet small {
+  font-size: 11px;
+  color: #8fd18b;
+}
+.rel__facet.is-on.dawn {
+  border-color: #ffe08a;
+  background: linear-gradient(160deg, rgba(255, 224, 138, 0.14), #17121f);
+}
+.rel__facet.is-on.ash {
+  border-color: #ff8a5a;
+  background: linear-gradient(160deg, rgba(255, 120, 80, 0.16), #17121f);
+}
+.rel__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rel__up {
+  display: grid;
+  gap: 6px;
+}
+.rel__up span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rel__up span svg,
+.rel__up span img {
+  width: 18px;
+  height: 18px;
+}
+.team-relics {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.team-relics__row {
+  display: flex;
+  gap: 2px;
+}
+.team-relics small {
+  color: var(--muted);
+  font-size: 12px;
+}

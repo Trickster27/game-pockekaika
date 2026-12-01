@@ -428,6 +428,22 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
+    relics: (() => {
+      const r = isObj(raw.relics) ? raw.relics : {};
+      const nums = Object.fromEntries(
+        Object.entries(isObj(r.levels) ? r.levels : {})
+          .filter(([, v]) => typeof v === 'number')
+          .map(([k, v]) => [k, Math.round(num(v, 1, 1, 5))]),
+      );
+      const facet = Object.fromEntries(
+        Object.entries(isObj(r.facet) ? r.facet : {}).filter(([, v]) => v === 'dawn' || v === 'ash'),
+      ) as Record<string, 'dawn' | 'ash'>;
+      const slots = (Array.isArray(r.slots) ? r.slots : [])
+        .slice(0, 3)
+        .map((x) => (typeof x === 'string' ? x : null));
+      while (slots.length < 3) slots.push(null);
+      return { levels: nums, facet, slots };
+    })(),
     duos: Object.fromEntries(
       Object.entries(isObj(raw.duos) ? raw.duos : {})
         .filter(([, v]) => typeof v === 'number')
