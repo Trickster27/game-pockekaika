@@ -24,7 +24,8 @@ import {
 } from '@/game';
 import { formatNumber, tr } from '@/i18n';
 import { simulate, type BattleResult } from '@/core/battle';
-import { db } from '@/content';
+import { branchDef, db, heroDef } from '@/content';
+import { rewardLines } from './clan';
 import { INVENTORY_LIMIT, energyRegenMs } from '@/game';
 import { mergeRewardLines } from './rewards';
 import { storyAfterStage, storyBeforeStage } from './story';
@@ -150,6 +151,17 @@ export function campaignFinish(stageId: string, result: BattleResult): RewardLin
       lines.push({ icon: 'star', label: tr('rewards.playerLevel'), value: `${s.player.level}` });
     for (const it of r.items) lines.push(itemLine(it));
     if (r.ore) lines.push({ icon: 'star', mat: 'ore', label: tr('labels.material.ore'), value: `+${r.ore}` });
+    if (r.branch) {
+      const b = branchDef(r.branch.id)!;
+      lines.push({ icon: 'level', label: tr('story.branchDone'), value: '' });
+      if (r.branch.heroUid && b.hero)
+        lines.push({
+          icon: 'star',
+          label: tr('story.heroJoined', { name: heroDef(b.hero).name }),
+          value: '✦',
+        });
+      lines.push(...rewardLines(b.reward));
+    }
   });
   if (result.winner === 'ally') storyAfterStage(stageId);
   return lines;

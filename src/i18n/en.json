@@ -755,7 +755,8 @@
     },
     "sources": "Where it drops (chance per summon)",
     "mythicNote": "Mythic: arrives at 1★ but can level straight to 60; stars add to stats.",
-    "fusionOnly": "Doesn't drop from scrolls — fusion only (Heroes → Fusion)."
+    "fusionOnly": "Doesn't drop from scrolls — fusion only (Heroes → Fusion).",
+    "storyOnly": "Story only: show mercy in the chapter {n} finale and complete the path “{name}”."
   },
   "tags": {
     "aoe": "Damage to all",
@@ -1456,7 +1457,24 @@
       "intro": "Prologue",
       "boss": "Before the boss",
       "outro": "Aftermath"
-    }
+    },
+    "gotReward": "Choice reward received",
+    "dawn": "Dawn",
+    "ember": "Ember",
+    "opensBranch": "Opens the path “{name}”",
+    "heroJoins": "{name} will join",
+    "final": "The choice is final — it can’t be replayed.",
+    "path": "Warden’s Path",
+    "pathDawn": "Blessing of Dawn: +10% hero XP in the campaign",
+    "pathEmber": "Brand of Ember: +10% gold in the campaign",
+    "pathNone": "No path yet: {n} steps to a blessing",
+    "branches": "Chapter paths",
+    "branchLocked": "Closed by your choice",
+    "branchWait": "Opens after defeating the boss and choosing in the finale",
+    "branchReward": "Path reward",
+    "yourChoice": "Your choice",
+    "branchDone": "Path completed!",
+    "heroJoined": "{name} joins the squad"
   },
   "mail": {
     "title": "Mail",

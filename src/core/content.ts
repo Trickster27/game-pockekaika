@@ -142,7 +142,8 @@ export interface HeroDef {
   mod?: Partial<Stats>;
   lore?: string;
   /** Особый пул призыва: такие герои выпадают только из своего свитка. */
-  pool?: 'void' | 'gold' | 'fusion';
+  /** Особый пул: только из своего свитка, слиянием или наградой сюжета (story). */
+  pool?: 'void' | 'gold' | 'fusion' | 'story';
   /** Пассивная способность. */
   passive?: PassiveSpec;
 }

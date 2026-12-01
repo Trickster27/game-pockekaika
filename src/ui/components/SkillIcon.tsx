@@ -195,6 +195,41 @@ const SIGNATURE: Record<string, (c: string) => ReactNode> = {
       <circle cx="12" cy="12" r="7" fill="#0a0710" />
     </g>
   ),
+  lantern: () => (
+    <g stroke="#0f0a14" strokeWidth="1.2">
+      <path d="M9 4 h6 l1 3 h-8 Z" fill="#d9a94a" />
+      <rect x="7" y="7" width="10" height="12" rx="2" fill="#fff6c8" />
+      <circle cx="12" cy="13" r="3" fill="#9ff0e0" />
+    </g>
+  ),
+  magma: () => (
+    <g stroke="#0f0a14" strokeWidth="1.1">
+      <rect x="6" y="3" width="12" height="7" rx="1.5" fill="#ff9a3a" />
+      <ellipse cx="12" cy="19" rx="9" ry="3" fill="#ff5a1a" />
+      <path d="M12 10 v6" stroke="#ffd36b" strokeWidth="2" />
+    </g>
+  ),
+  umbra: () => (
+    <path
+      d="M3 20 Q8 8 12 12 Q16 16 21 4 M3 20 Q10 14 14 18"
+      fill="none"
+      stroke="#c79cff"
+      strokeWidth="2.4"
+    />
+  ),
+  blacksun: () => (
+    <g>
+      <circle cx="12" cy="12" r="10" fill="#ffb347" />
+      <circle cx="12" cy="12" r="7.5" fill="#050208" />
+      <path d="M12 0.5 v3 M12 20.5 v3 M0.5 12 h3 M20.5 12 h3" stroke="#ffb347" strokeWidth="1.6" />
+    </g>
+  ),
+  thunderthrone: () => (
+    <g stroke="#0f0a14" strokeWidth="1">
+      <ellipse cx="12" cy="5" rx="10" ry="4" fill="#2a3450" />
+      <path d="M12 7 L8 14 L11 14 L9 22 L16 12 L13 12 L15 7 Z" fill="#7fb8ff" />
+    </g>
+  ),
   bats: () => (
     <path
       d="M12 10 L7 6 L8 10 L3 9 L6 14 L12 12 L18 14 L21 9 L16 10 L17 6 Z"

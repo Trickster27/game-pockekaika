@@ -59,7 +59,7 @@ describe('сейв v18', () => {
     const raw = { ...old, version: 17, heroes, sanctum: undefined };
     const m = migrate(raw);
     const s = normalizeSave(m, NOW);
-    expect(s.version).toBe(18);
+    expect(s.version).toBe(19);
     expect(s.heroes[0]!.awaken).toBe(1);
     expect(s.heroes[1]!.awaken).toBe(0);
     expect(s.sanctum).toEqual({ heat: {}, bought: {}, released: 0, forged: 0 });

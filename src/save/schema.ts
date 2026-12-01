@@ -6,7 +6,7 @@ import type { RaidState } from '@/game/raid';
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 18;
+export const SAVE_VERSION = 19;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -243,8 +243,11 @@ export interface SaveData {
   /** Еженедельный рейд: урон за неделю, лучшая попытка, попытки сегодня. */
   raid: RaidState;
   stats: { battlesWon: number; battlesLost: number; expeditions?: number; raidBest?: number };
-  /** Просмотренные сюжетные сцены. */
-  story: { seen: string[] };
+  /**
+   * Сюжет: просмотренные сцены, флаги выборов, Путь (Заря > 0, Пепел < 0)
+   * и что выбрано в каждой сцене с выбором.
+   */
+  story: { seen: string[]; flags: string[]; path: number; picks: Record<string, string> };
   /** Почта: письма от игры (подарки, награды сезонов, возвращение). sent — системные письма, что уже отправлены. */
   mail: { items: MailItem[]; seq: number; sent: string[] };
   /** Испытание дня: попытки сегодня и пройденные уровни по видам испытаний. */
@@ -342,7 +345,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     achievements: [],
     training: { slots: [] },
     expeditions: { day: '', freeUsed: false, paid: 0, seq: 0, board: [] },
-    story: { seen: [] },
+    story: { seen: [], flags: [], path: 0, picks: {} },
     mail: { items: [], seq: 0, sent: [] },
     trial: { day: '', used: 0, best: {} },
     skins: [],

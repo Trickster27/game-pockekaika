@@ -47,7 +47,7 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 
 ## Важные места в коде
 
-- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 18`. Новое поле → поднять версию, шаг в `migrations.ts`,
+- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 19` (v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
   нормализация в `validate.ts`, тест на миграцию. v18: `OwnedHero.awaken` (0–3, вместо флага `awakened`),
   `awakenAt` (идёт ритуал), `bond` (узы 0–5), `locked`; `sanctum`; материалы `soulEssence`, `awakenSigil`.
   Импорта/экспорта сейва в настройках больше нет — прогресс только в аккаунте.
@@ -69,7 +69,12 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
   (первый герой отряда, бонус по роли, легендарный/мифический ×1,5). Не собирать отряд через `heroSpec` вручную.
 - **Порядок отряда**: `save.team` без пропусков; ячейки 0–1 — первая линия, 0 — лидер.
   Перестановки: `moveTeamSlot`, `placeInTeam` (`src/game/heroes.ts`).
-- **Контент**: `src/content/` — 45 героев, пассивки в `passives.ts` (по id героя или по `art`), 6 глав кампании,
+- **Сюжет с выборами** (блок 5): типы — `content/storyKit.ts`, главы — `storyBook1.ts`/`storyBook2.ts`; реплики
+  `LIf/LNot` зависят от флагов; выбор — `chooseStory` в `state/story.ts`; окно — `StoryOverlay`. Тропы после босса
+  главы — `content/branches.ts` (этапы `b<глава><d|e>-1..3`, регистрируются в `stageById`); тропа Зари в главах 2–5
+  приводит искупленного босса как героя (`pool: 'story'`: Ирма, Ашкар, Никсара, Варкан). Путь (Заря/Пепел) даёт
+  бонус кампании (`pathBonus`).
+- **Контент**: `src/content/` — 49 героев, пассивки в `passives.ts` (по id героя или по `art`), 6 глав кампании,
   сюжет `story.ts` (18 сцен, ru/en), облики `skins.ts`.
 - **Подземелья** — 30 уровней в 3 ступени (`DUNGEON_TIERS`), механики босса по ступени; **башня** — особенности
   десятков этажей (`towerAffix`), стражи на каждом 10-м, рубежи 25/50/75/100/150; **рейд** — сложности I–VI

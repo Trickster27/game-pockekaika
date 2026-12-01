@@ -1,8 +1,25 @@
 import { createPortal } from 'react-dom';
 import { chronicle } from '@/state/story';
 import { useMemo, useState } from 'react';
-import { CHAPTERS, enemyDef, type StageDef } from '@/content';
-import { chapterStars, currentStage, isStageUnlocked, stagePower, teamPower } from '@/game';
+import {
+  CHAPTERS,
+  PATH_THRESHOLD,
+  branchDef,
+  chapterBranches,
+  enemyDef,
+  heroDef,
+  type StageDef,
+} from '@/content';
+import {
+  chapterStars,
+  currentStage,
+  isBranchOpen,
+  isStageUnlocked,
+  pathBonus,
+  stagePower,
+  teamPower,
+} from '@/game';
+import { RewardChips } from '../components/RewardChips';
 import { formatNumber, useI18n, useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { canSweepStage, startCampaignStage, sweepCampaignStage } from '@/state/actions';
@@ -36,9 +53,11 @@ export default function CampaignScreen() {
   const [chron, setChron] = useState(false);
   const ch = CHAPTERS[chapter - 1]!;
   const color = CHAPTER_COLOR[chapter - 1]!;
-  const sel = ch.stages.find((s) => s.id === selId) ?? null;
+  const branches = chapterBranches(chapter);
+  const sel = [...ch.stages, ...branches.flatMap((b) => b.stages)].find((s) => s.id === selId) ?? null;
   const tp = teamPower(save);
 
+  const locale = useI18n((s) => s.locale);
   const pickChapter = (n: number) => {
     setChapter(n);
     const first = CHAPTERS[n - 1]!.stages;
@@ -76,6 +95,7 @@ export default function CampaignScreen() {
           📜 {t('story.chronicle')}
         </button>
       </section>
+      <PathMeter />
       {chron && <Chronicle onClose={() => setChron(false)} />}
       <div className="path">
         {ch.stages.map((s) => (
@@ -89,8 +109,78 @@ export default function CampaignScreen() {
           />
         ))}
       </div>
+      {branches.length > 0 && (
+        <section className="branches">
+          <h3>{t('story.branches')}</h3>
+          {branches.map((b) => {
+            const open = isBranchOpen(save, b);
+            const chosenOther = !open && branches.some((x) => x !== b && save.story.flags.includes(x.flag));
+            const done = (save.campaign.stars[`${b.id}-3`] ?? 0) > 0;
+            return (
+              <div
+                key={b.id}
+                className={`branch branch--${b.path}${open ? ' is-open' : ''}${chosenOther ? ' is-closed' : ''}`}
+              >
+                <div className="branch__head">
+                  <b>{locale === 'en' ? b.name.en : b.name.ru}</b>
+                  <span>{b.path === 'dawn' ? t('story.dawn') : t('story.ember')}</span>
+                </div>
+                {open ? (
+                  <div className="path path--branch">
+                    {b.stages.map((s) => (
+                      <StageNode
+                        key={s.id}
+                        stage={s}
+                        color={b.path === 'dawn' ? '#f0c860' : '#ff6a4a'}
+                        selected={s.id === selId}
+                        current={false}
+                        onPick={() => setSelId(s.id)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <small>{chosenOther ? t('story.branchLocked') : t('story.branchWait')}</small>
+                )}
+                <div className="branch__rw">
+                  <small>{t('story.branchReward')}:</small>
+                  {b.hero && <span className="branch__hero">{heroDef(b.hero).name}</span>}
+                  <RewardChips r={b.reward} />
+                  {done && <span className="branch__done">✓</span>}
+                </div>
+              </div>
+            );
+          })}
+        </section>
+      )}
       {sel && <StagePanel stage={sel} teamPow={tp} />}
     </>
+  );
+}
+
+/** Путь Хранителя: шкала от Пепла до Зари и действующий бонус. */
+function PathMeter() {
+  const t = useT();
+  const save = useGame((s) => s.save)!;
+  const p = save.story.path;
+  const b = pathBonus(save);
+  const pct = Math.max(0, Math.min(100, 50 + (p / (PATH_THRESHOLD * 3)) * 50));
+  return (
+    <section className="pathm">
+      <div className="pathm__row">
+        <span className="pathm__e">{t('story.ember')}</span>
+        <div className="pathm__bar">
+          <i style={{ left: `${pct}%` }} />
+        </div>
+        <span className="pathm__d">{t('story.dawn')}</span>
+      </div>
+      <small className={b.kind ? `pathm__on pathm__on--${b.kind}` : undefined}>
+        {b.kind === 'dawn'
+          ? t('story.pathDawn')
+          : b.kind === 'ember'
+            ? t('story.pathEmber')
+            : t('story.pathNone', { n: PATH_THRESHOLD - Math.abs(p) })}
+      </small>
+    </section>
   );
 }
 
@@ -252,6 +342,13 @@ function StagePanel({ stage, teamPow }: { stage: StageDef; teamPow: number }) {
           </span>
         )}
       </div>
+      {stage.branch && stage.boss && first && branchDef(stage.branch) && (
+        <div className="pw">
+          {t('story.branchReward')}:{' '}
+          {branchDef(stage.branch)!.hero ? `${heroDef(branchDef(stage.branch)!.hero!).name} · ` : ''}
+          <RewardChips r={branchDef(stage.branch)!.reward} />
+        </div>
+      )}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 8 }}>
         <button type="button" className="btn" onClick={() => go('team')}>
           {t('campaign.team')}

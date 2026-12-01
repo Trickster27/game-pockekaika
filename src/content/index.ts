@@ -7,6 +7,7 @@ import { passiveOf } from './passives';
 
 export { HEROES, STARTER_HEROES, ENEMIES, SKILLS };
 export * from './campaign';
+export * from './branches';
 export * from './scrolls';
 export * from './clanBoss';
 export * from './story';

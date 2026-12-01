@@ -140,6 +140,17 @@ export const MIGRATIONS: Record<number, Migration> = {
     materials: { ...(s.materials as Record<string, number>), soulEssence: 0, awakenSigil: 0 },
     sanctum: { heat: {}, bought: {}, released: 0, forged: 0 },
   }),
+  // v19: выборы в сюжете — флаги, Путь (Заря/Пепел) и выбранные варианты; развилки кампании.
+  19: (s) => ({
+    ...s,
+    version: 19,
+    story: {
+      seen: (s.story as { seen?: unknown } | undefined)?.seen ?? [],
+      flags: [],
+      path: 0,
+      picks: {},
+    },
+  }),
 };
 
 export class SaveVersionError extends Error {}

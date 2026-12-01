@@ -1,8 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { STORY, enemyDef, heroDef, type StorySpeaker } from '@/content';
+import {
+  STORY,
+  branchDef,
+  enemyDef,
+  heroDef,
+  sceneLines,
+  type StoryLine,
+  type StorySpeaker,
+} from '@/content';
 import { useI18n, useT } from '@/i18n';
 import { useGame } from '@/state/store';
-import { markStorySeen } from '@/state/story';
+import { chooseStory, markStorySeen } from '@/state/story';
+import { RewardChips } from './RewardChips';
 import { platform } from '@/state/services';
 import { unitArtUrl } from '@/assets/art';
 import './story.css';
@@ -55,11 +64,19 @@ export function StoryOverlay() {
   const req = useGame((s) => s.story);
   const playStory = useGame((s) => s.playStory);
   const scene = useMemo(() => STORY.find((s) => s.id === req?.id), [req?.id]);
+  const save = useGame((s) => s.save);
+  const flags = save?.story.flags;
+  const pick = scene && save ? save.story.picks[scene.id] : undefined;
+  // Реплики с учётом прошлых выборов; после выбора — ответ на него.
+  const base = useMemo(() => (scene ? sceneLines(scene, flags ?? []) : []), [scene, flags]);
+  const [extra, setExtra] = useState<StoryLine[]>([]);
+  const lines = useMemo(() => [...base, ...extra], [base, extra]);
   const [i, setI] = useState(-1); // -1 — заставка с названием
   const [shown, setShown] = useState(0);
+  const [choosing, setChoosing] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const line = scene && i >= 0 ? scene.lines[i] : undefined;
+  const line = scene && i >= 0 && !choosing ? lines[i] : undefined;
   const text = line ? (locale === 'en' ? line.en : line.ru) : '';
 
   // Заставка → первая реплика.
@@ -96,7 +113,37 @@ export function StoryOverlay() {
     playStory(null);
     setI(-1);
     setShown(0);
+    setExtra([]);
+    setChoosing(false);
     req.then?.();
+  };
+  // Выбор в конце сцены: в повторе из «Летописи» показываем сделанный выбор, вновь выбирать нельзя.
+  const needChoice = !!scene.choice && extra.length === 0;
+  const reachEnd = () => {
+    if (needChoice) {
+      const done = scene.choice!.options.find((o) => o.id === pick);
+      if (done) {
+        setExtra([{ who: 'narrator', ru: `— ${done.ru}`, en: `— ${done.en}` }, ...done.reply]);
+        setI(i + 1);
+        setShown(0);
+        return;
+      }
+      if (req.replay) return close();
+      setChoosing(true);
+      return;
+    }
+    close();
+  };
+  const onPick = (id: string) => {
+    const o = scene.choice!.options.find((x) => x.id === id)!;
+    const reward = chooseStory(scene.id, id);
+    platform().audio.play('reward');
+    platform().haptics.notify('success');
+    setChoosing(false);
+    setExtra(o.reply.length ? o.reply : [{ who: 'narrator', ru: o.ru, en: o.en }]);
+    setI(lines.length);
+    setShown(0);
+    if (reward) useGame.getState().showToast(t('story.gotReward'));
   };
   const tap = () => {
     if (i < 0) {
@@ -109,13 +156,13 @@ export function StoryOverlay() {
       return;
     }
     platform().audio.play('tap');
-    if (i + 1 >= scene.lines.length) return close();
+    if (i + 1 >= lines.length) return reachEnd();
     setI(i + 1);
     setShown(0);
   };
 
   // Кто на сцене слева и справа: последние говорившие с каждой стороны.
-  const upto = scene.lines.slice(0, Math.max(0, i) + 1);
+  const upto = lines.slice(0, Math.max(0, Math.min(i, lines.length - 1)) + 1);
   const left = [...upto].reverse().find((l) => speaker(l.who, locale).side === 'l');
   const right = [...upto].reverse().find((l) => speaker(l.who, locale).side === 'r');
   const cur = line ? speaker(line.who, locale) : null;
@@ -128,6 +175,13 @@ export function StoryOverlay() {
         className="story__skip"
         onClick={(e) => {
           e.stopPropagation();
+          // Пропуск не пропускает выбор: сразу к нему.
+          if (scene.choice && !pick && !req.replay && extra.length === 0) {
+            setI(Math.max(0, lines.length - 1));
+            setShown(Number.MAX_SAFE_INTEGER);
+            setChoosing(true);
+            return;
+          }
           close();
         }}
       >
@@ -169,12 +223,39 @@ export function StoryOverlay() {
             </p>
             <div className="story__foot">
               <span>
-                {i + 1}/{scene.lines.length}
+                {Math.min(i + 1, lines.length)}/{lines.length}
               </span>
               {shown >= text.length && <i className="story__next">▼</i>}
             </div>
           </div>
         </>
+      )}
+      {choosing && scene.choice && (
+        <div className="story__choice" onClick={(e) => e.stopPropagation()}>
+          <b>{locale === 'en' ? scene.choice.prompt.en : scene.choice.prompt.ru}</b>
+          {scene.choice.options.map((o) => {
+            const b = o.branch ? branchDef(o.branch) : undefined;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                className={`story__opt ${o.path > 0 ? 'is-dawn' : 'is-ember'}`}
+                onClick={() => onPick(o.id)}
+              >
+                <span className="story__path">{o.path > 0 ? t('story.dawn') : t('story.ember')}</span>
+                <span>{locale === 'en' ? o.en : o.ru}</span>
+                {b && (
+                  <small>
+                    {t('story.opensBranch', { name: locale === 'en' ? b.name.en : b.name.ru })}
+                    {b.hero ? ` · ${t('story.heroJoins', { name: heroDef(b.hero).name })}` : ''}
+                  </small>
+                )}
+                {o.reward && <RewardChips r={o.reward} />}
+              </button>
+            );
+          })}
+          <small className="story__warn">{t('story.final')}</small>
+        </div>
       )}
     </div>
   );

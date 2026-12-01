@@ -25,6 +25,31 @@ const P = (
 });
 
 export const PASSIVES: Record<string, PassiveDef> = {
+  // ——— Искупленные ———
+  irma: P(
+    'healBoost',
+    ['Свет под водой', 'Лечение Ирмы на 20% сильнее.'],
+    ['Light Beneath the Water', 'Irma’s healing is 20% stronger.'],
+    { value: 0.2 },
+  ),
+  ashkar: P(
+    'thorns',
+    ['Раскалённая броня', 'Возвращает 15% полученного урона.'],
+    ['Red-Hot Armor', 'Reflects 15% of damage taken.'],
+    { value: 0.15 },
+  ),
+  nyxara: P(
+    'vsDebuffed',
+    ['Дочь затмения', '+25% урона по ослабленным врагам.'],
+    ['Daughter of the Eclipse', '+25% damage to debuffed enemies.'],
+    { value: 0.25 },
+  ),
+  varkan: P(
+    'killRush',
+    ['Гроза не ждёт', 'За добивание — 35% шкалы хода.'],
+    ['The Storm Won’t Wait', 'On a kill — 35% turn meter.'],
+    { value: 0.35 },
+  ),
   // ——— Орден ———
   ardan: P(
     'guardian',

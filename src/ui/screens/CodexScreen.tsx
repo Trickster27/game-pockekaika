@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { HEROES, heroDef, scrollDef, skillDef } from '@/content';
+import { BRANCHES, HEROES, heroDef, scrollDef, skillDef } from '@/content';
 import { PassiveLine } from '../components/PassiveLine';
 import {
   baseStats,
@@ -208,7 +208,11 @@ function Catalog({ onOpen }: { onOpen: (id: string) => void }) {
               <HeroTile def={d} owned={o.best} onClick={() => onOpen(d.id)} />
               {o.count > 1 && <span className="cx-copies">×{o.count}</span>}
               <span className="cx-chance">
-                {d.pool === 'fusion' ? '⚗' : `${(summonChance(d) * 100).toFixed(2)}%`}
+                {d.pool === 'fusion'
+                  ? '⚗'
+                  : d.pool === 'story'
+                    ? '📜'
+                    : `${(summonChance(d) * 100).toFixed(2)}%`}
               </span>
             </div>
           );
@@ -286,6 +290,14 @@ function CodexCard(props: {
         <h3 className="cx-h">{t('codex.sources')}</h3>
         {d.rarity === 'mythic' && <p className="cx-line cx-muted">{t('codex.mythicNote')}</p>}
         {d.pool === 'fusion' && <p className="cx-line cx-muted">{t('codex.fusionOnly')}</p>}
+        {d.pool === 'story' && (
+          <p className="cx-line cx-muted">
+            {t('codex.storyOnly', {
+              n: BRANCHES.find((b) => b.hero === d.id)?.chapter ?? 0,
+              name: BRANCHES.find((b) => b.hero === d.id)?.name.ru ?? '',
+            })}
+          </p>
+        )}
         {heroSources(d).map((src) => {
           const sd = scrollDef(src.id);
           return (

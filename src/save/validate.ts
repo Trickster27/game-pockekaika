@@ -360,11 +360,20 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         ...(typeof r.diff === 'number' ? { diff: Math.floor(num(r.diff, 0, 0, 5)) } : {}),
       };
     })(),
-    story: {
-      seen: (isObj(raw.story) && Array.isArray(raw.story.seen) ? raw.story.seen : [])
-        .filter((x): x is string => typeof x === 'string')
-        .slice(0, 200),
-    },
+    story: (() => {
+      const st = isObj(raw.story) ? raw.story : {};
+      const strs = (v: unknown, n: number) =>
+        (Array.isArray(v) ? v : []).filter((x): x is string => typeof x === 'string').slice(0, n);
+      const picks: Record<string, string> = {};
+      for (const [k, v] of Object.entries(isObj(st.picks) ? st.picks : {}))
+        if (typeof v === 'string' && k.length < 40) picks[k] = v.slice(0, 40);
+      return {
+        seen: strs(st.seen, 300),
+        flags: strs(st.flags, 200),
+        path: Math.round(num(st.path, 0, -50, 50)),
+        picks,
+      };
+    })(),
     mail: normalizeMail(raw.mail),
     trial: (() => {
       const t = isObj(raw.trial) ? raw.trial : {};

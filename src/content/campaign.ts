@@ -21,6 +21,8 @@ export interface StageDef {
   energy: number;
   rewards: { gold: number; heroXp: number; playerXp: number };
   firstClear: { gold: number; shards: number };
+  /** Этап боковой тропы (id тропы). */
+  branch?: string;
 }
 
 export interface ChapterDef {
@@ -231,12 +233,20 @@ export const CHAPTERS: ChapterDef[] = SPECS.map((spec, ci) => ({
 
 export const ALL_STAGES: StageDef[] = CHAPTERS.flatMap((c) => c.stages);
 
-export function stageById(id: string): StageDef | undefined {
-  return ALL_STAGES.find((s) => s.id === id);
+/** Этапы боковых троп (их регистрирует content/branches, чтобы не было циклического импорта). */
+const EXTRA_STAGES: StageDef[] = [];
+export function registerStages(list: StageDef[]) {
+  for (const s of list) if (!EXTRA_STAGES.some((x) => x.id === s.id)) EXTRA_STAGES.push(s);
 }
 
-/** Следующий этап после данного (или undefined, если это последний). */
+export function stageById(id: string): StageDef | undefined {
+  return ALL_STAGES.find((s) => s.id === id) ?? EXTRA_STAGES.find((s) => s.id === id);
+}
+
+/** Следующий этап после данного (или undefined, если это последний). На тропе — следующий этап тропы. */
 export function nextStage(id: string): StageDef | undefined {
+  const extra = EXTRA_STAGES.find((s) => s.id === id);
+  if (extra) return EXTRA_STAGES.find((s) => s.branch === extra.branch && s.index === extra.index + 1);
   const i = ALL_STAGES.findIndex((s) => s.id === id);
   return i >= 0 ? ALL_STAGES[i + 1] : undefined;
 }
