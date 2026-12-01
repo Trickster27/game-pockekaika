@@ -10,6 +10,7 @@ export interface Action {
 
 const hasHeal = (s: SkillDef) => s.effects.some((e) => e.kind === 'heal');
 const hasDamage = (s: SkillDef) => s.effects.some((e) => e.kind === 'damage');
+const hasRevive = (s: SkillDef) => s.effects.some((e) => e.kind === 'revive');
 const hpFrac = (u: BattleUnit) => u.hp / u.stats.hp;
 
 /**
@@ -20,9 +21,15 @@ const hpFrac = (u: BattleUnit) => u.hp / u.stats.hp;
  */
 export function chooseAction(b: Battle, u: BattleUnit): Action {
   const friends = b.aliveOf(u.side);
+  const fallen = b.units.some((x) => x.side === u.side && !x.alive && !x.revived && !x.pooled);
   const order = u.skills.map((s, i) => ({ s, i })).sort((a, c) => c.s.cooldown - a.s.cooldown || c.i - a.i);
   for (const { s, i } of order) {
     if (!b.isReady(u, i)) continue;
+    // Воскрешение без урона — только когда есть кого поднять.
+    if (hasRevive(s) && !hasDamage(s)) {
+      if (fallen) return { skillIndex: i };
+      if (!hasHeal(s)) continue;
+    }
     if (hasHeal(s) && !hasDamage(s)) {
       const hurt = friends.filter((f) => hpFrac(f) < 0.6);
       if (!hurt.length) continue;

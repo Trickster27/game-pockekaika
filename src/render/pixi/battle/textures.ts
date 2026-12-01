@@ -54,6 +54,34 @@ const ICONS: Record<StatusId, { bg: string; fg: string; path: string; stroke?: b
   defUp: { bg: '#1d3a6e', fg: '#9cc8ff', path: 'M-3 -3 L3 -3 L3 0 Q0 3.6 -3 0Z' },
   haste: { bg: '#1d4a5e', fg: '#7fe7ff', path: 'M-3 -3 L0 0 L-3 3 M0.5 -3 L3.5 0 L0.5 3', stroke: true },
   taunt: { bg: '#5a1a2a', fg: '#ff9a9a', path: 'M0 -3.5 L3.2 3 L-3.2 3 Z M0 -1 L0 1.2', stroke: true },
+  burn: {
+    bg: '#5a2410',
+    fg: '#ff8a3d',
+    path: 'M0 -3.8 Q2.8 -1 2.2 1.4 Q1.6 3.4 0 3.4 Q-1.6 3.4 -2.2 1.4 Q-2.4 -0.4 -1 -1.4 Q-0.6 0 0.4 0.2 Q0.6 -2 0 -3.8Z',
+  },
+  mark: {
+    bg: '#4a1030',
+    fg: '#ff6ad0',
+    path: 'M0 -3.5 A3.5 3.5 0 1 1 -0.01 -3.5 M0 -1.2 A1.2 1.2 0 1 1 -0.01 -1.2 M0 -4.5 L0 -2.5 M0 2.5 L0 4.5 M-4.5 0 L-2.5 0 M2.5 0 L4.5 0',
+    stroke: true,
+  },
+  silence: {
+    bg: '#2a2a3a',
+    fg: '#c6c0d8',
+    path: 'M-2.4 -1.6 Q0 -3.6 2.4 -1.6 Q3 1 0 2 L-1.2 3.2 L-0.8 1.6 Q-3 1 -2.4 -1.6Z M-3.4 3.4 L3.4 -3.4',
+    stroke: true,
+  },
+  regen: {
+    bg: '#1e4a2a',
+    fg: '#8bff9a',
+    path: 'M-1 -3.4 L1 -3.4 L1 -1 L3.4 -1 L3.4 1 L1 1 L1 3.4 L-1 3.4 L-1 1 L-3.4 1 L-3.4 -1 L-1 -1Z',
+  },
+  ward: {
+    bg: '#3a2a10',
+    fg: '#fff0b8',
+    path: 'M0 -3.8 L3.2 -2.4 Q3.2 2 0 3.8 Q-3.2 2 -3.2 -2.4Z M-1.4 0 L-0.2 1.2 L1.8 -1.2',
+    stroke: true,
+  },
 };
 
 const iconCache = new Map<string, Texture>();

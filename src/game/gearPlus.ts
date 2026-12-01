@@ -1,7 +1,7 @@
 import { Rng } from '@/core/rng';
 import type { Rarity, Role } from '@/core/types';
 import { RARITY_INDEX, SETS, SLOTS, SUB_ROLL, type GearStat, type Slot } from '@/content/gear';
-import { heroDef } from '@/content';
+import { heroDef, skillDef } from '@/content';
 import type { Item, SaveData } from '@/save/schema';
 import { equip, mainValue, setCounts } from './gear';
 import { salvageValue } from './forge';
@@ -138,6 +138,90 @@ export const ROLE_WEIGHTS: Record<Role, Partial<Record<GearStat, number>>> = {
   support: { spd: 1.3, acc: 1.1, hpPct: 0.8, defPct: 0.6, res: 0.6, atkPct: 0.3 },
 };
 
+/**
+ * Стиль героя: уточнение роли по его навыкам. Атакующий с мультиударами — критовый,
+ * с одним огромным ударом — «разрушитель» (атака и крит. урон), с горением или вампиризмом — свой;
+ * защитник, бьющий от защиты, качает защиту, а «стена» с провокацией — здоровье и сопротивление;
+ * контролёр (оглушения, немота, сбив шкалы) — меткость и скорость; бафер — скорость и здоровье.
+ */
+export type GearStyle =
+  | 'crit'
+  | 'nuker'
+  | 'burner'
+  | 'vampire'
+  | 'bulwark'
+  | 'wall'
+  | 'healer'
+  | 'controller'
+  | 'buffer'
+  | 'poisoner';
+
+export const STYLE_WEIGHTS: Record<GearStyle, Partial<Record<GearStat, number>>> = {
+  crit: { critRate: 1.5, critDmg: 1.3, atkPct: 1.1, atk: 0.5, spd: 1, acc: 0.2, hpPct: 0.2 },
+  nuker: { atkPct: 1.5, critDmg: 1.4, critRate: 0.9, atk: 0.6, spd: 0.8, acc: 0.3, hpPct: 0.2 },
+  burner: { atkPct: 1.3, acc: 1.1, spd: 1.1, atk: 0.5, critRate: 0.6, critDmg: 0.5, hpPct: 0.3 },
+  vampire: { atkPct: 1.2, hpPct: 1, critRate: 1, critDmg: 0.9, spd: 0.9, atk: 0.4, hp: 0.3 },
+  bulwark: { defPct: 1.6, def: 0.7, hpPct: 0.8, spd: 0.8, res: 0.5, acc: 0.4, critRate: 0.4 },
+  wall: { hpPct: 1.4, hp: 0.6, defPct: 1.1, res: 1, spd: 0.9, def: 0.4 },
+  healer: { hpPct: 1.3, hp: 0.6, spd: 1.3, res: 0.8, defPct: 0.7 },
+  controller: { acc: 1.5, spd: 1.4, hpPct: 0.7, res: 0.5, defPct: 0.5, atkPct: 0.3 },
+  buffer: { spd: 1.6, hpPct: 1, res: 0.8, defPct: 0.7, acc: 0.4 },
+  poisoner: { acc: 1.4, spd: 1.3, hpPct: 0.6, atkPct: 0.6, res: 0.4 },
+};
+
+/** Любимые сеты стиля: при равенстве подбор тянется к ним. */
+export const STYLE_SETS: Record<GearStyle, string[]> = {
+  crit: ['cruelty', 'fury', 'precision'],
+  nuker: ['fury', 'cruelty'],
+  burner: ['precision', 'fury', 'tempest'],
+  vampire: ['fury', 'life'],
+  bulwark: ['bulwark', 'titan'],
+  wall: ['titan', 'life', 'warding'],
+  healer: ['life', 'swift', 'warding'],
+  controller: ['precision', 'tempest', 'swift'],
+  buffer: ['swift', 'tempest', 'life'],
+  poisoner: ['precision', 'tempest', 'swift'],
+};
+
+const CONTROL = new Set(['stun', 'silence', 'slow', 'defDown', 'atkDown', 'mark']);
+
+/** Стиль героя по его навыкам и роли. */
+export function heroStyle(heroId: string): GearStyle {
+  const d = heroDef(heroId);
+  const effects = d.skills.flatMap((id) => skillDef(id).effects);
+  const n = (f: (e: (typeof effects)[number]) => boolean) => effects.filter(f).length;
+  const multiHit = n((e) => e.kind === 'damage' && (e.hits ?? 1) > 1);
+  const bigHit = n((e) => e.kind === 'damage' && e.mult >= 2.6);
+  const hugeHit = n((e) => e.kind === 'damage' && e.mult >= 3.5);
+  const defScale = n((e) => e.kind === 'damage' && e.stat === 'def');
+  const burn = n((e) => e.kind === 'status' && e.status === 'burn');
+  const poison = n((e) => e.kind === 'status' && e.status === 'poison');
+  const steal = n((e) => e.kind === 'damage' && !!e.lifesteal) + (d.passive?.kind === 'lifesteal' ? 2 : 0);
+  const control = n(
+    (e) => (e.kind === 'status' && CONTROL.has(e.status)) || (e.kind === 'turnMeter' && e.amount < 0),
+  );
+  const buffs = n(
+    (e) => (e.kind === 'status' && e.to === 'allAllies') || (e.kind === 'turnMeter' && e.amount > 0),
+  );
+  const taunt = n((e) => e.kind === 'status' && e.status === 'taunt');
+  switch (d.role) {
+    case 'attacker':
+      if (steal >= 2) return 'vampire';
+      if (hugeHit >= 1) return 'nuker';
+      if (burn >= 1) return 'burner';
+      if (poison >= 2) return 'poisoner';
+      if (multiHit >= 1 && bigHit === 0) return 'crit';
+      return bigHit >= 1 ? 'nuker' : 'crit';
+    case 'defender':
+      return defScale >= 1 ? 'bulwark' : taunt >= 1 ? 'wall' : 'bulwark';
+    case 'healer':
+      return 'healer';
+    case 'support':
+      if (poison >= 2) return 'poisoner';
+      return control >= buffs ? 'controller' : 'buffer';
+  }
+}
+
 /** Ценность предмета для набора весов: основная и доп. характеристики. */
 export function itemValueFor(item: Item, w: Partial<Record<GearStat, number>>): number {
   const main = item.main as GearStat;
@@ -168,7 +252,9 @@ function setValue(items: Item[], w: Partial<Record<GearStat, number>>): number {
 export function bestGearFor(save: SaveData, heroUid: string): Map<Slot, Item> {
   const hero = save.heroes.find((h) => h.uid === heroUid);
   if (!hero) return new Map();
-  const w = ROLE_WEIGHTS[heroDef(hero.heroId).role];
+  const style = heroStyle(hero.heroId);
+  const w = STYLE_WEIGHTS[style];
+  const liked = STYLE_SETS[style];
   const pool = save.items.filter((i) => i.heroUid === null || i.heroUid === heroUid);
   const bySlot = new Map<Slot, Item[]>(
     SLOTS.map((s) => [
@@ -178,7 +264,9 @@ export function bestGearFor(save: SaveData, heroUid: string): Map<Slot, Item> {
   );
   const total = (m: Map<Slot, Item>) => {
     const list = [...m.values()];
-    return list.reduce((a, i) => a + itemValueFor(i, w), 0) + setValue(list, w);
+    // Сет «своего» стиля чуть ценнее: при прочих равных подбор собирает его.
+    const like = list.filter((i) => liked.includes(i.set)).length * 0.04;
+    return list.reduce((a, i) => a + itemValueFor(i, w), 0) + setValue(list, w) + like;
   };
   const greedy = (fixed: Map<Slot, Item>) => {
     const m = new Map(fixed);

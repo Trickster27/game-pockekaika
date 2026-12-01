@@ -24,7 +24,16 @@ export type Tag =
   | 'tmUp'
   | 'taunt'
   | 'pierce'
-  | 'multiHit';
+  | 'multiHit'
+  | 'burn'
+  | 'mark'
+  | 'silence'
+  | 'regen'
+  | 'ward'
+  | 'revive'
+  | 'dispel'
+  | 'execute'
+  | 'lifesteal';
 
 export const TAG_ORDER: readonly Tag[] = [
   'aoe',
@@ -45,6 +54,15 @@ export const TAG_ORDER: readonly Tag[] = [
   'taunt',
   'pierce',
   'multiHit',
+  'burn',
+  'mark',
+  'silence',
+  'regen',
+  'ward',
+  'revive',
+  'dispel',
+  'execute',
+  'lifesteal',
 ];
 
 const tagCache = new Map<string, Tag[]>();
@@ -61,6 +79,14 @@ export function heroTags(h: HeroDef): Tag[] {
           if (to === 'allEnemies' || to === 'randomEnemies3') t.add('aoe');
           if (e.defIgnore) t.add('pierce');
           if ((e.hits ?? 1) > 1) t.add('multiHit');
+          if (e.execute) t.add('execute');
+          if (e.lifesteal) t.add('lifesteal');
+          break;
+        case 'revive':
+          t.add('revive');
+          break;
+        case 'dispel':
+          t.add('dispel');
           break;
         case 'heal':
           t.add(to === 'allAllies' ? 'groupHeal' : 'heal');

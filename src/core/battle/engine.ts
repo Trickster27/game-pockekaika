@@ -4,6 +4,7 @@ import { debuffChance, rollDamage } from '../formulas';
 import { Rng } from '../rng';
 import { baseStats, statsAt } from '../stats';
 import {
+  BUFFS,
   DEBUFFS,
   STATUS_POWER,
   type ContentDb,
@@ -342,6 +343,29 @@ export class Battle {
           this.kill(best);
         }
       }
+      // Горение: урон от атаки поджигателя, мимо щита.
+      for (const b of best.statuses.filter((s) => s.id === 'burn')) {
+        if (!best.alive) break;
+        const lost = Math.min(best.hp, b.value);
+        best.hp = Math.max(0, best.hp - b.value);
+        const bsrc = this.unit(b.source);
+        this.tally(bsrc, best, lost);
+        this.note(bsrc, best, lost, false);
+        this.emit({ t: 'poison', uid: best.uid, amount: b.value, hp: best.hp, kind: 'burn' });
+        if (best.hp <= 0) {
+          if (bsrc) this.stat(bsrc).kills += 1;
+          this.kill(best);
+        }
+      }
+      // Регенерация.
+      if (best.alive && best.statuses.some((s) => s.id === 'regen')) {
+        const before = best.hp;
+        best.hp = Math.min(
+          best.stats.hp,
+          best.hp + this.healAmount(best, best.stats.hp * STATUS_POWER.regen),
+        );
+        if (best.hp > before) this.emit({ t: 'heal', uid: best.uid, amount: best.hp - before, hp: best.hp });
+      }
       if (!best.alive) {
         this.checkEnd();
         continue;
@@ -389,7 +413,15 @@ export class Battle {
   }
 
   isReady(u: BattleUnit, skillIndex: number): boolean {
+    // Немота: доступна только базовая атака.
+    if (skillIndex > 0 && u.statuses.some((s) => s.id === 'silence')) return false;
     return (u.cooldowns[skillIndex] ?? 1) <= 0;
+  }
+
+  /** Сколько лечения дойдёт до цели (горение вдвое режет лечение). */
+  private healAmount(dst: BattleUnit, raw: number): number {
+    const burning = dst.statuses.some((s) => s.id === 'burn');
+    return Math.round(raw * (burning ? 1 - STATUS_POWER.burnHeal : 1));
   }
 
   /** Куда можно направить навык. Провокация заставляет бить по себе. */
@@ -428,7 +460,7 @@ export class Battle {
 
     for (const eff of skill.effects) {
       for (const x of allTargets(eff.to ?? 'target')) {
-        if (!x.alive && eff.kind !== 'heal') continue;
+        if (!x.alive && eff.kind !== 'heal' && eff.kind !== 'revive') continue;
         this.applyEffect(u, x, eff);
       }
     }
@@ -462,6 +494,11 @@ export class Battle {
         for (let i = 0; i < 3 && foes.length; i++) out.push(this.rng.pick(foes));
         return out;
       }
+      case 'deadAlly': {
+        const dead = this.units.filter((x) => x.side === u.side && !x.alive && !x.revived && !x.pooled);
+        if (!dead.length) return [];
+        return [dead.reduce((a, b) => ((a.diedAt ?? 0) >= (b.diedAt ?? 0) ? a : b))];
+      }
     }
   }
 
@@ -473,7 +510,13 @@ export class Battle {
         const de = effective(dst);
         const powerStat = eff.stat ?? 'atk';
         const power = powerStat === 'hp' ? src.stats.hp : se[powerStat];
-        const pm = this.passiveMult(src, dst);
+        let pm = this.passiveMult(src, dst);
+        if (dst.statuses.some((s) => s.id === 'mark')) pm *= 1 + STATUS_POWER.mark;
+        if (eff.execute && dst.hp / dst.stats.hp < 0.35) pm *= 1 + eff.execute;
+        if (eff.perDebuff) {
+          const n = Math.min(4, dst.statuses.filter((s) => DEBUFFS.includes(s.id)).length);
+          pm *= 1 + eff.perDebuff * n;
+        }
         let dealt = 0;
         for (let h = 0; h < hits && dst.alive; h++) {
           const r = rollDamage(
@@ -489,6 +532,14 @@ export class Battle {
             this.rng,
           );
           dealt += this.dealDamage(src, dst, r.amount, r.crit);
+        }
+        if (eff.lifesteal && dealt > 0 && src.alive) {
+          const before = src.hp;
+          src.hp = Math.min(src.stats.hp, src.hp + this.healAmount(src, dealt * eff.lifesteal));
+          if (src.hp > before) {
+            this.stat(src).healed += src.hp - before;
+            this.emit({ t: 'heal', uid: src.uid, amount: src.hp - before, hp: src.hp });
+          }
         }
         const p = src.passive;
         if (p && src.alive && src.side !== dst.side) {
@@ -511,7 +562,7 @@ export class Battle {
       case 'heal': {
         if (!dst.alive) return;
         const boost = src.passive?.kind === 'healBoost' ? 1 + (src.passive.value ?? 0) : 1;
-        const amount = Math.round(dst.stats.hp * eff.pct * boost);
+        const amount = this.healAmount(dst, dst.stats.hp * eff.pct * boost);
         const before = dst.hp;
         dst.hp = Math.min(dst.stats.hp, dst.hp + amount);
         this.stat(src).healed += dst.hp - before;
@@ -556,6 +607,27 @@ export class Battle {
         if (removed.length) this.emit({ t: 'cleanse', uid: dst.uid, removed });
         return;
       }
+      case 'dispel': {
+        if (!dst.alive) return;
+        const removed = dst.statuses.filter((s) => BUFFS.includes(s.id)).map((s) => s.id);
+        dst.statuses = dst.statuses.filter((s) => !BUFFS.includes(s.id));
+        const hadShield = dst.shield > 0;
+        dst.shield = 0;
+        dst.shieldTurns = 0;
+        if (removed.length || hadShield) this.emit({ t: 'dispel', uid: dst.uid, removed });
+        return;
+      }
+      case 'revive': {
+        if (dst.alive || dst.revived || dst.side !== src.side) return;
+        dst.alive = true;
+        dst.revived = true;
+        dst.hp = Math.max(1, Math.round(dst.stats.hp * eff.pct));
+        dst.tm = 0;
+        this.stat(dst).alive = true;
+        this.stat(src).healed += dst.hp;
+        this.emit({ t: 'revive', uid: dst.uid, hp: dst.hp });
+        return;
+      }
     }
   }
 
@@ -566,6 +638,11 @@ export class Battle {
       return;
     }
     const isDebuff = DEBUFFS.includes(id);
+    // Оберег: ослабления не ложатся.
+    if (isDebuff && dst.side !== src.side && dst.statuses.some((s) => s.id === 'ward')) {
+      this.emit({ t: 'status', uid: dst.uid, status: id, turns, landed: false });
+      return;
+    }
     if (isDebuff && dst.side !== src.side) {
       const ch = debuffChance(
         baseChance,
@@ -615,10 +692,16 @@ export class Battle {
       const opp = opposite[id];
       if (opp) dst.statuses = dst.statuses.filter((s) => s.id !== opp);
       const cur = dst.statuses.find((s) => s.id === id);
+      // Горение бьёт от атаки поджигателя (по боссу с общим пулом — так же, без доли HP).
+      const value = id === 'burn' ? Math.max(1, Math.round(src.stats.atk * STATUS_POWER.burn)) : 0;
       if (cur) {
         cur.turns = Math.max(cur.turns, turns);
         cur.fresh = cur.fresh || fresh;
-      } else dst.statuses.push({ id, turns, value: 0, source: src.uid, fresh });
+        if (value > cur.value) {
+          cur.value = value;
+          cur.source = src.uid;
+        }
+      } else dst.statuses.push({ id, turns, value, source: src.uid, fresh });
     }
     if (isDebuff && dst.side !== src.side) this.stat(src).debuffs += 1;
     this.emit({ t: 'status', uid: dst.uid, status: id, turns, landed: true });
@@ -750,6 +833,7 @@ export class Battle {
 
   private kill(u: BattleUnit) {
     if (!u.alive) return;
+    u.diedAt = this.turn * 100 + this.log.length;
     u.alive = false;
     u.hp = 0;
     u.statuses = [];

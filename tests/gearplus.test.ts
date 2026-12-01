@@ -4,6 +4,7 @@ import { migrate } from '@/save/migrations';
 import {
   autoEquip,
   bestGearFor,
+  heroStyle,
   equip,
   itemScore,
   massSalvage,
@@ -176,5 +177,28 @@ describe('сводка наград и миграция', () => {
   it('v9: у предметов появляется замок', () => {
     const raw = migrate({ version: 8, items: [{ uid: 'a', slot: 'weapon', main: 'atk' }] });
     expect((raw.items as Item[])[0]!.locked).toBe(false);
+  });
+});
+
+describe('подбор по стилю героя', () => {
+  it('стиль выводится из навыков: Торвальд бьёт от защиты, Скарн — разрушитель, Карр — отравитель', () => {
+    expect(heroStyle('torvald')).toBe('bulwark');
+    expect(heroStyle('skarn')).toBe('nuker');
+    expect(heroStyle('karr')).toBe('poisoner');
+    expect(heroStyle('ifrita')).toBe('buffer');
+    expect(heroStyle('veila')).toBe('controller');
+  });
+
+  it('защитнику-бастиону — перчатки на защиту, атакующему — на крит', () => {
+    const s = createNewSave(1);
+    s.heroes = [];
+    s.team = [];
+    s.heroes.push({ uid: 'T', heroId: 'torvald', level: 40, xp: 0, stars: 6, awaken: 0, obtainedAt: 1 });
+    s.heroes.push({ uid: 'S', heroId: 'skarn', level: 40, xp: 0, stars: 6, awaken: 0, obtainedAt: 1 });
+    const def = item({ slot: 'gloves', set: 'bulwark', main: 'defPct', rarity: 'epic' });
+    const crit = item({ slot: 'gloves', set: 'cruelty', main: 'critDmg', rarity: 'epic' });
+    s.items = [def, crit];
+    expect(bestGearFor(s, 'T').get('gloves')!.uid).toBe(def.uid);
+    expect(bestGearFor(s, 'S').get('gloves')!.uid).toBe(crit.uid);
   });
 });

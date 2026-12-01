@@ -472,7 +472,32 @@
     "massKeepOff": "ignore score",
     "massGo": "Salvage {n} · +{ore} ore",
     "massDone": "Salvaged {n}: +{ore} ore",
-    "massNone": "Nothing matches the filter"
+    "massNone": "Nothing matches the filter",
+    "style": {
+      "title": "Style: {name}",
+      "crit": "Crit assassin",
+      "nuker": "Destroyer",
+      "burner": "Pyromancer",
+      "vampire": "Bloodletter",
+      "bulwark": "Bastion",
+      "wall": "Wall",
+      "healer": "Healer",
+      "controller": "Controller",
+      "buffer": "Inspirer",
+      "poisoner": "Poisoner",
+      "hint": {
+        "crit": "crit chance & damage, attack, speed",
+        "nuker": "attack and crit damage",
+        "burner": "attack, accuracy, speed",
+        "vampire": "attack, HP, crit",
+        "bulwark": "defense — his skills scale with it",
+        "wall": "HP, defense, resistance",
+        "healer": "HP and speed",
+        "controller": "accuracy and speed so control lands",
+        "buffer": "speed and HP",
+        "poisoner": "accuracy and speed — poison scales with target HP"
+      }
+    }
   },
   "dungeons": {
     "title": "Dungeons",
@@ -727,7 +752,16 @@
     "tmUp": "Turn meter up",
     "taunt": "Taunt",
     "pierce": "Defense pierce",
-    "multiHit": "Multi-hit"
+    "multiHit": "Multi-hit",
+    "burn": "Burn",
+    "mark": "Mark",
+    "silence": "Silence",
+    "regen": "Regeneration",
+    "ward": "Ward",
+    "revive": "Revive",
+    "dispel": "Dispel",
+    "execute": "Execute",
+    "lifesteal": "Lifesteal"
   },
   "clan": {
     "title": "Clan",
@@ -1340,7 +1374,12 @@
       "atkUp": "Attack +",
       "defUp": "Defense +",
       "haste": "Haste",
-      "taunt": "Taunt"
+      "taunt": "Taunt",
+      "burn": "Burn",
+      "mark": "Mark",
+      "silence": "Silence",
+      "regen": "Regen",
+      "ward": "Ward"
     },
     "champion": "Champion",
     "elite": "Elite",
@@ -1353,7 +1392,9 @@
     "cleanse": "Cleanse",
     "tmUp": "Turn meter +",
     "tmDown": "Turn meter −",
-    "thorns": "Thorns"
+    "thorns": "Thorns",
+    "dispel": "Buffs removed",
+    "revive": "Revived!"
   },
   "time": {
     "dh": "{d}d {h}h",

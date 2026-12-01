@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SetEmblem } from './SetArt';
 import { RARITY_ORDER } from '@/core';
 import type { Rarity } from '@/core/types';
 import {
@@ -81,7 +82,7 @@ export function ForgePanel() {
       <div className="chips" style={{ flexWrap: 'wrap' }}>
         {SETS.filter((s) => !SKY_SETS.includes(s.id)).map((s) => (
           <button key={s.id} type="button" aria-pressed={set === s.id} onClick={() => setSet(s.id)}>
-            <i style={{ ['--c' as string]: s.color }} />
+            <SetEmblem set={s.id} />
             {s.name}
           </button>
         ))}

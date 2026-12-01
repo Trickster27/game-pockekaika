@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SetEmblem } from './SetArt';
 import {
   SETS,
   SLOTS,
@@ -9,7 +10,7 @@ import {
   type GearStat,
   type Slot,
 } from '@/content/gear';
-import { autoEquip, equip, heroItems, mainValue, setCounts } from '@/game';
+import { autoEquip, equip, heroItems, heroStyle, mainValue, setCounts } from '@/game';
 import { useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { platform } from '@/state/services';
@@ -56,6 +57,10 @@ export function HeroGear({ hero }: { hero: OwnedHero }) {
           ✦ {t('gear.auto')}
         </button>
       </div>
+      <p className="gear-style">
+        <b>{t('gear.style.title', { name: t(`gear.style.${heroStyle(hero.heroId)}`) })}</b>
+        <span>{t(`gear.style.hint.${heroStyle(hero.heroId)}`)}</span>
+      </p>
       <div className="gear6">
         {SLOTS.map((slot) => {
           const it = bySlot.get(slot);
@@ -76,7 +81,7 @@ export function HeroGear({ hero }: { hero: OwnedHero }) {
         const set = SETS.find((s) => s.id === id)!;
         return (
           <p key={id} className="set-line" style={{ color: set.color }}>
-            {t('gear.set', { name: set.name })} ({n}): {bonusText(set.two)}
+            <SetEmblem set={set.id} /> {t('gear.set', { name: set.name })} ({n}): {bonusText(set.two)}
             {n >= 4 ? `; ${bonusText(set.four)}` : ''}
           </p>
         );

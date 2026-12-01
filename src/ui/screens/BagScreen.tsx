@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SetEmblem } from '../components/SetArt';
 import { MATERIAL_IDS } from '@/save/schema';
 import { SETS, SLOTS, SLOT_NAME, type SetId, type Slot } from '@/content/gear';
 import { INVENTORY_LIMIT, itemScore, massSalvage, massSalvagePreview, type MassFilter } from '@/game';
@@ -108,7 +109,7 @@ export default function BagScreen() {
               </button>
               {SETS.map((x) => (
                 <button key={x.id} type="button" aria-pressed={set === x.id} onClick={() => setSet(x.id)}>
-                  <i style={{ ['--c' as string]: x.color }} />
+                  <SetEmblem set={x.id} />
                   {x.name}
                 </button>
               ))}

@@ -59,6 +59,12 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - **Движок боя**: `src/core/battle/engine.ts` — детерминирован по seed. Пассивки героев (`initPassives`,
   `passiveMult`, `guardOf`, lifesteal/onHit/healBoost/lastStand/killRush), шипы (`thorns`, событие с `reflect`,
   отражение не цепляется). Яд от пассивок вдвое слабее (`PASSIVE_POISON`) и по боссам считается от атаки.
+- **Новые механики боя** (блок 3): статусы `burn` (горение от атаки, режет лечение), `mark` (+25% урона),
+  `silence` (только базовая атака), `regen`, `ward` (блок ослаблений); у урона — `execute`, `lifesteal`,
+  `perDebuff`; эффекты `revive` (область `deadAlly`) и `dispel`. Фирменные анимации ульт — `signatures.ts`
+  (у каждого легендарного и мифического своя, тест следит за уникальностью).
+- **Автоподбор снаряжения**: стиль героя выводится из навыков (`heroStyle` в `gearPlus.ts`), веса — `STYLE_WEIGHTS`.
+- **Облик сетов**: узор и эмблема сета — `src/ui/components/SetArt.tsx`.
 - **Состав в бой**: всегда `teamSpecs(save)` из `src/game/battleSetup.ts` — он добавляет ауру лидера
   (первый герой отряда, бонус по роли, легендарный/мифический ×1,5). Не собирать отряд через `heroSpec` вручную.
 - **Порядок отряда**: `save.team` без пропусков; ячейки 0–1 — первая линия, 0 — лидер.

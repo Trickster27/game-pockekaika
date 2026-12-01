@@ -92,6 +92,10 @@ export interface BattleUnit {
   passive?: import('../content').PassiveSpec;
   /** «Последний рубеж» уже сработал. */
   lastStandUsed?: boolean;
+  /** Уже воскрешали в этом бою. */
+  revived?: boolean;
+  /** Порядок гибели (для воскрешения последнего павшего). */
+  diedAt?: number;
   skin?: string;
   /** Здоровье из общего пула (босс клана): яд ограничен атакой отравителя. */
   pooled: boolean;
@@ -122,7 +126,9 @@ export type BattleEvent =
   | { t: 'status'; uid: string; status: StatusId; turns: number; landed: boolean }
   | { t: 'statusEnd'; uid: string; status: StatusId }
   | { t: 'cleanse'; uid: string; removed: StatusId[] }
-  | { t: 'poison'; uid: string; amount: number; hp: number }
+  | { t: 'poison'; uid: string; amount: number; hp: number; kind?: 'burn' }
+  | { t: 'dispel'; uid: string; removed: StatusId[] }
+  | { t: 'revive'; uid: string; hp: number }
   | { t: 'stunned'; uid: string }
   | { t: 'tm'; uid: string; delta: number; tm: number }
   | { t: 'death'; uid: string }

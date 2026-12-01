@@ -1,4 +1,5 @@
 import { SETS, SLOT_NAME, STAT_NAME, formatStat, bonusText, type GearStat } from '@/content/gear';
+import { SetEmblem } from './SetArt';
 import { itemScore, mainValue, subQuality } from '@/game';
 import { useT } from '@/i18n';
 import type { Item } from '@/save/schema';
@@ -18,7 +19,12 @@ export function ItemDetails({ item }: { item: Item }) {
             {SLOT_NAME[item.slot as keyof typeof SLOT_NAME]} {item.level > 0 ? `+${item.level}` : ''}
           </b>
           <span>
-            {t(`labels.rarity.${item.rarity}`)} · {set ? t('gear.set', { name: set.name }) : ''}
+            {t(`labels.rarity.${item.rarity}`)} ·{' '}
+            {set && (
+              <span style={{ color: set.color }}>
+                <SetEmblem set={set.id} /> {t('gear.set', { name: set.name })}
+              </span>
+            )}
           </span>
         </div>
         <div className="idet__score" title={t('gear.quality')}>

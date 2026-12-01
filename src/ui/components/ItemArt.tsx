@@ -7,6 +7,7 @@
  */
 import type { ReactNode } from 'react';
 import type { MaterialId } from '@/save/schema';
+import { SetMotif } from './SetArt';
 
 const L = '#0d0912';
 const sk = { stroke: L, strokeWidth: 2, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
@@ -581,8 +582,18 @@ function GearShape({ slot, m, gem }: { slot: string; m: string; gem: string }) {
   }
 }
 
-/** Предмет снаряжения: силуэт слота, металл по редкости, камень цвета сета. */
-export function GearArt({ slot, rarity, gem }: { slot: string; rarity?: string; gem?: string }) {
+/** Предмет снаряжения: силуэт слота, металл по редкости, камень цвета сета и узор сета. */
+export function GearArt({
+  slot,
+  rarity,
+  gem,
+  set,
+}: {
+  slot: string;
+  rarity?: string;
+  gem?: string;
+  set?: string;
+}) {
   const r = rarity ?? 'common';
   const [a, b, c] = METAL[r] ?? METAL.common!;
   const id = `gm-${r}`;
@@ -597,6 +608,7 @@ export function GearArt({ slot, rarity, gem }: { slot: string; rarity?: string; 
       }
     >
       <GearShape slot={slot} m={id} gem={gem ?? '#9a90b0'} />
+      {set && <SetMotif set={set} slot={slot} />}
     </Svg>
   );
 }

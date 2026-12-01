@@ -25,6 +25,7 @@ import {
 import type { IdleStyle } from '@/assets/art/meta';
 import { FIELD, sceneTexture, SCENE_TINT, type SceneKey } from './background';
 import { glowTexture, statusLabel, statusTexture } from './textures';
+import { SIGNATURE_FX, playSignature, type Kit } from './signatures';
 import { tr } from '@/i18n';
 
 const LEAD = 0x0a0710;
@@ -457,6 +458,7 @@ export class BattleView {
       v.tm = u.tm;
       v.statuses = u.statuses.map((s) => s.id);
       if (!u.alive && v.alive) this.shatter(v);
+      if (u.alive && !v.alive) this.reviveView(v, u.hp);
     }
   }
 
@@ -487,13 +489,15 @@ export class BattleView {
         case 'poison': {
           const v = this.views.get(e.uid);
           if (v) {
-            this.burst(v.x, v.y - v.top * 0.5, 14, ['#8be37a', '#3f8a4e'], {
-              sp: [30, 110],
-              life: [400, 700],
-              size: [4, 8],
-              g: -60,
-            });
-            this.floatText(v, `−${fmt(e.amount)}`, '#8be37a', 16);
+            const burn = e.kind === 'burn';
+            this.burst(
+              v.x,
+              v.y - v.top * 0.5,
+              14,
+              burn ? ['#ff7a2a', '#ffb347', '#ff4a2a'] : ['#8be37a', '#3f8a4e'],
+              { sp: [30, 110], life: [400, 700], size: [4, 8], g: burn ? -140 : -60, glow: burn },
+            );
+            this.floatText(v, `−${fmt(e.amount)}`, burn ? '#ff9a4a' : '#8be37a', 16);
             v.hp = e.hp;
           }
           await this.wait(320);
@@ -587,108 +591,114 @@ export class BattleView {
     };
 
     const fx = e.fx ?? (foes.length ? 'slash' : 'buff');
-    switch (fx) {
-      case 'slash':
-      case 'hammer':
-        if (foes.length === 1) await this.fxDash(actor, foes[0]!, color, byUid);
-        else await this.fxShockwave(actor, foes, color, byUid);
-        await applyFriends();
-        break;
-      case 'arrow':
-      case 'ray':
-      case 'volley':
-        await applyFriends();
-        await this.fxProjectiles(
-          actor,
-          foes,
-          color,
-          byUid,
-          fx === 'volley' ? -70 : fx === 'arrow' ? -45 : 0,
-          fx === 'ray' ? 'orb' : 'arrow',
-        );
-        break;
-      case 'fire':
-        await this.charge(actor, ['#ff7a2a', '#ffb347']);
-        await applyFriends();
-        await this.fxFirePillars(foes, byUid);
-        break;
-      case 'pillars':
-        await this.charge(actor, ['#fff0b8', '#f0c860']);
-        await applyFriends();
-        await this.fxLightPillars(foes, byUid);
-        break;
-      case 'meteor':
-        await this.charge(actor, ['#ff7a2a', '#ffb347']);
-        await applyFriends();
-        await this.fxMeteors(foes, byUid);
-        break;
-      case 'wave':
-      case 'shockwave':
-      case 'tide':
-      case 'quake':
-      case 'storm': {
-        const c = { wave: '#5fe0cf', shockwave: color, tide: '#4fd6e0', quake: '#c9a46a', storm: '#e6f0a0' }[
-          fx
-        ];
-        await this.charge(actor, [c]);
-        await applyFriends();
-        await this.fxShockwave(actor, foes, c, byUid);
-        break;
-      }
-      case 'roots':
-        if (foes.length === 1) {
-          await this.fxProjectiles(actor, foes, color, byUid, -30, 'orb');
-          this.fxRoots(foes[0]!);
-        } else await this.fxShockwave(actor, foes, color, byUid);
-        await applyFriends();
-        break;
-      case 'poison':
-      case 'debuff':
-        await this.charge(actor, [fx === 'poison' ? '#8be37a' : '#a37cff']);
-        await applyFriends();
-        for (const [n, f] of foes.entries()) {
-          await this.wait(n ? 70 : 0);
-          this.burst(
-            f.x,
-            f.y - f.top * 0.55,
-            18,
-            fx === 'poison' ? ['#8be37a', '#3f8a4e'] : ['#a37cff', '#4a2a7a'],
-            { sp: [20, 90], life: [500, 900], size: [8, 14], g: -30, alpha: 0.7 },
+    if (SIGNATURE_FX.has(fx)) await playSignature(this.kit(byUid, actor), fx, actor, foes, friends);
+    else
+      switch (fx) {
+        case 'slash':
+        case 'hammer':
+          if (foes.length === 1) await this.fxDash(actor, foes[0]!, color, byUid);
+          else await this.fxShockwave(actor, foes, color, byUid);
+          await applyFriends();
+          break;
+        case 'arrow':
+        case 'ray':
+        case 'volley':
+          await applyFriends();
+          await this.fxProjectiles(
+            actor,
+            foes,
+            color,
+            byUid,
+            fx === 'volley' ? -70 : fx === 'arrow' ? -45 : 0,
+            fx === 'ray' ? 'orb' : 'arrow',
           );
-          void this.applyTo(f, byUid.get(f.uid) ?? [], actor);
+          break;
+        case 'fire':
+          await this.charge(actor, ['#ff7a2a', '#ffb347']);
+          await applyFriends();
+          await this.fxFirePillars(foes, byUid);
+          break;
+        case 'pillars':
+          await this.charge(actor, ['#fff0b8', '#f0c860']);
+          await applyFriends();
+          await this.fxLightPillars(foes, byUid);
+          break;
+        case 'meteor':
+          await this.charge(actor, ['#ff7a2a', '#ffb347']);
+          await applyFriends();
+          await this.fxMeteors(foes, byUid);
+          break;
+        case 'wave':
+        case 'shockwave':
+        case 'tide':
+        case 'quake':
+        case 'storm': {
+          const c = {
+            wave: '#5fe0cf',
+            shockwave: color,
+            tide: '#4fd6e0',
+            quake: '#c9a46a',
+            storm: '#e6f0a0',
+          }[fx];
+          await this.charge(actor, [c]);
+          await applyFriends();
+          await this.fxShockwave(actor, foes, c, byUid);
+          break;
         }
-        await this.wait(300);
-        break;
-      case 'heal':
-        await this.fxHeal(actor, friends.length ? friends : [actor], byUid);
-        if (foes.length) await this.fxShockwave(actor, foes, color, byUid);
-        break;
-      case 'shield':
-        await this.fxShield(actor, friends.length ? friends : [actor], byUid);
-        break;
-      default: {
-        // buff и всё остальное
-        const list = friends.length ? friends : [actor];
-        this.castPose(actor, color, 300);
-        this.ring(actor.x, actor.y, color, 60, 6, 500);
-        for (const [n, f] of list.entries()) {
-          await this.wait(n ? 70 : 0);
-          for (let s = 0; s < 8; s++)
-            this.particle(
-              this.starShape(rand(3, 5), color),
-              f.x + rand(-18, 18),
-              f.y - rand(10, f.top),
-              0,
-              rand(-70, -30),
-              600,
-              { add: true },
+        case 'roots':
+          if (foes.length === 1) {
+            await this.fxProjectiles(actor, foes, color, byUid, -30, 'orb');
+            this.fxRoots(foes[0]!);
+          } else await this.fxShockwave(actor, foes, color, byUid);
+          await applyFriends();
+          break;
+        case 'poison':
+        case 'debuff':
+          await this.charge(actor, [fx === 'poison' ? '#8be37a' : '#a37cff']);
+          await applyFriends();
+          for (const [n, f] of foes.entries()) {
+            await this.wait(n ? 70 : 0);
+            this.burst(
+              f.x,
+              f.y - f.top * 0.55,
+              18,
+              fx === 'poison' ? ['#8be37a', '#3f8a4e'] : ['#a37cff', '#4a2a7a'],
+              { sp: [20, 90], life: [500, 900], size: [8, 14], g: -30, alpha: 0.7 },
             );
-          void this.applyTo(f, byUid.get(f.uid) ?? [], actor);
+            void this.applyTo(f, byUid.get(f.uid) ?? [], actor);
+          }
+          await this.wait(300);
+          break;
+        case 'heal':
+          await this.fxHeal(actor, friends.length ? friends : [actor], byUid);
+          if (foes.length) await this.fxShockwave(actor, foes, color, byUid);
+          break;
+        case 'shield':
+          await this.fxShield(actor, friends.length ? friends : [actor], byUid);
+          break;
+        default: {
+          // buff и всё остальное
+          const list = friends.length ? friends : [actor];
+          this.castPose(actor, color, 300);
+          this.ring(actor.x, actor.y, color, 60, 6, 500);
+          for (const [n, f] of list.entries()) {
+            await this.wait(n ? 70 : 0);
+            for (let s = 0; s < 8; s++)
+              this.particle(
+                this.starShape(rand(3, 5), color),
+                f.x + rand(-18, 18),
+                f.y - rand(10, f.top),
+                0,
+                rand(-70, -30),
+                600,
+                { add: true },
+              );
+            void this.applyTo(f, byUid.get(f.uid) ?? [], actor);
+          }
+          if (foes.length) await this.fxProjectiles(actor, foes, color, byUid, 0, 'orb');
+          await this.wait(350);
         }
-        if (foes.length) await this.fxProjectiles(actor, foes, color, byUid, 0, 'orb');
-        await this.wait(350);
       }
-    }
     // Шипы: урон, вернувшийся атакующему.
     const back = (byUid.get(actor.uid) ?? []).filter((ev) => ev.t === 'damage' && ev.reflect);
     if (back.length) {
@@ -776,6 +786,21 @@ export class BattleView {
         case 'cleanse':
           v.statuses = v.statuses.filter((s) => !e.removed.includes(s));
           this.label(v, tr('fx.cleanse'), '#bff7ff', labelN++);
+          break;
+        case 'dispel':
+          v.statuses = v.statuses.filter((s) => !e.removed.includes(s));
+          v.shield = 0;
+          this.label(v, tr('fx.dispel'), '#ff9ad6', labelN++);
+          this.burst(v.x, v.y - v.top * 0.55, 16, ['#ff9ad6', '#ffffff'], {
+            sp: [60, 180],
+            life: [300, 600],
+            size: [3, 6],
+            glow: true,
+          });
+          break;
+        case 'revive':
+          this.reviveView(v, e.hp);
+          this.label(v, tr('fx.revive'), '#fff0b8', labelN++);
           break;
         case 'tm':
           if (Math.abs(e.delta) >= 50)
@@ -1203,6 +1228,57 @@ export class BattleView {
     this.glow(x, y, color, 34, 240, 0, 0, { grow: -60 });
   }
 
+  /** Призрачная копия бойца со смещением (двойники, отражения). */
+  private echo(v: UnitView, dx: number, dy: number, color: string, life: number) {
+    const s = new Sprite(v.sprite.texture);
+    s.anchor.copyFrom(v.sprite.anchor);
+    s.scale.copyFrom(v.sprite.scale);
+    s.tint = color;
+    s.blendMode = 'add';
+    s.position.set(v.x + v.ox + dx, v.y + v.oy + dy);
+    s.alpha = 0.6;
+    this.layerFx.addChild(s);
+    this.parts.push({
+      d: s,
+      vx: 0,
+      vy: 0,
+      g: 0,
+      drag: 0,
+      life,
+      max: life,
+      grow: 0,
+      spin: 0,
+      baseScale: s.scale.x,
+      fade: true,
+    });
+  }
+
+  /** Набор приёмов рисования для фирменных анимаций (signatures.ts). */
+  private kit(byUid: Map<string, BattleEvent[]>, from: UnitView): Kit {
+    return {
+      fx: (d, draw, under) => this.fx(d, draw, under),
+      ring: (x, y, c, r, w, d) => this.ring(x, y, c, r, w, d),
+      burst: (x, y, n, c, o) => this.burst(x, y, n, c, o),
+      glow: (x, y, c, s, l, vx, vy, o) => this.glow(x, y, c, s, l, vx, vy, o),
+      particle: (d, x, y, vx, vy, l, o) => this.particle(d, x, y, vx, vy, l, o),
+      star: (r, c) => this.starShape(r, c),
+      shape: (draw) => {
+        const g = new Graphics();
+        draw(g);
+        return g;
+      },
+      projectile: (x0, y0, x1, y1, d, arc, kind, c) => this.projectile(x0, y0, x1, y1, d, arc, kind, c),
+      charge: (a, c) => this.charge(a as UnitView, c),
+      cast: (a, c, h) => this.castPose(a as UnitView, c, h),
+      echo: (a, dx, dy, c, l) => this.echo(a as UnitView, dx, dy, c, l),
+      flash: (c, a) => this.screenFlash(c, a),
+      shake: (n) => void (this.shake = Math.max(this.shake, n)),
+      wait: (ms) => this.wait(ms),
+      later: (ms, fn) => setTimeoutGame(this, ms, fn),
+      hit: (u) => this.applyTo(u as UnitView, byUid.get(u.uid) ?? [], from),
+    };
+  }
+
   private ghost(v: UnitView, color: string) {
     const s = new Sprite(v.sprite.texture);
     s.anchor.copyFrom(v.sprite.anchor);
@@ -1409,6 +1485,40 @@ export class BattleView {
       .fill(color)
       .rect(-r * 0.3, -r, r * 0.6, r * 2)
       .fill(color);
+  }
+
+  /** Павший встаёт: столп света, части возвращаются на место. */
+  private reviveView(v: UnitView, hp: number) {
+    v.alive = true;
+    v.dying = 0;
+    v.hp = hp;
+    v.hpShown = hp;
+    v.flash = 1;
+    if (v.rig) for (const r of v.rig) delete r.fall;
+    void this.tween((x) => (v.alpha = x), 0, 1, 600, easeOut);
+    void this.tween((x) => (v.pulse = x), 0.6, 1, 700, easeBack);
+    const tx = v.x,
+      ty = v.y;
+    this.fx(900, (g, k) => {
+      const w = (k < 0.25 ? easeOut(k / 0.25) : 1 - (k - 0.25) / 0.75) * 30 * v.scale;
+      if (w <= 0) return;
+      g.rect(tx - w, 0, w * 2, ty).fill({ color: '#fff0b8', alpha: 0.35 });
+      g.rect(tx - w * 0.4, 0, w * 0.8, ty).fill({ color: '#ffffff', alpha: 0.7 });
+    });
+    this.ring(tx, ty, '#fff0b8', 70, 8, 700);
+    for (let i = 0; i < 18; i++)
+      this.particle(
+        this.starShape(rand(3, 6), '#fff6c8'),
+        tx + rand(-20, 20),
+        ty - rand(0, 30),
+        rand(-40, 40),
+        rand(-160, -60),
+        rand(600, 1100),
+        {
+          add: true,
+        },
+      );
+    this.screenFlash('#fff3c4', 0.25);
   }
 
   private shatter(v: UnitView) {
