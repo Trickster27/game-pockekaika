@@ -230,6 +230,21 @@ const SIGNATURE: Record<string, (c: string) => ReactNode> = {
       <path d="M12 7 L8 14 L11 14 L9 22 L16 12 L13 12 L15 7 Z" fill="#7fb8ff" />
     </g>
   ),
+  sandstorm: () => (
+    <path
+      d="M2 8 Q8 4 14 8 T22 8 M2 13 Q8 9 14 13 T22 13 M4 18 Q10 14 16 18 T22 18"
+      fill="none"
+      stroke="#e8c070"
+      strokeWidth="2.4"
+    />
+  ),
+  starlance: () => (
+    <g>
+      <path d="M3 21 L19 5" stroke="#7fb8ff" strokeWidth="4" />
+      <path d="M3 21 L19 5" stroke="#ffffff" strokeWidth="1.4" />
+      <path d="M19 1 L20.5 4 L23 5 L20.5 6 L19 9 L17.5 6 L15 5 L17.5 4 Z" fill="#fff4c8" />
+    </g>
+  ),
   bats: () => (
     <path
       d="M12 10 L7 6 L8 10 L3 9 L6 14 L12 12 L18 14 L21 9 L16 10 L17 6 Z"

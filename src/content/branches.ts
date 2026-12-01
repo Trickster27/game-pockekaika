@@ -37,6 +37,42 @@ interface Spec {
 
 const SPECS: Spec[] = [
   {
+    id: 'b7d',
+    chapter: 7,
+    flag: 'c7.share',
+    path: 'dawn',
+    name: ['Караванные тропы', 'The Caravan Trails'],
+    stageNames: ['Первый костёр', 'Звездоеды над тропой', 'Стоянка кочевников'],
+    reward: { materials: { soulEssence: 500, awakenStone: 15, skillBook: 4 } },
+  },
+  {
+    id: 'b7e',
+    chapter: 7,
+    flag: 'c7.key',
+    path: 'ember',
+    name: ['Храм дюн', 'The Dune Temple'],
+    stageNames: ['Ступени храма', 'Жрецы солнца', 'Алтарь плавки'],
+    reward: { materials: { goldScroll: 2, awakenSigil: 4 } },
+  },
+  {
+    id: 'b8d',
+    chapter: 8,
+    flag: 'c8.seal',
+    path: 'dawn',
+    name: ['Печать корней', 'The Seal of Roots'],
+    stageNames: ['Подъём по корням', 'Отродья у трещины', 'Печать'],
+    reward: { shards: 1500, materials: { goldScroll: 2, awakenSigil: 8, soulEssence: 800 } },
+  },
+  {
+    id: 'b8e',
+    chapter: 8,
+    flag: 'c8.strike',
+    path: 'ember',
+    name: ['За край неба', 'Beyond the Edge of the Sky'],
+    stageNames: ['Трещина изнутри', 'Пасть пустоты', 'Рана бога'],
+    reward: { shards: 1500, materials: { goldScroll: 3, voidScroll: 2, soulEssence: 500 } },
+  },
+  {
     id: 'b1d',
     chapter: 1,
     flag: 'c1.free',

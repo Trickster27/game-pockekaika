@@ -14,8 +14,8 @@ function speakerExists(who: string): boolean {
 }
 
 describe('сюжет с выборами', () => {
-  it('у каждой главы 1–6: вступление, выбор в середине, босс и развязка с развилкой', () => {
-    for (let c = 1; c <= 6; c++) {
+  it('у каждой главы 1–8: вступление, выбор в середине, босс и развязка с развилкой', () => {
+    for (let c = 1; c <= 8; c++) {
       for (const tr of ['intro', 'mid', 'boss', 'outro'] as const)
         expect(
           STORY.some((s) => s.chapter === c && s.trigger === tr && !s.stage.startsWith('b')),

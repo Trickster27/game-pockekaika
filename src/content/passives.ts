@@ -25,6 +25,18 @@ const P = (
 });
 
 export const PASSIVES: Record<string, PassiveDef> = {
+  sahra: P(
+    'onHit',
+    ['Песок в глаза', 'Обычная атака с шансом 35% снижает атаку цели.'],
+    ['Sand in the Eyes', 'Basic attack has a 35% chance to lower the target’s attack.'],
+    { status: 'atkDown', turns: 2, chance: 0.35 },
+  ),
+  kaelen: P(
+    'execute',
+    ['Падающая звезда', '+25% урона по целям с HP ниже 35%.'],
+    ['Falling Star', '+25% damage to targets below 35% HP.'],
+    { value: 0.25 },
+  ),
   // ——— Искупленные ———
   irma: P(
     'healBoost',

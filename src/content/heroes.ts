@@ -646,6 +646,33 @@ export const HEROES: HeroDef[] = [
     mod: { atk: 0.08, critRate: 0.06 },
     lore: 'Хотел вернуть миру свет и зажёг маяк для Пожирателя. Корону отдал, молнии оставил — чтобы бить ими по тем, кто идёт на огонь.',
   },
+  // ———— Книга II ————
+  {
+    id: 'sahra',
+    name: 'Сахра',
+    title: 'Дочь дюн',
+    faction: 'ash',
+    element: 'fire',
+    rarity: 'legendary',
+    role: 'support',
+    art: 'sahra',
+    skills: ['sahra_sand', 'sahra_mirage', 'sahra_sunstorm'],
+    mod: { spd: 6, acc: 20 },
+    lore: 'Пустыня — это море, которое Солнце выпило досуха. Сахра водит караваны по осколкам и знает, где песок помнит свет.',
+  },
+  {
+    id: 'kaelen',
+    name: 'Кайлен',
+    title: 'Звёздный странник',
+    faction: 'order',
+    element: 'light',
+    rarity: 'epic',
+    role: 'attacker',
+    art: 'kaelen',
+    skills: ['kael_shot', 'kael_mark', 'kael_lance'],
+    mod: { critRate: 0.05, spd: 4 },
+    lore: 'Последний из звездочётов Ордена. Его стрелы летят по линиям созвездий — и не промахиваются, пока звёзды видны.',
+  },
 ];
 
 /** Стартовая команда нового игрока. */

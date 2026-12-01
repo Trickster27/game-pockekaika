@@ -30,7 +30,7 @@ export interface ChapterDef {
   name: string;
   desc: string;
   /** Ключ фона для рендера. */
-  scene: 'mist' | 'cathedral' | 'forge' | 'dusk' | 'sky' | 'rift';
+  scene: 'mist' | 'cathedral' | 'forge' | 'dusk' | 'sky' | 'rift' | 'glass' | 'roots';
   stages: StageDef[];
 }
 
@@ -171,6 +171,49 @@ const SPECS: ChapterSpec[] = [
       'Чертог пустоты',
       'Глаз бури',
       'Престол Глашатая',
+    ],
+  },
+  // ═════════ Книга II ═════════
+  {
+    name: 'Стеклянная пустыня',
+    desc: 'Сюда упали самые горячие осколки и сплавили песок в стекло. Звездоеды кормятся остатками света.',
+    scene: 'glass',
+    minions: ['glass_scorpion', 'star_eater', 'glass_knight', 'dune_priest'],
+    boss: 'sun_eater',
+    baseLevel: 92,
+    energy: 18,
+    stageNames: [
+      'Кромка стекла',
+      'Поющие барханы',
+      'Караванная тропа',
+      'Гнездо скорпионов',
+      'Оазис миражей',
+      'Стеклянный лес',
+      'Храм дюн',
+      'Ожог неба',
+      'Пасть пустыни',
+      'Логово Солнцееда',
+    ],
+  },
+  {
+    name: 'Корни мира',
+    desc: 'Под Каэлмором растут корни, что держат землю. В их сердце спит ядро Солнца — и к нему ползёт Пожиратель.',
+    scene: 'roots',
+    minions: ['root_horror', 'heart_warden', 'devourer_spawn', 'star_eater'],
+    boss: 'devourer_avatar',
+    baseLevel: 108,
+    energy: 20,
+    stageNames: [
+      'Спуск в корни',
+      'Светящийся мох',
+      'Узел корней',
+      'Гнилая чаща',
+      'Колыбель семян',
+      'Сок мира',
+      'Стражи сердца',
+      'Прорыв пустоты',
+      'Преддверие ядра',
+      'Сердце мира',
     ],
   },
 ];

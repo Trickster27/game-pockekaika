@@ -1298,6 +1298,89 @@ const PLAYS: Record<string, Play> = {
     await k.wait(300);
     for (const f of fr) await k.hit(f);
   },
+
+  /** Сахра: стена раскалённого песка катится по врагам. */
+  async sandstorm(k, a, foes, fr) {
+    await k.charge(a, ['#ffd36b', '#c8904a']);
+    k.flash('#c8904a', 0.25);
+    const dur = 1100;
+    k.fx(dur + 300, (g, t) => {
+      const p = Math.min(1, t * 1.2);
+      const x = -80 + p * 520;
+      const al = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+      for (let i = 0; i < 14; i++) {
+        const y = 60 + i * 22;
+        g.ellipse(x - 30 + Math.sin(i * 1.7 + t * 14) * 18, y, 60, 14).fill({
+          color: i % 2 ? '#e8c070' : '#c8904a',
+          alpha: 0.35 * al,
+        });
+      }
+    });
+    for (let i = 0; i < 50; i++)
+      k.later((i * dur) / 50, () =>
+        k.glow(
+          rand(-20, 60) + (i / 50) * 420,
+          rand(60, 360),
+          pick(['#ffd36b', '#e8c070', '#ff9a3a']),
+          rand(4, 8),
+          500,
+          rand(80, 200),
+          rand(-20, 20),
+        ),
+      );
+    k.shake(6);
+    await Promise.all(
+      foes.map(async (u) => {
+        await k.wait(((u.x + 80) / 520) * dur * 0.85);
+        k.burst(u.x, head(u), 12, ['#ffd36b', '#ff7a2a'], {
+          sp: [60, 180],
+          life: [250, 500],
+          size: [2, 5],
+          glow: true,
+        });
+        await k.hit(u);
+      }),
+    );
+    for (const f of fr) await k.hit(f);
+  },
+
+  /** Кайлен: луч звезды с неба пронзает цель насквозь. */
+  async starlance(k, a, foes, fr) {
+    k.cast(a, '#bfe0ff', 500);
+    const tgt = foes[0];
+    if (tgt) {
+      const tx = tgt.x,
+        ty = head(tgt);
+      k.fx(800, (g, t) => {
+        const w = (t < 0.3 ? easeOut(t / 0.3) : 1 - (t - 0.3) / 0.7) * 14;
+        if (w <= 0) return;
+        g.moveTo(a.x, head(a))
+          .lineTo(tx, ty)
+          .stroke({ width: w * 2, color: '#7fb8ff', alpha: 0.5 });
+        g.moveTo(a.x, head(a))
+          .lineTo(tx, ty)
+          .stroke({ width: w * 0.6, color: '#ffffff', alpha: 0.95 });
+      });
+      for (let i = 0; i < 6; i++)
+        k.later(i * 40, () =>
+          k.particle(
+            k.star(rand(3, 6), '#fff4c8'),
+            tx + rand(-20, 20),
+            ty + rand(-20, 20),
+            rand(-80, 80),
+            rand(-120, 0),
+            700,
+            { add: true },
+          ),
+        );
+      await k.wait(260);
+      k.flash('#e6f0ff', 0.3);
+      k.shake(8);
+      k.ring(tgt.x, tgt.y, '#bfe0ff', 70, 7, 500);
+    }
+    await hitAll(k, foes, 60);
+    for (const f of fr) await k.hit(f);
+  },
 };
 
 export const SIGNATURE_FX = new Set(Object.keys(PLAYS));

@@ -265,14 +265,14 @@ describe('контент', () => {
   it('без ошибок ссылок', () => {
     expect(validateContent()).toEqual([]);
   });
-  it('49 героев: 35 обычного пула (по 7 на фракцию), 4 сумрачных, 4 мифических, 2 слиянием и 4 из сюжета', () => {
-    expect(HEROES.length).toBe(49);
+  it('51 герой: 37 обычного пула (7–8 на фракцию), 4 сумрачных, 4 мифических, 2 слиянием и 4 из сюжета', () => {
+    expect(HEROES.length).toBe(51);
     expect(HEROES.filter((h) => h.pool === 'story')).toHaveLength(4);
     expect(HEROES.filter((h) => h.pool === 'fusion')).toHaveLength(2);
     const base = HEROES.filter((h) => !h.pool);
-    expect(base.length).toBe(35);
+    expect(base.length).toBe(37);
     for (const f of ['order', 'grove', 'ash', 'abyss', 'forge'])
-      expect(base.filter((h) => h.faction === f).length).toBe(7);
+      expect(base.filter((h) => h.faction === f).length).toBeGreaterThanOrEqual(7);
     expect(
       HEROES.filter((h) => h.pool === 'void').every((h) => h.element === 'light' || h.element === 'dark'),
     ).toBe(true);
@@ -282,8 +282,8 @@ describe('контент', () => {
     for (const r of ['attacker', 'defender', 'support', 'healer'])
       expect(HEROES.some((h) => h.role === r)).toBe(true);
   });
-  it('6 глав по 10 этапов, босс в конце каждой', () => {
-    expect(CHAPTERS.length).toBe(6);
+  it('8 глав по 10 этапов, босс в конце каждой', () => {
+    expect(CHAPTERS.length).toBe(8);
     for (const c of CHAPTERS) {
       expect(c.stages.length).toBe(10);
       expect(c.stages[9]!.boss).toBe(true);

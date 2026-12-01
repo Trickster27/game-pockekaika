@@ -27,7 +27,11 @@ export type StorySpeaker =
   | 'nyxara'
   | 'varkan'
   | 'lilith'
-  | 'ilia';
+  | 'ilia'
+  | 'sahra'
+  | 'kaelen'
+  | 'sun_eater'
+  | 'devourer_avatar';
 
 export interface StoryLine {
   who: StorySpeaker;

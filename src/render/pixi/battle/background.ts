@@ -1,7 +1,7 @@
 import { Texture } from 'pixi.js';
 import { Rng } from '@/core/rng';
 
-export type SceneKey = 'mist' | 'cathedral' | 'forge' | 'dusk' | 'sky' | 'rift';
+export type SceneKey = 'mist' | 'cathedral' | 'forge' | 'dusk' | 'sky' | 'rift' | 'glass' | 'roots';
 export const FIELD = { width: 360, height: 520 } as const;
 const LEAD = '#0a0710';
 
@@ -50,6 +50,20 @@ const PALETTES: Record<
     near: ['#1a1430', '#221a3c', '#141026', '#2a1f48'],
     light: [180, 70, 240, '#c79cff'],
     seed: 99,
+  },
+  glass: {
+    sky: ['#5a3a1a', '#7a4a1a', '#8a5a24', '#6a4218'],
+    mid: ['#a8743a', '#b8844a', '#9a6a30'],
+    near: ['#c8a060', '#d8b070', '#b89050', '#e0c080'],
+    light: [270, 50, 230, '#ffd36b'],
+    seed: 111,
+  },
+  roots: {
+    sky: ['#0e1a10', '#142414', '#1a2e18', '#0c160e'],
+    mid: ['#1e3a1e', '#244424', '#1a321a'],
+    near: ['#2a2014', '#34281a', '#241c10', '#3a2e1e'],
+    light: [180, 330, 240, '#9be07a'],
+    seed: 123,
   },
 };
 
@@ -383,6 +397,54 @@ export function sceneTexture(key: SceneKey, resolution = 2): Texture {
     ]);
     x.fill();
     x.globalCompositeOperation = 'source-over';
+  } else if (key === 'glass') {
+    // Стеклянные шпили над дюнами.
+    for (const [bx, h, w] of [
+      [30, 110, 18],
+      [70, 70, 12],
+      [250, 120, 20],
+      [300, 80, 14],
+      [190, 60, 10],
+    ] as const) {
+      poly(x, [
+        [bx - w, 170],
+        [bx, 170 - h],
+        [bx + w, 170],
+      ]);
+      x.fillStyle = 'rgba(159,240,224,.55)';
+      x.fill();
+      x.stroke();
+    }
+    x.globalCompositeOperation = 'lighter';
+    x.strokeStyle = 'rgba(255,230,160,.45)';
+    x.lineWidth = 3;
+    for (const d of ['M0 190 Q90 160 180 188 T360 176', 'M0 300 Q120 270 220 300 T360 290'])
+      x.stroke(new Path2D(d));
+    x.globalCompositeOperation = 'source-over';
+  } else if (key === 'roots') {
+    // Огромные корни и светящееся ядро в глубине.
+    x.lineCap = 'round';
+    for (const d of [
+      'M-10 90 Q80 160 60 260',
+      'M370 70 Q280 150 310 270',
+      'M120 -10 Q150 80 100 160',
+      'M240 -10 Q210 90 260 150',
+    ]) {
+      const p = new Path2D(d);
+      x.strokeStyle = LEAD;
+      x.lineWidth = 26;
+      x.stroke(p);
+      x.strokeStyle = '#4a3420';
+      x.lineWidth = 20;
+      x.stroke(p);
+    }
+    x.globalCompositeOperation = 'lighter';
+    const g = x.createRadialGradient(180, 330, 0, 180, 330, 120);
+    g.addColorStop(0, 'rgba(255,230,150,.45)');
+    g.addColorStop(1, 'rgba(155,224,122,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 200, 360, 260);
+    x.globalCompositeOperation = 'source-over';
   } else {
     x.fillStyle = '#1a090b';
     poly(x, [
@@ -449,4 +511,6 @@ export const SCENE_TINT: Record<SceneKey, string> = {
   dusk: '#c79cff',
   sky: '#bfe0ff',
   rift: '#c79cff',
+  glass: '#ffd36b',
+  roots: '#9be07a',
 };

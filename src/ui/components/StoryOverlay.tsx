@@ -38,7 +38,9 @@ function speaker(who: StorySpeaker, locale: string): { name: string; art?: strin
     case 'emberlord':
     case 'eclipse_queen':
     case 'storm_king':
-    case 'star_devourer': {
+    case 'star_devourer':
+    case 'sun_eater':
+    case 'devourer_avatar': {
       const d = enemyDef(who);
       return { name: d.name, art: d.art, side: 'r' };
     }
@@ -56,6 +58,9 @@ const BG: Record<string, string> = {
   dusk: 'radial-gradient(60% 40% at 50% 25%, #ffd36b33, transparent 60%), radial-gradient(120% 70% at 50% 30%, #3a2458, #0c0818 70%)',
   sky: 'radial-gradient(120% 70% at 50% 20%, #6a9ad0, #1a2a4a 75%)',
   rift: 'radial-gradient(120% 70% at 50% 40%, #2a1a5a, #05030c 70%)',
+  glass: 'radial-gradient(120% 70% at 50% 20%, #c8904a, #2a1408 75%)',
+  roots:
+    'radial-gradient(80% 50% at 50% 75%, #9be07a55, transparent 70%), radial-gradient(120% 70% at 50% 40%, #1a3a1a, #050a05 75%)',
 };
 
 export function StoryOverlay() {

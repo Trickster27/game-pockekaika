@@ -31,7 +31,16 @@ import { RewardIcon } from '../components/RewardIcon';
 import './screens.css';
 import './campaign.css';
 
-const CHAPTER_COLOR = ['#a37cff', '#4fd6e0', '#ff7a2a', '#c79cff', '#7fb8ff', '#e0a0ff'];
+const CHAPTER_COLOR = [
+  '#a37cff',
+  '#4fd6e0',
+  '#ff7a2a',
+  '#c79cff',
+  '#7fb8ff',
+  '#e0a0ff',
+  '#ffd36b',
+  '#5fb070',
+];
 
 const Star = ({ on }: { on: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
