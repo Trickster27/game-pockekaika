@@ -71,6 +71,7 @@ import './screens.css';
 import './heroes.css';
 import './codex.css';
 import './clan.css';
+import { SheetBg } from '../components/SheetBg';
 
 type Tab = 'overview' | 'boss' | 'war' | 'members' | 'chat' | 'shop';
 
@@ -105,7 +106,7 @@ export default function ClanScreen() {
         <NoClan />
       )}
       {popup && (
-        <div className="sheet-bg" onClick={closePopup}>
+        <SheetBg onClick={closePopup}>
           <div className="sheet2" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ fontSize: 18 }}>{popup.title}</h3>
             <div className="rw-list">
@@ -121,7 +122,7 @@ export default function ClanScreen() {
               OK
             </button>
           </div>
-        </div>
+        </SheetBg>
       )}
     </>
   );
@@ -607,7 +608,7 @@ function Overview({ st }: { st: ClanState }) {
 function Confirm({ text, onYes, onNo }: { text: string; onYes: () => void; onNo: () => void }) {
   const t = useT();
   return (
-    <div className="sheet-bg" onClick={onNo}>
+    <SheetBg onClick={onNo}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         <p style={{ margin: 0 }}>{text}</p>
         <div className="acts">
@@ -619,7 +620,7 @@ function Confirm({ text, onYes, onNo }: { text: string; onYes: () => void; onNo:
           </button>
         </div>
       </div>
-    </div>
+    </SheetBg>
   );
 }
 
@@ -925,7 +926,7 @@ function Members({ st }: { st: ClanState }) {
       {canManage && <ClanSettings info={st.clan} />}
 
       {menu && (
-        <div className="sheet-bg" onClick={() => setMenu(null)}>
+        <SheetBg onClick={() => setMenu(null)}>
           <div className="sheet2" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ fontSize: 18 }}>{menu.profile.nickname}</h3>
             {st.me.role === 'leader' && (
@@ -971,7 +972,7 @@ function Members({ st }: { st: ClanState }) {
               {t('clan.kick')}
             </button>
           </div>
-        </div>
+        </SheetBg>
       )}
       {confirm && (
         <Confirm

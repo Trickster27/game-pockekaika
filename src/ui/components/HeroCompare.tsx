@@ -9,6 +9,7 @@ import type { Stats } from '@/core/types';
 import { ELEMENT_COLOR, FACTION_COLOR, RARITY_COLOR } from '../colors';
 import { HeroTile, Stars } from './HeroTile';
 import { SkillIcon } from './SkillIcon';
+import { SheetBg } from './SheetBg';
 
 const PCT = new Set<keyof Stats>(['critRate', 'critDmg']);
 const fmtStat = (k: keyof Stats, v: number) => (PCT.has(k) ? `${Math.round(v * 100)}%` : formatNumber(v));
@@ -71,7 +72,7 @@ export function HeroCompare({ base, onClose }: { base: OwnedHero; onClose: () =>
 
   if (picking || !ha || !hb) {
     return (
-      <div className="sheet-bg" onClick={onClose}>
+      <SheetBg onClick={onClose}>
         <div className="sheet2" onClick={(e) => e.stopPropagation()}>
           <h3>{t('compare.pick')}</h3>
           <div className="hgrid">
@@ -89,7 +90,7 @@ export function HeroCompare({ base, onClose }: { base: OwnedHero; onClose: () =>
             ))}
           </div>
         </div>
-      </div>
+      </SheetBg>
     );
   }
 

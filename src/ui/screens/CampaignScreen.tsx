@@ -30,6 +30,7 @@ import { IconEnergy, IconGold, IconShard } from '../components/icons';
 import { RewardIcon } from '../components/RewardIcon';
 import './screens.css';
 import './campaign.css';
+import { SheetBg } from '../components/SheetBg';
 
 const CHAPTER_COLOR = [
   '#a37cff',
@@ -200,7 +201,7 @@ function Chronicle({ onClose }: { onClose: () => void }) {
   const list = chronicle();
   const chapters = [...new Set(list.map((x) => x.scene.chapter))];
   return createPortal(
-    <div className="sheet-bg" onClick={onClose}>
+    <SheetBg onClick={onClose}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         <h3 style={{ margin: 0 }}>📜 {t('story.chronicle')}</h3>
         <p className="screen-sub" style={{ margin: 0 }}>
@@ -232,7 +233,7 @@ function Chronicle({ onClose }: { onClose: () => void }) {
           ))}
         </div>
       </div>
-    </div>,
+    </SheetBg>,
     document.querySelector('.app') ?? document.body,
   );
 }

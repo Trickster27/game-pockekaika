@@ -31,6 +31,7 @@ import { formatDuration, useNow } from '../hooks';
 import './screens.css';
 import './heroes.css';
 import './training.css';
+import { SheetBg } from '../components/SheetBg';
 
 export default function TrainingScreen() {
   const t = useT();
@@ -209,7 +210,7 @@ function Picker({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="sheet-bg" onClick={onClose}>
+    <SheetBg onClick={onClose}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         {!hero ? (
           <>
@@ -231,7 +232,7 @@ function Picker({ onClose }: { onClose: () => void }) {
           <Plan hero={hero} hours={hours} setHours={setHours} onBack={() => setUid(null)} onStart={start} />
         )}
       </div>
-    </div>
+    </SheetBg>
   );
 }
 

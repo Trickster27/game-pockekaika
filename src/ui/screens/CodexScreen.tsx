@@ -39,6 +39,7 @@ import { ELEMENT_COLOR, FACTION_COLOR, RARITY_COLOR } from '../colors';
 import './screens.css';
 import './heroes.css';
 import './codex.css';
+import { SheetBg } from '../components/SheetBg';
 
 type Tab = 'catalog' | 'planner';
 type Own = 'all' | 'owned' | 'missing';
@@ -611,7 +612,7 @@ function Planner(props: {
       )}
 
       {picking && (
-        <div className="sheet-bg" onClick={() => setPicking(false)}>
+        <SheetBg onClick={() => setPicking(false)}>
           <div className="sheet2" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ fontSize: 16, marginBottom: 8 }}>{t('codex.pick')}</h3>
             <div className="hgrid cx-pick">
@@ -628,7 +629,7 @@ function Planner(props: {
               ))}
             </div>
           </div>
-        </div>
+        </SheetBg>
       )}
     </>
   );

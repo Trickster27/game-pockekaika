@@ -18,6 +18,7 @@ import { heroDef } from '@/content';
 import type { OwnedHero } from '@/save/schema';
 import { GearIcon } from './GearIcon';
 import { ItemSheet } from './ItemSheet';
+import { SheetBg } from './SheetBg';
 
 const RANK = { legendary: 3, epic: 2, rare: 1, common: 0 } as const;
 
@@ -113,7 +114,7 @@ export function HeroGear({ hero }: { hero: OwnedHero }) {
         </div>
       )}
       {pickSlot && (
-        <div className="sheet-bg" onClick={() => setPickSlot(null)}>
+        <SheetBg onClick={() => setPickSlot(null)}>
           <div className="sheet2" onClick={(e) => e.stopPropagation()}>
             <h3>{t('gear.pick', { slot: SLOT_NAME[pickSlot] })}</h3>
             {candidates.length === 0 && <p className="screen-sub">{t('gear.none')}</p>}
@@ -156,7 +157,7 @@ export function HeroGear({ hero }: { hero: OwnedHero }) {
               );
             })}
           </div>
-        </div>
+        </SheetBg>
       )}
       {openItem && <ItemSheet uid={openItem} onClose={() => setOpenItem(null)} />}
     </section>

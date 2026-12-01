@@ -17,6 +17,7 @@ import { platform } from '@/state/services';
 import { IconEnergy, IconGold, IconShard } from './icons';
 import { RewardIcon } from './RewardIcon';
 import './camp-upgrade.css';
+import { SheetBg } from './SheetBg';
 
 const mmss = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 const pct = (m: number) => `+${Math.round((m - 1) * 100)}%`;
@@ -71,7 +72,7 @@ export function CampUpgrade({ onClose }: { onClose: () => void }) {
   );
 
   return createPortal(
-    <div className="sheet-bg cu-bg" onClick={onClose}>
+    <SheetBg className="cu-bg" onClick={onClose}>
       <div className="sheet2 cu" onClick={(e) => e.stopPropagation()}>
         <div className="cu-head">
           <h3>{t('campUp.title', { n: cur.level })}</h3>
@@ -154,7 +155,7 @@ export function CampUpgrade({ onClose }: { onClose: () => void }) {
         </button>
         {all && <LevelsTable cur={cur} />}
       </div>
-    </div>,
+    </SheetBg>,
     document.querySelector('.app') ?? document.body,
   );
 }

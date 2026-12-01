@@ -35,6 +35,7 @@ import './screens.css';
 import './heroes.css';
 import './training.css';
 import './expeditions.css';
+import { SheetBg } from '../components/SheetBg';
 
 const TIER_COLOR = ['#a59cb0', '#5fa8ff', '#b07cff', '#f0c860', '#ff5d7a'];
 
@@ -339,7 +340,7 @@ function PartySheet({ id, onClose }: { id: string; onClose: () => void }) {
   const leaving = party.filter((u) => save.team.includes(u)).length;
 
   return createPortal(
-    <div className="sheet-bg" onClick={onClose}>
+    <SheetBg onClick={onClose}>
       <div className="sheet2 ex-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="ex-sheet__head">
           <h3>
@@ -400,7 +401,7 @@ function PartySheet({ id, onClose }: { id: string; onClose: () => void }) {
           {check.ok ? t('exp.go') : t('exp.notReady')}
         </button>
       </div>
-    </div>,
+    </SheetBg>,
     document.querySelector('.app') ?? document.body,
   );
 }

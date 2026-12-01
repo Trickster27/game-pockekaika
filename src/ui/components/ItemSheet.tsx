@@ -22,6 +22,7 @@ import { useGame } from '@/state/store';
 import { platform } from '@/state/services';
 import { IconGold } from './icons';
 import { ItemDetails } from './ItemDetails';
+import { SheetBg } from './SheetBg';
 
 /** Нижняя панель предмета: улучшение, снятие, продажа. */
 export function ItemSheet({ uid, onClose }: { uid: string; onClose: () => void }) {
@@ -54,7 +55,7 @@ export function ItemSheet({ uid, onClose }: { uid: string; onClose: () => void }
   };
 
   return (
-    <div className="sheet-bg" onClick={onClose}>
+    <SheetBg onClick={onClose}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         <ItemDetails item={item} />
         {owner && (
@@ -129,7 +130,7 @@ export function ItemSheet({ uid, onClose }: { uid: string; onClose: () => void }
           </button>
         </div>
       </div>
-    </div>
+    </SheetBg>
   );
 }
 

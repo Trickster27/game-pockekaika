@@ -37,6 +37,7 @@ import { busyUids } from '@/game';
 import './screens.css';
 import './heroes.css';
 import './sanctum.css';
+import { SheetBg } from '../components/SheetBg';
 
 type Sort = 'power' | 'level' | 'rarity';
 
@@ -438,7 +439,7 @@ function StarSheet(props: {
     if (ok) props.onClose();
   };
   return (
-    <div className="sheet-bg" onClick={props.onClose}>
+    <SheetBg onClick={props.onClose}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         <h3>{t('heroes.starUpTitle', { n: hero.stars + 1 })}</h3>
         {!ready && <p className="screen-sub">{t('heroes.starUpNeedMax', { n: cap })}</p>}
@@ -476,6 +477,6 @@ function StarSheet(props: {
           {t('heroes.confirm')} ({picked.length}/{cost.fodder})
         </button>
       </div>
-    </div>
+    </SheetBg>
   );
 }

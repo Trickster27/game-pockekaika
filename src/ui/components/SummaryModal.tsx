@@ -3,6 +3,7 @@ import { useGame } from '@/state/store';
 import { RewardIcon } from './RewardIcon';
 import { IconEnergy } from './icons';
 import './summary.css';
+import { SheetBg } from './SheetBg';
 
 /** Сводка наград: зачистка или серия боёв. */
 export function SummaryModal() {
@@ -11,7 +12,7 @@ export function SummaryModal() {
   const show = useGame((s) => s.showSummary);
   if (!summary) return null;
   return (
-    <div className="sheet-bg sum-bg" onClick={() => show(null)}>
+    <SheetBg className="sum-bg" onClick={() => show(null)}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         <h3 style={{ fontSize: 18 }}>{summary.title}</h3>
         {summary.note && <p className="sum-note">{summary.note}</p>}
@@ -28,7 +29,7 @@ export function SummaryModal() {
           {t('summary.ok')}
         </button>
       </div>
-    </div>
+    </SheetBg>
   );
 }
 

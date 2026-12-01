@@ -29,6 +29,7 @@ import './screens.css';
 import './heroes.css';
 import './summon.css';
 import './sanctum.css';
+import { SheetBg } from '../components/SheetBg';
 
 type Tab = 'release' | 'crucible' | 'shop';
 
@@ -167,7 +168,7 @@ function Release() {
         </div>
       )}
       {mass && (
-        <div className="sheet-bg" onClick={() => setMass(false)}>
+        <SheetBg onClick={() => setMass(false)}>
           <div className="sheet2" onClick={(e) => e.stopPropagation()}>
             <h3>{t('sanctum.mass')}</h3>
             <small className="screen-sub" style={{ margin: 0 }}>
@@ -221,7 +222,7 @@ function Release() {
                 : t('sanctum.massNone')}
             </button>
           </div>
-        </div>
+        </SheetBg>
       )}
     </>
   );

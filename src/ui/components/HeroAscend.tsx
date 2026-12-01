@@ -20,6 +20,7 @@ import { formatDuration, useNow } from '../hooks';
 import { HeroTile } from './HeroTile';
 import { MaterialIcon } from './MaterialIcon';
 import { IconGold } from './icons';
+import { SheetBg } from './SheetBg';
 
 const ROMAN = ['', 'I', 'II', 'III'];
 
@@ -99,7 +100,7 @@ export function AwakenSheet({ hero, onClose, onRun }: { hero: OwnedHero; onClose
     const ready = now >= hero.awakenAt;
     const rush = awakenRushCost(hero, now);
     return (
-      <div className="sheet-bg" onClick={onClose}>
+      <SheetBg onClick={onClose}>
         <div className="sheet2 aw-sheet" onClick={(e) => e.stopPropagation()}>
           <h3>{t('awaken.ritualTitle', { name: d.name, n: ROMAN[next]! })}</h3>
           <div className="aw-ritual">
@@ -136,7 +137,7 @@ export function AwakenSheet({ hero, onClose, onRun }: { hero: OwnedHero; onClose
             </button>
           )}
         </div>
-      </div>
+      </SheetBg>
     );
   }
 
@@ -146,7 +147,7 @@ export function AwakenSheet({ hero, onClose, onRun }: { hero: OwnedHero; onClose
   const copies = cost.copyLevel ? awakenCopies(save, hero) : [];
   const ok = checks.every((c) => c.have >= c.need) && (!cost.copyLevel || !!copy);
   return (
-    <div className="sheet-bg" onClick={onClose}>
+    <SheetBg onClick={onClose}>
       <div className="sheet2 aw-sheet" onClick={(e) => e.stopPropagation()}>
         <h3>{t('awaken.title', { name: d.name, n: ROMAN[next]! })}</h3>
         <ul className="aw-perks">
@@ -212,7 +213,7 @@ export function AwakenSheet({ hero, onClose, onRun }: { hero: OwnedHero; onClose
           {!ok ? t('awaken.notEnough') : sure ? t('awaken.confirm') : t('awaken.start', { n: ROMAN[next]! })}
         </button>
       </div>
-    </div>
+    </SheetBg>
   );
 }
 
@@ -224,7 +225,7 @@ export function BondSheet({ hero, onClose, onRun }: { hero: OwnedHero; onClose: 
   const bond = hero.bond ?? 0;
   const copies = bondCopies(save, hero);
   return (
-    <div className="sheet-bg" onClick={onClose}>
+    <SheetBg onClick={onClose}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         <h3>{t('bond.title', { name: d.name })}</h3>
         <div className="bond-pips">
@@ -271,6 +272,6 @@ export function BondSheet({ hero, onClose, onRun }: { hero: OwnedHero; onClose: 
           <p className="screen-sub">{t('bond.noCopies')}</p>
         )}
       </div>
-    </div>
+    </SheetBg>
   );
 }

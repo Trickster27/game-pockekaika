@@ -16,6 +16,7 @@ import { ForgePanel } from '../components/ForgePanel';
 import './screens.css';
 import './summon.css';
 import './heroes.css';
+import { SheetBg } from '../components/SheetBg';
 
 const RANK = { legendary: 3, epic: 2, rare: 1, common: 0 } as const;
 
@@ -171,7 +172,7 @@ function MassSalvage({ onClose }: { onClose: () => void }) {
   const [f, setF] = useState<MassFilter>({ maxRarity: 'rare', maxLevel: 0, keepScore: 0 });
   const prev = massSalvagePreview(save, f);
   return (
-    <div className="sheet-bg" onClick={onClose}>
+    <SheetBg onClick={onClose}>
       <div className="sheet2" onClick={(e) => e.stopPropagation()}>
         <h3 style={{ fontSize: 18 }}>{t('gear.mass')}</h3>
         <small className="screen-sub" style={{ margin: 0 }}>
@@ -232,6 +233,6 @@ function MassSalvage({ onClose }: { onClose: () => void }) {
             : t('gear.massNone')}
         </button>
       </div>
-    </div>
+    </SheetBg>
   );
 }
