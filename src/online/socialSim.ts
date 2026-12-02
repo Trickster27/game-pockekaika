@@ -5,6 +5,7 @@ import {
   PVP,
   eloDelta,
   type DefenseUnit,
+  type HelperState,
   type LeaderKind,
   type LeaderRow,
   type LeaderScope,
@@ -52,6 +53,10 @@ export interface SocialDB {
   seq: number;
   /** Демо: до какого дня боты уже «нападали». */
   botDay?: number;
+  /** Помощь друзей: кто чьего героя брал и в какой день; очки дружбы и день, когда их начисляли ботами. */
+  helpers?: { userId: string; friendId: string; day: number }[];
+  friendPoints?: Record<string, number>;
+  pointsDay?: Record<string, number>;
 }
 
 export function emptySocialDB(): SocialDB {
@@ -290,6 +295,50 @@ export class SocialSim {
       clanTag: c?.tag ?? null,
       clanName: c?.name ?? null,
     };
+  }
+
+  // ———————————————————— помощь друзей ————————————————————
+
+  helperState(me: string, now: number): HelperState {
+    const day = Math.floor(now / DAY);
+    const used = (this.db.helpers ?? [])
+      .filter((x) => x.userId === me && x.day === day)
+      .map((x) => x.friendId);
+    return { used, left: Math.max(0, 3 - used.length), points: this.db.friendPoints?.[me] ?? 0 };
+  }
+
+  useHelper(
+    me: string,
+    friend: string,
+    now: number,
+    areFriends: boolean,
+    fallback: DefenseUnit,
+  ): DefenseUnit {
+    if (friend === me) throw err('self');
+    if (!areFriends) throw err('not_friends');
+    const st = this.helperState(me, now);
+    if (st.left <= 0) throw err('helper_limit');
+    if (st.used.includes(friend)) throw err('already');
+    const team = this.row(friend)?.team ?? [];
+    const score = (u: DefenseUnit) => u.stars * 100 + u.level + (u.awaken ?? 0) * 60;
+    const best = team.length ? [...team].sort((a, b) => score(b) - score(a))[0]! : fallback;
+    (this.db.helpers ??= []).push({ userId: me, friendId: friend, day: Math.floor(now / DAY) });
+    const fp = (this.db.friendPoints ??= {});
+    fp[friend] = Math.min(1000, (fp[friend] ?? 0) + 10);
+    return best;
+  }
+
+  /** Забрать очки дружбы. В демо боты-друзья «зовут» героя игрока: по 10 очков за друга в день (до 3 дней). */
+  claimFriendPoints(me: string, now: number, friends: number): number {
+    const day = Math.floor(now / DAY);
+    const pd = (this.db.pointsDay ??= {});
+    const fp = (this.db.friendPoints ??= {});
+    const days = Math.min(3, day - (pd[me] ?? day - 1));
+    if (days > 0) fp[me] = Math.min(1000, (fp[me] ?? 0) + days * friends * 10);
+    pd[me] = day;
+    const v = fp[me] ?? 0;
+    fp[me] = 0;
+    return v;
   }
 
   // ———————————————————— демо: боты ————————————————————

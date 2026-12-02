@@ -186,6 +186,8 @@ export const MIGRATIONS: Record<number, Migration> = {
     );
     return { ...s, version: 26, seenFeatures: seen };
   },
+  // v27: очки дружбы и лавка дружбы.
+  27: (s) => ({ ...s, version: 27, friendPoints: 0, friendShop: {} }),
 };
 
 export class SaveVersionError extends Error {}

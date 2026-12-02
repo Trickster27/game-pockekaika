@@ -32,6 +32,7 @@ import './screens.css';
 import './campaign.css';
 import { SheetBg } from '../components/SheetBg';
 import { MechCard } from '../components/MechCard';
+import { HelperButton } from '../components/HelperButton';
 import { CHAPTER_MECH } from '@/content/mechanics';
 
 const CHAPTER_COLOR = [
@@ -379,6 +380,7 @@ function StagePanel({ stage, teamPow }: { stage: StageDef; teamPow: number }) {
           {t('campaign.fight')} · <IconEnergy /> {stage.energy}
         </button>
       </div>
+      <HelperButton disabled={!unlocked} onStart={(hp) => startCampaignStage(stage.id, { helper: hp })} />
       {canSweepStage(stage.id) && (
         <SweepButtons
           hint={t('sweep.hint')}

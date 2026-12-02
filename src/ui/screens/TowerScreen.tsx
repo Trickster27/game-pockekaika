@@ -7,6 +7,7 @@ import { startTower } from '@/state/actions';
 import { platform } from '@/state/services';
 import './screens.css';
 import './modes.css';
+import { HelperButton } from '../components/HelperButton';
 
 export default function TowerScreen() {
   const t = useT();
@@ -88,6 +89,7 @@ export default function TowerScreen() {
                   {t('dungeons.fight')}
                 </button>
               )}
+              {f === next && <HelperButton onStart={(hp) => startTower(f, hp)} />}
             </div>
           );
         })}

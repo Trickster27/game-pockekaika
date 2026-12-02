@@ -429,6 +429,18 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
+    friendPoints: Math.floor(num(raw.friendPoints, 0, 0, 100_000)),
+    friendShop: Object.fromEntries(
+      Object.entries(isObj(raw.friendShop) ? raw.friendShop : {})
+        .filter(([, v]) => isObj(v) && typeof v.period === 'string' && typeof v.count === 'number')
+        .map(([k, v]) => [
+          k,
+          {
+            period: (v as { period: string }).period,
+            count: Math.floor(num((v as { count: number }).count, 0, 0)),
+          },
+        ]),
+    ),
     seenFeatures: Array.isArray(raw.seenFeatures)
       ? raw.seenFeatures.filter((x): x is string => typeof x === 'string').slice(0, 50)
       : [],

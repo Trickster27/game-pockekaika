@@ -40,3 +40,4 @@ export * from './tales';
 export * from './verify';
 export * from './features';
 export * from './away';
+export * from './friends';

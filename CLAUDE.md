@@ -50,7 +50,7 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 
 ## Важные места в коде
 
-- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 26` (v26: `seenFeatures` — открытие разделов; v25: `tale` — Сказание недели; v24: `research` — Архив Хранителей; v23: `rift` — Глубины Разлома; v22: `relics` — реликварий; v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
+- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 27` (v27: `friendPoints/friendShop` — очки и лавка дружбы; v26: `seenFeatures` — открытие разделов; v25: `tale` — Сказание недели; v24: `research` — Архив Хранителей; v23: `rift` — Глубины Разлома; v22: `relics` — реликварий; v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
   нормализация в `validate.ts`, тест на миграцию. v18: `OwnedHero.awaken` (0–3, вместо флага `awakened`),
   `awakenAt` (идёт ритуал), `bond` (узы 0–5), `locked`; `sanctum`; материалы `soulEssence`, `awakenSigil`.
   Импорта/экспорта сейва в настройках больше нет — прогресс только в аккаунте.
@@ -124,6 +124,9 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
   экспедиции (6), башню (8), арену (10), Архив (12), кланы (14), Святилище (16), рейд (20), Разлом (24); Реликварий —
   босс 1-й главы. `go()` в store не пускает в закрытый раздел; карточка «Открыто новое» — `FeatureUnlock`;
   задания закрытых разделов скрыты (`visibleQuests`). В Playwright-скриптах поднимать `player.level`.
+- **Герой друга в помощь** (миграция `0008_friend_help.sql`: `use_helper`, `helper_state`, `claim_friend_points`):
+  кнопка `HelperButton` в кампании/подземельях/башне, `withHelper` ставит героя друга в отряд (`UnitSpec.helper`),
+  3 раза в день, по разу от друга; другу +10 очков дружбы. Очки и лавка — `FriendPoints` на экране друзей (`game/friends.ts`).
 - **Онлайн**: `src/online/supabase.ts` (настоящий), `demo.ts` + `*Sim.ts` (демо). Статистику для арены и
   рейтингов сервер собирает из облачного сейва триггером `saves_to_stats` (миграция 0005).
 - **Арт**: генерируется Python-скриптами `tools/art/` (`kit.py` — система риггинга, модули фракций/мобов).
@@ -172,7 +175,7 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - Миграции `supabase/migrations/0001`–`0005` владельцем **уже выполнены**. `0006_rework.sql` (Страж с переносом урона,
   пробуждение/узы в защите арены, потолок силы 400 тыс., война кланов, **обнуление прогресса всех игроков**) владельцем
   **выполнен** (декабрь 2026). `0007_verify.sql` (проверка боёв, пометки сейвов) — генератор `tools/sql/gen0007.py`,
-  отдан владельцу вместе с Edge Function. Собирается `tools/sql/gen0006.py` — править генератор, не файл. SQL-сценарий войны — `supabase/tests/war_scenario.sql`. Локально SQL гонять через stdin
+  отдан владельцу вместе с Edge Function. `0008_friend_help.sql` — помощь друзей. Собирается `tools/sql/gen0006.py` — править генератор, не файл. SQL-сценарий войны — `supabase/tests/war_scenario.sql`. Локально SQL гонять через stdin
   (`su postgres -c "psql -d <db>" < file`): права на папку scratchpad сбрасываются.
 
 ## Что предлагалось дальше (владелец ещё не выбрал)

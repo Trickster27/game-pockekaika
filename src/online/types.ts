@@ -65,7 +65,8 @@ export type OnlineErrorCode =
   | 'expired'
   | 'no_attacks'
   | 'self'
-  | 'verify_required';
+  | 'verify_required'
+  | 'helper_limit';
 
 /** Коды, которые сервер присылает текстом исключения. */
 export const SERVER_ERROR_CODES: readonly OnlineErrorCode[] = [
@@ -87,6 +88,7 @@ export const SERVER_ERROR_CODES: readonly OnlineErrorCode[] = [
   'no_attacks',
   'self',
   'verify_required',
+  'helper_limit',
 ];
 
 export class OnlineError extends Error {

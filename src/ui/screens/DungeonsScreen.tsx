@@ -35,6 +35,7 @@ import './screens.css';
 import './heroes.css';
 import './campaign.css';
 import './trial.css';
+import { HelperButton } from '../components/HelperButton';
 
 const COLORS: Record<DungeonId, string> = {
   crypt: '#4fd6e0',
@@ -199,6 +200,7 @@ export default function DungeonsScreen() {
         >
           {t('dungeons.fight')} · <IconEnergy /> {dungeonEnergy(level)}
         </button>
+        <HelperButton disabled={!unlocked} onStart={(hp) => startDungeon(id, level, hp)} />
         {canSweepDungeon(id, level) && (
           <SweepButtons
             hint={t('sweep.dhint')}

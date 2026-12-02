@@ -18,6 +18,7 @@ import type {
 } from './clanTypes';
 import type {
   DefenseUnit,
+  HelperState,
   LeaderKind,
   LeaderScope,
   Leaderboard,
@@ -740,6 +741,16 @@ export class SupabaseOnlineBackend implements OnlineBackend {
         })
       : null;
     return v ?? this.rpc<PvpOutcome>('pvp_finish', { p_battle: Number(battleId), p_won: attackerWon });
+  }
+  async helperState(): Promise<HelperState> {
+    const j = await this.rpc<{ used: string[]; left: number; points: number }>('helper_state');
+    return { used: j.used ?? [], left: Number(j.left), points: Number(j.points) };
+  }
+  async useHelper(friendId: string): Promise<DefenseUnit> {
+    return this.rpc<DefenseUnit>('use_helper', { p_friend: friendId });
+  }
+  async claimFriendPoints(): Promise<number> {
+    return Number(await this.rpc<number>('claim_friend_points'));
   }
   async playerCard(userId: string): Promise<PlayerCard> {
     const j = await this.rpc<{

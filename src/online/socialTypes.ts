@@ -104,6 +104,12 @@ export interface SocialApi {
     proof?: import('./clanTypes').BattleProof,
   ): Promise<PvpOutcome>;
   playerCard(userId: string): Promise<PlayerCard>;
+  /** Помощь друзей сегодня: чью уже брали, сколько осталось, накопленные очки дружбы. */
+  helperState(): Promise<HelperState>;
+  /** Позвать героя друга в бой (сервер отдаёт его сильнейшего героя). */
+  useHelper(friendId: string): Promise<DefenseUnit>;
+  /** Забрать очки дружбы, которые принесли друзья. */
+  claimFriendPoints(): Promise<number>;
 }
 
 /** Правила PvP — общие для SQL и демо-сервера. */
@@ -123,4 +129,10 @@ export const PVP = {
 export function eloDelta(me: number, opp: number, win: boolean): number {
   const expected = 1 / (1 + Math.pow(10, (opp - me) / 400));
   return Math.round(PVP.k * ((win ? 1 : 0) - expected));
+}
+
+export interface HelperState {
+  used: string[];
+  left: number;
+  points: number;
 }

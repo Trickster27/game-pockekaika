@@ -697,6 +697,37 @@ export class DemoOnlineBackend implements OnlineBackend {
   async pvpFinish(battleId: string, attackerWon: boolean) {
     return this.social((sim, me) => sim.finish(me, battleId, attackerWon, this.now()));
   }
+  async helperState() {
+    return this.social((sim, me) => sim.helperState(me, this.now()));
+  }
+  async useHelper(friendId: string) {
+    return this.social((sim, me, db) => {
+      const friends = db.friendships.some(
+        (f) =>
+          f.status === 'accepted' &&
+          ((f.requester === me && f.addressee === friendId) ||
+            (f.addressee === me && f.requester === friendId)),
+      );
+      // У ботов-друзей своей защиты нет — в демо они приходят крепким героем поддержки.
+      const lvl = db.profiles.find((p) => p.id === me)?.level ?? 10;
+      return sim.useHelper(me, friendId, this.now(), friends, {
+        defId: 'selesta',
+        level: Math.max(10, lvl + 5),
+        stars: 5,
+        awaken: 1,
+      });
+    });
+  }
+  async claimFriendPoints() {
+    return this.social((sim, me, db) =>
+      sim.claimFriendPoints(
+        me,
+        this.now(),
+        db.friendships.filter((f) => f.status === 'accepted' && (f.requester === me || f.addressee === me))
+          .length,
+      ),
+    );
+  }
   async playerCard(userId: string) {
     return this.social((sim) => sim.card(userId));
   }

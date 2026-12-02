@@ -16,6 +16,7 @@ import { formatDuration, useNow } from '../hooks';
 import './screens.css';
 import './heroes.css';
 import './online.css';
+import { FriendPoints } from '../components/FriendPoints';
 
 function Ava({ p, unread }: { p: Profile; unread?: number }) {
   return (
@@ -79,6 +80,7 @@ export default function FriendsScreen() {
     <div className="acc">
       <h2 className="screen-title">{t('online.friends')}</h2>
       {o.kind === 'demo' && <p className="demo-note">{t('online.demo')}</p>}
+      <FriendPoints />
       <div className="chips">
         <button type="button" aria-pressed={tab === 'friends'} onClick={() => setTab('friends')}>
           {t('online.tabFriends')} ({friends.length})

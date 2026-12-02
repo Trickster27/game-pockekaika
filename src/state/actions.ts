@@ -18,6 +18,7 @@ import {
   isDungeonLevelUnlocked,
   isStageUnlocked,
   makeSetup,
+  withHelper,
   ownedRelics,
   pvpSetup,
   relicSlotsOpen,
@@ -46,6 +47,7 @@ import {
   type ArenaOpponent,
 } from '@/game';
 import { countWin } from '@/game';
+import type { UnitSpec } from '@/core/battle';
 
 const SCENES = ['mist', 'cathedral', 'forge', 'dusk', 'sky', 'rift'] as const;
 
@@ -54,7 +56,10 @@ export function newSeed(): number {
 }
 
 /** Запуск этапа кампании. Возвращает false и показывает подсказку, если начать нельзя. */
-export function startCampaignStage(stageId: string, opts: { skipStory?: boolean } = {}): boolean {
+export function startCampaignStage(
+  stageId: string,
+  opts: { skipStory?: boolean; helper?: UnitSpec } = {},
+): boolean {
   const g = useGame.getState();
   const save = g.save!;
   const stage = stageById(stageId);
@@ -65,7 +70,10 @@ export function startCampaignStage(stageId: string, opts: { skipStory?: boolean 
     return false;
   }
   // Сюжет: вступление главы и встреча с боссом — один раз, перед первым боем.
-  if (!opts.skipStory && storyBeforeStage(stageId, () => startCampaignStage(stageId, { skipStory: true })))
+  if (
+    !opts.skipStory &&
+    storyBeforeStage(stageId, () => startCampaignStage(stageId, { skipStory: true, helper: opts.helper }))
+  )
     return true;
   let ok = false;
   g.updateSave((s) => {
@@ -80,7 +88,7 @@ export function startCampaignStage(stageId: string, opts: { skipStory?: boolean 
     title: `${stage.id} · ${stage.name}`,
     subtitle: chapter.name,
     scene: SCENES[stage.chapter - 1] ?? 'mist',
-    setup: makeSetup(teamSpecs(save), stage.waves, newSeed(), stageMech(stage)),
+    setup: makeSetup(withHelper(teamSpecs(save), opts.helper), stage.waves, newSeed(), stageMech(stage)),
     returnTo: 'campaign',
     repeatable: true,
     finish: (result) => campaignFinish(stageId, result),
@@ -95,7 +103,7 @@ export function startCampaignStage(stageId: string, opts: { skipStory?: boolean 
 }
 
 /** Запуск уровня подземелья. */
-export function startDungeon(id: DungeonId, level: number): boolean {
+export function startDungeon(id: DungeonId, level: number, helper?: UnitSpec): boolean {
   const g = useGame.getState();
   const save = g.save!;
   const d = dungeonDef(id);
@@ -118,7 +126,7 @@ export function startDungeon(id: DungeonId, level: number): boolean {
     title: `${d.name} · ${tr('dungeons.level', { n: level })}`,
     subtitle: tr('dungeons.title'),
     scene: d.scene,
-    setup: makeSetup(teamSpecs(save), dungeonWaves(d, level), newSeed()),
+    setup: makeSetup(withHelper(teamSpecs(save), helper), dungeonWaves(d, level), newSeed()),
     returnTo: 'dungeons',
     repeatable: true,
     finish: (result) => dungeonFinish(id, level, result),
@@ -292,7 +300,7 @@ export function sweepDungeon(id: DungeonId, level: number, times: number) {
 }
 
 /** Этаж башни. Энергию не тратит. */
-export function startTower(floor: number): boolean {
+export function startTower(floor: number, helper?: UnitSpec): boolean {
   const g = useGame.getState();
   const save = g.save!;
   if (floor > save.tower.floor + 1) return false;
@@ -305,7 +313,7 @@ export function startTower(floor: number): boolean {
     title: tr('tower.floor', { n: floor }),
     subtitle: tr('tower.title'),
     scene: towerScene(floor),
-    setup: makeSetup(teamSpecs(save), towerWaves(floor), newSeed()),
+    setup: makeSetup(withHelper(teamSpecs(save), helper), towerWaves(floor), newSeed()),
     returnTo: 'tower',
     finish: (result) => {
       const lines: RewardLine[] = [];
