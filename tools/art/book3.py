@@ -292,4 +292,126 @@ def make(out):
            cape_c='#14143a', glow=STAR)
     colossus(R, out, 'devourer', body_c='#140a28', accent='#7a3aff', eye=BLOOD, horns_c='#3a2856', crystals=STAR,
              extra=''.join(halo(x, y, 5, BLOOD) + dot(x, y, 2, '#ffd9e0', 0.8) for x, y in ((-30, -60), (30, -60), (-18, -80), (18, -80), (0, -96))))
+    # ═════════ Герои-спутники Книг III–IV ═════════
+    # Ингрид, северная охотница: меховой капюшон, ледяное копьё
+    b = Body(104, 1.0, True)
+    skin = '#f0dcc8'
+    sh_f, sh_b = (11, b.sh + 3), (-11, b.sh + 3)
+    R['ingrid'] = humanoid(
+        'ingrid', out, h=104, female=True, skin=skin, hair_style='braid', hair_c='#e8d8a0',
+        legs_kw=dict(pants='#4a5a6a', boots='#5a3a2a', stance=1.3, trim=ICE),
+        body=lambda b: skirt(b, '#6a7a8a', 0.6, 1.1, slit=True, trim='#e8e0d0') + torso_f(b, '#7a8a9a', trim='#e8e0d0', skin=skin, belt='#5a3a2a', deco=gem(0, b.chest + 8, 2.2, ICE)),
+        back=[('fur', (0, b.sh), cape(b, '#d8d0c0', 0.75, 1.2, inner='#8a7a6a', hood=True), sway(2.6, 3, 0.5))],
+        head_kw=dict(eye='#7fc8f0'),
+        back_arm=(arm(sh_b, (-18, b.chest + 4), (-22, b.chest - 8), 4.4, '#7a8a9a', skin), sh_b),
+        front_arm=(arm(sh_f, (20, b.chest + 2), (24, b.sh - 2), 4.4, '#7a8a9a', skin) + rot(24, b.sh - 2, -30, W_spear(74, '#8a6a4a', ICE)), sh_f),
+        fx=[('frost', (30, b.sh - 30), halo(30, b.sh - 30, 10, ICE), pulse(0.5, 1.8))],
+        hand=(40, b.sh - 40), period=2.8, hair_sway=4, top=114)
+
+    # Эдмунд, хранитель архива: седой, мантия с фонарём и книгой
+    b = Body(98, 0.95)
+    skin = '#e8d0b8'
+    sh_f, sh_b = (13, b.sh + 3), (-13, b.sh + 3)
+    R['edmund'] = humanoid(
+        'edmund', out, h=98, build_=0.95, skin=skin, hair_style='short', hair_c='#e8e8e8',
+        legs_kw=dict(pants='#4a3a5a', boots='#3a2a1a'),
+        body=lambda b: robe(b, '#5a4a7a', trim=OATH, open_front='#3a2a4a') + torso_m(b, '#4a3a6a', belt='#3a2a1a', buckle=OATH),
+        head_kw=dict(eye='#6a8ab0', beard='#e8e8e8', age=1),
+        back_arm=(arm(sh_b, (-20, b.chest + 4), (-22, b.waist - 2), 5, '#5a4a7a', skin) + rot(-22, b.waist - 2, 0, W_lantern(OATH, '#fff0b8')), sh_b),
+        front_arm=(arm(sh_f, (20, b.chest + 4), (22, b.chest - 4), 5, '#5a4a7a', skin) + rot(24, b.chest - 8, 0, W_book('#7a5a2a', OATH)), sh_f),
+        fx=[('lantern', (-22, b.waist + 8), halo(-22, b.waist + 8, 12, '#fff0b8'), pulse(0.5, 2))],
+        hand=(26, b.chest - 12), period=3.2, top=106)
+
+    # Ягна, болотная ведьма: широкополая шляпа, плащ из мха, посох с черепком
+    b = Body(100, 1.0, True)
+    skin = '#d8c8a0'
+    sh_f, sh_b = (11, b.sh + 3), (-11, b.sh + 3)
+    R['yagna'] = humanoid(
+        'yagna', out, h=100, female=True, skin=skin, hair_style='wild', hair_c='#4a5a2a',
+        legs_kw=dict(pants='#3a4a2a', boots='#3a2a1a'),
+        body=lambda b: skirt(b, '#4a5a2a', 1.0, 1.3, trim=ROT, tattered=True) + torso_f(b, '#5a6a3a', trim=ROT, skin=skin, belt='#3a2a1a', deco=gem(0, b.chest + 8, 2.4, ROT)),
+        back=[('moss', (0, b.sh), cape(b, '#3a4a20', 0.95, 1.2, tattered=True, inner='#6a8a3a'), sway(2.6, 3, 0.5))],
+        head_kw=dict(eye='#c8f070', lips='#6a3a3a'),
+        headgear=lambda b: shape(f'M-26 {b.hy - 6} Q0 {b.hy - 14} 26 {b.hy - 6} Q14 {b.hy - 10} 8 {b.hy - 30} L2 {b.hy - 44} L-8 {b.hy - 28} Q-14 {b.hy - 10} -26 {b.hy - 6} Z', D.vol('#2a2a1a')),
+        back_arm=(arm(sh_b, (-18, b.chest + 4), (-22, b.chest - 6), 4.2, '#5a6a3a', skin) + halo(-24, b.chest - 10, 7, ROT), sh_b),
+        front_arm=(arm(sh_f, (20, b.chest + 4), (22, b.waist - 6), 4.2, '#5a6a3a', skin) + rot(22, b.waist - 6, 4, W_staff(68, '#4a3a2a', ROT, 'claw')), sh_f),
+        fx=[('brew', (26, b.waist - 74), halo(26, b.waist - 74, 12, ROT), pulse(0.6, 1.6))],
+        hand=(26, b.waist - 74), period=3.0, hair_sway=5, top=114)
+
+    # Фрея, мастер шестерён: гномка в очках, кожаный фартук, механическая рука-ключ
+    b = Body(86, 1.15, True)
+    skin = '#f0c8a8'
+    sh_f, sh_b = (12, b.sh + 3), (-12, b.sh + 3)
+    R['freya'] = humanoid(
+        'freya', out, h=86, build_=1.15, female=True, skin=skin, hair_style='pony', hair_c='#d8603a',
+        legs_kw=dict(pants='#5a4a3a', boots='#3a2a1a', stance=1.3, trim=BRASS),
+        body=lambda b: torso_f(b, '#8a6a3a', trim=BRASS, skin=skin, belt='#3a2a1a', deco=gem(0, b.chest + 6, 2.6, '#ffcc70')),
+        back=[('pack', (0, b.sh), ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#8a6a30" stroke-width="3"/>' for x, y, r in ((-14, b.sh + 4, 8), (-4, b.sh - 6, 5))), sway(1.2, 2, 0))],
+        head_kw=dict(eye='#7fb8ff'),
+        headgear=lambda b: shape(f'M-10 {b.hy - 6} L10 {b.hy - 6}', 'none') + f'<circle cx="-5" cy="{b.hy - 8}" r="4" fill="#bfe8ff" fill-opacity=".7"/><circle cx="5" cy="{b.hy - 8}" r="4" fill="#bfe8ff" fill-opacity=".7"/>',
+        back_arm=(arm(sh_b, (-18, b.chest + 4), (-20, b.waist - 2), 5, '#8a6a3a', skin, glove='#5a4a3a'), sh_b),
+        front_arm=(arm(sh_f, (20, b.chest + 4), (22, b.waist - 6), 5, '#8a6a3a', skin, glove='#5a4a3a') + rot(22, b.waist - 6, 20, W_wrench(BRASS)), sh_f),
+        fx=[('gears', (0, b.hy - 20), ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="none" stroke="{BRASS}" stroke-width="2" stroke-dasharray="3 2"/>' for x, y in ((-28, b.hy - 18), (30, b.hy - 26))), pulse(0.4, 2))],
+        hand=(30, b.waist - 30), period=2.6, hair_sway=4, top=98)
+
+    # Мирэль, серебряная лучница: светлая туника, лунный лук
+    archer(R, out, 'mirel', coat='#c8d0e8', trim=MOON, eye='#9fb8ff', skin='#f0e4e0', hair_c='#e8e8f8', hair_style='long', bow_wood='#e8eeff', glow=MOON, cape_c='#5a6aa8')
+
+    # Дрейк, капитан бурь: треуголка, синий камзол, сабля и пистоль
+    b = Body(106, 1.15)
+    skin = '#d8a888'
+    sh_f, sh_b = (16, b.sh + 4), (-16, b.sh + 4)
+    R['drake'] = humanoid(
+        'drake', out, h=106, build_=1.15, skin=skin, hair_style='long', hair_c='#2a1a14',
+        legs_kw=dict(pants='#e8e0d0', boots='#2a1a14', stance=1.5),
+        body=lambda b: torso_m(b, '#1e3a5a', belt='#5a3a1a', buckle='#d9a94a', collar='#e8e0d0', deco=''.join(dot(6, b.chest + i * 6, 1.6, '#d9a94a', 0.8) for i in range(3))),
+        back=[('coat', (0, b.sh), cape(b, '#1a2e48', 0.9, 1.0, inner='#8a2a2a'), sway(2.6, 2.8, 0.5))],
+        head_kw=dict(eye='#4fd6e0', beard='#2a1a14'),
+        headgear=lambda b: shape(f'M-26 {b.hy - 8} Q0 {b.hy - 20} 26 {b.hy - 8} L18 {b.hy - 26} Q0 {b.hy - 34} -18 {b.hy - 26} Z', D.vol('#1a1a24')) + hl(f'M-22 {b.hy - 10} Q0 {b.hy - 20} 22 {b.hy - 10}', '#d9a94a', 2, 1),
+        back_arm=(arm(sh_b, (-24, b.chest + 2), (-30, b.chest - 6), 5.4, '#1e3a5a', skin) + rot(-32, b.chest - 8, -70, shape('M0 0 L-4 -16 L4 -16 Z', '#3a2a1a') + line([(0, -16), (0, -28)], 3, '#6a6a7a')), sh_b),
+        front_arm=(arm(sh_f, (24, b.chest + 6), (24, b.waist - 4), 5.4, '#1e3a5a', skin) + rot(24, b.waist - 4, 24, W_sword(48, '#dfe8f0', '#d9a94a', '#3a2a1a', None, 1.1)), sh_f),
+        fx=[('spray', (0, -10), ''.join(dot(x, y, 1.6, '#cfefff', 0) for x, y in ((-36, -20), (34, -14), (-30, -8))), sway(4, 2, 0))],
+        hand=(42, b.waist - 46), period=2.8, hair_sway=4, top=118)
+
+    # Раксар, драконий рыцарь: красные латы с чешуёй, рогатый шлем, щит-крыло
+    knight(R, out, 'raksar', armor='#a8301a', trim='#f0a040', eye='#ffd36b', skin='#e0b090', h=110, build_=1.3, helm_kind='horned',
+           cape_c='#5a1a10', shield=W_shield_kite(15, 32, '#6a1a10', '#f0a040', FLAME), weapon=W_spear(74, '#3a2414', '#ffb347'), glow=FLAME, tattered=False, idle=None)
+
+    # Сомния, хранительница снов: ночное платье в звёздах, полумесяц-посох, сонная вуаль
+    caster(R, out, 'somnia', robe_c='#2a1e4a', trim=DREAM, eye='#c8a8ff', orb=DREAM, skin='#efe0f0', female=True, hood=False, h=104,
+           hair_style='long', hair_c='#4a2e7a', staff='crescent', wood='#c8b8e8', cape_c='#1a1236', glow='#d8b8ff',
+           headgear=lambda b: helm(b, '#d8c8f0', 'circlet', DREAM, '#c8a8ff') + ''.join(dot(x, b.hy - 30 + (x * x) / 60, 1.4, STAR, 0) for x in (-20, -8, 6, 18)))
+
+    # Каин, пустотный клинок: чёрный плащ, бледное лицо, два кинжала
+    b = Body(106, 1.05)
+    skin = '#d8d0e0'
+    sh_f, sh_b = (14, b.sh + 3), (-14, b.sh + 3)
+    R['kain'] = humanoid(
+        'kain', out, h=106, build_=1.05, skin=skin, hair_style='spiky', hair_c='#1a1028',
+        legs_kw=dict(pants='#1a1028', boots='#0e0818', stance=1.6),
+        body=lambda b: torso_m(b, '#24183a', belt='#0e0818', buckle=VOID, deco=gem(0, b.chest, 3.4, BLOOD)),
+        back=[('cape', (0, b.sh), cape(b, '#120c20', 1.0, 1.15, tattered=True, inner='#4a1a4a'), sway(3, 2.6, 0.5))],
+        head_kw=dict(eye=BLOOD, glow_eyes=BLOOD),
+        back_arm=(arm(sh_b, (-22, b.chest + 4), (-28, b.waist - 4), 4.8, '#24183a', skin) + rot(-28, b.waist - 4, -150, W_dagger(22, '#c8b8e8', True, VOID)), sh_b),
+        front_arm=(arm(sh_f, (24, b.chest + 4), (28, b.waist - 8), 4.8, '#24183a', skin) + rot(28, b.waist - 8, 30, W_dagger(22, '#c8b8e8', True, VOID)), sh_f),
+        fx=[('void', (0, b.chest), halo(0, b.chest, 22, VOID), pulse(0.5, 2.2))],
+        hand=(36, b.waist - 26), period=2.6, hair_sway=3, blink_p=0, top=116)
+
+    # Астрея, дочь звёзд: сияющее платье, корона из лучей, звёзды вокруг
+    b = Body(106, 1.0, True)
+    skin = '#fff0e0'
+    sh_f, sh_b = (11, b.sh + 3), (-11, b.sh + 3)
+    R['astrea'] = humanoid(
+        'astrea', out, h=106, female=True, skin=skin, hair_style='long', hair_c='#fff4c8',
+        legs_kw=dict(pants='#f0e0b0', boots='#d8b860', trim=STAR),
+        body=lambda b: skirt(b, '#f0e8ff', 1.05, 1.35, trim=STAR) + torso_f(b, '#fff8e8', trim='#ffd36b', skin=skin, belt='#d8b860', deco=gem(0, b.chest + 8, 2.8, '#ffd36b')),
+        back=[('rays', (0, b.hy), ''.join(line([(0, b.hy), (int(46 * __import__('math').cos(a)), int(b.hy + 46 * __import__('math').sin(a)))], 2.4, '#fff4c8') for a in [i * 0.52 - 3.14 for i in range(7)]), pulse(0.4, 2.4)),
+              ('cape', (0, b.sh), cape(b, '#d8d0ff', 0.95, 1.2, inner='#fff4c8'), sway(2.4, 3, 0.5))],
+        head_kw=dict(eye='#ffd36b', lips='#d8788a'),
+        headgear=lambda b: helm(b, '#ffe8a0', 'crown', '#ffd36b', '#ffffff'),
+        back_arm=(arm(sh_b, (-18, b.chest + 2), (-22, b.chest - 10), 4.2, None, skin, cuff='#ffd36b') + halo(-24, b.chest - 14, 9, STAR), sh_b),
+        front_arm=(arm(sh_f, (20, b.chest + 2), (24, b.chest - 10), 4.2, None, skin, cuff='#ffd36b') + halo(26, b.chest - 14, 9, STAR) + gem(26, b.chest - 14, 4, '#ffffff'), sh_f),
+        fx=[('stars', (0, b.hy), ''.join(dot(x, y, 1.6, STAR, 0) for x, y in ((-36, -112), (38, -108), (-42, -70), (40, -60), (0, -128))), pulse(0.5, 2)),
+            ('glow', (0, b.chest), halo(0, b.chest, 30, '#fff4c8'), pulse(0.3, 2.6))],
+        hand=(26, b.chest - 14), period=3.0, hair_sway=5, top=128)
     return R

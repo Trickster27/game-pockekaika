@@ -31,7 +31,34 @@ export type StorySpeaker =
   | 'sahra'
   | 'kaelen'
   | 'sun_eater'
-  | 'devourer_avatar';
+  | 'devourer_avatar'
+  // Книги III–IV: спутники
+  | 'ingrid'
+  | 'edmund'
+  | 'yagna'
+  | 'freya'
+  | 'mirel'
+  | 'drake'
+  | 'raksar'
+  | 'somnia'
+  | 'kain'
+  | 'astrea'
+  // …искупленные (как герои)
+  | 'morana_dawn'
+  | 'orvin_dawn'
+  | 'irel_dawn'
+  | 'ignar_dawn'
+  // …и противники
+  | 'morana'
+  | 'orvin'
+  | 'rot_mother'
+  | 'grand_engine'
+  | 'irel'
+  | 'kraken'
+  | 'ignar'
+  | 'nightmare_king'
+  | 'void_prince'
+  | 'devourer';
 
 export interface StoryLine {
   who: StorySpeaker;

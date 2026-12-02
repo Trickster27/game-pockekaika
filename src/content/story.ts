@@ -21,11 +21,19 @@
 import { CHAPTER_STORY_1 } from './storyBook1';
 import { CHAPTER_STORY_2 } from './storyBook2';
 import { CHAPTER_STORY_3 } from './storyBook3';
+import { CHAPTER_STORY_4 } from './storyBook4';
+import { CHAPTER_STORY_5 } from './storyBook5';
 import type { StoryLine, StoryScene } from './storyKit';
 
 export * from './storyKit';
 
-export const STORY: StoryScene[] = [...CHAPTER_STORY_1, ...CHAPTER_STORY_2, ...CHAPTER_STORY_3];
+export const STORY: StoryScene[] = [
+  ...CHAPTER_STORY_1,
+  ...CHAPTER_STORY_2,
+  ...CHAPTER_STORY_3,
+  ...CHAPTER_STORY_4,
+  ...CHAPTER_STORY_5,
+];
 
 export function storyFor(stage: string, trigger: StoryScene['trigger']): StoryScene | undefined {
   return STORY.find((s) => s.stage === stage && s.trigger === trigger);

@@ -1,5 +1,6 @@
 import type { SkillDef } from '@/core/content';
 import { SKILLS_B3 } from './book3Enemies';
+import { HERO_SKILLS_B3 } from './book3Heroes';
 
 /**
  * Все навыки. Множители урона считаются от атаки (если не указано иное).
@@ -2514,4 +2515,5 @@ export const SKILLS: SkillDef[] = [
     effects: [{ kind: 'damage', mult: 3.0, perDebuff: 0.15, defIgnore: 0.2 }],
   },
   ...SKILLS_B3,
+  ...HERO_SKILLS_B3,
 ];

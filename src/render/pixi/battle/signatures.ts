@@ -1381,6 +1381,273 @@ const PLAYS: Record<string, Play> = {
     await hitAll(k, foes, 60);
     for (const f of fr) await k.hit(f);
   },
+
+  // ═════════ Книги III–IV ═════════
+  /** Фрея: над врагами раскручиваются латунные шестерни и бьют вниз. */
+  async clockwork(k, a, foes, fr) {
+    await k.charge(a, ['#d8a040', '#ffcc70']);
+    for (const f of foes) {
+      const cx = f.x,
+        cy = head(f) - 40;
+      k.fx(900, (g, t) => {
+        const r = 16 * f.scale + 6;
+        const al = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+        const rot = t * 9;
+        for (let i = 0; i < 10; i++) {
+          const an = rot + (i / 10) * Math.PI * 2;
+          g.circle(cx + Math.cos(an) * r, cy + Math.sin(an) * r, 3.5).fill({ color: '#ffcc70', alpha: al });
+        }
+        g.circle(cx, cy, r * 0.8).stroke({ width: 4, color: '#d8a040', alpha: al });
+        g.circle(cx, cy, r * 0.3).fill({ color: '#8a6a30', alpha: al });
+      });
+    }
+    await k.wait(450);
+    k.shake(5);
+    await hitAll(k, foes, 70, (u) =>
+      k.burst(u.x, head(u), 10, ['#ffcc70', '#e8e0d0'], { sp: [80, 200], life: [250, 450], size: [2, 5] }),
+    );
+    for (const f of fr) {
+      k.ring(f.x, f.y, '#ffcc70', 40 * f.scale, 3, 400);
+      await k.hit(f);
+    }
+  },
+  /** Дрейк: призрачный борт корабля и залп ядер слева направо. */
+  async broadside(k, a, foes, fr) {
+    k.cast(a, '#4fd6e0', 400);
+    k.fx(
+      1300,
+      (g, t) => {
+        const al = t < 0.2 ? t / 0.2 : t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+        const y = 470;
+        g.moveTo(-20, y)
+          .lineTo(380, y)
+          .lineTo(360, y + 40)
+          .lineTo(0, y + 40)
+          .closePath()
+          .fill({ color: '#3a2a1a', alpha: 0.55 * al });
+        for (let i = 0; i < 6; i++)
+          g.circle(30 + i * 60, y + 18, 6).fill({ color: '#0a0710', alpha: 0.8 * al });
+      },
+      true,
+    );
+    for (const [n, f] of foes.entries()) {
+      k.later(n * 120, () => {
+        k.glow(30 + n * 60, 470, '#ffb347', 10, 260);
+        void k.projectile(30 + n * 60, 470, f.x, head(f), 420, 60, 'meteor', '#2a2a32');
+      });
+    }
+    await k.wait(520);
+    k.shake(9);
+    k.flash('#ffd9a0', 0.2);
+    await hitAll(k, foes, 120, (u) =>
+      k.burst(u.x, head(u), 16, ['#ffb347', '#e8e0d0', '#6a6a7a'], {
+        sp: [80, 260],
+        life: [300, 600],
+        size: [3, 7],
+        g: 300,
+      }),
+    );
+    for (const f of fr) await k.hit(f);
+  },
+  /** Сомния: из сна поднимается лунная дорожка, павший встаёт, всех окутывает мягкий свет. */
+  async dreamwake(k, a, foes, fr) {
+    await k.charge(a, ['#d8b8ff', '#ffc8f0']);
+    k.flash('#2a1e4a', 0.35);
+    k.fx(1400, (g, t) => {
+      const al = t < 0.25 ? t / 0.25 : t > 0.75 ? 1 - (t - 0.75) / 0.25 : 1;
+      for (let i = 0; i < 26; i++) {
+        const x = (i * 53) % 360,
+          y = 40 + ((i * 97) % 440) - t * 60;
+        g.circle(x, y, 1.6 + (i % 3)).fill({ color: '#fff4ff', alpha: 0.7 * al });
+      }
+    });
+    for (const f of fr) {
+      k.fx(
+        900,
+        (g, t) => {
+          const h = Math.min(1, t / 0.5) * (f.top * 1.2);
+          g.rect(f.x - 14 * f.scale, f.y - h, 28 * f.scale, h).fill({
+            color: '#d8b8ff',
+            alpha: 0.22 * (1 - t),
+          });
+        },
+        true,
+      );
+      k.burst(f.x, head(f), 10, ['#ffc8f0', '#ffffff'], {
+        sp: [30, 90],
+        life: [500, 900],
+        size: [2, 4],
+        g: -60,
+        glow: true,
+      });
+    }
+    await k.wait(500);
+    await hitAll(k, fr, 90);
+    for (const f of foes) await k.hit(f);
+  },
+  /** Астрея: рождение звезды — вспышка в центре неба, лучи к союзникам и звёздный дождь на врагов. */
+  async newdawn(k, a, foes, fr) {
+    await k.charge(a, ['#fff4c8', '#ffd36b']);
+    const cx = 180,
+      cy = 120;
+    k.fx(1500, (g, t) => {
+      const r = easeOut(Math.min(1, t / 0.4)) * 60;
+      const al = t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;
+      g.circle(cx, cy, r * 1.6).fill({ color: '#fff4c8', alpha: 0.15 * al });
+      g.circle(cx, cy, r).fill({ color: '#ffffff', alpha: 0.7 * al });
+      for (let i = 0; i < 12; i++) {
+        const an = (i / 12) * Math.PI * 2 + t;
+        g.moveTo(cx, cy)
+          .lineTo(cx + Math.cos(an) * r * 3, cy + Math.sin(an) * r * 3)
+          .stroke({ width: 3, color: '#ffd36b', alpha: 0.6 * al });
+      }
+    });
+    k.flash('#fff8e0', 0.45);
+    await k.wait(450);
+    for (const f of fr)
+      k.fx(600, (g, t) => {
+        g.moveTo(cx, cy)
+          .lineTo(f.x, head(f))
+          .stroke({ width: 6 * (1 - t), color: '#fff4c8', alpha: 0.8 });
+      });
+    await hitAll(k, fr, 60);
+    for (const f of foes) void k.projectile(cx + rand(-40, 40), cy, f.x, head(f), 380, -30, 'orb', '#fff4c8');
+    await k.wait(380);
+    k.shake(6);
+    await hitAll(k, foes, 50, (u) =>
+      k.burst(u.x, head(u), 14, ['#fff4c8', '#ffd36b'], {
+        sp: [80, 220],
+        life: [300, 600],
+        size: [2, 5],
+        glow: true,
+      }),
+    );
+  },
+  /** Морана: тихая метель затягивает поле, враги покрываются инеем. */
+  async winterhush(k, a, foes, fr) {
+    k.cast(a, '#bfe8ff', 500);
+    k.flash('#d8f0ff', 0.3);
+    const dur = 1200;
+    for (let i = 0; i < 70; i++)
+      k.later((i * dur) / 70, () =>
+        k.glow(
+          rand(-20, 380),
+          rand(-20, 120),
+          pick(['#ffffff', '#bfe8ff', '#e8f8ff']),
+          rand(2, 5),
+          900,
+          rand(-60, -20),
+          rand(160, 320),
+        ),
+      );
+    for (const f of foes)
+      k.fx(1100, (g, t) => {
+        const al = Math.min(1, t / 0.4) * (t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1);
+        for (let i = 0; i < 6; i++) {
+          const an = (i / 6) * Math.PI * 2;
+          const r = 22 * f.scale;
+          g.moveTo(f.x, head(f))
+            .lineTo(f.x + Math.cos(an) * r, head(f) + Math.sin(an) * r)
+            .stroke({ width: 2.4, color: '#e8f8ff', alpha: al });
+        }
+      });
+    await k.wait(600);
+    await hitAll(k, foes, 80);
+    for (const f of fr) await k.hit(f);
+  },
+  /** Орвин: в руке вспыхивает осколок Солнца и раскалывает цель лучом. */
+  async dawnshard(k, a, foes, fr) {
+    await k.charge(a, ['#ffd36b', '#fff4c8']);
+    const tgt = foes[0];
+    if (tgt) {
+      k.fx(700, (g, t) => {
+        const s = 18 + t * 10;
+        g.moveTo(a.x, head(a) - 50 - s)
+          .lineTo(a.x + s * 0.6, head(a) - 50)
+          .lineTo(a.x, head(a) - 50 + s * 1.2)
+          .lineTo(a.x - s * 0.6, head(a) - 50)
+          .closePath()
+          .fill({ color: '#fff4c8', alpha: 1 - t * 0.5 });
+      });
+      await k.wait(380);
+      k.fx(700, (g, t) => {
+        const w = (1 - t) * 18;
+        g.moveTo(a.x, head(a) - 50)
+          .lineTo(tgt.x, head(tgt))
+          .stroke({ width: w, color: '#ffd36b', alpha: 0.7 });
+        g.moveTo(a.x, head(a) - 50)
+          .lineTo(tgt.x, head(tgt))
+          .stroke({ width: w * 0.35, color: '#ffffff', alpha: 1 });
+      });
+      k.flash('#fff4c8', 0.4);
+      k.shake(10);
+      k.burst(tgt.x, head(tgt), 24, ['#ffd36b', '#ffffff', '#ff8a3a'], {
+        sp: [120, 320],
+        life: [300, 650],
+        size: [3, 7],
+        glow: true,
+      });
+    }
+    await hitAll(k, foes, 60);
+    for (const f of fr) await k.hit(f);
+  },
+  /** Ирэль: серебряные цепи падают с неба на каждого врага. */
+  async moonchains(k, a, foes, fr) {
+    k.cast(a, '#e8eeff', 500);
+    k.fx(1300, (g, t) => {
+      const al = t < 0.2 ? t / 0.2 : t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+      g.circle(180, 60, 34).fill({ color: '#e8eeff', alpha: 0.5 * al });
+    });
+    for (const f of foes)
+      k.fx(1100, (g, t) => {
+        const p = Math.min(1, t / 0.45);
+        const al = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+        const x0 = 180,
+          y0 = 60;
+        const x1 = x0 + (f.x - x0) * p,
+          y1 = y0 + (head(f) - y0) * p;
+        const n = 10;
+        for (let i = 0; i < n; i++) {
+          const s = i / n;
+          g.ellipse(x0 + (x1 - x0) * s, y0 + (y1 - y0) * s, i % 2 ? 2.5 : 4.5, i % 2 ? 4.5 : 2.5).stroke({
+            width: 2,
+            color: '#c8d0ff',
+            alpha: al,
+          });
+        }
+      });
+    await k.wait(520);
+    k.shake(6);
+    await hitAll(k, foes, 70, (u) => k.ring(u.x, u.y, '#c8d0ff', 36 * u.scale, 4, 450));
+    for (const f of fr) await k.hit(f);
+  },
+  /** Игнар: волна драконьего пламени катится по рядам врагов. */
+  async dragonflame(k, a, foes, fr) {
+    await k.charge(a, ['#ff8a3a', '#ffd36b']);
+    const dir = a.side === 'ally' ? -1 : 1;
+    k.fx(1100, (g, t) => {
+      const y = head(a) + dir * 300 * Math.min(1, t * 1.3);
+      const al = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1;
+      for (let i = 0; i < 9; i++)
+        g.ellipse(40 + i * 35 + Math.sin(t * 20 + i) * 8, y + Math.cos(i) * 10, 34, 18).fill({
+          color: i % 2 ? '#ff8a3a' : '#ffd36b',
+          alpha: 0.4 * al,
+        });
+    });
+    k.flash('#ff8a3a', 0.25);
+    await k.wait(450);
+    k.shake(9);
+    await hitAll(k, foes, 60, (u) =>
+      k.burst(u.x, head(u), 14, ['#ff8a3a', '#ffd36b', '#ff4a2a'], {
+        sp: [60, 200],
+        life: [300, 600],
+        size: [3, 6],
+        g: -120,
+        glow: true,
+      }),
+    );
+    for (const f of fr) await k.hit(f);
+  },
 };
 
 export const SIGNATURE_FX = new Set(Object.keys(PLAYS));

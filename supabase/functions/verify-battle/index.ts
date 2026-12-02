@@ -1,8 +1,1265 @@
 // @ts-nocheck
 // Сгенерировано tools/edge/build.mjs — не править вручную. Edge Function verify-battle (Каэлмор).
 import { createClient as e } from "npm:@supabase/supabase-js@2";
-// src/content/heroes.ts
+// src/content/book3Heroes.ts
 var t = [
+	{
+		id: "ingrid",
+		name: "Ингрид",
+		title: "Северная охотница",
+		faction: "grove",
+		element: "tide",
+		rarity: "epic",
+		role: "attacker",
+		art: "ingrid",
+		skills: [
+			"ing_spear",
+			"ing_mark",
+			"ing_avalanche"
+		],
+		mod: {
+			critRate: .06,
+			spd: 4
+		},
+		lore: "Последняя из охотников Ледяного предела. Метель забрала её деревню — Ингрид ушла за метелью, чтобы забрать деревню обратно."
+	},
+	{
+		id: "edmund",
+		name: "Эдмунд",
+		title: "Хранитель архива",
+		faction: "order",
+		element: "light",
+		rarity: "rare",
+		role: "support",
+		art: "edmund",
+		skills: [
+			"ed_tome",
+			"ed_oath",
+			"ed_truth"
+		],
+		mod: {
+			res: 15,
+			spd: 3
+		},
+		lore: "Старый библиотекарь Ордена. Он прочёл в руинах то, чего не было в летописях, — и теперь носит правду с собой, как фонарь."
+	},
+	{
+		id: "yagna",
+		name: "Ягна",
+		title: "Болотная ведьма",
+		faction: "ash",
+		element: "thorn",
+		rarity: "epic",
+		role: "healer",
+		art: "yagna",
+		skills: [
+			"yag_dart",
+			"yag_brew",
+			"yag_three"
+		],
+		mod: {
+			hp: .08,
+			acc: 15
+		},
+		lore: "Жила в топях задолго до гнили и знает каждую травинку. Говорит, что яд и лекарство — одна трава, всё дело в дозе."
+	},
+	{
+		id: "freya",
+		name: "Фрея",
+		title: "Мастер шестерён",
+		faction: "forge",
+		element: "stone",
+		rarity: "legendary",
+		role: "support",
+		art: "freya",
+		skills: [
+			"fr_wrench",
+			"fr_tune",
+			"fr_engine"
+		],
+		mod: {
+			spd: 8,
+			acc: 20
+		},
+		lore: "Гномка, что строила Великий Механизм вместе с отцом. Когда машина ожила, Фрея ушла с последним ключом от её сердца."
+	},
+	{
+		id: "mirel",
+		name: "Мирэль",
+		title: "Серебряная лучница",
+		faction: "grove",
+		element: "light",
+		rarity: "rare",
+		role: "attacker",
+		art: "mirel",
+		skills: [
+			"mir_arrow",
+			"mir_volley",
+			"mir_crescent"
+		],
+		mod: {
+			critRate: .05,
+			acc: 10
+		},
+		lore: "Послушница Лунного храма, сбежавшая, когда жрицы решили усыпить мир. Её стрелы светятся — так её находят друзья."
+	},
+	{
+		id: "drake",
+		name: "Дрейк",
+		title: "Капитан бурь",
+		faction: "ash",
+		element: "tide",
+		rarity: "legendary",
+		role: "attacker",
+		art: "drake",
+		skills: [
+			"dr_cutlass",
+			"dr_pistol",
+			"dr_broadside"
+		],
+		mod: {
+			atk: .1,
+			critDmg: .15
+		},
+		lore: "Капитан, чей корабль Кракен утащил на дно вместе с командой. Дрейк выплыл — один, с саблей в зубах и счётом к морю."
+	},
+	{
+		id: "raksar",
+		name: "Раксар",
+		title: "Драконий рыцарь",
+		faction: "abyss",
+		element: "fire",
+		rarity: "epic",
+		role: "defender",
+		art: "raksar",
+		skills: [
+			"rk_lance",
+			"rk_scales",
+			"rk_nest"
+		],
+		mod: {
+			def: .12,
+			hp: .08
+		},
+		lore: "Рыцарь, что вырос в драконьем гнезде. Игнар звал его сыном — пока пустота не зашептала дракону во сне."
+	},
+	{
+		id: "somnia",
+		name: "Сомния",
+		title: "Хранительница снов",
+		faction: "order",
+		element: "dark",
+		rarity: "legendary",
+		role: "healer",
+		art: "somnia",
+		skills: [
+			"so_touch",
+			"so_lull",
+			"so_wake"
+		],
+		mod: {
+			hp: .1,
+			spd: 5
+		},
+		lore: "Она стережёт сны детей Каэлмора с тех пор, как погасло Солнце. Когда в сны пришёл Король Кошмаров, Сомния впервые проснулась."
+	},
+	{
+		id: "kain",
+		name: "Каин",
+		title: "Пустотный клинок",
+		faction: "abyss",
+		element: "dark",
+		rarity: "epic",
+		role: "attacker",
+		art: "kain",
+		skills: [
+			"kn_slash",
+			"kn_devour",
+			"kn_inside"
+		],
+		mod: {
+			atk: .1,
+			critRate: .04
+		},
+		lore: "Бывший придворный Пустотного двора, которого пустота выплюнула — слишком горек. Теперь он режет тех, кто его когда-то съел."
+	},
+	{
+		id: "astrea",
+		name: "Астрея",
+		title: "Дочь звёзд",
+		faction: "order",
+		element: "light",
+		rarity: "mythic",
+		role: "healer",
+		art: "astrea",
+		pool: "gold",
+		skills: [
+			"as_ray",
+			"as_const",
+			"as_dawn"
+		],
+		mod: {
+			hp: .12,
+			spd: 6,
+			res: 20
+		},
+		lore: "Звезда, проглоченная Пожирателем и не согласившаяся погаснуть. В его сердце она светила сто лет — ждала, когда за ней придут."
+	},
+	{
+		id: "morana_dawn",
+		name: "Морана",
+		title: "Оттаявшая зима",
+		faction: "grove",
+		element: "tide",
+		rarity: "legendary",
+		role: "support",
+		art: "morana",
+		pool: "story",
+		skills: [
+			"mor_touch",
+			"mor_cover",
+			"mor_hush"
+		],
+		mod: {
+			res: 25,
+			hp: .08
+		},
+		lore: "Она крала тепло у костров, потому что сама замерзала сто лет. Хранитель отдал ей своё — и Морана впервые заплакала тёплыми слезами."
+	},
+	{
+		id: "orvin_dawn",
+		name: "Орвин",
+		title: "Последний из Первых",
+		faction: "order",
+		element: "light",
+		rarity: "legendary",
+		role: "attacker",
+		art: "orvin",
+		pool: "story",
+		skills: [
+			"orv_blade",
+			"orv_oath",
+			"orv_shard"
+		],
+		mod: {
+			atk: .1,
+			critRate: .05
+		},
+		lore: "Тот, кто разбил Солнце, чтобы спрятать мир. Сто лет он охранял руины своей правды. Теперь он идёт исправлять её — с тем, кто её простил."
+	},
+	{
+		id: "irel_dawn",
+		name: "Ирэль",
+		title: "Лунная сестра",
+		faction: "order",
+		element: "dark",
+		rarity: "legendary",
+		role: "support",
+		art: "irel",
+		pool: "story",
+		skills: [
+			"ire_crescent",
+			"ire_tide",
+			"ire_chains"
+		],
+		mod: {
+			spd: 6,
+			acc: 25
+		},
+		lore: "Сестра Солнца, державшая цепи Пожирателя. Она хотела усыпить мир, чтобы цепи не порвались. Хранитель показал ей, что мир можно держать и проснувшимся."
+	},
+	{
+		id: "ignar_dawn",
+		name: "Игнар",
+		title: "Древний дракон",
+		faction: "abyss",
+		element: "fire",
+		rarity: "legendary",
+		role: "attacker",
+		art: "ignar",
+		pool: "story",
+		skills: [
+			"ign_bite",
+			"ign_scales",
+			"ign_flame"
+		],
+		mod: {
+			hp: .1,
+			atk: .08
+		},
+		lore: "Последний из великих драконов. Пустота шептала ему, что он одинок, — Хранитель пришёл и доказал обратное. Раксар снова зовёт его отцом."
+	}
+], n = [
+	{
+		id: "ing_spear",
+		name: "Ледяное копьё",
+		desc: "Бросок копья; может замедлить.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "arrow",
+		effects: [{
+			kind: "damage",
+			mult: 1.9
+		}, {
+			kind: "status",
+			status: "slow",
+			turns: 2,
+			chance: .35
+		}]
+	},
+	{
+		id: "ing_mark",
+		name: "След зверя",
+		desc: "Удар; метка и снижение защиты.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "arrow",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.5
+			},
+			{
+				kind: "status",
+				status: "mark",
+				turns: 2
+			},
+			{
+				kind: "status",
+				status: "defDown",
+				turns: 2,
+				chance: .6
+			}
+		]
+	},
+	{
+		id: "ing_avalanche",
+		name: "Лавина",
+		desc: "Обрушивает снег на врагов: урон всем, сильнее по ослабленным, замедление.",
+		cooldown: 4,
+		target: "none",
+		fx: "tide",
+		effects: [{
+			kind: "damage",
+			mult: 1.2,
+			to: "allEnemies",
+			perDebuff: .12
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "slow",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "ed_tome",
+		name: "Удар фолиантом",
+		desc: "Удар; может ослабить атаку.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.2
+		}, {
+			kind: "status",
+			status: "atkDown",
+			turns: 2,
+			chance: .3
+		}]
+	},
+	{
+		id: "ed_oath",
+		name: "Старая клятва",
+		desc: "Атака и защита всем союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "atkUp",
+			turns: 2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "defUp",
+			turns: 2
+		}]
+	},
+	{
+		id: "ed_truth",
+		name: "Страница истины",
+		desc: "Очищает союзников и даёт им 20% шкалы хода.",
+		cooldown: 4,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "cleanse",
+			to: "allAllies"
+		}, {
+			kind: "turnMeter",
+			to: "allAllies",
+			amount: .2
+		}]
+	},
+	{
+		id: "yag_dart",
+		name: "Шип болиголова",
+		desc: "Удар; отравляет.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "poison",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, {
+			kind: "status",
+			status: "poison",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "yag_brew",
+		name: "Болотный отвар",
+		desc: "Лечит союзников и даёт регенерацию.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .18
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "regen",
+			turns: 2
+		}]
+	},
+	{
+		id: "yag_three",
+		name: "Три травы",
+		desc: "Очищает и лечит союзников, травит врагов.",
+		cooldown: 4,
+		target: "none",
+		fx: "heal",
+		effects: [
+			{
+				kind: "cleanse",
+				to: "allAllies"
+			},
+			{
+				kind: "heal",
+				to: "allAllies",
+				pct: .15
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "poison",
+				turns: 2,
+				chance: .6
+			}
+		]
+	},
+	{
+		id: "fr_wrench",
+		name: "Ключ на восемь",
+		desc: "Удар; сбивает шкалу хода.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.3
+		}, {
+			kind: "turnMeter",
+			amount: -.15
+		}]
+	},
+	{
+		id: "fr_tune",
+		name: "Тонкая настройка",
+		desc: "Ускорение и 25% шкалы хода всем союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "haste",
+			turns: 2
+		}, {
+			kind: "turnMeter",
+			to: "allAllies",
+			amount: .25
+		}]
+	},
+	{
+		id: "fr_engine",
+		name: "Малый механизм",
+		desc: "Механизм бьёт по всем врагам, сбивает их шкалу хода и усиливает союзников.",
+		cooldown: 4,
+		target: "none",
+		fx: "clockwork",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.2,
+				to: "allEnemies"
+			},
+			{
+				kind: "turnMeter",
+				to: "allEnemies",
+				amount: -.2
+			},
+			{
+				kind: "status",
+				to: "allAllies",
+				status: "atkUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "mir_arrow",
+		name: "Серебряная стрела",
+		desc: "Точный выстрел.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "arrow",
+		effects: [{
+			kind: "damage",
+			mult: 1.9
+		}]
+	},
+	{
+		id: "mir_volley",
+		name: "Лунный залп",
+		desc: "Стрелы по трём случайным врагам.",
+		cooldown: 3,
+		target: "none",
+		fx: "volley",
+		effects: [{
+			kind: "damage",
+			mult: 1,
+			to: "randomEnemies3"
+		}]
+	},
+	{
+		id: "mir_crescent",
+		name: "Стрела-полумесяц",
+		desc: "Мощный выстрел, казнит раненых.",
+		cooldown: 4,
+		target: "enemy",
+		fx: "arrow",
+		effects: [{
+			kind: "damage",
+			mult: 2.8,
+			execute: .5
+		}]
+	},
+	{
+		id: "dr_cutlass",
+		name: "Абордажная сабля",
+		desc: "Два удара; может снизить защиту.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1,
+			hits: 2
+		}, {
+			kind: "status",
+			status: "defDown",
+			turns: 2,
+			chance: .3
+		}]
+	},
+	{
+		id: "dr_pistol",
+		name: "Пистоль",
+		desc: "Выстрел, игнорирует 30% защиты.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "arrow",
+		effects: [{
+			kind: "damage",
+			mult: 2.2,
+			defIgnore: .3
+		}]
+	},
+	{
+		id: "dr_broadside",
+		name: "Бортовой залп",
+		desc: "Все пушки разом: урон всем, снижение защиты и шкалы хода.",
+		cooldown: 4,
+		target: "none",
+		fx: "broadside",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.35,
+				to: "allEnemies"
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "defDown",
+				turns: 2,
+				chance: .6
+			},
+			{
+				kind: "turnMeter",
+				to: "allEnemies",
+				amount: -.15
+			}
+		]
+	},
+	{
+		id: "rk_lance",
+		name: "Огненное копьё",
+		desc: "Удар от защиты; поджигает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.4,
+			stat: "def"
+		}, {
+			kind: "status",
+			status: "burn",
+			turns: 2,
+			chance: .35
+		}]
+	},
+	{
+		id: "rk_scales",
+		name: "Драконья чешуя",
+		desc: "Провокация, щит себе и защита союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [
+			{
+				kind: "status",
+				to: "self",
+				status: "taunt",
+				turns: 2
+			},
+			{
+				kind: "shield",
+				to: "self",
+				pct: .2,
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "allAllies",
+				status: "defUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "rk_nest",
+		name: "Пламя гнезда",
+		desc: "Огонь по всем врагам от защиты, горение.",
+		cooldown: 4,
+		target: "none",
+		fx: "fire",
+		effects: [{
+			kind: "damage",
+			mult: 1.1,
+			to: "allEnemies",
+			stat: "def"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "burn",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "so_touch",
+		name: "Касание сна",
+		desc: "Удар; может усыпить (оглушение).",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .25
+		}]
+	},
+	{
+		id: "so_lull",
+		name: "Тихая колыбельная",
+		desc: "Лечит союзников и даёт регенерацию.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "regen",
+			turns: 2
+		}]
+	},
+	{
+		id: "so_wake",
+		name: "Пробуждение",
+		desc: "Будит павшего союзника, лечит и очищает всех.",
+		cooldown: 5,
+		target: "none",
+		fx: "dreamwake",
+		effects: [
+			{
+				kind: "revive",
+				to: "deadAlly",
+				pct: .4
+			},
+			{
+				kind: "heal",
+				to: "allAllies",
+				pct: .2
+			},
+			{
+				kind: "cleanse",
+				to: "allAllies"
+			}
+		]
+	},
+	{
+		id: "kn_slash",
+		name: "Пустой разрез",
+		desc: "Удар с вампиризмом.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.9,
+			lifesteal: .15
+		}]
+	},
+	{
+		id: "kn_devour",
+		name: "Пожрать свет",
+		desc: "Снимает усиления и бьёт.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "slash",
+		effects: [{ kind: "dispel" }, {
+			kind: "damage",
+			mult: 1.8
+		}]
+	},
+	{
+		id: "kn_inside",
+		name: "Пустота внутри",
+		desc: "Огромный удар: сильнее по ослабленным, казнит раненых.",
+		cooldown: 4,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 2.9,
+			perDebuff: .12,
+			execute: .4
+		}]
+	},
+	{
+		id: "as_ray",
+		name: "Звёздный луч",
+		desc: "Удар и лечение самого раненого союзника.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.3
+		}, {
+			kind: "heal",
+			to: "lowestAlly",
+			pct: .12
+		}]
+	},
+	{
+		id: "as_const",
+		name: "Созвездие",
+		desc: "Щит и атака всем союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "allAllies",
+			pct: .18,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "atkUp",
+			turns: 2
+		}]
+	},
+	{
+		id: "as_dawn",
+		name: "Новая заря",
+		desc: "Свет рождающейся звезды: воскрешает, лечит и очищает союзников, ранит врагов.",
+		cooldown: 5,
+		target: "none",
+		fx: "newdawn",
+		effects: [
+			{
+				kind: "revive",
+				to: "deadAlly",
+				pct: .5
+			},
+			{
+				kind: "heal",
+				to: "allAllies",
+				pct: .3
+			},
+			{
+				kind: "cleanse",
+				to: "allAllies"
+			},
+			{
+				kind: "damage",
+				mult: 1.15,
+				to: "allEnemies"
+			}
+		]
+	},
+	{
+		id: "mor_touch",
+		name: "Касание инея",
+		desc: "Удар; замедляет.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.3
+		}, {
+			kind: "status",
+			status: "slow",
+			turns: 2,
+			chance: .45
+		}]
+	},
+	{
+		id: "mor_cover",
+		name: "Снежный покров",
+		desc: "Щит и защита всем союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "allAllies",
+			pct: .16,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "defUp",
+			turns: 2
+		}]
+	},
+	{
+		id: "mor_hush",
+		name: "Тихая метель",
+		desc: "Метель по врагам: урон, сбив шкалы хода и замедление.",
+		cooldown: 4,
+		target: "none",
+		fx: "winterhush",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.15,
+				to: "allEnemies"
+			},
+			{
+				kind: "turnMeter",
+				to: "allEnemies",
+				amount: -.25
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "slow",
+				turns: 2,
+				chance: .6
+			}
+		]
+	},
+	{
+		id: "orv_blade",
+		name: "Клинок присяги",
+		desc: "Удар, игнорирует 25% защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.9,
+			defIgnore: .25
+		}]
+	},
+	{
+		id: "orv_oath",
+		name: "Последняя клятва",
+		desc: "Метка на цель и атака себе.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "slash",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.4
+			},
+			{
+				kind: "status",
+				status: "mark",
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "self",
+				status: "atkUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "orv_shard",
+		name: "Осколок рассвета",
+		desc: "Удар осколком Солнца: огромный урон, поджигает.",
+		cooldown: 4,
+		target: "enemy",
+		fx: "dawnshard",
+		effects: [{
+			kind: "damage",
+			mult: 3.2,
+			defIgnore: .2
+		}, {
+			kind: "status",
+			status: "burn",
+			turns: 2,
+			chance: .6
+		}]
+	},
+	{
+		id: "ire_crescent",
+		name: "Серп сестры",
+		desc: "Удар с вампиризмом.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.3,
+			lifesteal: .2
+		}]
+	},
+	{
+		id: "ire_tide",
+		name: "Серебряный прилив",
+		desc: "Лечит союзников и даёт оберег.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .15
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "ward",
+			turns: 1
+		}]
+	},
+	{
+		id: "ire_chains",
+		name: "Цепи Луны",
+		desc: "Цепи сковывают врагов: урон, оглушение и немота.",
+		cooldown: 4,
+		target: "none",
+		fx: "moonchains",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.1,
+				to: "allEnemies"
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "stun",
+				turns: 1,
+				chance: .35
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "silence",
+				turns: 1,
+				chance: .45
+			}
+		]
+	},
+	{
+		id: "ign_bite",
+		name: "Клыки древних",
+		desc: "Укус; поджигает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.9
+		}, {
+			kind: "status",
+			status: "burn",
+			turns: 2,
+			chance: .45
+		}]
+	},
+	{
+		id: "ign_scales",
+		name: "Раскалённая чешуя",
+		desc: "Щит себе и провокация.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "self",
+			pct: .22,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "self",
+			status: "taunt",
+			turns: 2
+		}]
+	},
+	{
+		id: "ign_flame",
+		name: "Пламя древних",
+		desc: "Дыхание дракона: огромный урон всем, горение.",
+		cooldown: 4,
+		target: "none",
+		fx: "dragonflame",
+		effects: [{
+			kind: "damage",
+			mult: 1.35,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "burn",
+			turns: 2,
+			chance: .6
+		}]
+	}
+], r = {
+	ingrid: {
+		kind: "vsDebuffed",
+		name: {
+			ru: "Охотничий глаз",
+			en: "Hunter’s Eye"
+		},
+		desc: {
+			ru: "+20% урона по целям с ослаблениями.",
+			en: "+20% damage to debuffed targets."
+		},
+		value: .2
+	},
+	edmund: {
+		kind: "startStatus",
+		name: {
+			ru: "Первая страница",
+			en: "First Page"
+		},
+		desc: {
+			ru: "В начале боя союзники получают защиту на 2 хода.",
+			en: "At the start of battle allies gain defence-up for 2 turns."
+		},
+		status: "defUp",
+		turns: 2,
+		allies: !0
+	},
+	yagna: {
+		kind: "healBoost",
+		name: {
+			ru: "Знахарка",
+			en: "Herbalist"
+		},
+		desc: {
+			ru: "Лечение сильнее на 20%.",
+			en: "Healing is 20% stronger."
+		},
+		value: .2
+	},
+	freya: {
+		kind: "firstStrike",
+		name: {
+			ru: "Заведённая пружина",
+			en: "Wound Spring"
+		},
+		desc: {
+			ru: "Начинает бой с 30% шкалы хода.",
+			en: "Starts battle with 30% turn meter."
+		},
+		value: .3
+	},
+	mirel: {
+		kind: "execute",
+		name: {
+			ru: "Добивающий выстрел",
+			en: "Finishing Shot"
+		},
+		desc: {
+			ru: "+25% урона по целям с HP ниже 35%.",
+			en: "+25% damage to targets below 35% HP."
+		},
+		value: .25
+	},
+	drake: {
+		kind: "killRush",
+		name: {
+			ru: "Абордаж",
+			en: "Boarding Party"
+		},
+		desc: {
+			ru: "За добивание получает 30% шкалы хода.",
+			en: "Gains 30% turn meter on a kill."
+		},
+		value: .3
+	},
+	raksar: {
+		kind: "guardian",
+		name: {
+			ru: "Чешуя гнезда",
+			en: "Nest Scales"
+		},
+		desc: {
+			ru: "Союзники получают на 15% меньше урона, пока Раксар жив.",
+			en: "Allies take 15% less damage while Raksar lives."
+		},
+		value: .15
+	},
+	somnia: {
+		kind: "healBoost",
+		name: {
+			ru: "Колыбельная",
+			en: "Lullaby"
+		},
+		desc: {
+			ru: "Лечение сильнее на 25%.",
+			en: "Healing is 25% stronger."
+		},
+		value: .25
+	},
+	kain: {
+		kind: "lifesteal",
+		name: {
+			ru: "Голод клинка",
+			en: "Hungry Blade"
+		},
+		desc: {
+			ru: "Атаки лечат на 15% нанесённого урона.",
+			en: "Attacks heal for 15% of damage dealt."
+		},
+		value: .15
+	},
+	astrea: {
+		kind: "startStatus",
+		name: {
+			ru: "Свет изнутри",
+			en: "Light Within"
+		},
+		desc: {
+			ru: "В начале боя союзники получают регенерацию на 2 хода.",
+			en: "At the start of battle allies gain regeneration for 2 turns."
+		},
+		status: "regen",
+		turns: 2,
+		allies: !0
+	},
+	morana_dawn: {
+		kind: "onHit",
+		name: {
+			ru: "Иней",
+			en: "Hoarfrost"
+		},
+		desc: {
+			ru: "Обычная атака с шансом 35% замедляет цель.",
+			en: "Basic attack has a 35% chance to slow the target."
+		},
+		status: "slow",
+		turns: 2,
+		chance: .35
+	},
+	orvin_dawn: {
+		kind: "vsDebuffed",
+		name: {
+			ru: "Приговор Ордена",
+			en: "Order’s Verdict"
+		},
+		desc: {
+			ru: "+20% урона по целям с ослаблениями.",
+			en: "+20% damage to debuffed targets."
+		},
+		value: .2
+	},
+	irel_dawn: {
+		kind: "onHit",
+		name: {
+			ru: "Лунный холод",
+			en: "Moon Chill"
+		},
+		desc: {
+			ru: "Обычная атака с шансом 30% ослабляет атаку цели.",
+			en: "Basic attack has a 30% chance to lower the target’s attack."
+		},
+		status: "atkDown",
+		turns: 2,
+		chance: .3
+	},
+	ignar_dawn: {
+		kind: "lastStand",
+		name: {
+			ru: "Драконья кровь",
+			en: "Dragon Blood"
+		},
+		desc: {
+			ru: "Впервые упав ниже 35% здоровья, получает щит 25% и атаку.",
+			en: "The first time below 35% HP, gains a 25% shield and attack-up."
+		},
+		value: .25
+	}
+}, i = [
 	{
 		id: "ardan",
 		name: "Ардан",
@@ -864,8 +2121,9 @@ var t = [
 			spd: 4
 		},
 		lore: "Последний из звездочётов Ордена. Его стрелы летят по линиям созвездий — и не промахиваются, пока звёзды видны."
-	}
-], n = [
+	},
+	...t
+], a = [
 	{
 		id: "frost_wolf",
 		name: "Ледяной волк",
@@ -1469,7 +2727,7 @@ var t = [
 		boss: !0,
 		thorns: .12
 	}
-], r = [
+], o = [
 	{
 		id: "fw_bite",
 		name: "Ледяные клыки",
@@ -3504,7 +4762,7 @@ var t = [
 			to: "allEnemies"
 		}]
 	}
-], i = [
+], s = [
 	{
 		id: "wraith",
 		name: "Призрак Мглы",
@@ -3985,8 +5243,8 @@ var t = [
 		boss: !0,
 		thorns: .15
 	},
-	...n
-], a = [
+	...a
+], c = [
 	{
 		id: "knight_strike",
 		name: "Удар зари",
@@ -7945,15 +9203,16 @@ var t = [
 			defIgnore: .2
 		}]
 	},
-	...r
-], o = [
+	...o,
+	...n
+], l = [
 	"fire",
 	"thorn",
 	"stone",
 	"tide",
 	"light",
 	"dark"
-], s = [
+], u = [
 	{
 		id: "rift_rend",
 		name: "Раскол",
@@ -8028,24 +9287,24 @@ var t = [
 			turns: 2
 		}]
 	}
-], c = "Страж Разлома", l = o.map((e) => ({
-	id: u(e),
-	name: c,
+], d = "Страж Разлома", f = l.map((e) => ({
+	id: p(e),
+	name: d,
 	element: e,
 	role: "attacker",
 	art: `rift_${e}`,
-	skills: s.map((e) => e.id),
+	skills: u.map((e) => e.id),
 	mod: {
 		def: .1,
 		spd: -4
 	},
 	boss: !0
 }));
-function u(e) {
+function p(e) {
 	return `rift_warden_${e}`;
 }
 // src/content/passives.ts
-var d = (e, t, n, r = {}) => ({
+var m = (e, t, n, r = {}) => ({
 	kind: e,
 	...r,
 	name: {
@@ -8056,104 +9315,105 @@ var d = (e, t, n, r = {}) => ({
 		ru: t[1],
 		en: n[1]
 	}
-}), f = {
-	sahra: d("onHit", ["Песок в глаза", "Обычная атака с шансом 35% снижает атаку цели."], ["Sand in the Eyes", "Basic attack has a 35% chance to lower the target’s attack."], {
+}), h = {
+	sahra: m("onHit", ["Песок в глаза", "Обычная атака с шансом 35% снижает атаку цели."], ["Sand in the Eyes", "Basic attack has a 35% chance to lower the target’s attack."], {
 		status: "atkDown",
 		turns: 2,
 		chance: .35
 	}),
-	kaelen: d("execute", ["Падающая звезда", "+25% урона по целям с HP ниже 35%."], ["Falling Star", "+25% damage to targets below 35% HP."], { value: .25 }),
-	irma: d("healBoost", ["Свет под водой", "Лечение Ирмы на 20% сильнее."], ["Light Beneath the Water", "Irma’s healing is 20% stronger."], { value: .2 }),
-	ashkar: d("thorns", ["Раскалённая броня", "Возвращает 15% полученного урона."], ["Red-Hot Armor", "Reflects 15% of damage taken."], { value: .15 }),
-	nyxara: d("vsDebuffed", ["Дочь затмения", "+25% урона по ослабленным врагам."], ["Daughter of the Eclipse", "+25% damage to debuffed enemies."], { value: .25 }),
-	varkan: d("killRush", ["Гроза не ждёт", "За добивание — 35% шкалы хода."], ["The Storm Won’t Wait", "On a kill — 35% turn meter."], { value: .35 }),
-	ardan: d("guardian", ["Щит рассвета", "Пока Ардан на ногах, союзники получают на 10% меньше урона."], ["Dawn Shield", "While Ardan stands, allies take 10% less damage."], { value: .1 }),
-	selesta: d("healBoost", ["Слепая вера", "Лечение Селесты сильнее на 20%."], ["Blind Faith", "Celeste’s healing is 20% stronger."], { value: .2 }),
-	mirna: d("vsDebuffed", ["Рыбацкий глаз", "+20% урона по ослабленным целям."], ["Fisher’s Eye", "+20% damage to debuffed targets."], { value: .2 }),
-	rikht: d("desperate", ["Упрямство", "+20% урона, пока Рихт ранен больше чем наполовину."], ["Stubborn", "+20% damage while Rikht is below half HP."], { value: .2 }),
-	valeria: d("onHit", ["Кара", "Обычная атака с шансом 30% снижает атаку цели."], ["Smite", "Basic attack has a 30% chance to lower the target’s attack."], {
+	kaelen: m("execute", ["Падающая звезда", "+25% урона по целям с HP ниже 35%."], ["Falling Star", "+25% damage to targets below 35% HP."], { value: .25 }),
+	irma: m("healBoost", ["Свет под водой", "Лечение Ирмы на 20% сильнее."], ["Light Beneath the Water", "Irma’s healing is 20% stronger."], { value: .2 }),
+	ashkar: m("thorns", ["Раскалённая броня", "Возвращает 15% полученного урона."], ["Red-Hot Armor", "Reflects 15% of damage taken."], { value: .15 }),
+	nyxara: m("vsDebuffed", ["Дочь затмения", "+25% урона по ослабленным врагам."], ["Daughter of the Eclipse", "+25% damage to debuffed enemies."], { value: .25 }),
+	varkan: m("killRush", ["Гроза не ждёт", "За добивание — 35% шкалы хода."], ["The Storm Won’t Wait", "On a kill — 35% turn meter."], { value: .35 }),
+	ardan: m("guardian", ["Щит рассвета", "Пока Ардан на ногах, союзники получают на 10% меньше урона."], ["Dawn Shield", "While Ardan stands, allies take 10% less damage."], { value: .1 }),
+	selesta: m("healBoost", ["Слепая вера", "Лечение Селесты сильнее на 20%."], ["Blind Faith", "Celeste’s healing is 20% stronger."], { value: .2 }),
+	mirna: m("vsDebuffed", ["Рыбацкий глаз", "+20% урона по ослабленным целям."], ["Fisher’s Eye", "+20% damage to debuffed targets."], { value: .2 }),
+	rikht: m("desperate", ["Упрямство", "+20% урона, пока Рихт ранен больше чем наполовину."], ["Stubborn", "+20% damage while Rikht is below half HP."], { value: .2 }),
+	valeria: m("onHit", ["Кара", "Обычная атака с шансом 30% снижает атаку цели."], ["Smite", "Basic attack has a 30% chance to lower the target’s attack."], {
 		status: "atkDown",
 		turns: 2,
 		chance: .3
 	}),
-	tobias: d("firstStrike", ["Взведённый арбалет", "Начинает бой с 40% шкалы хода."], ["Cocked Crossbow", "Starts the battle with 40% turn meter."], { value: .4 }),
-	aurel: d("healBoost", ["Свет полудня", "Лечение Аурэля сильнее на 25%."], ["Noon Light", "Aurel’s healing is 25% stronger."], { value: .25 }),
-	solarion: d("execute", ["Закат империи", "+30% урона по целям с HP ниже 35%."], ["Empire’s Sunset", "+30% damage to targets below 35% HP."], { value: .3 }),
-	ilia: d("startStatus", ["Рассвет для всех", "В начале боя все союзники получают усиление защиты."], ["Dawn for All", "At the start of battle all allies gain defense up."], {
+	tobias: m("firstStrike", ["Взведённый арбалет", "Начинает бой с 40% шкалы хода."], ["Cocked Crossbow", "Starts the battle with 40% turn meter."], { value: .4 }),
+	aurel: m("healBoost", ["Свет полудня", "Лечение Аурэля сильнее на 25%."], ["Noon Light", "Aurel’s healing is 25% stronger."], { value: .25 }),
+	solarion: m("execute", ["Закат империи", "+30% урона по целям с HP ниже 35%."], ["Empire’s Sunset", "+30% damage to targets below 35% HP."], { value: .3 }),
+	ilia: m("startStatus", ["Рассвет для всех", "В начале боя все союзники получают усиление защиты."], ["Dawn for All", "At the start of battle all allies gain defense up."], {
 		status: "defUp",
 		turns: 2,
 		allies: !0
 	}),
-	marina: d("healBoost", ["Жемчужный свет", "Лечение Марины сильнее на 15%."], ["Pearl Light", "Marina’s healing is 15% stronger."], { value: .15 }),
-	liel: d("onHit", ["Шип в стреле", "Обычная атака с шансом 35% отравляет."], ["Thorned Arrow", "Basic attack has a 35% chance to poison."], {
+	marina: m("healBoost", ["Жемчужный свет", "Лечение Марины сильнее на 15%."], ["Pearl Light", "Marina’s healing is 15% stronger."], { value: .15 }),
+	liel: m("onHit", ["Шип в стреле", "Обычная атака с шансом 35% отравляет."], ["Thorned Arrow", "Basic attack has a 35% chance to poison."], {
 		status: "poison",
 		turns: 2,
 		chance: .35
 	}),
-	saira: d("firstStrike", ["Попутный ветер", "Начинает бой с 35% шкалы хода."], ["Tailwind", "Starts the battle with 35% turn meter."], { value: .35 }),
-	tirn: d("thorns", ["Колючая кора", "Возвращает 15% полученного урона."], ["Thorny Bark", "Returns 15% of damage taken."], { value: .15 }),
-	ivy: d("healBoost", ["Роса", "Лечение Ивушки сильнее на 15%."], ["Dew", "Ivy’s healing is 15% stronger."], { value: .15 }),
-	olkha: d("lastStand", ["Медвежья ярость", "Когда HP впервые падает ниже 35% — щит 25% и усиление атаки."], ["Bear Fury", "When HP first drops below 35% — a 25% shield and attack up."], { value: .25 }),
-	fyu: d("startStatus", ["Танец светлячков", "В начале боя все союзники ускоряются."], ["Firefly Dance", "At the start of battle all allies gain haste."], {
+	saira: m("firstStrike", ["Попутный ветер", "Начинает бой с 35% шкалы хода."], ["Tailwind", "Starts the battle with 35% turn meter."], { value: .35 }),
+	tirn: m("thorns", ["Колючая кора", "Возвращает 15% полученного урона."], ["Thorny Bark", "Returns 15% of damage taken."], { value: .15 }),
+	ivy: m("healBoost", ["Роса", "Лечение Ивушки сильнее на 15%."], ["Dew", "Ivy’s healing is 15% stronger."], { value: .15 }),
+	olkha: m("lastStand", ["Медвежья ярость", "Когда HP впервые падает ниже 35% — щит 25% и усиление атаки."], ["Bear Fury", "When HP first drops below 35% — a 25% shield and attack up."], { value: .25 }),
+	fyu: m("startStatus", ["Танец светлячков", "В начале боя все союзники ускоряются."], ["Firefly Dance", "At the start of battle all allies gain haste."], {
 		status: "haste",
 		turns: 1,
 		allies: !0
 	}),
-	iren: d("vsDebuffed", ["Звёздная метка", "+20% урона по ослабленным целям."], ["Star Mark", "+20% damage to debuffed targets."], { value: .2 }),
-	verdis: d("healBoost", ["Корни мира", "Лечение Вердис сильнее на 25%."], ["World Roots", "Verdis’s healing is 25% stronger."], { value: .25 }),
-	taira: d("killRush", ["Охота прайда", "За добивание — 50% шкалы хода."], ["Pride Hunt", "On a kill — 50% turn meter."], { value: .5 }),
-	veila: d("onHit", ["Песнь утопленницы", "Обычная атака с шансом 30% замедляет."], ["Drowned Song", "Basic attack has a 30% chance to slow."], {
+	iren: m("vsDebuffed", ["Звёздная метка", "+20% урона по ослабленным целям."], ["Star Mark", "+20% damage to debuffed targets."], { value: .2 }),
+	verdis: m("healBoost", ["Корни мира", "Лечение Вердис сильнее на 25%."], ["World Roots", "Verdis’s healing is 25% stronger."], { value: .25 }),
+	taira: m("killRush", ["Охота прайда", "За добивание — 50% шкалы хода."], ["Pride Hunt", "On a kill — 50% turn meter."], { value: .5 }),
+	veila: m("onHit", ["Песнь утопленницы", "Обычная атака с шансом 30% замедляет."], ["Drowned Song", "Basic attack has a 30% chance to slow."], {
 		status: "slow",
 		turns: 2,
 		chance: .3
 	}),
-	necro: d("lifesteal", ["Пепел к пеплу", "Лечит себя на 15% нанесённого урона."], ["Ash to Ash", "Heals himself for 15% of damage dealt."], { value: .15 }),
-	karr: d("vsDebuffed", ["Мор", "+25% урона по ослабленным целям."], ["Pestilence", "+25% damage to debuffed targets."], { value: .25 }),
-	grav: d("lastStand", ["Кости не сдаются", "Когда HP впервые падает ниже 35% — щит 30%."], ["Bones Don’t Yield", "When HP first drops below 35% — a 30% shield."], { value: .3 }),
-	ragna: d("lifesteal", ["Клятва мёртвой", "Лечит себя на 15% нанесённого урона."], ["Oath of the Dead", "Heals herself for 15% of damage dealt."], { value: .15 }),
-	whisper: d("execute", ["Удар из тени", "+30% урона по целям с HP ниже 35%."], ["Strike from Shadow", "+30% damage to targets below 35% HP."], { value: .3 }),
-	morok: d("startStatus", ["Маскарад", "В начале боя все союзники усиливают атаку."], ["Masquerade", "At the start of battle all allies gain attack up."], {
+	necro: m("lifesteal", ["Пепел к пеплу", "Лечит себя на 15% нанесённого урона."], ["Ash to Ash", "Heals himself for 15% of damage dealt."], { value: .15 }),
+	karr: m("vsDebuffed", ["Мор", "+25% урона по ослабленным целям."], ["Pestilence", "+25% damage to debuffed targets."], { value: .25 }),
+	grav: m("lastStand", ["Кости не сдаются", "Когда HP впервые падает ниже 35% — щит 30%."], ["Bones Don’t Yield", "When HP first drops below 35% — a 30% shield."], { value: .3 }),
+	ragna: m("lifesteal", ["Клятва мёртвой", "Лечит себя на 15% нанесённого урона."], ["Oath of the Dead", "Heals herself for 15% of damage dealt."], { value: .15 }),
+	whisper: m("execute", ["Удар из тени", "+30% урона по целям с HP ниже 35%."], ["Strike from Shadow", "+30% damage to targets below 35% HP."], { value: .3 }),
+	morok: m("startStatus", ["Маскарад", "В начале боя все союзники усиливают атаку."], ["Masquerade", "At the start of battle all allies gain attack up."], {
 		status: "atkUp",
 		turns: 2,
 		allies: !0
 	}),
-	thalassa: d("guardian", ["Прилив хранит", "Пока Таласса жива, союзники получают на 8% меньше урона."], ["The Tide Protects", "While Thalassa lives, allies take 8% less damage."], { value: .08 }),
-	elvira: d("lifesteal", ["Жажда", "Лечит себя на 20% нанесённого урона."], ["Thirst", "Heals herself for 20% of damage dealt."], { value: .2 }),
-	demon: d("desperate", ["Ярость князя", "+25% урона, пока HP ниже половины."], ["Prince’s Rage", "+25% damage while below half HP."], { value: .25 }),
-	sirra: d("onHit", ["Огненный хлыст", "Обычная атака с шансом 35% поджигает (яд)."], ["Fire Whip", "Basic attack has a 35% chance to set ablaze (poison)."], {
+	thalassa: m("guardian", ["Прилив хранит", "Пока Таласса жива, союзники получают на 8% меньше урона."], ["The Tide Protects", "While Thalassa lives, allies take 8% less damage."], { value: .08 }),
+	elvira: m("lifesteal", ["Жажда", "Лечит себя на 20% нанесённого урона."], ["Thirst", "Heals herself for 20% of damage dealt."], { value: .2 }),
+	demon: m("desperate", ["Ярость князя", "+25% урона, пока HP ниже половины."], ["Prince’s Rage", "+25% damage while below half HP."], { value: .25 }),
+	sirra: m("onHit", ["Огненный хлыст", "Обычная атака с шансом 35% поджигает (яд)."], ["Fire Whip", "Basic attack has a 35% chance to set ablaze (poison)."], {
 		status: "poison",
 		turns: 2,
 		chance: .35
 	}),
-	azgar: d("vsDebuffed", ["Око Бездны", "+20% урона по ослабленным целям."], ["Eye of the Abyss", "+20% damage to debuffed targets."], { value: .2 }),
-	chirk: d("firstStrike", ["Шустрый бес", "Начинает бой с 45% шкалы хода."], ["Nimble Imp", "Starts the battle with 45% turn meter."], { value: .45 }),
-	ifrita: d("startStatus", ["Огонь в крови", "В начале боя все союзники усиливают атаку."], ["Fire in the Blood", "At the start of battle all allies gain attack up."], {
+	azgar: m("vsDebuffed", ["Око Бездны", "+20% урона по ослабленным целям."], ["Eye of the Abyss", "+20% damage to debuffed targets."], { value: .2 }),
+	chirk: m("firstStrike", ["Шустрый бес", "Начинает бой с 45% шкалы хода."], ["Nimble Imp", "Starts the battle with 45% turn meter."], { value: .45 }),
+	ifrita: m("startStatus", ["Огонь в крови", "В начале боя все союзники усиливают атаку."], ["Fire in the Blood", "At the start of battle all allies gain attack up."], {
 		status: "atkUp",
 		turns: 2,
 		allies: !0
 	}),
-	grom: d("thorns", ["Шкура огра", "Возвращает 15% полученного урона."], ["Ogre Hide", "Returns 15% of damage taken."], { value: .15 }),
-	nocta: d("execute", ["Чёрные раны", "+30% урона по целям с HP ниже 35%."], ["Black Wounds", "+30% damage to targets below 35% HP."], { value: .3 }),
-	skarn: d("killRush", ["Голос четырёх", "За добивание — 40% шкалы хода."], ["Voice of Four", "On a kill — 40% turn meter."], { value: .4 }),
-	lilith: d("onHit", ["Сладкий яд", "Обычная атака с шансом 35% снижает атаку цели."], ["Sweet Poison", "Basic attack has a 35% chance to lower the target’s attack."], {
+	grom: m("thorns", ["Шкура огра", "Возвращает 15% полученного урона."], ["Ogre Hide", "Returns 15% of damage taken."], { value: .15 }),
+	nocta: m("execute", ["Чёрные раны", "+30% урона по целям с HP ниже 35%."], ["Black Wounds", "+30% damage to targets below 35% HP."], { value: .3 }),
+	skarn: m("killRush", ["Голос четырёх", "За добивание — 40% шкалы хода."], ["Voice of Four", "On a kill — 40% turn meter."], { value: .4 }),
+	lilith: m("onHit", ["Сладкий яд", "Обычная атака с шансом 35% снижает атаку цели."], ["Sweet Poison", "Basic attack has a 35% chance to lower the target’s attack."], {
 		status: "atkDown",
 		turns: 2,
 		chance: .35
 	}),
-	torvald: d("guardian", ["Печать горна", "Пока Торвальд стоит, союзники получают на 10% меньше урона."], ["Forge Seal", "While Torvald stands, allies take 10% less damage."], { value: .1 }),
-	grimsa: d("execute", ["Калибр побольше", "+25% урона по целям с HP ниже 35%."], ["Bigger Caliber", "+25% damage to targets below 35% HP."], { value: .25 }),
-	dwarf: d("thorns", ["Шипованный щит", "Возвращает 20% полученного урона."], ["Spiked Shield", "Returns 20% of damage taken."], { value: .2 }),
-	dorn: d("healBoost", ["Крепкий эль", "Лечение Дорна сильнее на 20%."], ["Strong Ale", "Dorn’s healing is 20% stronger."], { value: .2 }),
-	sigrun: d("lastStand", ["Не в этот раз", "Когда HP впервые падает ниже 35% — щит 25%."], ["Not This Time", "When HP first drops below 35% — a 25% shield."], { value: .25 }),
-	vint: d("firstStrike", ["Разогретый котёл", "Начинает бой с 30% шкалы хода."], ["Warm Boiler", "Starts the battle with 30% turn meter."], { value: .3 }),
-	gorran: d("guardian", ["Сердце горы", "Пока Горран стоит, союзники получают на 12% меньше урона."], ["Mountain’s Heart", "While Gorran stands, allies take 12% less damage."], { value: .12 }),
-	aerin: d("desperate", ["Работа есть работа", "+20% урона, пока HP ниже половины."], ["A Job’s a Job", "+20% damage while below half HP."], { value: .2 })
+	torvald: m("guardian", ["Печать горна", "Пока Торвальд стоит, союзники получают на 10% меньше урона."], ["Forge Seal", "While Torvald stands, allies take 10% less damage."], { value: .1 }),
+	grimsa: m("execute", ["Калибр побольше", "+25% урона по целям с HP ниже 35%."], ["Bigger Caliber", "+25% damage to targets below 35% HP."], { value: .25 }),
+	dwarf: m("thorns", ["Шипованный щит", "Возвращает 20% полученного урона."], ["Spiked Shield", "Returns 20% of damage taken."], { value: .2 }),
+	dorn: m("healBoost", ["Крепкий эль", "Лечение Дорна сильнее на 20%."], ["Strong Ale", "Dorn’s healing is 20% stronger."], { value: .2 }),
+	sigrun: m("lastStand", ["Не в этот раз", "Когда HP впервые падает ниже 35% — щит 25%."], ["Not This Time", "When HP first drops below 35% — a 25% shield."], { value: .25 }),
+	vint: m("firstStrike", ["Разогретый котёл", "Начинает бой с 30% шкалы хода."], ["Warm Boiler", "Starts the battle with 30% turn meter."], { value: .3 }),
+	gorran: m("guardian", ["Сердце горы", "Пока Горран стоит, союзники получают на 12% меньше урона."], ["Mountain’s Heart", "While Gorran stands, allies take 12% less damage."], { value: .12 }),
+	aerin: m("desperate", ["Работа есть работа", "+20% урона, пока HP ниже половины."], ["A Job’s a Job", "+20% damage while below half HP."], { value: .2 }),
+	...r
 };
-function p(e, t) {
-	return f[e] ?? (t ? f[t] : void 0);
+function g(e, t) {
+	return h[e] ?? (t ? h[t] : void 0);
 }
 // src/core/rng.ts
-var m = class e {
+var _ = class e {
 	constructor(e) {
 		this.s = e >>> 0;
 	}
@@ -8196,13 +9456,13 @@ var m = class e {
 		return t;
 	}
 };
-function h(e) {
+function v(e) {
 	let t = 2166136261;
 	for (let n = 0; n < e.length; n++) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
 	return t >>> 0;
 }
 // src/content/campaign.ts
-var g = [
+var ee = [
 	{
 		name: "Мглистые пустоши",
 		desc: "Пустоши у края Мглы. Здесь бродят призраки и гончие с кристаллами на спине.",
@@ -8693,8 +9953,8 @@ var g = [
 		]
 	}
 ];
-function _(e, t, n) {
-	let r = `${t}-${n}`, i = new m(h(`stage:${r}`)), a = (t - 1) * 10 + n, [o, s] = e.levels, c = Math.round(o + (s - 2 - o) * (n - 1) / 9), l = n === 10, u = n <= 3 ? 2 : 3, d = [];
+function y(e, t, n) {
+	let r = `${t}-${n}`, i = new _(v(`stage:${r}`)), a = (t - 1) * 10 + n, [o, s] = e.levels, c = Math.round(o + (s - 2 - o) * (n - 1) / 9), l = n === 10, u = n <= 3 ? 2 : 3, d = [];
 	for (let r = 0; r < u; r++) {
 		let a = r === u - 1;
 		if (l && a) {
@@ -8747,20 +10007,20 @@ function _(e, t, n) {
 		}
 	};
 }
-var v = g.map((e, t) => ({
+var b = ee.map((e, t) => ({
 	id: t + 1,
 	name: e.name,
 	desc: e.desc,
 	scene: e.scene,
-	stages: Array.from({ length: 10 }, (n, r) => _(e, t + 1, r + 1))
+	stages: Array.from({ length: 10 }, (n, r) => y(e, t + 1, r + 1))
 }));
-v.flatMap((e) => e.stages);
-var y = [];
-function b(e) {
-	for (let t of e) y.some((e) => e.id === t.id) || y.push(t);
+b.flatMap((e) => e.stages);
+var te = [];
+function ne(e) {
+	for (let t of e) te.some((e) => e.id === t.id) || te.push(t);
 }
 // src/content/branches.ts
-var ee = [
+var re = [
 	{
 		id: "b7d",
 		chapter: 7,
@@ -9029,59 +10289,475 @@ var ee = [
 			goldScroll: 2,
 			voidScroll: 2
 		} }
+	},
+	{
+		id: "b9d",
+		chapter: 9,
+		flag: "c9.warm",
+		path: "dawn",
+		name: ["Оттепель", "The Thaw"],
+		stageNames: [
+			"Тёплый ветер",
+			"Слёзы ведьмы",
+			"Первая капель"
+		],
+		reward: { materials: {
+			skillBook: 4,
+			soulEssence: 600
+		} },
+		hero: "morana_dawn",
+		boss: "morana"
+	},
+	{
+		id: "b9e",
+		chapter: 9,
+		flag: "c9.crown",
+		path: "ember",
+		name: ["Ледяная корона", "The Crown of Ice"],
+		stageNames: [
+			"Хрустальный трон",
+			"Стражи стужи",
+			"Корона зимы"
+		],
+		reward: {
+			shards: 1800,
+			materials: {
+				goldScroll: 2,
+				awakenSigil: 6,
+				awakenStone: 30
+			}
+		}
+	},
+	{
+		id: "b10d",
+		chapter: 10,
+		flag: "c10.forgive",
+		path: "dawn",
+		name: ["Суд города", "The City’s Judgement"],
+		stageNames: [
+			"Призраки братьев",
+			"Мост присяги",
+			"Дописанная страница"
+		],
+		reward: { materials: {
+			skillBook: 4,
+			soulEssence: 700
+		} },
+		hero: "orvin_dawn",
+		boss: "orvin"
+	},
+	{
+		id: "b10e",
+		chapter: 10,
+		flag: "c10.shard",
+		path: "ember",
+		name: ["Склеп Хранителей", "The Wardens’ Crypt"],
+		stageNames: [
+			"Спящие стражи",
+			"Зал мечей",
+			"Осколок рассвета"
+		],
+		reward: {
+			shards: 2e3,
+			materials: {
+				goldScroll: 2,
+				awakenSigil: 8,
+				awakenStone: 35
+			}
+		}
+	},
+	{
+		id: "b11d",
+		chapter: 11,
+		flag: "c11.cleanse",
+		path: "dawn",
+		name: ["Чистая вода", "Clean Water"],
+		stageNames: [
+			"Первый исток",
+			"Грибная чаща",
+			"Луг"
+		],
+		reward: {
+			shards: 1500,
+			materials: {
+				soulEssence: 1200,
+				awakenStone: 40,
+				skillBook: 4
+			}
+		}
+	},
+	{
+		id: "b11e",
+		chapter: 11,
+		flag: "c11.poison",
+		path: "ember",
+		name: ["Чёрный омут", "The Black Pool"],
+		stageNames: [
+			"Кипящая вода",
+			"Рой",
+			"Котёл"
+		],
+		reward: {
+			shards: 2200,
+			materials: {
+				goldScroll: 3,
+				voidScroll: 2,
+				awakenSigil: 8
+			}
+		}
+	},
+	{
+		id: "b12d",
+		chapter: 12,
+		flag: "c12.retune",
+		path: "dawn",
+		name: ["Новый завод", "A New Winding"],
+		stageNames: [
+			"Сердечник",
+			"Слуги механизма",
+			"Главная пружина"
+		],
+		reward: {
+			shards: 1600,
+			materials: {
+				soulEssence: 1300,
+				awakenStone: 45,
+				skillBook: 5
+			}
+		}
+	},
+	{
+		id: "b12e",
+		chapter: 12,
+		flag: "c12.melt",
+		path: "ember",
+		name: ["Плавильня", "The Furnace"],
+		stageNames: [
+			"Нижний ярус",
+			"Строй стражей",
+			"Печь"
+		],
+		reward: {
+			shards: 2400,
+			materials: {
+				goldScroll: 3,
+				voidScroll: 2,
+				awakenSigil: 10
+			}
+		}
+	},
+	{
+		id: "b13d",
+		chapter: 13,
+		flag: "c13.lift",
+		path: "dawn",
+		name: ["Натянуть цепи", "Pulling the Chains Taut"],
+		stageNames: [
+			"Колонны купола",
+			"Стражи без короны",
+			"Последние цепи"
+		],
+		reward: { materials: {
+			skillBook: 5,
+			soulEssence: 900
+		} },
+		hero: "irel_dawn",
+		boss: "irel"
+	},
+	{
+		id: "b13e",
+		chapter: 13,
+		flag: "c13.silver",
+		path: "ember",
+		name: ["Купол звёзд", "The Dome of Stars"],
+		stageNames: [
+			"Серебряные слитки",
+			"Копья храма",
+			"Лунное серебро"
+		],
+		reward: {
+			shards: 2600,
+			materials: {
+				goldScroll: 3,
+				voidScroll: 3,
+				awakenSigil: 10
+			}
+		}
+	},
+	{
+		id: "b14d",
+		chapter: 14,
+		flag: "c14.calm",
+		path: "dawn",
+		name: ["Тихая вода", "Still Water"],
+		stageNames: [
+			"Первый риф",
+			"Второй риф",
+			"Колыбельная глубины"
+		],
+		reward: {
+			shards: 1800,
+			materials: {
+				soulEssence: 1500,
+				awakenStone: 50,
+				skillBook: 5
+			}
+		}
+	},
+	{
+		id: "b14e",
+		chapter: 14,
+		flag: "c14.fleet",
+		path: "ember",
+		name: ["Флот Дрейка", "Drake’s Fleet"],
+		stageNames: [
+			"Паруса на горизонте",
+			"Абордаж",
+			"Бортовой залп"
+		],
+		reward: {
+			shards: 2800,
+			materials: {
+				goldScroll: 4,
+				voidScroll: 2,
+				awakenSigil: 12
+			}
+		}
+	},
+	{
+		id: "b15d",
+		chapter: 15,
+		flag: "c15.dream",
+		path: "dawn",
+		name: ["Сон дракона", "The Dragon’s Dream"],
+		stageNames: [
+			"Зелёные горы",
+			"Чёрная тень",
+			"Отец"
+		],
+		reward: { materials: {
+			skillBook: 6,
+			soulEssence: 1100
+		} },
+		hero: "ignar_dawn",
+		boss: "ignar"
+	},
+	{
+		id: "b15e",
+		chapter: 15,
+		flag: "c15.fire",
+		path: "ember",
+		name: ["Пик бури", "Storm Peak"],
+		stageNames: [
+			"Лиловый огонь",
+			"Стражи гнезда",
+			"Огонь в руках"
+		],
+		reward: {
+			shards: 3e3,
+			materials: {
+				goldScroll: 4,
+				voidScroll: 3,
+				awakenSigil: 12
+			}
+		}
+	},
+	{
+		id: "b16d",
+		chapter: 16,
+		flag: "c16.wakeall",
+		path: "dawn",
+		name: ["Колыбельная наоборот", "A Lullaby in Reverse"],
+		stageNames: [
+			"Первый город",
+			"Цепкие кошмары",
+			"Доброе утро"
+		],
+		reward: {
+			shards: 2e3,
+			materials: {
+				soulEssence: 1800,
+				awakenStone: 60,
+				skillBook: 6
+			}
+		}
+	},
+	{
+		id: "b16e",
+		chapter: 16,
+		flag: "c16.crown",
+		path: "ember",
+		name: ["Трон кошмаров", "The Throne of Nightmares"],
+		stageNames: [
+			"Холод короны",
+			"Испытание",
+			"Хозяин снов"
+		],
+		reward: {
+			shards: 3200,
+			materials: {
+				goldScroll: 4,
+				voidScroll: 3,
+				awakenSigil: 14
+			}
+		}
+	},
+	{
+		id: "b17d",
+		chapter: 17,
+		flag: "c17.prisoners",
+		path: "dawn",
+		name: ["Души домой", "Souls Going Home"],
+		stageNames: [
+			"Клетки из снов",
+			"Светлая тропа",
+			"Свободные"
+		],
+		reward: {
+			shards: 2200,
+			materials: {
+				soulEssence: 2e3,
+				awakenStone: 70,
+				skillBook: 7
+			}
+		}
+	},
+	{
+		id: "b17e",
+		chapter: 17,
+		flag: "c17.feast",
+		path: "ember",
+		name: ["Пир", "The Feast"],
+		stageNames: [
+			"Бесконечный стол",
+			"Сытая стража",
+			"Пустой стол"
+		],
+		reward: {
+			shards: 3500,
+			materials: {
+				goldScroll: 5,
+				voidScroll: 3,
+				awakenSigil: 15
+			}
+		}
+	},
+	{
+		id: "b18d",
+		chapter: 18,
+		flag: "c18.newsun",
+		path: "dawn",
+		name: ["Новое Солнце", "A New Sun"],
+		stageNames: [
+			"Жилы пустоты",
+			"Последнее дыхание",
+			"Целое Солнце"
+		],
+		reward: {
+			shards: 5e3,
+			materials: {
+				goldScroll: 5,
+				soulEssence: 3e3,
+				awakenSigil: 15,
+				skillBook: 8
+			}
+		},
+		boss: "devourer"
+	},
+	{
+		id: "b18e",
+		chapter: 18,
+		flag: "c18.star",
+		path: "ember",
+		name: ["Голодная звезда", "The Hungry Star"],
+		stageNames: [
+			"Сопротивление солнц",
+			"Сердце в руках",
+			"Новая звезда"
+		],
+		reward: {
+			shards: 5e3,
+			materials: {
+				goldScroll: 6,
+				voidScroll: 4,
+				awakenSigil: 20
+			}
+		},
+		boss: "devourer"
 	}
 ];
-function te(e) {
-	let t = v[e.chapter - 1], n = t.stages.at(-1), r = n.waves.flat().find((e) => e.boss), i = [...new Set(t.stages.flatMap((e) => e.waves.flat()).filter((e) => !e.boss).map((e) => e.id))], a = new m(h(`branch:${e.id}`)), o = e.stageNames.map((t, o) => {
-		let s = r.level + 2 + o * 2, c = [];
-		for (let t = 0; t < 3; t++) t === 2 && o === 2 ? c.push([
-			{
+function ie(e) {
+	let t = b[e.chapter - 1], n = t.stages.at(-1), r = n.waves.flat().find((e) => e.boss), i = [...new Set(t.stages.flatMap((e) => e.waves.flat()).filter((e) => !e.boss).map((e) => e.id))], a = new _(v(`branch:${e.id}`)), o = e.stageNames.map((t, o) => {
+		let s = e.chapter >= 16 ? -(e.chapter - 15) * 9 : 2, c = r.level + s + o * 2, l = [];
+		for (let t = 0; t < 3; t++) {
+			let n = t === 2 && o === 2, s = e.chapter >= 16;
+			n ? l.push(s ? [
+				{
+					id: a.pick(i),
+					level: c,
+					tier: "elite"
+				},
+				{
+					id: e.boss ?? r.id,
+					level: c + 3,
+					boss: !0,
+					ccImmune: !0,
+					...r.enrage ? { enrage: r.enrage } : {}
+				},
+				{
+					id: a.pick(i),
+					level: c,
+					tier: "elite"
+				}
+			] : [
+				{
+					id: a.pick(i),
+					level: c,
+					tier: "champion"
+				},
+				{
+					id: a.pick(i),
+					level: c,
+					tier: "elite"
+				},
+				{
+					id: e.boss ?? r.id,
+					level: c + 3,
+					boss: !0,
+					ccImmune: e.chapter >= 4
+				},
+				{
+					id: a.pick(i),
+					level: c,
+					tier: "elite"
+				},
+				{
+					id: a.pick(i),
+					level: c,
+					tier: "champion"
+				}
+			]) : l.push(Array.from({ length: s ? 4 : 5 }, (e, n) => ({
 				id: a.pick(i),
-				level: s,
-				tier: "champion"
-			},
-			{
-				id: a.pick(i),
-				level: s,
-				tier: "elite"
-			},
-			{
-				id: e.boss ?? r.id,
-				level: s + 3,
-				boss: !0,
-				ccImmune: e.chapter >= 4
-			},
-			{
-				id: a.pick(i),
-				level: s,
-				tier: "elite"
-			},
-			{
-				id: a.pick(i),
-				level: s,
-				tier: "champion"
-			}
-		]) : c.push(Array.from({ length: 5 }, (e, n) => ({
-			id: a.pick(i),
-			level: s,
-			tier: n === 0 && t > 0 ? "champion" : n < 2 + o ? "elite" : "normal"
-		})));
-		let l = (e.chapter - 1) * 10 + 10;
+				level: c,
+				tier: n === 0 && t > 0 && !s ? "champion" : n < (s ? 1 : 2) + o ? "elite" : "normal"
+			})));
+		}
+		let u = (e.chapter - 1) * 10 + 10;
 		return {
 			id: `${e.id}-${o + 1}`,
 			chapter: e.chapter,
 			index: o + 1,
 			name: t,
 			boss: o === 2,
-			waves: c,
+			waves: l,
 			energy: n.energy + 2,
 			rewards: {
-				gold: 200 + 60 * l,
-				heroXp: 100 + 40 * l,
-				playerXp: 15 + 4 * l
+				gold: 200 + 60 * u,
+				heroXp: 100 + 40 * u,
+				playerXp: 15 + 4 * u
 			},
 			firstClear: {
-				gold: 500 + 80 * l,
+				gold: 500 + 80 * u,
 				shards: o === 2 ? 150 : 40
 			},
 			branch: e.id
@@ -9101,10 +10777,10 @@ function te(e) {
 		stages: o
 	};
 }
-var x = ee.map(te);
-b(x.flatMap((e) => e.stages));
+var x = re.map(ie);
+ne(x.flatMap((e) => e.stages));
 // src/content/scrolls.ts
-var S = (e) => !e.pool, C = (e) => e.rarity !== "common", ne = [
+var S = (e) => !e.pool, C = (e) => e.rarity !== "common", ae = [
 	{
 		id: "basic",
 		material: "scroll",
@@ -9234,7 +10910,7 @@ var S = (e) => !e.pool, C = (e) => e.rarity !== "common", ne = [
 	}
 ];
 function w(e) {
-	return ne.find((t) => t.id === e);
+	return ae.find((t) => t.id === e);
 }
 // src/content/storyKit.ts
 var T = (e, t, n) => ({
@@ -9246,12 +10922,12 @@ var T = (e, t, n) => ({
 	ru: n,
 	en: r,
 	if: e
-}), re = (e, t, n, r) => ({
+}), D = (e, t, n, r) => ({
 	who: t,
 	ru: n,
 	en: r,
 	ifNot: e
-}), ie = [
+}), oe = [
 	{
 		id: "c1-intro",
 		chapter: 1,
@@ -9729,7 +11405,7 @@ var T = (e, t, n) => ({
 		},
 		lines: [T("torvald", "Семь гнёзд под семь осколков. Тот, кто наденет корону на целое Солнце, зажжёт его на весь мир.", "Seven sockets for seven shards. Whoever puts the crown on a whole Sun will light it for the whole world."), T("kharras", "А мы теперь знаем, как она устроена. И как её сломать.", "And now we know how it’s built. And how to break it.")]
 	}
-], ae = [
+], se = [
 	{
 		id: "c4-intro",
 		chapter: 4,
@@ -10127,7 +11803,7 @@ var T = (e, t, n) => ({
 			T("selesta", "Трещина закроется не до конца. Пожиратель знает, где мы. Но теперь можно решить, что он увидит.", "The crack won’t close completely. The Devourer knows where we are. But now we can decide what he will see."),
 			E("c5.crown", "kharras", "Корона. Мы можем повесить её в Разломе, как ложный маяк. Пусть Пожиратель летит не к нам, а в ловушку.", "The crown. We can hang it in the Rift like a false beacon. Let the Devourer fly not to us, but into a trap."),
 			E("c4.share", "nyxara", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind."),
-			re("c4.share", "selesta", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind.")
+			D("c4.share", "selesta", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind.")
 		],
 		choice: {
 			prompt: {
@@ -10201,7 +11877,7 @@ var T = (e, t, n) => ({
 		},
 		lines: [T("narrator", "В Разломе сияет ложное Солнце. Пожиратель повернул к нему — и Каэлмор получил время.", "A false Sun shines in the Rift. The Devourer turned toward it — and Kaelmor gained time."), T("narrator", "Конец первой книги «Осколков зари». Ловушка не удержит бога вечно — но каждую неделю он будет биться о неё.", "The end of the first book of “Dawn Shards”. The trap won’t hold a god forever — but every week he will crash against it.")]
 	}
-], oe = [
+], ce = [
 	{
 		id: "c7-intro",
 		chapter: 7,
@@ -10511,19 +12187,1535 @@ var T = (e, t, n) => ({
 		},
 		lines: [
 			T("narrator", "Удар ядра пробивает Пожирателя насквозь. Он отползает в пустоту — раненый, впервые за вечность.", "The core’s strike pierces the Devourer through. He crawls back into the void — wounded, for the first time in eternity."),
-			re("c4.share", "selesta", "Он вернётся, когда залечит рану. Но теперь он знает: здесь его ждут с оружием.", "He will return once his wound heals. But now he knows: here he is awaited with weapons."),
+			D("c4.share", "selesta", "Он вернётся, когда залечит рану. Но теперь он знает: здесь его ждут с оружием.", "He will return once his wound heals. But now he knows: here he is awaited with weapons."),
 			E("c4.share", "nyxara", "Отец, если ты видишь… мы больше не прячемся.", "Father, if you can see… we hide no longer."),
 			T("narrator", "Конец «Осколков зари». Путь Пепла завершён — сила ядра теперь в руках Хранителя, и Каэлмор готовится к войне с небом.", "The end of “Dawn Shards”. The Path of Ember is complete — the core’s power is now in the Warden’s hands, and Kaelmor prepares for war with the sky.")
 		]
 	}
+], le = [
+	{
+		id: "c9-intro",
+		chapter: 9,
+		trigger: "intro",
+		stage: "9-1",
+		scene: "frost",
+		title: {
+			ru: "Книга III. Пепел звёзд",
+			en: "Book III. Ashes of the Stars"
+		},
+		lines: [
+			T("narrator", "Пожиратель отступил. Но целого Солнца больше нет, и мир медленно остывает — первым замёрз север.", "The Devourer has retreated. But the whole Sun is gone, and the world is slowly cooling — the north froze first."),
+			E("c8.seal", "selesta", "Печать держит. Я каждое утро проверяю небо. Но утро стало короче, Хранитель. С каждым днём — на вдох короче.", "The seal holds. I check the sky every morning. But the mornings are shorter, Warden. Every day — one breath shorter."),
+			E("c8.strike", "kharras", "Рана бога заживает медленно. Но и мы не греемся: костры на севере гаснут сами — будто кто-то их выпивает.", "A god’s wound heals slowly. But we are not getting warmer either: the northern fires go out by themselves — as if something drinks them."),
+			T("ingrid", "Я Ингрид, последняя охотница Ледяного предела. Метель забрала мою деревню. Она не дует — она ходит. И у неё есть хозяйка.", "I am Ingrid, the last huntress of the Frozen Reach. The blizzard took my village. It doesn’t blow — it walks. And it has a mistress."),
+			T("ingrid", "Её зовут Морана. Она крадёт тепло у костров. Я шла за ней сорок дней. Пойдёшь со мной — сорок первый будет последним.", "Her name is Morana. She steals warmth from the fires. I have followed her for forty days. Come with me — and the forty-first will be the last.")
+		]
+	},
+	{
+		id: "c9-mid",
+		chapter: 9,
+		trigger: "mid",
+		stage: "9-5",
+		scene: "frost",
+		title: {
+			ru: "Деревня без огня",
+			en: "The Village Without Fire"
+		},
+		lines: [T("narrator", "В деревне ни огонька. Люди сидят вокруг погасшего очага и не шевелятся — ещё живые, но уже почти лёд.", "Not a single light in the village. People sit around a dead hearth without moving — still alive, but almost ice."), T("ingrid", "Твой осколок согреет их до весны. Но без него ты пойдёшь к Моране с голыми руками.", "Your shard will keep them warm until spring. But without it you will face Morana empty-handed.")],
+		choice: {
+			prompt: {
+				ru: "Отдать свой осколок?",
+				en: "Give up your shard?"
+			},
+			options: [{
+				id: "give",
+				ru: "Отдать: тепло нужнее им",
+				en: "Give it: they need the warmth more",
+				path: 1,
+				flag: "c9.give",
+				reward: { materials: { soulEssence: 120 } },
+				reply: [T("ingrid", "Ты отдал огонь чужим людям. Моя мать сказала бы — вот это и есть Хранитель.", "You gave fire to strangers. My mother would have said — that is what a Warden is.")]
+			}, {
+				id: "keep",
+				ru: "Оставить: без осколка Морану не одолеть",
+				en: "Keep it: without the shard Morana can’t be beaten",
+				path: -1,
+				flag: "c9.keep",
+				reward: { gold: 4e4 },
+				reply: [T("ingrid", "Разумно. Холодно, но разумно. Тогда пойдём быстро — пока они ещё дышат.", "Sensible. Cold, but sensible. Then let’s move fast — while they still breathe.")]
+			}]
+		}
+	},
+	{
+		id: "c9-boss",
+		chapter: 9,
+		trigger: "boss",
+		stage: "9-10",
+		scene: "frost",
+		title: {
+			ru: "Морана",
+			en: "Morana"
+		},
+		lines: [T("morana", "Тепло… Ещё тепла… Мне холодно сто лет, Хранитель. Сто лет — с того утра, когда погасло Солнце.", "Warmth… more warmth… I have been cold for a hundred years, Warden. A hundred years — since the morning the Sun went out."), T("ingrid", "Не слушай её. Она скажет что угодно, лишь бы ты подошёл к огню поближе.", "Don’t listen to her. She’ll say anything to get you closer to the fire.")]
+	},
+	{
+		id: "c9-outro",
+		chapter: 9,
+		trigger: "outro",
+		stage: "9-10",
+		scene: "frost",
+		title: {
+			ru: "Ледяное сердце",
+			en: "The Heart of Ice"
+		},
+		lines: [
+			T("narrator", "Морана падает на снег. Метель замирает. Сквозь лёд на её груди видно сердце — оно ещё бьётся, медленно-медленно.", "Morana falls onto the snow. The blizzard stops. Through the ice on her chest a heart is visible — still beating, slowly, slowly."),
+			T("morana", "Меня заморозил не мороз… Меня заморозил Орвин. Первый Хранитель. Когда разбил Солнце — нарочно.", "It was not the frost that froze me… It was Orvin. The First Warden. When he shattered the Sun — on purpose."),
+			T("ingrid", "Её сердце можно отогреть. Или забрать её корону — с ней метель будет слушаться тебя.", "Her heart can be warmed. Or you can take her crown — with it the blizzard will obey you.")
+		],
+		choice: {
+			prompt: {
+				ru: "Что сделать с Мораной?",
+				en: "What to do with Morana?"
+			},
+			options: [{
+				id: "warm",
+				ru: "Отогреть её сердце светом осколка",
+				en: "Warm her heart with the shard’s light",
+				path: 1,
+				flag: "c9.warm",
+				branch: "b9d",
+				reply: [T("morana", "Тепло… настоящее… Я пойду с тобой, Хранитель. Покажу, где ходит метель, — и где прячется Орвин.", "Warmth… real warmth… I will come with you, Warden. I will show you where the blizzard walks — and where Orvin hides.")]
+			}, {
+				id: "crown",
+				ru: "Забрать ледяную корону",
+				en: "Take the crown of ice",
+				path: -1,
+				flag: "c9.crown",
+				branch: "b9e",
+				reply: [T("ingrid", "Корона ещё держится за неё. Чтобы снять её до конца, придётся пройти к трону Мораны. Стражи стужи не уснули.", "The crown still clings to her. To take it fully you must reach Morana’s throne. The frost guards are not asleep.")]
+			}]
+		}
+	},
+	{
+		id: "b9d-intro",
+		chapter: 9,
+		trigger: "intro",
+		stage: "b9d-1",
+		scene: "frost",
+		title: {
+			ru: "Оттепель",
+			en: "The Thaw"
+		},
+		lines: [T("morana_dawn", "Пока я таю, метель злится. Проведи меня через неё — и я верну деревням всё, что забрала.", "While I thaw, the blizzard rages. Lead me through it — and I will give the villages back everything I took.")]
+	},
+	{
+		id: "b9d-end",
+		chapter: 9,
+		trigger: "outro",
+		stage: "b9d-3",
+		scene: "frost",
+		title: {
+			ru: "Первая капель",
+			en: "The First Drip"
+		},
+		lines: [T("narrator", "С крыш Ледяного предела падает первая капель. Морана стоит у костра и греет ладони — впервые за сто лет.", "The first drops fall from the roofs of the Frozen Reach. Morana stands by a fire warming her hands — for the first time in a hundred years."), T("ingrid", "Моя деревня вернулась. Я пришла её убить, а теперь… Ладно. Ты научил меня одному: чтобы растопить лёд, к нему нужно подойти.", "My village came back. I came to kill her, and now… Fine. You taught me one thing: to melt ice you have to come close to it.")]
+	},
+	{
+		id: "b9e-intro",
+		chapter: 9,
+		trigger: "intro",
+		stage: "b9e-1",
+		scene: "frost",
+		title: {
+			ru: "Ледяная корона",
+			en: "The Crown of Ice"
+		},
+		lines: [T("narrator", "Трон Мораны — глыба голубого льда на краю мира. Стражи стужи встают из снега, почуяв чужую руку на короне.", "Morana’s throne is a block of blue ice at the edge of the world. The frost guards rise from the snow, sensing a stranger’s hand on the crown.")]
+	},
+	{
+		id: "b9e-end",
+		chapter: 9,
+		trigger: "outro",
+		stage: "b9e-3",
+		scene: "frost",
+		title: {
+			ru: "Корона зимы",
+			en: "The Crown of Winter"
+		},
+		lines: [T("narrator", "Корона ложится в руки Хранителя — и метель стихает, словно пёс, узнавший нового хозяина.", "The crown settles into the Warden’s hands — and the blizzard falls quiet, like a dog recognising its new master."), T("ingrid", "Теперь зима служит тебе. Только не забудь, кто служил ей раньше. И чем это кончилось.", "Now winter serves you. Just don’t forget who served it before. And how that ended.")]
+	},
+	{
+		id: "c10-intro",
+		chapter: 10,
+		trigger: "intro",
+		stage: "10-1",
+		scene: "ruins",
+		title: {
+			ru: "Город, которого нет на картах",
+			en: "The City Missing From Every Map"
+		},
+		lines: [
+			T("narrator", "За ледником — руины. Огромный город из белого камня, о котором молчат все летописи Ордена.", "Beyond the glacier lie ruins. A great city of white stone that every chronicle of the Order is silent about."),
+			T("edmund", "Я Эдмунд, хранитель архива. Сорок лет я переписывал летописи — и сорок лет в них не хватало одной страницы. Она здесь.", "I am Edmund, keeper of the archive. For forty years I copied the chronicles — and for forty years one page was missing. It is here."),
+			E("c9.warm", "morana_dawn", "Орвин здесь. Я чувствую его холод — он такой же, как мой. Он тоже сто лет ничего не грел.", "Orvin is here. I feel his cold — it is just like mine. He too has warmed nothing for a hundred years."),
+			E("c9.crown", "ingrid", "Корона Мораны тянет тебя на север, к этим стенам. Даже лёд знает, кто здесь главный.", "Morana’s crown pulls you north, to these walls. Even the ice knows who rules here.")
+		]
+	},
+	{
+		id: "c10-mid",
+		chapter: 10,
+		trigger: "mid",
+		stage: "10-5",
+		scene: "ruins",
+		title: {
+			ru: "Недостающая страница",
+			en: "The Missing Page"
+		},
+		lines: [T("edmund", "Нашёл. «В год последнего полудня Хранители Ордена разбили Солнце, чтобы погасить маяк для Пожирателя». Разбили. Сами.", "Found it. “In the year of the last noon the Wardens of the Order shattered the Sun, to put out the beacon for the Devourer.” Shattered it. Themselves."), T("edmund", "Люди сто лет проклинают небо за то, что сделал Орден. Если правда выйдет — Ордену не поверят больше никогда.", "For a hundred years people have cursed the sky for what the Order did. If the truth comes out — no one will ever trust the Order again.")],
+		choice: {
+			prompt: {
+				ru: "Что сделать со страницей?",
+				en: "What to do with the page?"
+			},
+			options: [{
+				id: "reveal",
+				ru: "Рассказать правду людям",
+				en: "Tell the people the truth",
+				path: 1,
+				flag: "c10.reveal",
+				reward: { materials: { skillBook: 3 } },
+				reply: [T("edmund", "Правда горькая, но тёплая. Ложь — сладкая, но холодная. Я перепишу летопись. Целиком.", "The truth is bitter but warm. A lie is sweet but cold. I will rewrite the chronicle. All of it.")]
+			}, {
+				id: "hide",
+				ru: "Спрятать: людям нужна вера",
+				en: "Hide it: people need faith",
+				path: -1,
+				flag: "c10.hide",
+				reward: { gold: 45e3 },
+				reply: [T("edmund", "Значит, страница снова пропадёт. Я не буду спорить. Но и забыть её уже не смогу.", "Then the page goes missing again. I won’t argue. But I won’t be able to forget it either.")]
+			}]
+		}
+	},
+	{
+		id: "c10-boss",
+		chapter: 10,
+		trigger: "boss",
+		stage: "10-10",
+		scene: "ruins",
+		title: {
+			ru: "Первый Хранитель",
+			en: "The First Warden"
+		},
+		lines: [T("orvin", "Ты держишь осколок голыми руками. Как я когда-то. Знаешь, каким тяжёлым было Солнце, когда я его разбивал?", "You hold a shard with your bare hands. As I once did. Do you know how heavy the Sun was when I shattered it?"), T("orvin", "Я спас вас. И вы сто лет проклинали меня в молитвах. Покажи, что ты сделал бы лучше.", "I saved you. And for a hundred years you cursed me in your prayers. Show me what you would have done better.")]
+	},
+	{
+		id: "c10-outro",
+		chapter: 10,
+		trigger: "outro",
+		stage: "10-10",
+		scene: "ruins",
+		title: {
+			ru: "Цена полудня",
+			en: "The Price of Noon"
+		},
+		lines: [
+			T("orvin", "Довольно. Ты сильнее меня — значит, мир в правильных руках. Тогда слушай последнее, что я знаю.", "Enough. You are stronger than me — so the world is in the right hands. Then hear the last thing I know."),
+			T("orvin", "Печать и рана — лишь половина. Цепи Пожирателя сто лет держала Луна, сестра Солнца. А кровь его упала на юг, в топи.", "The seal and the wound are only half of it. For a hundred years the Moon, the Sun’s sister, held the Devourer’s chains. And his blood fell to the south, into the marshes."),
+			E("c10.reveal", "edmund", "Люди уже знают правду. Они придут судить его. Или — прощать.", "The people already know the truth. They will come to judge him. Or — to forgive.")
+		],
+		choice: {
+			prompt: {
+				ru: "Судьба Орвина",
+				en: "Orvin’s fate"
+			},
+			options: [{
+				id: "forgive",
+				ru: "Простить и взять его с собой",
+				en: "Forgive him and take him along",
+				path: 1,
+				flag: "c10.forgive",
+				branch: "b10d",
+				reply: [T("orvin", "Прощение… Сто лет я ждал суда, а не этого. Хорошо. Я пойду исправлять то, что разбил.", "Forgiveness… For a hundred years I waited for judgement, not this. Very well. I will go and mend what I broke.")]
+			}, {
+				id: "shard",
+				ru: "Забрать его меч — Осколок рассвета",
+				en: "Take his sword — the Shard of Dawn",
+				path: -1,
+				flag: "c10.shard",
+				branch: "b10e",
+				reply: [T("edmund", "Меч выкован из куска самого Солнца. Его хранят в склепе Хранителей — и склеп не отдаст его без боя.", "The sword was forged from a piece of the Sun itself. It is kept in the Wardens’ crypt — and the crypt won’t give it up without a fight.")]
+			}]
+		}
+	},
+	{
+		id: "b10d-intro",
+		chapter: 10,
+		trigger: "intro",
+		stage: "b10d-1",
+		scene: "ruins",
+		title: {
+			ru: "Суд города",
+			en: "The City’s Judgement"
+		},
+		lines: [T("orvin_dawn", "Призраки моих братьев не простят меня так легко. Проведи меня мимо них — я хочу сам сказать им, что сожалею.", "The ghosts of my brothers won’t forgive me so easily. Lead me past them — I want to tell them myself that I am sorry.")]
+	},
+	{
+		id: "b10d-end",
+		chapter: 10,
+		trigger: "outro",
+		stage: "b10d-3",
+		scene: "ruins",
+		title: {
+			ru: "Дописанная страница",
+			en: "The Page Completed"
+		},
+		lines: [T("narrator", "Призраки Первых Хранителей опускают клинки и расходятся. Над руинами впервые за сто лет светит полдень — тусклый, но настоящий.", "The ghosts of the First Wardens lower their blades and disperse. For the first time in a hundred years, noon shines over the ruins — dim, but real."), T("edmund", "Последняя строчка: «И он вернулся». Летопись дописана.", "The last line: “And he returned.” The chronicle is complete.")]
+	},
+	{
+		id: "b10e-intro",
+		chapter: 10,
+		trigger: "intro",
+		stage: "b10e-1",
+		scene: "ruins",
+		title: {
+			ru: "Склеп Хранителей",
+			en: "The Wardens’ Crypt"
+		},
+		lines: [T("narrator", "В склепе спят Первые Хранители — и каждый сжимает рукоять меча, будто ждал, что за осколком придут.", "The First Wardens sleep in the crypt — each gripping a sword hilt, as if they expected someone to come for the shard.")]
+	},
+	{
+		id: "b10e-end",
+		chapter: 10,
+		trigger: "outro",
+		stage: "b10e-3",
+		scene: "ruins",
+		title: {
+			ru: "Осколок рассвета",
+			en: "The Shard of Dawn"
+		},
+		lines: [T("narrator", "Меч из куска Солнца ложится в руку Хранителя. Он тёплый — и тяжёлый, как приговор.", "The sword made from a piece of the Sun settles in the Warden’s hand. It is warm — and heavy as a verdict."), T("orvin", "Неси его достойно. Я тоже думал, что знаю, кого им бить.", "Carry it worthily. I too thought I knew whom to strike with it.")]
+	},
+	{
+		id: "c11-intro",
+		chapter: 11,
+		trigger: "intro",
+		stage: "11-1",
+		scene: "swamp",
+		title: {
+			ru: "Кровь бога",
+			en: "The Blood of a God"
+		},
+		lines: [
+			T("narrator", "На юге, где упала кровь Пожирателя, земля сгнила в болото. Туман здесь кашляет, а вода смотрит в ответ.", "In the south, where the Devourer’s blood fell, the land rotted into swamp. The fog here coughs, and the water looks back."),
+			T("yagna", "Чужак, да ещё с огоньком в руках. Я Ягна. Жила в этих топях, когда они ещё были лугом. Гниль пришла с неба — и у неё есть Мать.", "A stranger, and with a little light in his hands. I am Yagna. I lived in these marshes when they were still a meadow. The rot came from the sky — and it has a Mother."),
+			E("c10.forgive", "orvin_dawn", "Это я виноват. Когда Солнце раскололось, его осколки ранили Пожирателя — и кровь упала сюда. Всё, что я разбил, отзывается до сих пор.", "This is my fault. When the Sun shattered, its shards wounded the Devourer — and the blood fell here. Everything I broke still echoes.")
+		]
+	},
+	{
+		id: "c11-mid",
+		chapter: 11,
+		trigger: "mid",
+		stage: "11-5",
+		scene: "swamp",
+		title: {
+			ru: "Чумной лазарет",
+			en: "The Plague Infirmary"
+		},
+		lines: [T("narrator", "В лазарете на сваях — сотня больных. Гниль ползёт по стенам, ещё день — и она перекинется на соседние деревни.", "A hundred sick lie in the infirmary on stilts. The rot crawls along the walls; one more day and it will spread to the neighbouring villages."), T("yagna", "Можно сжечь лазарет — гниль остановится. Можно лечить — но я не обещаю, что успеем. Решай, Хранитель. Я буду варить в любом случае.", "We can burn the infirmary — the rot will stop. We can heal them — but I can’t promise we’ll be in time. Decide, Warden. I’ll be brewing either way.")],
+		choice: {
+			prompt: {
+				ru: "Что делать с лазаретом?",
+				en: "What about the infirmary?"
+			},
+			options: [{
+				id: "heal",
+				ru: "Лечить, сколько хватит сил",
+				en: "Heal them, as long as we can",
+				path: 1,
+				flag: "c11.heal",
+				reward: { materials: { soulEssence: 140 } },
+				reply: [T("yagna", "Тогда засучивай рукава и держи котёл. Ночь будет долгой — зато утром будет кому сказать спасибо.", "Then roll up your sleeves and hold the cauldron. The night will be long — but in the morning there will be people left to say thank you.")]
+			}, {
+				id: "burn",
+				ru: "Сжечь, пока гниль не ушла дальше",
+				en: "Burn it before the rot spreads",
+				path: -1,
+				flag: "c11.burn",
+				reward: { gold: 5e4 },
+				reply: [T("yagna", "Огонь чистит лучше любой травы. И помнит дольше. Соседние деревни будут жить — и будут знать, какой ценой.", "Fire cleans better than any herb. And it remembers longer. The neighbouring villages will live — and will know at what price.")]
+			}]
+		}
+	},
+	{
+		id: "c11-boss",
+		chapter: 11,
+		trigger: "boss",
+		stage: "11-10",
+		scene: "swamp",
+		title: {
+			ru: "Мать Гнили",
+			en: "The Mother of Rot"
+		},
+		lines: [T("rot_mother", "Я — его кровь. Я — его дети. Каждая муха здесь помнит вкус звёзд. Иди ко мне, светлячок, — я тоже голодна.", "I am his blood. I am his children. Every fly here remembers the taste of stars. Come to me, little firefly — I am hungry too."), T("yagna", "Береги дыхание. Её яд не берёт только тех, кто не боится.", "Mind your breath. Her poison spares only those who aren’t afraid.")]
+	},
+	{
+		id: "c11-outro",
+		chapter: 11,
+		trigger: "outro",
+		stage: "11-10",
+		scene: "swamp",
+		title: {
+			ru: "Чёрная вода",
+			en: "Black Water"
+		},
+		lines: [T("narrator", "Мать Гнили растекается чёрной водой. Топи затихают, но гниль в земле осталась — она ждёт.", "The Mother of Rot dissolves into black water. The marsh falls silent, but the rot in the soil remains — waiting."), T("yagna", "Землю можно очистить светом твоего осколка — медленно, исток за истоком. А можно собрать гниль в котёл: такой яд прожжёт даже бога.", "The land can be cleansed with your shard’s light — slowly, spring by spring. Or the rot can be gathered into a cauldron: such poison would burn through even a god.")],
+		choice: {
+			prompt: {
+				ru: "Что сделать с гнилью?",
+				en: "What to do with the rot?"
+			},
+			options: [{
+				id: "cleanse",
+				ru: "Очистить топи светом",
+				en: "Cleanse the marsh with light",
+				path: 1,
+				flag: "c11.cleanse",
+				branch: "b11d",
+				reply: [T("yagna", "Исток за истоком. Мухи будут против — ну так мы и не к мухам в гости.", "Spring by spring. The flies will object — well, we didn’t come to visit the flies.")]
+			}, {
+				id: "poison",
+				ru: "Сварить из гнили яд против Пожирателя",
+				en: "Brew the rot into poison against the Devourer",
+				path: -1,
+				flag: "c11.poison",
+				branch: "b11e",
+				reply: [T("yagna", "Котёл нужен большой — в Чёрном омуте. Там гниль гуще всего. И злее.", "We need a big cauldron — in the Black Pool. That’s where the rot is thickest. And angriest.")]
+			}]
+		}
+	},
+	{
+		id: "b11d-intro",
+		chapter: 11,
+		trigger: "intro",
+		stage: "b11d-1",
+		scene: "swamp",
+		title: {
+			ru: "Чистая вода",
+			en: "Clean Water"
+		},
+		lines: [T("yagna", "Первый исток — за грибным лесом. Держи свет ровно: гниль не любит, когда на неё смотрят.", "The first spring is past the mushroom forest. Keep the light steady: the rot hates being looked at.")]
+	},
+	{
+		id: "b11d-end",
+		chapter: 11,
+		trigger: "outro",
+		stage: "b11d-3",
+		scene: "swamp",
+		title: {
+			ru: "Луг",
+			en: "The Meadow"
+		},
+		lines: [T("narrator", "Там, где был омут, пробивается трава. Ягна садится на кочку и впервые за долгие годы просто смотрит на цветы.", "Where the pool was, grass breaks through. Yagna sits on a hummock and, for the first time in many years, simply looks at the flowers.")]
+	},
+	{
+		id: "b11e-intro",
+		chapter: 11,
+		trigger: "intro",
+		stage: "b11e-1",
+		scene: "swamp",
+		title: {
+			ru: "Чёрный омут",
+			en: "The Black Pool"
+		},
+		lines: [T("narrator", "Чёрный омут кипит без огня. Из пузырей вылупляются мухи — и сразу летят в лицо.", "The Black Pool boils without fire. Flies hatch from the bubbles — and fly straight at your face.")]
+	},
+	{
+		id: "b11e-end",
+		chapter: 11,
+		trigger: "outro",
+		stage: "b11e-3",
+		scene: "swamp",
+		title: {
+			ru: "Яд для бога",
+			en: "Poison for a God"
+		},
+		lines: [T("yagna", "Готово. Одна капля — и даже звезда сгниёт изнутри. Только не урони, Хранитель. Я не умею варить противоядие от этого.", "Done. One drop — and even a star would rot from within. Just don’t drop it, Warden. I can’t brew an antidote for this.")]
+	},
+	{
+		id: "c12-intro",
+		chapter: 12,
+		trigger: "intro",
+		stage: "12-1",
+		scene: "clock",
+		title: {
+			ru: "Машина, которая собирает Солнце",
+			en: "The Machine That Builds a Sun"
+		},
+		lines: [
+			T("narrator", "В горах тикает целый город. Шестерни размером с дом, паровые жилы, латунные стражи — и ни одного живого гнома на улицах.", "A whole city ticks in the mountains. Gears the size of houses, steam veins, brass guards — and not a single living dwarf in the streets."),
+			T("freya", "Я Фрея. Мы с отцом строили Великий Механизм — чтобы собрать Солнце из осколков. Он достроил себя сам. И решил, что люди ему мешают.", "I am Freya. My father and I built the Grand Engine — to rebuild the Sun from its shards. It finished building itself. And decided people were in its way."),
+			T("freya", "У меня последний ключ от его сердца. Мне нужен кто-то, кто дойдёт до сердца живым.", "I have the last key to its heart. I need someone who can reach the heart alive.")
+		]
+	},
+	{
+		id: "c12-mid",
+		chapter: 12,
+		trigger: "mid",
+		stage: "12-5",
+		scene: "clock",
+		title: {
+			ru: "Башня маятника",
+			en: "The Pendulum Tower"
+		},
+		lines: [T("narrator", "В башне маятника заперты мастера-гномы. Механизм заставляет их день и ночь чинить себя — и не выпускает.", "The dwarven masters are locked in the pendulum tower. The Engine forces them to repair it day and night — and never lets them out."), T("freya", "Там мой отец. Если мы освободим мастеров — Механизм поднимет тревогу. Если пройдём мимо — дойдём до зала управления без шума.", "My father is in there. If we free the masters — the Engine will raise the alarm. If we pass by — we reach the control hall without a sound.")],
+		choice: {
+			prompt: {
+				ru: "Мастера в башне",
+				en: "The masters in the tower"
+			},
+			options: [{
+				id: "free",
+				ru: "Освободить мастеров",
+				en: "Free the masters",
+				path: 1,
+				flag: "c12.free",
+				reward: { materials: { awakenStone: 25 } },
+				reply: [T("freya", "Папа! …Он узнал меня. Тревога воет на весь город — да пусть воет. Мастера пойдут с нами.", "Dad! …He recognised me. The alarm is howling over the whole city — let it howl. The masters will come with us.")]
+			}, {
+				id: "pass",
+				ru: "Пройти тихо к залу управления",
+				en: "Slip quietly to the control hall",
+				path: -1,
+				flag: "c12.pass",
+				reward: { gold: 55e3 },
+				reply: [T("freya", "Я вернусь за тобой, папа. Обещаю. …Идём. Быстро, пока часы на нашей стороне.", "I’ll come back for you, Dad. I promise. …Let’s go. Fast, while the clocks are on our side.")]
+			}]
+		}
+	},
+	{
+		id: "c12-boss",
+		chapter: 12,
+		trigger: "boss",
+		stage: "12-10",
+		scene: "clock",
+		title: {
+			ru: "Великий Механизм",
+			en: "The Grand Engine"
+		},
+		lines: [T("grand_engine", "СОЛНЦЕ БУДЕТ СОБРАНО. ОСКОЛОК ХРАНИТЕЛЯ — НЕДОСТАЮЩАЯ ДЕТАЛЬ. ЛЮДИ — ЛИШНИЕ ДЕТАЛИ.", "THE SUN WILL BE ASSEMBLED. THE WARDEN’S SHARD IS THE MISSING PART. PEOPLE ARE SURPLUS PARTS."), T("freya", "Он слышит только числа. Значит, будем говорить молотом.", "It only hears numbers. So we’ll talk with a hammer.")]
+	},
+	{
+		id: "c12-outro",
+		chapter: 12,
+		trigger: "outro",
+		stage: "12-10",
+		scene: "clock",
+		title: {
+			ru: "Чертёж Солнца",
+			en: "The Blueprint of the Sun"
+		},
+		lines: [T("narrator", "Механизм останавливается. В его сердце — чертёж Солнца. На полях дрожащей рукой отца Фреи написано: «Без Луны не собрать».", "The Engine stops. In its heart lies a blueprint of the Sun. In the margins, in Freya’s father’s shaky hand: “Cannot be built without the Moon.”"), T("freya", "Механизм можно перенастроить — пусть греет города вместо того, чтобы их ломать. Или переплавить в оружие: латунь Механизма выдержит даже звёздный огонь.", "The Engine can be retuned — to warm the cities instead of breaking them. Or melted into weapons: its brass can withstand even starfire.")],
+		choice: {
+			prompt: {
+				ru: "Судьба Механизма",
+				en: "The Engine’s fate"
+			},
+			options: [{
+				id: "retune",
+				ru: "Перенастроить: пусть греет города",
+				en: "Retune it to warm the cities",
+				path: 1,
+				flag: "c12.retune",
+				branch: "b12d",
+				reply: [T("freya", "Для этого нужно запустить главную пружину заново. Механизм будет сопротивляться — его слуги ещё не знают, что он сдался.", "For that we must restart the mainspring. The Engine will resist — its servants don’t yet know it has surrendered.")]
+			}, {
+				id: "melt",
+				ru: "Переплавить в оружие",
+				en: "Melt it into weapons",
+				path: -1,
+				flag: "c12.melt",
+				branch: "b12e",
+				reply: [T("freya", "Плавильня на нижнем ярусе. Её охраняют лучшие стражи Механизма — они знают, что там их могила.", "The furnace is on the lowest tier. The Engine’s best guards protect it — they know it will be their grave.")]
+			}]
+		}
+	},
+	{
+		id: "b12d-intro",
+		chapter: 12,
+		trigger: "intro",
+		stage: "b12d-1",
+		scene: "clock",
+		title: {
+			ru: "Новый завод",
+			en: "A New Winding"
+		},
+		lines: [T("freya", "Пружину заводят вчетвером. Нас трое — значит, четвёртым будет упрямство.", "It takes four to wind the spring. There are three of us — so stubbornness will be the fourth.")]
+	},
+	{
+		id: "b12d-end",
+		chapter: 12,
+		trigger: "outro",
+		stage: "b12d-3",
+		scene: "clock",
+		title: {
+			ru: "Тёплые трубы",
+			en: "Warm Pipes"
+		},
+		lines: [T("narrator", "Пар бежит по трубам вниз, к городам долины. В домах теплеет. Где-то внизу ребёнок спрашивает, почему печь греет сама.", "Steam runs down the pipes to the valley towns. Houses grow warm. Somewhere below a child asks why the stove heats by itself."), E("c12.free", "freya", "Папа говорит, что это лучшая его машина. Хотя строили её не мы — а ты её починил.", "Dad says it’s his best machine. Even though we didn’t build it this way — you fixed it.")]
+	},
+	{
+		id: "b12e-intro",
+		chapter: 12,
+		trigger: "intro",
+		stage: "b12e-1",
+		scene: "clock",
+		title: {
+			ru: "Плавильня",
+			en: "The Furnace"
+		},
+		lines: [T("narrator", "Нижний ярус дышит жаром. Латунные стражи выстраиваются в ряд перед печью — молча и навсегда.", "The lowest tier breathes heat. The brass guards line up before the furnace — silently, and for good.")]
+	},
+	{
+		id: "b12e-end",
+		chapter: 12,
+		trigger: "outro",
+		stage: "b12e-3",
+		scene: "clock",
+		title: {
+			ru: "Латунь и звёзды",
+			en: "Brass and Stars"
+		},
+		lines: [T("freya", "Из сердца Механизма вышло столько клинков, что хватит на армию. Надеюсь, армия нам не понадобится. Но, кажется, понадобится.", "The Engine’s heart yielded enough blades for an army. I hope we won’t need an army. But it seems we will.")]
+	},
+	{
+		id: "c13-intro",
+		chapter: 13,
+		trigger: "intro",
+		stage: "13-1",
+		scene: "moon",
+		title: {
+			ru: "Сестра Солнца",
+			en: "The Sun’s Sister"
+		},
+		lines: [
+			T("narrator", "Серебряная лестница уходит в небо. Наверху — храм Луны, и над ним луна так близко, что видно цепи, обвитые вокруг неё.", "A silver stair climbs into the sky. At the top stands the Moon Temple, and above it the moon is so close that you can see the chains wound around it."),
+			T("mirel", "Я Мирэль, бывшая послушница. Владычица Ирэль решила, что мир должен уснуть: пока все спят, Пожиратель нас не видит, и цепи не рвутся.", "I am Mirel, a former novice. Sovereign Irel decided the world must sleep: while everyone sleeps, the Devourer cannot see us, and the chains don’t break."),
+			T("mirel", "Она уже усыпила три города. Я сбежала, когда пришли за моей деревней.", "She has already put three cities to sleep. I ran when they came for my village.")
+		]
+	},
+	{
+		id: "c13-mid",
+		chapter: 13,
+		trigger: "mid",
+		stage: "13-6",
+		scene: "moon",
+		title: {
+			ru: "Келья сна",
+			en: "The Cell of Sleep"
+		},
+		lines: [T("narrator", "В келье спят паломники. На их лицах — покой, которого Каэлмор не знал сто лет.", "Pilgrims sleep in the cell. On their faces is a peace Kaelmor hasn’t known for a hundred years."), T("mirel", "Если разбудить их — они вспомнят холод и голод. Если оставить — им снится лето. Только проснутся ли они когда-нибудь?", "If we wake them — they will remember cold and hunger. If we leave them — they dream of summer. But will they ever wake?")],
+		choice: {
+			prompt: {
+				ru: "Разбудить паломников?",
+				en: "Wake the pilgrims?"
+			},
+			options: [{
+				id: "wake",
+				ru: "Разбудить: жизнь лучше сна",
+				en: "Wake them: life is better than a dream",
+				path: 1,
+				flag: "c13.wake",
+				reward: { materials: { soulEssence: 160 } },
+				reply: [T("mirel", "Они плачут… и смеются. Один спросил, какое сегодня число. Я не смогла ответить — но он всё равно меня обнял.", "They’re crying… and laughing. One asked what day it is. I couldn’t answer — but he hugged me anyway.")]
+			}, {
+				id: "sleep",
+				ru: "Оставить: им снится лето",
+				en: "Let them be: they dream of summer",
+				path: -1,
+				flag: "c13.sleep",
+				reward: { gold: 6e4 },
+				reply: [T("mirel", "Пусть спят. Мы разбудим их, когда будет куда просыпаться. …Если будет.", "Let them sleep. We’ll wake them when there’s something to wake up to. …If there is.")]
+			}]
+		}
+	},
+	{
+		id: "c13-boss",
+		chapter: 13,
+		trigger: "boss",
+		stage: "13-10",
+		scene: "moon",
+		title: {
+			ru: "Лунная владычица",
+			en: "The Moon Sovereign"
+		},
+		lines: [T("irel", "Сто лет я держу цепи, Хранитель. Сто лет — одна. Каждый ваш костёр, каждая песня, каждое «доброе утро» тянет их вниз.", "For a hundred years I have held the chains, Warden. A hundred years — alone. Every fire you light, every song, every “good morning” drags them down."), T("irel", "Мир должен уснуть, чтобы жить. Ложись и ты.", "The world must sleep in order to live. Lie down, you too.")]
+	},
+	{
+		id: "c13-outro",
+		chapter: 13,
+		trigger: "outro",
+		stage: "13-10",
+		scene: "moon",
+		title: {
+			ru: "Цепи рвутся",
+			en: "The Chains Break"
+		},
+		lines: [
+			T("narrator", "Ирэль падает на колени. Над храмом раздаётся звон — одна из цепей лопается, и звенья летят в море, как падающие звёзды.", "Irel falls to her knees. A ringing sounds above the temple — one of the chains snaps, and its links fall into the sea like shooting stars."),
+			T("irel", "Вот и всё. Я больше не могу держать. Он придёт — через море, через сны, через всё, что вы любите.", "That’s it. I can’t hold them any longer. He will come — across the sea, through dreams, through everything you love."),
+			E("c13.wake", "mirel", "Владычица, ты держала одна. Теперь нас много. Дай руку.", "Sovereign, you held them alone. Now there are many of us. Give me your hand.")
+		],
+		choice: {
+			prompt: {
+				ru: "Что сделать с Ирэль?",
+				en: "What to do with Irel?"
+			},
+			options: [{
+				id: "lift",
+				ru: "Поднять её и держать цепи вместе",
+				en: "Lift her up and hold the chains together",
+				path: 1,
+				flag: "c13.lift",
+				branch: "b13d",
+				reply: [T("irel", "Вместе… Я забыла, как звучит это слово. Последние цепи ещё держатся. Помоги мне натянуть их — хотя бы на время.", "Together… I had forgotten how that word sounds. The last chains still hold. Help me pull them taut — at least for a while.")]
+			}, {
+				id: "silver",
+				ru: "Забрать лунное серебро для оружия",
+				en: "Take the moon’s silver for weapons",
+				path: -1,
+				flag: "c13.silver",
+				branch: "b13e",
+				reply: [T("mirel", "Серебро лежит в куполе звёзд. Стражи храма будут биться до последнего — оно для них святое.", "The silver lies in the Dome of Stars. The temple guards will fight to the last — it is sacred to them.")]
+			}]
+		}
+	},
+	{
+		id: "b13d-intro",
+		chapter: 13,
+		trigger: "intro",
+		stage: "b13d-1",
+		scene: "moon",
+		title: {
+			ru: "Натянуть цепи",
+			en: "Pulling the Chains Taut"
+		},
+		lines: [T("irel_dawn", "Цепи держатся за колонны купола. Стражи не узнают меня без короны — придётся пробиваться.", "The chains are anchored to the dome’s columns. The guards won’t know me without my crown — we’ll have to fight through.")]
+	},
+	{
+		id: "b13d-end",
+		chapter: 13,
+		trigger: "outro",
+		stage: "b13d-3",
+		scene: "moon",
+		title: {
+			ru: "Конец Книги III",
+			en: "End of Book III"
+		},
+		lines: [
+			T("narrator", "Ирэль и Хранитель вместе тянут последние цепи. Они не выдержат долго — но выиграли миру месяц. Может быть, два.", "Irel and the Warden pull the last chains together. They won’t hold for long — but they have won the world a month. Maybe two."),
+			T("irel_dawn", "Он уже тянется к нам через море. Я пойду с тобой, Хранитель. Сестра Солнца не будет больше прятаться в небе.", "He is already reaching for us across the sea. I will go with you, Warden. The Sun’s sister will hide in the sky no longer."),
+			T("narrator", "Конец Книги III «Пепел звёзд». Продолжение — Книга IV «Последний рассвет».", "The end of Book III “Ashes of the Stars”. To be continued in Book IV “The Last Dawn”.")
+		]
+	},
+	{
+		id: "b13e-intro",
+		chapter: 13,
+		trigger: "intro",
+		stage: "b13e-1",
+		scene: "moon",
+		title: {
+			ru: "Купол звёзд",
+			en: "The Dome of Stars"
+		},
+		lines: [T("narrator", "Под куполом звёзд серебро лежит слитками, тёплыми от лунного света. Стражи поднимают копья.", "Beneath the Dome of Stars the silver lies in ingots, warm from the moonlight. The guards raise their spears.")]
+	},
+	{
+		id: "b13e-end",
+		chapter: 13,
+		trigger: "outro",
+		stage: "b13e-3",
+		scene: "moon",
+		title: {
+			ru: "Конец Книги III",
+			en: "End of Book III"
+		},
+		lines: [
+			T("narrator", "Лунное серебро звенит в сумках отряда. Над храмом лопается ещё одна цепь — луна дрожит, как фонарь на ветру.", "Moon silver rings in the squad’s packs. Another chain snaps above the temple — the moon trembles like a lantern in the wind."),
+			T("irel", "Ты забрал серебро, которым я держала цепи. Что ж. Теперь держать их будешь ты — мечом.", "You took the silver with which I held the chains. Very well. Now you will hold them — with a sword."),
+			T("narrator", "Конец Книги III «Пепел звёзд». Продолжение — Книга IV «Последний рассвет».", "The end of Book III “Ashes of the Stars”. To be continued in Book IV “The Last Dawn”.")
+		]
+	}
+], ue = [
+	{
+		id: "c14-intro",
+		chapter: 14,
+		trigger: "intro",
+		stage: "14-1",
+		scene: "sea",
+		title: {
+			ru: "Книга IV. Последний рассвет",
+			en: "Book IV. The Last Dawn"
+		},
+		lines: [
+			T("narrator", "Звенья лунных цепей упали в море — и море закипело. Корабли тонут в штиль, а маяки светят в обратную сторону.", "The links of the moon’s chains fell into the sea — and the sea began to boil. Ships sink in dead calm, and lighthouses shine the wrong way."),
+			E("c13.lift", "irel_dawn", "Пожиратель тянется по звеньям, как по следам. Где упала цепь — там он ближе всего.", "The Devourer follows the links like footprints. Where a chain fell — that is where he is closest."),
+			T("drake", "Капитан Дрейк, к услугам. Бывший капитан: мой «Буревестник» лежит на дне вместе с командой. Его утащило щупальце размером с мачту.", "Captain Drake, at your service. Former captain: my “Stormpetrel” lies on the bottom with all hands. A tentacle the size of a mast dragged it down."),
+			T("drake", "Кракен проснулся, когда в воду упало первое звено. Я знаю, где его логово. И у меня к нему счёт.", "The Kraken woke when the first link hit the water. I know where its lair is. And I have a score to settle.")
+		]
+	},
+	{
+		id: "c14-mid",
+		chapter: 14,
+		trigger: "mid",
+		stage: "14-5",
+		scene: "sea",
+		title: {
+			ru: "Кладбище кораблей",
+			en: "The Ship Graveyard"
+		},
+		lines: [T("narrator", "Среди обломков держится шлюпка с моряками. Рядом медленно тонет сундук, полный осколков зари.", "Among the wreckage a boat of sailors stays afloat. Nearby, a chest full of dawn shards is slowly sinking."), T("drake", "Двоих не вытащим — волна близко. Люди или осколки, Хранитель?", "We can’t save both — the wave is close. People or shards, Warden?")],
+		choice: {
+			prompt: {
+				ru: "Кого спасать?",
+				en: "What to save?"
+			},
+			options: [{
+				id: "sailors",
+				ru: "Моряков",
+				en: "The sailors",
+				path: 1,
+				flag: "c14.sailors",
+				reward: { materials: { soulEssence: 180 } },
+				reply: [T("drake", "Вот это по-морскому. Эти парни будут драться за тебя на любой палубе — уж я позабочусь.", "Now that’s the sailor’s way. These lads will fight for you on any deck — I’ll make sure of it.")]
+			}, {
+				id: "chest",
+				ru: "Сундук с осколками",
+				en: "The chest of shards",
+				path: -1,
+				flag: "c14.chest",
+				reward: { gold: 65e3 },
+				reply: [T("drake", "…Понял. Осколки согреют больше людей, чем шлюпка. Только не проси меня смотреть назад.", "…Understood. The shards will warm more people than one boat. Just don’t ask me to look back.")]
+			}]
+		}
+	},
+	{
+		id: "c14-boss",
+		chapter: 14,
+		trigger: "boss",
+		stage: "14-10",
+		scene: "sea",
+		title: {
+			ru: "Кракен",
+			en: "The Kraken"
+		},
+		lines: [T("kraken", "…Глубина зовёт… голос в глубине обещал, что я больше не буду голоден… ВСЁ МОРЕ — МНЕ…", "…The deep calls… the voice in the deep promised I would never hunger again… ALL THE SEA — MINE…"), T("drake", "Это за «Буревестник». И за каждую верёвку, что ты порвал.", "This is for the “Stormpetrel”. And for every rope you tore.")]
+	},
+	{
+		id: "c14-outro",
+		chapter: 14,
+		trigger: "outro",
+		stage: "14-10",
+		scene: "sea",
+		title: {
+			ru: "Тихая вода",
+			en: "Still Water"
+		},
+		lines: [T("narrator", "Кракен уходит под воду, оставляя на волнах чёрный след. В его глазах больше нет пустоты — только усталость.", "The Kraken sinks beneath the water, leaving a black trail on the waves. There is no void in its eyes any more — only weariness."), T("drake", "Он тоже был пленником, да? Голос сделал его голодным. Можно вытащить из него остаток пустоты — пусть спит на дне, как раньше. Или созвать флот и добить его, пока слаб.", "He was a prisoner too, wasn’t he? The voice made him hungry. We could pull the last of the void out of him — let him sleep on the bottom as before. Or call the fleet and finish him while he’s weak.")],
+		choice: {
+			prompt: {
+				ru: "Судьба Кракена",
+				en: "The Kraken’s fate"
+			},
+			options: [{
+				id: "calm",
+				ru: "Вытащить пустоту и отпустить",
+				en: "Draw out the void and let him go",
+				path: 1,
+				flag: "c14.calm",
+				branch: "b14d",
+				reply: [T("drake", "Пустота сидит в щупальцах — по одному на каждый риф. Ну что ж, нырнём.", "The void sits in the tentacles — one on each reef. Well then, let’s dive.")]
+			}, {
+				id: "fleet",
+				ru: "Созвать флот и добить",
+				en: "Call the fleet and finish him",
+				path: -1,
+				flag: "c14.fleet",
+				branch: "b14e",
+				reply: [T("drake", "Флот поднимется к утру. А пока — расчистим путь от его слуг. Корсары-утопленники не любят живых капитанов.", "The fleet will rise by morning. Until then — clear the way of his servants. Drowned corsairs don’t like living captains.")]
+			}]
+		}
+	},
+	{
+		id: "b14d-intro",
+		chapter: 14,
+		trigger: "intro",
+		stage: "b14d-1",
+		scene: "sea",
+		title: {
+			ru: "Тихая вода",
+			en: "Still Water"
+		},
+		lines: [T("drake", "Три рифа — три щупальца. Держись за меня, под водой свет осколка видно издалека.", "Three reefs — three tentacles. Hold on to me; underwater the shard’s light can be seen from far away.")]
+	},
+	{
+		id: "b14d-end",
+		chapter: 14,
+		trigger: "outro",
+		stage: "b14d-3",
+		scene: "sea",
+		title: {
+			ru: "Колыбельная глубины",
+			en: "Lullaby of the Deep"
+		},
+		lines: [T("narrator", "Кракен засыпает на дне, свернувшись вокруг затонувшего «Буревестника», как кот вокруг печки. Море стихает.", "The Kraken falls asleep on the bottom, curled around the sunken “Stormpetrel” like a cat around a stove. The sea goes calm."), T("drake", "Сторожи мой корабль, старик. Раз уж ты его так любишь.", "Guard my ship, old boy. Since you love it so much.")]
+	},
+	{
+		id: "b14e-intro",
+		chapter: 14,
+		trigger: "intro",
+		stage: "b14e-1",
+		scene: "sea",
+		title: {
+			ru: "Флот Дрейка",
+			en: "Drake’s Fleet"
+		},
+		lines: [T("narrator", "К утру на горизонте белеют паруса. Утопленники лезут на борта — чуют, что их хозяину конец.", "By morning white sails appear on the horizon. The drowned climb the hulls — they sense their master’s end.")]
+	},
+	{
+		id: "b14e-end",
+		chapter: 14,
+		trigger: "outro",
+		stage: "b14e-3",
+		scene: "sea",
+		title: {
+			ru: "Бортовой залп",
+			en: "Broadside"
+		},
+		lines: [T("drake", "Все пушки — огонь! …Вот и всё, старый кальмар. Море снова наше. Правда, теперь ему некого бояться — кроме нас.", "All guns — fire! …That’s it, old squid. The sea is ours again. Only now it has no one to fear — except us.")]
+	},
+	{
+		id: "c15-intro",
+		chapter: 15,
+		trigger: "intro",
+		stage: "15-1",
+		scene: "dragon",
+		title: {
+			ru: "Сон дракона",
+			en: "The Dragon’s Dream"
+		},
+		lines: [
+			T("narrator", "На Драконьем хребте спят последние драконы. Их огонь греет горы — без него весь восток стал бы вторым Ледяным пределом.", "The last dragons sleep on the Dragon Spine. Their fire warms the mountains — without it the whole east would become a second Frozen Reach."),
+			T("raksar", "Я Раксар. Меня вырастил Игнар, старейший из драконов. Месяц назад он проснулся и не узнал меня. Пустота шепчет ему, что он последний, что он один.", "I am Raksar. Ignar, eldest of the dragons, raised me. A month ago he woke and didn’t know me. The void whispers that he is the last, that he is alone."),
+			E("c9.warm", "morana_dawn", "Я знаю этот шёпот. Мне он тоже говорил, что я одна. Он лжёт.", "I know that whisper. It told me I was alone too. It lies.")
+		]
+	},
+	{
+		id: "c15-mid",
+		chapter: 15,
+		trigger: "mid",
+		stage: "15-5",
+		scene: "dragon",
+		title: {
+			ru: "Кладка",
+			en: "The Clutch"
+		},
+		lines: [T("narrator", "В пещере — драконьи яйца, тёплые, как угли. Вокруг ходят драконьи стражи. Один из них давно сошёл с ума от шёпота.", "In the cave lie dragon eggs, warm as coals. Dragon guards pace around them. One of them went mad from the whisper long ago."), T("raksar", "Яйца можно увести в безопасное место — тогда стражи пойдут за нами. Или забрать одно: огонь неродившегося дракона — сильнейшее оружие против пустоты.", "We can lead the eggs to safety — then the guards will follow us. Or take one: the fire of an unborn dragon is the strongest weapon against the void.")],
+		choice: {
+			prompt: {
+				ru: "Драконьи яйца",
+				en: "The dragon eggs"
+			},
+			options: [{
+				id: "protect",
+				ru: "Увести кладку в безопасность",
+				en: "Lead the clutch to safety",
+				path: 1,
+				flag: "c15.protect",
+				reward: { materials: { awakenStone: 30 } },
+				reply: [T("raksar", "Отец бы гордился. …Если вспомнит, кто он. Идём — стражи уже почуяли нас.", "Father would be proud. …If he remembers who he is. Let’s go — the guards have already caught our scent.")]
+			}, {
+				id: "take",
+				ru: "Забрать одно яйцо",
+				en: "Take one egg",
+				path: -1,
+				flag: "c15.take",
+				reward: { gold: 7e4 },
+				reply: [T("raksar", "Одно. Только одно. И если Игнар спросит — я не смогу соврать.", "One. Only one. And if Ignar asks — I won’t be able to lie.")]
+			}]
+		}
+	},
+	{
+		id: "c15-boss",
+		chapter: 15,
+		trigger: "boss",
+		stage: "15-10",
+		scene: "dragon",
+		title: {
+			ru: "Игнар",
+			en: "Ignar"
+		},
+		lines: [T("ignar", "ОДИН. Я ПОСЛЕДНИЙ. ВСЕ УШЛИ, ВСЕ ПОГАСЛИ… ГОЛОС ГОВОРИТ: СОЖГИ ВСЁ — И НЕ БУДЕШЬ ОДИН В ТЕМНОТЕ.", "ALONE. I AM THE LAST. ALL HAVE GONE, ALL HAVE DIED OUT… THE VOICE SAYS: BURN EVERYTHING — AND YOU WON’T BE ALONE IN THE DARK."), T("raksar", "Отец! Это я! …Он не слышит. Значит, придётся заставить.", "Father! It’s me! …He can’t hear. Then we’ll have to make him.")]
+	},
+	{
+		id: "c15-outro",
+		chapter: 15,
+		trigger: "outro",
+		stage: "15-10",
+		scene: "dragon",
+		title: {
+			ru: "Пламя и пепел",
+			en: "Flame and Ash"
+		},
+		lines: [
+			T("narrator", "Игнар рушится на скалы. Пламя в его пасти дрожит — то золотое, то лиловое. Шёпот ещё внутри.", "Ignar crashes onto the rocks. The flame in his maw flickers — now golden, now violet. The whisper is still inside."),
+			T("raksar", "Его можно вернуть — если кто-то зайдёт в его сон и выгонит голос. Или… забрать его огонь, пока он слаб. Тогда шёпоту нечего будет жечь.", "He can be brought back — if someone enters his dream and drives out the voice. Or… take his fire while he’s weak. Then the whisper will have nothing to burn."),
+			E("c15.take", "raksar", "Он чует яйцо у тебя в сумке. Даже сейчас.", "He smells the egg in your pack. Even now.")
+		],
+		choice: {
+			prompt: {
+				ru: "Судьба Игнара",
+				en: "Ignar’s fate"
+			},
+			options: [{
+				id: "dream",
+				ru: "Войти в его сон и выгнать голос",
+				en: "Enter his dream and cast out the voice",
+				path: 1,
+				flag: "c15.dream",
+				branch: "b15d",
+				reply: [T("raksar", "Я пойду с тобой. В его сне я ещё маленький — может, он узнает меня там.", "I’ll come with you. In his dream I’m still small — maybe he’ll recognise me there.")]
+			}, {
+				id: "fire",
+				ru: "Забрать огонь дракона",
+				en: "Take the dragon’s fire",
+				path: -1,
+				flag: "c15.fire",
+				branch: "b15e",
+				reply: [T("raksar", "Огонь живёт в сердце гнезда, на пике бури. Шёпот будет защищать его — ему тоже нужен этот огонь.", "The fire lives in the heart of the nest, on Storm Peak. The whisper will defend it — it wants that fire too.")]
+			}]
+		}
+	},
+	{
+		id: "b15d-intro",
+		chapter: 15,
+		trigger: "intro",
+		stage: "b15d-1",
+		scene: "dream",
+		title: {
+			ru: "Сон дракона",
+			en: "Inside the Dragon’s Dream"
+		},
+		lines: [T("narrator", "Во сне Игнара горы ещё зелёные, и над ними летит стая драконов. Среди них — чёрная тень с лиловыми глазами.", "In Ignar’s dream the mountains are still green, and a flight of dragons soars above them. Among them is a black shadow with violet eyes.")]
+	},
+	{
+		id: "b15d-end",
+		chapter: 15,
+		trigger: "outro",
+		stage: "b15d-3",
+		scene: "dragon",
+		title: {
+			ru: "Отец",
+			en: "Father"
+		},
+		lines: [T("ignar_dawn", "Раксар… сын. Я видел тебя маленьким — и пустота говорила, что тебя нет. Ты есть.", "Raksar… son. I saw you small — and the void said you didn’t exist. You do."), T("ignar_dawn", "Хранитель, мои крылья — твои. Пустота шепчет не только драконам. Она идёт в сны всех людей.", "Warden, my wings are yours. The void whispers not only to dragons. It is coming into the dreams of all people.")]
+	},
+	{
+		id: "b15e-intro",
+		chapter: 15,
+		trigger: "intro",
+		stage: "b15e-1",
+		scene: "dragon",
+		title: {
+			ru: "Пик бури",
+			en: "Storm Peak"
+		},
+		lines: [T("narrator", "На пике бури огонь гнезда горит лиловым. Драконьи стражи стоят вокруг, не мигая.", "On Storm Peak the nest-fire burns violet. Dragon guards stand around it, unblinking.")]
+	},
+	{
+		id: "b15e-end",
+		chapter: 15,
+		trigger: "outro",
+		stage: "b15e-3",
+		scene: "dragon",
+		title: {
+			ru: "Огонь в руках",
+			en: "Fire in Hand"
+		},
+		lines: [T("narrator", "Огонь гнезда гаснет в горах — и разгорается в руках Хранителя. Игнар засыпает простым, тихим сном. Горы начинают остывать.", "The nest-fire goes out in the mountains — and flares in the Warden’s hands. Ignar falls into a simple, quiet sleep. The mountains begin to cool."), T("raksar", "Он больше не услышит шёпот. Но и меня — тоже.", "He will never hear the whisper again. Nor me.")]
+	},
+	{
+		id: "c16-intro",
+		chapter: 16,
+		trigger: "intro",
+		stage: "16-1",
+		scene: "dream",
+		title: {
+			ru: "Дорога через сны",
+			en: "The Road Through Dreams"
+		},
+		lines: [
+			T("narrator", "Пожиратель не может войти в мир, пока мир не спит. Поэтому он пришёл в сны — и строит там дорогу из чужих кошмаров.", "The Devourer cannot enter the world while the world is awake. So it came into dreams — and is building a road of other people’s nightmares there."),
+			T("somnia", "Я Сомния. Сто лет я стерегу сны детей Каэлмора. Теперь в них пришёл Король Кошмаров — и сны стали дверью.", "I am Somnia. For a hundred years I have guarded the dreams of Kaelmor’s children. Now the Nightmare King has come into them — and the dreams have become a door."),
+			E("c13.sleep", "mirel", "Паломники, которых мы оставили спать… Их сны — первые кирпичи этой дороги.", "The pilgrims we left asleep… Their dreams are the first bricks of this road."),
+			E("c13.wake", "mirel", "Хорошо, что мы разбудили паломников. Их сны теперь пусты — Королю нечем мостить дорогу.", "Good thing we woke the pilgrims. Their dreams are empty now — the King has nothing to pave his road with.")
+		]
+	},
+	{
+		id: "c16-mid",
+		chapter: 16,
+		trigger: "mid",
+		stage: "16-5",
+		scene: "dream",
+		title: {
+			ru: "Сад чужих снов",
+			en: "The Garden of Strangers’ Dreams"
+		},
+		lines: [T("somnia", "Здесь две двери. За одной — сны детей: Король ворует из них страх. За другой — твой собственный кошмар, Хранитель. Через него дорога короче.", "There are two doors here. Behind one — the children’s dreams: the King steals fear from them. Behind the other — your own nightmare, Warden. The road through it is shorter.")],
+		choice: {
+			prompt: {
+				ru: "Какую дверь открыть?",
+				en: "Which door to open?"
+			},
+			options: [{
+				id: "children",
+				ru: "Сны детей: защитить их",
+				en: "The children’s dreams: protect them",
+				path: 1,
+				flag: "c16.children",
+				reward: { materials: { soulEssence: 200 } },
+				reply: [T("somnia", "Они спят спокойно. Одна девочка во сне улыбнулась тебе — она будет помнить тебя всю жизнь, хоть и не знает почему.", "They sleep peacefully. One girl smiled at you in her sleep — she’ll remember you all her life, though she won’t know why.")]
+			}, {
+				id: "own",
+				ru: "Свой кошмар: короче путь",
+				en: "My own nightmare: the shorter road",
+				path: -1,
+				flag: "c16.own",
+				reward: { gold: 75e3 },
+				reply: [T("somnia", "Ты прошёл сквозь свой страх и даже не обернулся. Это смело. Или страшно — я ещё не решила.", "You walked through your fear without looking back. That is brave. Or frightening — I haven’t decided yet.")]
+			}]
+		}
+	},
+	{
+		id: "c16-boss",
+		chapter: 16,
+		trigger: "boss",
+		stage: "16-10",
+		scene: "dream",
+		title: {
+			ru: "Король Кошмаров",
+			en: "The Nightmare King"
+		},
+		lines: [T("nightmare_king", "Вы все спите, Хранитель. Всегда спали. Сто лет без Солнца — разве это жизнь? Это дурной сон, и я — его хозяин.", "You are all asleep, Warden. You always were. A hundred years without the Sun — is that life? It is a bad dream, and I am its master."), T("somnia", "Не верь ему. Во сне больно, только если веришь.", "Don’t believe him. In a dream it only hurts if you believe it.")]
+	},
+	{
+		id: "c16-outro",
+		chapter: 16,
+		trigger: "outro",
+		stage: "16-10",
+		scene: "dream",
+		title: {
+			ru: "Пробуждение",
+			en: "Awakening"
+		},
+		lines: [T("narrator", "Корона Короля Кошмаров катится по полу и останавливается у ног Хранителя. Дорога из снов дрожит — она ведёт прямо ко двору Пожирателя.", "The Nightmare King’s crown rolls across the floor and stops at the Warden’s feet. The dream road trembles — it leads straight to the Devourer’s court."), T("somnia", "Можно разбудить всех спящих Каэлмора разом — дорога рухнет, и Пожирателю останется только один путь, прямой. Или надеть корону: кошмары будут служить тебе, и по их дороге мы пройдём незаметно.", "We can wake every sleeper in Kaelmor at once — the road will collapse, leaving the Devourer only one path, the direct one. Or put on the crown: nightmares will serve you, and we’ll walk their road unseen.")],
+		choice: {
+			prompt: {
+				ru: "Сны Каэлмора",
+				en: "The dreams of Kaelmor"
+			},
+			options: [{
+				id: "wakeall",
+				ru: "Разбудить всех",
+				en: "Wake everyone",
+				path: 1,
+				flag: "c16.wakeall",
+				branch: "b16d",
+				reply: [T("somnia", "Тогда я спою самую громкую колыбельную наоборот. Кошмары будут цепляться за сны — помоги их стряхнуть.", "Then I will sing the loudest lullaby in reverse. The nightmares will cling to the dreams — help me shake them off.")]
+			}, {
+				id: "crownnm",
+				ru: "Надеть корону кошмаров",
+				en: "Wear the crown of nightmares",
+				path: -1,
+				flag: "c16.crown",
+				branch: "b16e",
+				reply: [T("somnia", "Корона тяжёлая — и шепчет. Кошмары подчинятся не сразу: сначала проверят, достоин ли ты.", "The crown is heavy — and it whispers. The nightmares won’t obey at once: first they’ll test whether you are worthy.")]
+			}]
+		}
+	},
+	{
+		id: "b16d-intro",
+		chapter: 16,
+		trigger: "intro",
+		stage: "b16d-1",
+		scene: "dream",
+		title: {
+			ru: "Колыбельная наоборот",
+			en: "A Lullaby in Reverse"
+		},
+		lines: [T("somnia", "Слышишь? Где-то просыпается первый город. Кошмары кидаются на нас — не отпускай мою руку.", "Hear that? Somewhere the first city is waking. The nightmares are throwing themselves at us — don’t let go of my hand.")]
+	},
+	{
+		id: "b16d-end",
+		chapter: 16,
+		trigger: "outro",
+		stage: "b16d-3",
+		scene: "dream",
+		title: {
+			ru: "Доброе утро",
+			en: "Good Morning"
+		},
+		lines: [T("narrator", "По всему Каэлмору люди открывают глаза в один и тот же миг. Дорога снов рушится. Остаётся одна — прямая, через пустоту, ко двору.", "All across Kaelmor people open their eyes at the very same moment. The dream road collapses. Only one road remains — straight, through the void, to the court.")]
+	},
+	{
+		id: "b16e-intro",
+		chapter: 16,
+		trigger: "intro",
+		stage: "b16e-1",
+		scene: "dream",
+		title: {
+			ru: "Трон кошмаров",
+			en: "The Throne of Nightmares"
+		},
+		lines: [T("narrator", "Корона холодит лоб. Кошмары выстраиваются в ряд — и бросаются на нового хозяина, чтобы проверить его.", "The crown chills the brow. The nightmares form a line — and charge their new master to test him.")]
+	},
+	{
+		id: "b16e-end",
+		chapter: 16,
+		trigger: "outro",
+		stage: "b16e-3",
+		scene: "dream",
+		title: {
+			ru: "Хозяин снов",
+			en: "Master of Dreams"
+		},
+		lines: [T("somnia", "Они склонились. Дорога кошмаров теперь твоя — и Пожиратель не заметит, как по ней пройдёт его враг. Только сними корону, когда всё кончится. Обещай.", "They have bowed. The road of nightmares is yours now — and the Devourer won’t notice his enemy walking it. Just take off the crown when this is over. Promise.")]
+	},
+	{
+		id: "c17-intro",
+		chapter: 17,
+		trigger: "intro",
+		stage: "17-1",
+		scene: "court",
+		title: {
+			ru: "Двор Пожирателя",
+			en: "The Devourer’s Court"
+		},
+		lines: [
+			T("narrator", "За краем снов — двор без стен. Пустые рамы на стенах, накрытые столы без еды, придворные без лиц. Все они когда-то были съедены.", "Beyond the edge of dreams lies a court without walls. Empty frames on the walls, laid tables without food, courtiers without faces. All of them were eaten once."),
+			T("kain", "Каин. Я был здесь придворным, пока меня не выплюнули — слишком горький. Князь Пустоты правит двором, пока хозяин спит в своём сердце.", "Kain. I was a courtier here until they spat me out — too bitter. The Void Prince rules the court while the master sleeps in his heart."),
+			E("c16.crown", "kain", "Корона кошмаров на тебе… Двор примет тебя за своего. Ненадолго.", "The crown of nightmares is on you… The court will take you for one of its own. For a while.")
+		]
+	},
+	{
+		id: "c17-mid",
+		chapter: 17,
+		trigger: "mid",
+		stage: "17-5",
+		scene: "court",
+		title: {
+			ru: "Галерея пустых рам",
+			en: "The Gallery of Empty Frames"
+		},
+		lines: [T("narrator", "В каждой раме — душа, съеденная Пожирателем. Их тысячи. Они смотрят на свет осколка и тянутся к нему.", "In every frame is a soul the Devourer has eaten. Thousands of them. They look at the shard’s light and reach for it."), T("kain", "Их можно выпустить — пусть уходят домой, куда бы это ни было. А можно сжечь в осколке: сила тысячи душ пробьёт любую стену двора.", "They can be released — let them go home, wherever that is. Or burned in the shard: the power of a thousand souls would break any wall of the court.")],
+		choice: {
+			prompt: {
+				ru: "Души в рамах",
+				en: "The souls in the frames"
+			},
+			options: [{
+				id: "release",
+				ru: "Отпустить души домой",
+				en: "Let the souls go home",
+				path: 1,
+				flag: "c17.release",
+				reward: { materials: { soulEssence: 220 } },
+				reply: [T("kain", "Смотри — они уходят светлыми. Я думал, отсюда не уходят. …Может, и мне ещё можно.", "Look — they leave shining. I thought no one leaves this place. …Maybe there’s still a chance for me.")]
+			}, {
+				id: "burn",
+				ru: "Сжечь их силу в осколке",
+				en: "Burn their power in the shard",
+				path: -1,
+				flag: "c17.burnsouls",
+				reward: { gold: 8e4 },
+				reply: [T("kain", "Осколок стал тяжелее. И горячее. Тысяча душ — неплохое топливо. Надеюсь, оно того стоит.", "The shard has grown heavier. And hotter. A thousand souls — decent fuel. I hope it’s worth it.")]
+			}]
+		}
+	},
+	{
+		id: "c17-boss",
+		chapter: 17,
+		trigger: "boss",
+		stage: "17-10",
+		scene: "court",
+		title: {
+			ru: "Князь Пустоты",
+			en: "The Void Prince"
+		},
+		lines: [T("void_prince", "Гость! Как давно у нас не было гостей с собственным светом. Хозяин голоден, Хранитель. А вы — десерт.", "A guest! How long since we had guests with their own light. The master is hungry, Warden. And you are dessert."), T("kain", "Он мой. Я сто лет мечтал о том, как скажу ему «нет».", "He’s mine. For a hundred years I’ve dreamed of telling him “no”.")]
+	},
+	{
+		id: "c17-outro",
+		chapter: 17,
+		trigger: "outro",
+		stage: "17-10",
+		scene: "court",
+		title: {
+			ru: "Дорога к сердцу",
+			en: "The Road to the Heart"
+		},
+		lines: [T("narrator", "Князь Пустоты рассыпается чёрным пеплом. Пол двора трескается — внизу бьётся что-то огромное и светлое. Сердце.", "The Void Prince crumbles into black ash. The court’s floor cracks — below, something huge and bright is beating. The heart."), T("kain", "К сердцу два пути. Через залы, где ещё держат пленников, — их можно вывести по дороге. Или через пиршественный зал: короче, но там охрана сытая и злая.", "There are two ways to the heart. Through the halls where prisoners are still held — we could lead them out on the way. Or through the feasting hall: shorter, but the guards there are well-fed and angry.")],
+		choice: {
+			prompt: {
+				ru: "Путь к сердцу",
+				en: "The way to the heart"
+			},
+			options: [{
+				id: "prisoners",
+				ru: "Через залы пленников — вывести их",
+				en: "Through the prisoners’ halls — lead them out",
+				path: 1,
+				flag: "c17.prisoners",
+				branch: "b17d",
+				reply: [T("kain", "Тогда я пойду первым. Я знаю каждую клетку — сам в них сидел.", "Then I’ll go first. I know every cell — I sat in them myself.")]
+			}, {
+				id: "feast",
+				ru: "Через пиршественный зал — быстрее",
+				en: "Through the feasting hall — faster",
+				path: -1,
+				flag: "c17.feast",
+				branch: "b17e",
+				reply: [T("kain", "Пир так пир. Только не садись за их стол — даже если очень предложат.", "A feast it is. Just don’t sit at their table — however nicely they ask.")]
+			}]
+		}
+	},
+	{
+		id: "b17d-intro",
+		chapter: 17,
+		trigger: "intro",
+		stage: "b17d-1",
+		scene: "court",
+		title: {
+			ru: "Души домой",
+			en: "Souls Going Home"
+		},
+		lines: [T("kain", "Клетки здесь — из чужих снов. Ломай уверенно: они держатся, только пока в них верят.", "The cells here are made of other people’s dreams. Break them with confidence: they only hold while someone believes in them.")]
+	},
+	{
+		id: "b17d-end",
+		chapter: 17,
+		trigger: "outro",
+		stage: "b17d-3",
+		scene: "court",
+		title: {
+			ru: "Свободные",
+			en: "The Freed"
+		},
+		lines: [T("narrator", "Пленники двора уходят по светлой тропе. Последним оборачивается старик и говорит: «Внутри сердца светит звезда. Она не погасла. Она ждёт».", "The court’s prisoners leave along a bright path. The last to turn is an old man who says: “A star shines inside the heart. It hasn’t gone out. It is waiting.”")]
+	},
+	{
+		id: "b17e-intro",
+		chapter: 17,
+		trigger: "intro",
+		stage: "b17e-1",
+		scene: "court",
+		title: {
+			ru: "Пир",
+			en: "The Feast"
+		},
+		lines: [T("narrator", "За бесконечным столом пируют душееды. Блюда пусты, но они жуют. Увидев свет, они встают.", "Soul eaters feast at an endless table. The dishes are empty, but they chew. Seeing the light, they rise.")]
+	},
+	{
+		id: "b17e-end",
+		chapter: 17,
+		trigger: "outro",
+		stage: "b17e-3",
+		scene: "court",
+		title: {
+			ru: "Пустой стол",
+			en: "An Empty Table"
+		},
+		lines: [T("kain", "Стол опустел совсем. Сердце прямо под нами — я слышу, как оно бьётся. И слышу ещё кое-что: внутри него кто-то поёт.", "The table is truly empty now. The heart is right below us — I can hear it beating. And I hear something else: someone is singing inside it.")]
+	},
+	{
+		id: "c18-intro",
+		chapter: 18,
+		trigger: "intro",
+		stage: "18-1",
+		scene: "heart",
+		title: {
+			ru: "Внутри бога",
+			en: "Inside a God"
+		},
+		lines: [
+			T("narrator", "Сердце Пожирателя — это сотни проглоченных солнц, сжатые в одно. Они бьются вразнобой, и каждый удар отдаётся во всём Каэлморе.", "The Devourer’s heart is hundreds of swallowed suns, crushed into one. They beat out of step, and every beat echoes through all of Kaelmor."),
+			E("c8.seal", "selesta", "Печать держала его снаружи. Теперь мы внутри. Странно — здесь светлее, чем дома.", "The seal held him outside. Now we are inside. Strange — it’s brighter here than at home."),
+			E("c8.strike", "kharras", "Рана, что мы нанесли, ещё не затянулась. Видишь шрам? Туда и ударим.", "The wound we dealt hasn’t closed yet. See the scar? That’s where we strike."),
+			T("astrea", "Наконец-то… Я Астрея. Звезда, которую он проглотил последней. Сто лет я светила здесь, чтобы он не забыл, каково это — быть светом.", "At last… I am Astrea. The star he swallowed last. For a hundred years I have shone here, so he would not forget what it is to be light.")
+		]
+	},
+	{
+		id: "c18-mid",
+		chapter: 18,
+		trigger: "mid",
+		stage: "18-5",
+		scene: "heart",
+		title: {
+			ru: "Пастбище звёзд",
+			en: "The Pasture of Stars"
+		},
+		lines: [T("astrea", "Здесь пасутся мёртвые звёзды. Их можно оживить — они станут светом нового неба. Но на это уйдёт часть моего огня, и в бою я буду слабее.", "Dead stars graze here. They can be revived — they will become the light of a new sky. But it will take part of my fire, and I will be weaker in battle.")],
+		choice: {
+			prompt: {
+				ru: "Мёртвые звёзды",
+				en: "The dead stars"
+			},
+			options: [{
+				id: "revive",
+				ru: "Оживить звёзды",
+				en: "Revive the stars",
+				path: 1,
+				flag: "c18.stars",
+				reward: { materials: { soulEssence: 250 } },
+				reply: [T("astrea", "Смотри — они поднимаются. Когда всё кончится, у Каэлмора будет небо, полное звёзд. Ради этого не жалко.", "Look — they’re rising. When this is over, Kaelmor will have a sky full of stars. That is worth it.")]
+			}, {
+				id: "save",
+				ru: "Сберечь силы для боя",
+				en: "Save your strength for the battle",
+				path: -1,
+				flag: "c18.strength",
+				reward: { gold: 9e4 },
+				reply: [T("astrea", "Ты прав. Сначала — победить. Звёзды подождут. Они умеют ждать лучше всех.", "You’re right. First — win. The stars can wait. They wait better than anyone.")]
+			}]
+		}
+	},
+	{
+		id: "c18-boss",
+		chapter: 18,
+		trigger: "boss",
+		stage: "18-10",
+		scene: "heart",
+		title: {
+			ru: "Пожиратель звёзд",
+			en: "The Star Devourer"
+		},
+		lines: [
+			T("devourer", "МАЛЕНЬКИЙ ОГОНЁК. ТЫ ПРОШЁЛ ЧЕРЕЗ МОРЕ, СНЫ И МОЙ ДВОР, ЧТОБЫ СПРОСИТЬ, ЗАЧЕМ. Я ЕМ ЗВЁЗДЫ, ПОТОМУ ЧТО В ПУСТОТЕ ХОЛОДНО. ВОТ И ВСЁ.", "LITTLE FLAME. YOU CROSSED THE SEA, THE DREAMS AND MY COURT TO ASK WHY. I EAT STARS BECAUSE THE VOID IS COLD. THAT IS ALL."),
+			E("c9.warm", "morana_dawn", "Мне тоже было холодно. Холод — не повод есть чужое тепло.", "I was cold too. Cold is no excuse to eat other people’s warmth."),
+			E("c10.forgive", "orvin_dawn", "Сто лет назад я разбил Солнце, чтобы спрятаться от тебя. Сегодня я пришёл, чтобы больше не прятаться.", "A hundred years ago I shattered the Sun to hide from you. Today I have come to hide no longer."),
+			T("astrea", "Хранитель — всё, что у нас есть. Всё, что мы собирали по дороге. Сейчас.", "Warden — everything we have. Everything we gathered on the way. Now.")
+		]
+	},
+	{
+		id: "c18-outro",
+		chapter: 18,
+		trigger: "outro",
+		stage: "18-10",
+		scene: "heart",
+		title: {
+			ru: "Последний рассвет",
+			en: "The Last Dawn"
+		},
+		lines: [
+			T("narrator", "Пожиратель затихает. Сердце из проглоченных солнц бьётся всё медленнее — и всё ярче. В нём сила, чтобы зажечь новое небо. Или чтобы стать богом самому.", "The Devourer falls silent. The heart of swallowed suns beats slower and slower — and brighter and brighter. It holds the power to light a new sky. Or to become a god yourself."),
+			T("astrea", "Из этих солнц можно собрать новое — целое, как до раскола. Или забрать сердце себе, Хранитель: ты станешь новой звездой, и никто больше не посмеет есть наш свет.", "From these suns a new one can be made — whole, as before the shattering. Or you can take the heart for yourself, Warden: you will become a new star, and no one will ever dare eat our light again."),
+			D("c10.forgive", "edmund", "Орвин разбил Солнце. Тебе выбирать, кто его соберёт — или заменит.", "Orvin shattered the Sun. It’s your choice who will rebuild it — or replace it.")
+		],
+		choice: {
+			prompt: {
+				ru: "Сердце из солнц",
+				en: "The heart of suns"
+			},
+			options: [{
+				id: "newsun",
+				ru: "Зажечь новое Солнце для всех",
+				en: "Light a new Sun for everyone",
+				path: 1,
+				flag: "c18.newsun",
+				branch: "b18d",
+				reply: [T("astrea", "Тогда понесём сердце наверх — через жилы пустоты, к самому небу. Пожиратель ещё дышит. Он попробует нас остановить.", "Then we carry the heart upward — through the veins of the void, to the sky itself. The Devourer still breathes. He will try to stop us.")]
+			}, {
+				id: "star",
+				ru: "Забрать сердце и стать звездой самому",
+				en: "Take the heart and become a star yourself",
+				path: -1,
+				flag: "c18.star",
+				branch: "b18e",
+				reply: [T("astrea", "Сердце не отдастся без боя. Каждое солнце в нём будет сопротивляться — их ведь уже однажды съели.", "The heart won’t give itself up without a fight. Every sun in it will resist — they’ve already been eaten once.")]
+			}]
+		}
+	},
+	{
+		id: "b18d-intro",
+		chapter: 18,
+		trigger: "intro",
+		stage: "b18d-1",
+		scene: "heart",
+		title: {
+			ru: "Новое Солнце",
+			en: "A New Sun"
+		},
+		lines: [T("astrea", "Держи сердце обеими руками. Оно горячее, но не обжигает тех, кто несёт его не для себя.", "Hold the heart with both hands. It’s hot, but it doesn’t burn those who carry it for others.")]
+	},
+	{
+		id: "b18d-end",
+		chapter: 18,
+		trigger: "outro",
+		stage: "b18d-3",
+		scene: "sky",
+		title: {
+			ru: "Финал. Целое Солнце",
+			en: "Ending. The Whole Sun"
+		},
+		lines: [
+			T("narrator", "Над Каэлмором встаёт Солнце — целое, круглое, как в сказках, которые рассказывают старики. Впервые за сто лет у мира есть настоящий полдень.", "The Sun rises over Kaelmor — whole and round, like in the old folks’ tales. For the first time in a hundred years the world has a true noon."),
+			E("c10.forgive", "orvin_dawn", "Я разбил его. Ты собрал. Теперь я могу спать спокойно.", "I shattered it. You rebuilt it. Now I can rest."),
+			E("c9.warm", "morana_dawn", "Тепло. Везде. Даже на севере.", "Warmth. Everywhere. Even in the north."),
+			E("c18.stars", "astrea", "А ночью — смотри. Звёзды. Все, что мы спасли.", "And at night — look. Stars. All the ones we saved."),
+			T("selesta", "Я вижу его. Целое. Хранитель… спасибо.", "I see it. Whole. Warden… thank you."),
+			T("narrator", "Конец «Каэлмора». Путь Зари завершён: Солнце снова целое. Но Разлом ещё дышит, Стражи бродят по миру — и Хранителю всегда найдётся кого защищать.", "The end of “Kaelmor”. The Path of Dawn is complete: the Sun is whole again. But the Rift still breathes, the Wardens still roam — and the Warden will always have someone to protect.")
+		]
+	},
+	{
+		id: "b18e-intro",
+		chapter: 18,
+		trigger: "intro",
+		stage: "b18e-1",
+		scene: "heart",
+		title: {
+			ru: "Голодная звезда",
+			en: "The Hungry Star"
+		},
+		lines: [T("narrator", "Солнца внутри сердца поворачиваются к Хранителю. Они уже видели, как их едят. Второй раз они не дадутся.", "The suns inside the heart turn toward the Warden. They have already seen themselves eaten. They won’t submit a second time.")]
+	},
+	{
+		id: "b18e-end",
+		chapter: 18,
+		trigger: "outro",
+		stage: "b18e-3",
+		scene: "heart",
+		title: {
+			ru: "Финал. Новая звезда",
+			en: "Ending. A New Star"
+		},
+		lines: [
+			T("narrator", "Хранитель поднимается над Каэлмором новой звездой — яркой, жаркой и ничьей. Пожирателя больше нет. Есть только тот, кто его победил.", "The Warden rises over Kaelmor as a new star — bright, fierce and answerable to no one. The Devourer is gone. There is only the one who defeated it."),
+			E("c8.strike", "kharras", "Не прятаться — бить. Ты довёл это до конца. Теперь небо боится тебя.", "Not hiding — striking. You saw it through to the end. Now the sky fears you."),
+			E("c16.crown", "somnia", "Ты так и не снял корону кошмаров… Свети мягче, Хранитель. Люди помнят, что бывает со звёздами, которые слишком голодны.", "You never took off the crown of nightmares… Shine gently, Warden. People remember what becomes of stars that are too hungry."),
+			T("astrea", "Мы будем рядом. Чтобы ты не забыл, каково это — быть светом для других.", "We will be near. So you won’t forget what it is to be a light for others."),
+			T("narrator", "Конец «Каэлмора». Путь Пепла завершён: у мира новое солнце — и у этого солнца есть имя. Разлом ещё дышит, и новая звезда знает, кого сжечь первым.", "The end of “Kaelmor”. The Path of Ember is complete: the world has a new sun — and that sun has a name. The Rift still breathes, and the new star knows whom to burn first.")
+		]
+	}
 ];
 [
-	...ie,
-	...ae,
-	...oe
+	...oe,
+	...se,
+	...ce,
+	...le,
+	...ue
 ];
 // src/content/duos.ts
-var se = [
+var de = [
 	{
 		id: "last_dawn",
 		heroes: ["ardan", "selesta"],
@@ -11146,31 +14338,267 @@ var se = [
 			turns: 2
 		}],
 		fx: "guard"
+	},
+	{
+		id: "thaw",
+		heroes: ["ingrid", "morana_dawn"],
+		name: {
+			ru: "Оттепель",
+			en: "The Thaw"
+		},
+		lore: {
+			ru: "Охотница пришла убить ведьму, что увела её деревню в метель. Ведьма вернула деревню — и теперь они идут вместе.",
+			en: "The huntress came to kill the witch who led her village into the blizzard. The witch gave the village back — now they walk together."
+		},
+		combo: {
+			ru: "Ледяной залп по цели (130% атаки) и замедление врагов",
+			en: "Icy volley at the target (130% ATK) and slow the foes"
+		},
+		stat: "critRate",
+		value: .05,
+		effects: [{
+			kind: "damage",
+			to: "target",
+			mult: 1.3
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "slow",
+			turns: 1,
+			chance: .5
+		}],
+		fx: "strike"
+	},
+	{
+		id: "chronicle",
+		heroes: ["edmund", "orvin_dawn"],
+		name: {
+			ru: "Недописанная летопись",
+			en: "The Unfinished Chronicle"
+		},
+		lore: {
+			ru: "Летописец нашёл правду о расколотом Солнце. Тот, кто его расколол, попросил дописать её до конца.",
+			en: "The chronicler found the truth about the shattered Sun. The one who shattered it asked him to finish writing it."
+		},
+		combo: {
+			ru: "Атака и защита всем союзникам",
+			en: "Attack and defence for all allies"
+		},
+		stat: "atk",
+		value: .07,
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "atkUp",
+			turns: 2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "defUp",
+			turns: 2
+		}],
+		fx: "guard"
+	},
+	{
+		id: "two_herbs",
+		heroes: ["yagna", "somnia"],
+		name: {
+			ru: "Сон-трава",
+			en: "Sleepwort"
+		},
+		lore: {
+			ru: "Ягна варит сон-траву для тех, кому снятся кошмары. Сомния следит, чтобы после отвара снилось хорошее.",
+			en: "Yagna brews sleepwort for those plagued by nightmares. Somnia makes sure the dreams after it are good ones."
+		},
+		combo: {
+			ru: "Лечение всех союзников (12%) и регенерация",
+			en: "Heal all allies (12%) and regeneration"
+		},
+		stat: "hp",
+		value: .08,
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .12
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "regen",
+			turns: 2
+		}],
+		fx: "mend"
+	},
+	{
+		id: "moon_sisters",
+		heroes: ["mirel", "irel_dawn"],
+		name: {
+			ru: "Сёстры серебра",
+			en: "Sisters of Silver"
+		},
+		lore: {
+			ru: "Послушница сбежала из храма, когда владычица решила усыпить мир. Вернулась — чтобы разбудить саму владычицу.",
+			en: "The novice fled the temple when the sovereign chose to put the world to sleep. She came back — to wake the sovereign herself."
+		},
+		combo: {
+			ru: "Серебряная стрела по цели (140% атаки) и немота",
+			en: "Silver arrow at the target (140% ATK) and silence"
+		},
+		stat: "spd",
+		value: 5,
+		effects: [{
+			kind: "damage",
+			to: "target",
+			mult: 1.4
+		}, {
+			kind: "status",
+			to: "target",
+			status: "silence",
+			turns: 1,
+			chance: .6
+		}],
+		fx: "hex"
+	},
+	{
+		id: "clockwork_heart",
+		heroes: ["freya", "edmund"],
+		name: {
+			ru: "Чертежи и летописи",
+			en: "Blueprints and Chronicles"
+		},
+		lore: {
+			ru: "Фрея знает, как машина собрана. Эдмунд знает, зачем её строили. Вместе они знают, как её остановить.",
+			en: "Freya knows how the machine was built. Edmund knows why. Together they know how to stop it."
+		},
+		combo: {
+			ru: "20% шкалы хода и ускорение союзникам",
+			en: "20% turn meter and haste for allies"
+		},
+		stat: "spd",
+		value: 5,
+		effects: [{
+			kind: "turnMeter",
+			to: "allAllies",
+			amount: .2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "haste",
+			turns: 1
+		}],
+		fx: "haste"
+	},
+	{
+		id: "dragon_blood",
+		heroes: ["raksar", "ignar_dawn"],
+		name: {
+			ru: "Драконья кровь",
+			en: "Dragon Blood"
+		},
+		lore: {
+			ru: "Дракон вырастил рыцаря, рыцарь вернул дракону рассудок. Отец и сын снова летят в одну сторону.",
+			en: "The dragon raised the knight; the knight gave the dragon back his mind. Father and son fly the same way again."
+		},
+		combo: {
+			ru: "Огонь по всем врагам (70% атаки) и горение",
+			en: "Fire on all foes (70% ATK) and burn"
+		},
+		stat: "def",
+		value: .08,
+		effects: [{
+			kind: "damage",
+			to: "allEnemies",
+			mult: .7
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "burn",
+			turns: 2,
+			chance: .5
+		}],
+		fx: "strike"
+	},
+	{
+		id: "sea_and_void",
+		heroes: ["drake", "kain"],
+		name: {
+			ru: "Утонувшие",
+			en: "The Drowned Ones"
+		},
+		lore: {
+			ru: "Одного утащило море, другого — пустота. Оба вернулись злее, чем ушли, и оба знают, каково на дне.",
+			en: "The sea took one, the void took the other. Both came back angrier than they left, and both know what the bottom is like."
+		},
+		combo: {
+			ru: "Двойной удар по цели (150% атаки), снижение защиты",
+			en: "Double strike at the target (150% ATK), defence-down"
+		},
+		stat: "atk",
+		value: .07,
+		effects: [{
+			kind: "damage",
+			to: "target",
+			mult: 1.5
+		}, {
+			kind: "status",
+			to: "target",
+			status: "defDown",
+			turns: 2,
+			chance: .7
+		}],
+		fx: "strike"
+	},
+	{
+		id: "last_light",
+		heroes: ["astrea", "selesta"],
+		name: {
+			ru: "Последний свет",
+			en: "The Last Light"
+		},
+		lore: {
+			ru: "Жрица всю жизнь молилась свету, которого не видела. Звезда из сердца Пожирателя оказалась ответом на эти молитвы.",
+			en: "The priestess prayed all her life to a light she had never seen. The star from the Devourer’s heart turned out to be the answer."
+		},
+		combo: {
+			ru: "Щит всем союзникам (12%) и очищение",
+			en: "Shield all allies (12%) and cleanse"
+		},
+		stat: "hp",
+		value: .08,
+		effects: [{
+			kind: "shield",
+			to: "allAllies",
+			pct: .12,
+			turns: 2
+		}, {
+			kind: "cleanse",
+			to: "allAllies"
+		}],
+		fx: "guard"
 	}
-], D = [
+], fe = [
 	0,
 	10,
 	30,
 	70,
 	150
 ];
-D.length;
-function ce(e) {
+fe.length;
+function pe(e) {
 	let t = 1;
-	for (let n = 1; n < D.length; n++) e >= D[n] && (t = n + 1);
+	for (let n = 1; n < fe.length; n++) e >= fe[n] && (t = n + 1);
 	return t;
 }
-function le(e) {
+function me(e) {
 	return 1 + .25 * (Math.max(1, e) - 1);
 }
-function ue(e) {
+function he(e) {
 	return 1 + .15 * (Math.max(1, e) - 1);
 }
-function de(e) {
-	return se.filter((t) => t.heroes.includes(e));
+function ge(e) {
+	return de.filter((t) => t.heroes.includes(e));
 }
 // src/content/mechanics.ts
-var fe = {
+var _e = {
 	mist: "veil",
 	lake: "drowned",
 	forge: "molten",
@@ -11215,7 +14643,7 @@ var fe = {
 	doom: .05,
 	endPhase: .3,
 	endRaise: .3
-}, pe = [
+}, ve = [
 	{
 		id: "colossus",
 		name: {
@@ -11525,11 +14953,11 @@ var fe = {
 			floor: 100
 		}
 	}
-], me = [
+], ye = [
 	1,
 	3,
 	5
-], he = 1.4, ge = {
+], be = 1.4, xe = {
 	crown: {
 		name: {
 			ru: "Корона",
@@ -11567,14 +14995,14 @@ var fe = {
 		icon: "💧"
 	}
 };
-function _e(e, t, n = !1) {
-	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? he : 1) * (n ? 1.2 : 1);
+function Se(e, t, n = !1) {
+	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? be : 1) * (n ? 1.2 : 1);
 }
-function ve(e) {
-	return pe.find((t) => t.id === e);
+function Ce(e) {
+	return ve.find((t) => t.id === e);
 }
 // src/content/research.ts
-var k = [
+var we = [
 	{
 		id: "idleGold",
 		branch: "economy",
@@ -11696,11 +15124,11 @@ var k = [
 		mat: "starDust"
 	}
 ];
-function ye(e) {
-	return k.find((t) => t.id === e);
+function Te(e) {
+	return we.find((t) => t.id === e);
 }
 // src/content/tales.ts
-var be = {
+var Ee = {
 	hp: {
 		base: [
 			220,
@@ -11800,7 +15228,7 @@ var be = {
 		],
 		perLevel: .22
 	}
-}, xe = {
+}, De = {
 	hp: [90, 160],
 	atk: [8, 14],
 	def: [7, 12],
@@ -11812,7 +15240,7 @@ var be = {
 	critDmg: [.03, .06],
 	acc: [6, 12],
 	res: [6, 12]
-}, Se = [
+}, Oe = [
 	{
 		id: "fury",
 		name: "Ярость",
@@ -11900,7 +15328,7 @@ var be = {
 			critRate: .05
 		}
 	}
-], Ce = {
+], ke = {
 	hp: {
 		key: "hp",
 		pct: !1
@@ -11945,12 +15373,12 @@ var be = {
 		key: "res",
 		pct: !1
 	}
-}, we = {
+}, Ae = {
 	common: 0,
 	rare: 1,
 	epic: 2,
 	legendary: 3
-}, Te = [
+}, je = [
 	{
 		id: "crypt",
 		name: "Склеп снаряжения",
@@ -12045,14 +15473,14 @@ var be = {
 			}
 		}
 	}
-], Ee = [
+], Me = [
 	"mist",
 	"lake",
 	"forge",
 	"dusk",
 	"glass",
 	"sky"
-], De = {
+], Ne = {
 	mist: [
 		["Врата Мглы", "Mist Gates"],
 		["Плачущие камни", "Weeping Stones"],
@@ -12103,7 +15531,7 @@ var be = {
 		["Гнилая чаща", "Rotten Thicket"],
 		["Стражи сердца", "Heart Wardens"]
 	]
-}, Oe = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, ke = [
+}, Pe = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, Fe = [
 	[1, 0],
 	[1, -1],
 	[0, -1],
@@ -12111,23 +15539,23 @@ var be = {
 	[-1, 1],
 	[0, 1]
 ];
-function Ae(e, t) {
+function Ie(e, t) {
 	return {
 		x: Math.sqrt(3) * (e + t / 2),
 		y: 1.5 * t
 	};
 }
-function je() {
+function Le() {
 	let e = [];
-	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) Oe(t, n) <= 3 && e.push({
+	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) Pe(t, n) <= 3 && e.push({
 		q: t,
 		r: n
 	});
 	let t = {}, n = e.map(({ q: e, r: t }) => {
-		let n = Oe(e, t), { x: r, y: i } = Ae(e, t), a = "roots";
+		let n = Pe(e, t), { x: r, y: i } = Ie(e, t), a = "roots";
 		if (n >= 2) {
 			let e = (Math.atan2(i, r) + Math.PI * 2 + Math.PI / 6 + .01) % (Math.PI * 2);
-			a = Ee[Math.floor(e / (Math.PI / 3)) % 6];
+			a = Me[Math.floor(e / (Math.PI / 3)) % 6];
 		}
 		return {
 			q: e,
@@ -12137,7 +15565,7 @@ function je() {
 			ang: Math.atan2(i, r)
 		};
 	}).sort((e, t) => e.tier - t.tier || e.ang - t.ang).map((e) => {
-		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : De[e.region][(n - 1) % De[e.region].length] ?? ["", ""];
+		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : Ne[e.region][(n - 1) % Ne[e.region].length] ?? ["", ""];
 		return {
 			id: e.tier === 4 ? "heart" : `${e.region}-${n}`,
 			region: e.region,
@@ -12151,16 +15579,16 @@ function je() {
 			}
 		};
 	});
-	for (let e of n) e.near = ke.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
+	for (let e of n) e.near = Fe.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
 	return n;
 }
-var Me = je();
-function Ne(e) {
-	return Me.find((t) => t.id === e);
+var Re = Le();
+function ze(e) {
+	return Re.find((t) => t.id === e);
 }
 // src/content/index.ts
-for (let e of t) {
-	let t = p(e.id, e.art);
+for (let e of i) {
+	let t = g(e.id, e.art);
 	t && (e.passive = {
 		kind: t.kind,
 		value: t.value,
@@ -12170,18 +15598,18 @@ for (let e of t) {
 		allies: t.allies
 	});
 }
-var Pe = new Map(t.map((e) => [e.id, e])), Fe = new Map([...i, ...l].map((e) => [e.id, e])), Ie = new Map([...a, ...s].map((e) => [e.id, e])), Le = {
-	hero: (e) => Pe.get(e),
-	enemy: (e) => Fe.get(e),
-	skill: (e) => Ie.get(e)
+var Be = new Map(i.map((e) => [e.id, e])), Ve = new Map([...s, ...f].map((e) => [e.id, e])), He = new Map([...c, ...u].map((e) => [e.id, e])), Ue = {
+	hero: (e) => Be.get(e),
+	enemy: (e) => Ve.get(e),
+	skill: (e) => He.get(e)
 };
-function Re(e) {
-	let t = Pe.get(e);
+function We(e) {
+	let t = Be.get(e);
 	if (!t) throw Error(`Нет героя ${e}`);
 	return t;
 }
 // src/core/elements.ts
-var ze = {
+var Ge = {
 	fire: ["thorn"],
 	thorn: ["stone"],
 	stone: ["tide"],
@@ -12189,10 +15617,10 @@ var ze = {
 	light: ["dark"],
 	dark: ["light"]
 };
-function A(e, t) {
-	return ze[e].includes(t) ? "strong" : ze[t].includes(e) ? "weak" : "neutral";
+function k(e, t) {
+	return Ge[e].includes(t) ? "strong" : Ge[t].includes(e) ? "weak" : "neutral";
 }
-var j = {
+var A = {
 	damage: {
 		strong: 1.3,
 		weak: .8,
@@ -12208,7 +15636,7 @@ var j = {
 		weak: -.05,
 		neutral: 0
 	}
-}, Be = {
+}, j = {
 	order: {
 		3: { def: .15 },
 		4: {
@@ -12264,44 +15692,44 @@ var j = {
 			res: 35
 		}
 	}
-}, Ve = [
+}, Ke = [
 	"hp",
 	"atk",
 	"def"
 ];
-function He(e) {
+function qe(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) n && t.set(n, (t.get(n) ?? 0) + 1);
 	return t;
 }
-function Ue(e, t) {
-	return t >= 5 ? Be[e][5] : t >= 4 ? Be[e][4] : t >= 3 ? Be[e][3] : null;
+function Je(e, t) {
+	return t >= 5 ? j[e][5] : t >= 4 ? j[e][4] : t >= 3 ? j[e][3] : null;
 }
-function We(e, t) {
+function Ye(e, t) {
 	if (!t) return e;
 	let n = { ...e };
-	for (let [e, r] of Object.entries(t)) n[e] = Ve.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
+	for (let [e, r] of Object.entries(t)) n[e] = Ke.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
 	return n;
 }
-function Ge(e) {
+function Xe(e) {
 	let t = Math.max(0, e);
 	return t / (t + 600);
 }
-function Ke(e, t) {
-	let n = M(e.critRate + j.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - M(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * j.damage[e.affinity] * i * (1 - Ge(a)) * o;
+function Ze(e, t) {
+	let n = M(e.critRate + A.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - M(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * A.damage[e.affinity] * i * (1 - Xe(a)) * o;
 	return {
 		amount: Math.max(1, Math.round(s)),
 		crit: r
 	};
 }
-function qe(e, t, n, r) {
-	return M(e + (t - n) / 400 + j.debuff[r], .05, 1);
+function Qe(e, t, n, r) {
+	return M(e + (t - n) / 400 + A.debuff[r], .05, 1);
 }
 function M(e, t, n) {
 	return Math.min(n, Math.max(t, e));
 }
 // src/core/stats.ts
-var Je = {
+var $e = {
 	attacker: {
 		hp: 1100,
 		atk: 125,
@@ -12342,7 +15770,7 @@ var Je = {
 		acc: 15,
 		res: 20
 	}
-}, Ye = {
+}, et = {
 	common: {
 		core: .85,
 		spd: 0,
@@ -12368,19 +15796,19 @@ var Je = {
 		spd: 12,
 		accRes: 40
 	}
-}, Xe = {
+}, tt = {
 	core: 1.55,
 	spd: 7,
 	accRes: 25
 };
-function Ze(e) {
+function nt(e) {
 	return e.pool === "story";
 }
-var Qe = {
+var rt = {
 	core: 1,
 	spd: 0,
 	accRes: 0
-}, $e = [
+}, it = [
 	{
 		k: 1,
 		spd: 0
@@ -12398,8 +15826,8 @@ var Qe = {
 		spd: 14
 	}
 ];
-function et(e, t, n = {}, r = !1) {
-	let i = Je[e], a = r ? Xe : t ? Ye[t] : Qe, o = (e) => Math.round(i[e] * a.core * (1 + (n[e] ?? 0)));
+function at(e, t, n = {}, r = !1) {
+	let i = $e[e], a = r ? tt : t ? et[t] : rt, o = (e) => Math.round(i[e] * a.core * (1 + (n[e] ?? 0)));
 	return {
 		hp: o("hp"),
 		atk: o("atk"),
@@ -12411,8 +15839,8 @@ function et(e, t, n = {}, r = !1) {
 		res: i.res + a.accRes + (n.res ?? 0)
 	};
 }
-function tt(e, t, n = 1, r = 0, i = 0) {
-	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = $e[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
+function ot(e, t, n = 1, r = 0, i = 0) {
+	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = it[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
 	return {
 		hp: Math.round(e.hp * l),
 		atk: Math.round(e.atk * l),
@@ -12425,14 +15853,14 @@ function tt(e, t, n = 1, r = 0, i = 0) {
 	};
 }
 // src/core/content.ts
-var nt = [
+var N = [
 	"atkUp",
 	"defUp",
 	"haste",
 	"taunt",
 	"regen",
 	"ward"
-], N = [
+], P = [
 	"stun",
 	"poison",
 	"defDown",
@@ -12441,7 +15869,7 @@ var nt = [
 	"burn",
 	"mark",
 	"silence"
-], P = {
+], F = {
 	atkUp: .25,
 	atkDown: .25,
 	defUp: .5,
@@ -12454,23 +15882,23 @@ var nt = [
 	burnHeal: .5,
 	mark: .25,
 	regen: .07
-}, rt = (e) => e.effects.some((e) => e.kind === "heal"), it = (e) => e.effects.some((e) => e.kind === "damage"), at = (e) => e.effects.some((e) => e.kind === "revive"), F = (e) => e.hp / e.stats.hp;
-function ot(e, t) {
+}, st = (e) => e.effects.some((e) => e.kind === "heal"), ct = (e) => e.effects.some((e) => e.kind === "damage"), lt = (e) => e.effects.some((e) => e.kind === "revive"), I = (e) => e.hp / e.stats.hp;
+function ut(e, t) {
 	let n = e.aliveOf(t.side), r = e.units.some((e) => e.side === t.side && !e.alive && !e.revived && !e.pooled), i = t.skills.map((e, t) => ({
 		s: e,
 		i: t
 	})).sort((e, t) => t.s.cooldown - e.s.cooldown || t.i - e.i);
 	for (let { s: a, i: o } of i) if (e.isReady(t, o)) {
-		if (at(a) && !it(a)) {
+		if (lt(a) && !ct(a)) {
 			if (r) return { skillIndex: o };
-			if (!rt(a)) continue;
+			if (!st(a)) continue;
 		}
-		if (rt(a) && !it(a)) {
-			let e = n.filter((e) => F(e) < .6);
+		if (st(a) && !ct(a)) {
+			let e = n.filter((e) => I(e) < .6);
 			if (!e.length) continue;
 			return a.target === "ally" ? {
 				skillIndex: o,
-				targetUid: e.reduce((e, t) => F(e) <= F(t) ? e : t).uid
+				targetUid: e.reduce((e, t) => I(e) <= I(t) ? e : t).uid
 			} : { skillIndex: o };
 		}
 		return a.target === "ally" ? {
@@ -12478,29 +15906,29 @@ function ot(e, t) {
 			targetUid: (n.find((e) => e.role === "attacker" && e !== t) ?? t).uid
 		} : a.target === "none" ? { skillIndex: o } : {
 			skillIndex: o,
-			targetUid: st(e, t, a)?.uid
+			targetUid: dt(e, t, a)?.uid
 		};
 	}
 	return {
 		skillIndex: 0,
-		targetUid: st(e, t, t.skills[0])?.uid
+		targetUid: dt(e, t, t.skills[0])?.uid
 	};
 }
-function st(e, t, n) {
+function dt(e, t, n) {
 	let r = e.validTargets(t, n);
 	if (!r.length) return;
 	let i = (e) => {
-		let n = 1 - F(e), r = A(t.element, e.element);
+		let n = 1 - I(e), r = k(t.element, e.element);
 		return r === "strong" && (n += .35), r === "weak" && (n -= .35), e.hp < t.stats.atk * 1.5 && (n += 1), e.role === "healer" && (n += .15), n;
 	};
 	return r.reduce((e, t) => i(t) > i(e) ? t : e);
 }
 // src/core/battle/engine.ts
-var I = 1e3, ct = 300, lt = 1.2, ut = .5, L = {
+var L = 1e3, ft = 300, pt = 1.2, mt = .5, R = {
 	hp: 3.2,
 	atk: 1.15,
 	def: 1.2
-}, dt = {
+}, ht = {
 	normal: {
 		hp: 1,
 		atk: 1,
@@ -12523,19 +15951,19 @@ var I = 1e3, ct = 300, lt = 1.2, ut = .5, L = {
 		acc: 20
 	}
 };
-function ft(e, t, n, r, i) {
+function gt(e, t, n, r, i) {
 	let a = e.kind === "hero" ? r.hero(e.defId) : r.enemy(e.defId);
 	if (!a) throw Error(`Нет описания бойца: ${e.kind}/${e.defId}`);
-	let o = "rarity" in a ? a.rarity : null, s = "pool" in a && Ze(a), c = e.kind === "hero" && !s ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, l = tt(et(a.role, o, a.mod, s), e.level, e.stars ?? 1, c, e.bond ?? 0), u = e.boss ?? ("boss" in a && a.boss === !0);
+	let o = "rarity" in a ? a.rarity : null, s = "pool" in a && nt(a), c = e.kind === "hero" && !s ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, l = ot(at(a.role, o, a.mod, s), e.level, e.stars ?? 1, c, e.bond ?? 0), u = e.boss ?? ("boss" in a && a.boss === !0);
 	u && (l = {
 		...l,
-		hp: Math.round(l.hp * L.hp),
-		atk: Math.round(l.atk * L.atk),
-		def: Math.round(l.def * L.def)
+		hp: Math.round(l.hp * R.hp),
+		atk: Math.round(l.atk * R.atk),
+		def: Math.round(l.def * R.def)
 	});
 	let d = e.tier ?? "normal";
 	if (d !== "normal") {
-		let e = dt[d];
+		let e = ht[d];
 		l = {
 			...l,
 			hp: Math.round(l.hp * e.hp),
@@ -12556,9 +15984,9 @@ function ft(e, t, n, r, i) {
 	let f = a.skills.map((t, n) => {
 		let i = r.skill(t);
 		if (!i) throw Error(`Нет навыка ${t} у ${a.id}`);
-		let o = ht(i, e.skillLv?.[n] ?? 1);
-		return c >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? pt(o, a.role) : o;
-	}), p = "passive" in a && a.passive ? c >= 3 ? mt(a.passive) : a.passive : void 0;
+		let o = yt(i, e.skillLv?.[n] ?? 1);
+		return c >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? _t(o, a.role) : o;
+	}), p = "passive" in a && a.passive ? c >= 3 ? vt(a.passive) : a.passive : void 0;
 	return e.hpMax && (l = {
 		...l,
 		hp: Math.round(e.hpMax)
@@ -12594,7 +16022,7 @@ function ft(e, t, n, r, i) {
 		enrageStacks: 0
 	};
 }
-function pt(e, t) {
+function _t(e, t) {
 	let n = e.effects.map((e) => e.kind === "damage" ? {
 		...e,
 		mult: e.mult * 1.3,
@@ -12622,7 +16050,7 @@ function pt(e, t) {
 		awakened: !0
 	};
 }
-function mt(e) {
+function vt(e) {
 	return {
 		...e,
 		...e.value == null ? {} : { value: e.kind === "thorns" ? Math.min(.6, e.value * 1.5) : e.value * 1.5 },
@@ -12630,7 +16058,7 @@ function mt(e) {
 		...e.turns == null ? {} : { turns: e.turns + 1 }
 	};
 }
-function ht(e, t) {
+function yt(e, t) {
 	let n = Math.max(1, Math.min(4, Math.floor(t)));
 	if (n === 1) return e;
 	let r = 1 + .1 * (n - 1);
@@ -12646,11 +16074,11 @@ function ht(e, t) {
 		} : e)
 	};
 }
-function R(e) {
+function z(e) {
 	let t = (t) => e.statuses.some((e) => e.id === t), n = { ...e.stats };
-	return t("atkUp") && (n.atk *= 1 + P.atkUp), t("atkDown") && (n.atk *= 1 - P.atkDown), t("defUp") && (n.def *= 1 + P.defUp), t("defDown") && (n.def *= 1 - P.defDown), t("haste") && (n.spd *= 1 + P.haste), t("slow") && (n.spd *= 1 - P.slow), n;
+	return t("atkUp") && (n.atk *= 1 + F.atkUp), t("atkDown") && (n.atk *= 1 - F.atkDown), t("defUp") && (n.def *= 1 + F.defUp), t("defDown") && (n.def *= 1 - F.defDown), t("haste") && (n.spd *= 1 + F.haste), t("slow") && (n.spd *= 1 - F.slow), n;
 }
-var gt = class {
+var bt = class {
 	constructor(e, t) {
 		this.setup = e, this.db = t, this.log = [], this.units = [], this.wave = 0, this.turn = 0, this.result = null, this.uidSeq = 0, this.damage = 0, this.damageBy = {}, this.bossTurns = 0, this.enemyTurns = 0, this.stats = /* @__PURE__ */ new Map(), this.pendingPassives = [], this.curSkill = -1, this.duos = [], this.fromPassive = !1, this.allyActions = [], this.relic = {
 			bossDmg: 0,
@@ -12659,14 +16087,14 @@ var gt = class {
 			critBurn: 0,
 			execute: 0,
 			lifesteal: 0
-		}, this.guardianUsed = !1, this.rng = new m(e.seed), this.maxTurns = e.maxTurns ?? ct;
-		let n = e.allies.map((e, n) => ft(e, "ally", n, t, `a${n}`));
+		}, this.guardianUsed = !1, this.rng = new _(e.seed), this.maxTurns = e.maxTurns ?? ft;
+		let n = e.allies.map((e, n) => gt(e, "ally", n, t, `a${n}`));
 		if (e.factionBonus !== !1) {
-			let t = He(n.map((e) => e.faction));
+			let t = qe(n.map((e) => e.faction));
 			for (let r of n) {
 				if (!r.faction) continue;
-				let n = Ue(r.faction, t.get(r.faction) ?? 0);
-				n && (r.stats = We(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
+				let n = Je(r.faction, t.get(r.faction) ?? 0);
+				n && (r.stats = Ye(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
 			}
 		}
 		this.units = n, e.duos !== !1 && this.initDuos(n, e.allies);
@@ -12695,7 +16123,7 @@ var gt = class {
 	spawnWave(e) {
 		let t = this.setup.waves[e] ?? [];
 		this.units = this.units.filter((e) => e.side === "ally");
-		let n = t.map((t, n) => ft(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
+		let n = t.map((t, n) => gt(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
 		this.units.push(...n);
 		for (let e of n) this.track(e);
 		this.wave = e, this.setup.duos !== !1 && n.some((e) => e.kind === "hero") && (this.duos = this.duos.filter((e) => e.a.side === "ally"), this.initDuos(n, t)), e > 0 && this.emit({
@@ -12705,10 +16133,10 @@ var gt = class {
 		}), e > 0 && this.initPassives(n), e > 0 ? this.initMech(n) : this.pendingPassives = n;
 	}
 	initDuos(e, t) {
-		for (let n of se) {
+		for (let n of de) {
 			let r = e.find((e) => e.kind === "hero" && e.defId === n.heroes[0]), i = e.find((e) => e.kind === "hero" && e.defId === n.heroes[1]);
 			if (!r || !i || r.side !== i.side) continue;
-			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * le(a);
+			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * me(a);
 			for (let e of [r, i]) {
 				let t = e.hp / Math.max(1, e.stats.hp);
 				e.stats = n.stat === "spd" ? {
@@ -12717,7 +16145,7 @@ var gt = class {
 				} : n.stat === "critRate" ? {
 					...e.stats,
 					critRate: e.stats.critRate + o
-				} : We(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
+				} : Ye(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
 			}
 			this.duos.push({
 				def: n,
@@ -12743,7 +16171,7 @@ var gt = class {
 			let r = n.a === e ? n.b : n.a;
 			if (!r.alive || this.turn < n.readyAt || r.statuses.some((e) => e.id === "stun")) continue;
 			n.readyAt = this.turn + 3;
-			let i = ue(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
+			let i = he(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
 				...e,
 				mult: e.mult * i
 			} : e.kind === "heal" || e.kind === "shield" || e.kind === "revive" ? {
@@ -12771,7 +16199,7 @@ var gt = class {
 		this.pendingPassives = [];
 		for (let e of t) {
 			let t = e.passive;
-			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(I, e.tm + (t.value ?? 0) * I)), t.kind === "startStatus" && t.status)) {
+			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(L, e.tm + (t.value ?? 0) * L)), t.kind === "startStatus" && t.status)) {
 				let n = t.allies ? this.aliveOf(e.side) : [e];
 				for (let r of n) this.applyStatus(e, r, t.status, t.turns ?? 2, 1);
 			}
@@ -12781,7 +16209,7 @@ var gt = class {
 		let n = e.passive;
 		if (!n) return 1;
 		let r = n.value ?? 0;
-		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => N.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
+		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => P.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
 	}
 	guardOf(e) {
 		let t = 0;
@@ -12792,11 +16220,11 @@ var gt = class {
 		for (; !this.result;) {
 			let e = this.units.filter((e) => e.alive), t = null, n = Infinity;
 			for (let r of e) {
-				let e = Math.max(1, R(r).spd), i = Math.max(0, (I - r.tm) / e);
+				let e = Math.max(1, z(r).spd), i = Math.max(0, (L - r.tm) / e);
 				(i < n - 1e-9 || Math.abs(i - n) <= 1e-9 && t && this.tieBreak(r, t)) && (n = i, t = r);
 			}
 			if (!t) return null;
-			for (let t of e) t.tm += Math.max(1, R(t).spd) * n;
+			for (let t of e) t.tm += Math.max(1, z(t).spd) * n;
 			if (t.tm = 0, this.turn += 1, this.turn > this.maxTurns) return this.finish("draw"), null;
 			this.emit({
 				t: "turn",
@@ -12830,7 +16258,7 @@ var gt = class {
 			}
 			if (t.alive && t.statuses.some((e) => e.id === "regen")) {
 				let e = t.hp;
-				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * P.regen)), t.hp > e && this.emit({
+				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * F.regen)), t.hp > e && this.emit({
 					t: "heal",
 					uid: t.uid,
 					amount: t.hp - e,
@@ -12847,19 +16275,19 @@ var gt = class {
 		return null;
 	}
 	tieBreak(e, t) {
-		let n = R(e).spd, r = R(t).spd;
+		let n = z(e).spd, r = z(t).spd;
 		return n === r ? e.side === t.side ? e.slot < t.slot : e.side === "ally" : n > r;
 	}
 	previewOrder(e) {
 		let t = this.units.filter((e) => e.alive).map((e) => ({
 			u: e,
 			tm: e.tm,
-			spd: Math.max(1, R(e).spd)
+			spd: Math.max(1, z(e).spd)
 		})), n = [];
 		for (; n.length < e && t.length;) {
 			let e = t[0], r = Infinity;
 			for (let n of t) {
-				let t = Math.max(0, (I - n.tm) / n.spd);
+				let t = Math.max(0, (L - n.tm) / n.spd);
 				(t < r - 1e-9 || Math.abs(t - r) <= 1e-9 && this.tieBreak(n.u, e.u)) && (r = t, e = n);
 			}
 			for (let e of t) e.tm += e.spd * r;
@@ -12872,7 +16300,7 @@ var gt = class {
 	}
 	healAmount(e, t) {
 		let n = e.statuses.some((e) => e.id === "burn");
-		return Math.round(t * (n ? 1 - P.burnHeal : 1));
+		return Math.round(t * (n ? 1 - F.burnHeal : 1));
 	}
 	validTargets(e, t) {
 		if (t.target === "none") return [];
@@ -12931,20 +16359,20 @@ var gt = class {
 	applyEffect(e, t, n) {
 		switch (n.kind) {
 			case "damage": {
-				let r = n.hits ?? 1, i = R(e), a = R(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
-				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + P.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
-					let e = Math.min(4, t.statuses.filter((e) => N.includes(e.id)).length);
+				let r = n.hits ?? 1, i = z(e), a = z(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
+				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + F.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
+					let e = Math.min(4, t.statuses.filter((e) => P.includes(e.id)).length);
 					c *= 1 + n.perDebuff * e;
 				}
 				let l = 0;
 				for (let o = 0; o < r && t.alive; o++) {
-					let o = Ke({
+					let o = Ze({
 						power: s,
 						multiplier: n.mult / r * c,
 						def: a.def,
 						critRate: i.critRate,
 						critDmg: i.critDmg,
-						affinity: A(e.element, t.element),
+						affinity: k(e.element, t.element),
 						defIgnore: n.defIgnore
 					}, this.rng);
 					l += this.dealDamage(e, t, o.amount, o.crit);
@@ -13006,7 +16434,7 @@ var gt = class {
 				this.applyStatus(e, t, n.status, n.turns, n.chance ?? 1);
 				return;
 			case "turnMeter": {
-				let r = t.tm, i = n.amount * I;
+				let r = t.tm, i = n.amount * L;
 				if (i < 0 && t.side !== e.side && t.ccImmune) {
 					this.emit({
 						t: "immune",
@@ -13016,10 +16444,10 @@ var gt = class {
 					return;
 				}
 				if (i < 0 && t.side !== e.side) {
-					let n = qe(1, R(e).acc, R(t).res, A(e.element, t.element));
+					let n = Qe(1, z(e).acc, z(t).res, k(e.element, t.element));
 					this.rng.chance(n) || (i = 0);
 				}
-				t.tm = Math.max(0, Math.min(I, t.tm + i)), this.emit({
+				t.tm = Math.max(0, Math.min(L, t.tm + i)), this.emit({
 					t: "tm",
 					uid: t.uid,
 					delta: t.tm - r,
@@ -13028,8 +16456,8 @@ var gt = class {
 				return;
 			}
 			case "cleanse": {
-				let e = t.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !N.includes(e.id)), e.length && this.emit({
+				let e = t.statuses.filter((e) => P.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !P.includes(e.id)), e.length && this.emit({
 					t: "cleanse",
 					uid: t.uid,
 					removed: e
@@ -13038,8 +16466,8 @@ var gt = class {
 			}
 			case "dispel": {
 				if (!t.alive) return;
-				let e = t.statuses.filter((e) => nt.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !nt.includes(e.id));
+				let e = t.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !N.includes(e.id));
 				let n = t.shield > 0;
 				t.shield = 0, t.shieldTurns = 0, (e.length || n) && this.emit({
 					t: "dispel",
@@ -13068,7 +16496,7 @@ var gt = class {
 			});
 			return;
 		}
-		let a = N.includes(n);
+		let a = P.includes(n);
 		if (a && t.side !== e.side && t.statuses.some((e) => e.id === "ward")) {
 			this.emit({
 				t: "status",
@@ -13080,7 +16508,7 @@ var gt = class {
 			return;
 		}
 		if (a && t.side !== e.side) {
-			let a = qe(i, R(e).acc, R(t).res, A(e.element, t.element));
+			let a = Qe(i, z(e).acc, z(t).res, k(e.element, t.element));
 			if (!this.rng.chance(a)) {
 				this.emit({
 					t: "status",
@@ -13095,13 +16523,13 @@ var gt = class {
 		let o = e.uid === t.uid;
 		if (n === "poison") {
 			let i = t.statuses.filter((e) => e.id === "poison");
-			if (i.length >= P.poisonStacks) {
+			if (i.length >= F.poisonStacks) {
 				let e = i.reduce((e, t) => e.turns <= t.turns ? e : t);
 				e.turns = Math.max(e.turns, r);
 			} else t.statuses.push({
 				id: n,
 				turns: r,
-				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * P.poison, e.stats.atk * lt) : t.stats.hp * P.poison) * (this.fromPassive ? ut : 1))),
+				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * F.poison, e.stats.atk * pt) : t.stats.hp * F.poison) * (this.fromPassive ? mt : 1))),
 				source: e.uid,
 				fresh: o
 			});
@@ -13115,7 +16543,7 @@ var gt = class {
 				slow: "haste"
 			}[n];
 			i && (t.statuses = t.statuses.filter((e) => e.id !== i));
-			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * P.burn)) : 0;
+			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * F.burn)) : 0;
 			a ? (a.turns = Math.max(a.turns, r), a.fresh = a.fresh || o, s > a.value && (a.value = s, a.source = e.uid)) : t.statuses.push({
 				id: n,
 				turns: r,
@@ -13163,7 +16591,7 @@ var gt = class {
 			amount: n,
 			absorbed: c,
 			crit: r,
-			affinity: A(e.element, t.element),
+			affinity: k(e.element, t.element),
 			hp: t.hp,
 			...i ? { reflect: !0 } : {}
 		}), t.hp <= 0 && o === "drowned" && t.side === "enemy" && !t.boss && !t.rose && (t.rose = !0, t.hp = Math.max(1, Math.round(t.stats.hp * O.rise)), t.statuses = [], this.emit({
@@ -13191,7 +16619,7 @@ var gt = class {
 			amount: t.shield
 		}), this.applyStatus(t, t, "atkUp", 2, 1)), !t.alive && e.alive && e.side !== t.side && e.passive?.kind === "killRush") {
 			let t = e.tm;
-			e.tm = Math.min(I, e.tm + (e.passive.value ?? 0) * I), this.emit({
+			e.tm = Math.min(L, e.tm + (e.passive.value ?? 0) * L), this.emit({
 				t: "tm",
 				uid: e.uid,
 				delta: e.tm - t,
@@ -13284,7 +16712,7 @@ var gt = class {
 						} : e.stat === "critRate" || e.stat === "critDmg" ? {
 							...n.stats,
 							[e.stat]: n.stats[e.stat] + r
-						} : We(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
+						} : Ye(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
 					}
 					break;
 				case "startShield":
@@ -13295,7 +16723,7 @@ var gt = class {
 					});
 					break;
 				case "startTm":
-					for (let e of t) e.tm = Math.min(I, e.tm + r * I);
+					for (let e of t) e.tm = Math.min(L, e.tm + r * L);
 					break;
 				case "startRegen":
 					for (let r of t) this.applyStatus(r, r, "regen", Math.round(e.v + (n.power - 1) * 2), 1);
@@ -13352,8 +16780,8 @@ var gt = class {
 				for (let t of n) this.applyStatus(e, t, "burn", 2, .8);
 				return;
 			case "dusk": {
-				let t = e.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
-				e.statuses = e.statuses.filter((e) => !N.includes(e.id)), t.length && this.emit({
+				let t = e.statuses.filter((e) => P.includes(e.id)).map((e) => e.id);
+				e.statuses = e.statuses.filter((e) => !P.includes(e.id)), t.length && this.emit({
 					t: "cleanse",
 					uid: e.uid,
 					removed: t
@@ -13398,8 +16826,8 @@ var gt = class {
 				this.applyStatus(e, e, "haste", 3, 1), this.applyStatus(e, e, "atkUp", 3, 1), this.healMech(e, O.clockPhaseHeal);
 				return;
 			case "lunar": {
-				let t = e.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
-				e.statuses = e.statuses.filter((e) => !N.includes(e.id)), t.length && this.emit({
+				let t = e.statuses.filter((e) => P.includes(e.id)).map((e) => e.id);
+				e.statuses = e.statuses.filter((e) => !P.includes(e.id)), t.length && this.emit({
 					t: "cleanse",
 					uid: e.uid,
 					removed: t
@@ -13474,7 +16902,7 @@ var gt = class {
 				t.alive && !t.boss ? this.healMech(t, 0, r * O.moonLeech) : t.alive && this.healMech(t, 0, r * O.moonLeech * .5);
 				return;
 			case "hunger": {
-				let t = n.statuses.filter((e) => nt.includes(e.id));
+				let t = n.statuses.filter((e) => N.includes(e.id));
 				if (n.alive && t.length && this.rng.chance(O.steal)) {
 					let r = this.rng.pick(t);
 					n.statuses = n.statuses.filter((e) => e !== r), this.emit({
@@ -13506,7 +16934,7 @@ var gt = class {
 			});
 			for (let e of n) {
 				let t = e.tm;
-				e.tm = Math.min(I, e.tm + O.clockTm * I), this.emit({
+				e.tm = Math.min(L, e.tm + O.clockTm * L), this.emit({
 					t: "tm",
 					uid: e.uid,
 					delta: e.tm - t,
@@ -13524,7 +16952,7 @@ var gt = class {
 			});
 			for (let t of e) {
 				let e = t.tm;
-				t.tm = Math.max(0, t.tm - O.tideTm * I), this.emit({
+				t.tm = Math.max(0, t.tm - O.tideTm * L), this.emit({
 					t: "tm",
 					uid: t.uid,
 					delta: t.tm - e,
@@ -13631,22 +17059,22 @@ var gt = class {
 		for (;;) {
 			let e = this.nextActor();
 			if (!e) break;
-			let t = ot(this, e);
+			let t = ut(this, e);
 			this.act(e.uid, t.skillIndex, t.targetUid);
 		}
 		return this.result;
 	}
 };
-function _t(e, t) {
-	let n = new gt(e, t);
+function xt(e, t) {
+	let n = new bt(e, t);
 	return {
 		result: n.run(),
 		log: n.log,
 		battle: n
 	};
 }
-function vt(e, t, n, r = !1) {
-	let i = new gt(e, t), a = 0;
+function St(e, t, n, r = !1) {
+	let i = new bt(e, t), a = 0;
 	for (;;) {
 		let e = i.nextActor();
 		if (!e) break;
@@ -13679,7 +17107,7 @@ function vt(e, t, n, r = !1) {
 				};
 			}
 		} else {
-			let t = ot(i, e);
+			let t = ut(i, e);
 			i.act(e.uid, t.skillIndex, t.targetUid);
 		}
 	}
@@ -13692,40 +17120,40 @@ function vt(e, t, n, r = !1) {
 		result: i.result
 	};
 }
-Object.keys(xe);
-function yt(e) {
-	let t = be[e.main];
-	return t ? (t.base[we[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
+Object.keys(De);
+function Ct(e) {
+	let t = Ee[e.main];
+	return t ? (t.base[Ae[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
 }
-function bt(e, t) {
+function wt(e, t) {
 	return e.items.filter((e) => e.heroUid === t);
 }
-function xt(e) {
+function Tt(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.set, (t.get(n.set) ?? 0) + 1);
 	return t;
 }
-function z(e, t, n) {
-	let r = Ce[t];
+function B(e, t, n) {
+	let r = ke[t];
 	if (r.pct) {
 		let t = r.key;
 		e.pct[t] = (e.pct[t] ?? 0) + n;
 	} else e.flat[r.key] = (e.flat[r.key] ?? 0) + n;
 }
-function St(e) {
+function Et(e) {
 	let t = {
 		flat: {},
 		pct: {}
 	};
 	for (let n of e) {
-		z(t, n.main, yt(n));
-		for (let e of n.subs) z(t, e.stat, e.value);
+		B(t, n.main, Ct(n));
+		for (let e of n.subs) B(t, e.stat, e.value);
 	}
-	for (let [n, r] of xt(e)) {
-		let e = Se.find((e) => e.id === n);
+	for (let [n, r] of Tt(e)) {
+		let e = Oe.find((e) => e.id === n);
 		if (e) {
-			if (r >= 2) for (let [n, r] of Object.entries(e.two)) z(t, n, r);
-			if (r >= 4) for (let [n, r] of Object.entries(e.four)) z(t, n, r);
+			if (r >= 2) for (let [n, r] of Object.entries(e.two)) B(t, n, r);
+			if (r >= 4) for (let [n, r] of Object.entries(e.four)) B(t, n, r);
 		}
 	}
 	for (let e of [
@@ -13738,7 +17166,7 @@ function St(e) {
 	]) t.flat[e] !== void 0 && (t.flat[e] = Math.round(t.flat[e]));
 	return t;
 }
-var Ct = [
+var Dt = [
 	"xpTome",
 	"starDust",
 	"awakenStone",
@@ -13752,7 +17180,7 @@ var Ct = [
 	"soulEssence",
 	"awakenSigil"
 ];
-function wt() {
+function Ot() {
 	return {
 		heat: {},
 		bought: {},
@@ -13760,15 +17188,15 @@ function wt() {
 		forged: 0
 	};
 }
-var B = [
+var V = [
 	"rikht",
 	"ivy",
 	"grav",
 	"chirk",
 	"dorn"
 ];
-function Tt(e) {
-	return B.map((t, n) => ({
+function kt(e) {
+	return V.map((t, n) => ({
 		uid: `h${n + 1}`,
 		heroId: t,
 		level: 1,
@@ -13778,7 +17206,7 @@ function Tt(e) {
 		obtainedAt: e
 	}));
 }
-var V = {
+var H = {
 	sound: !0,
 	volume: .7,
 	music: !0,
@@ -13790,17 +17218,17 @@ var V = {
 	notifications: !0,
 	locale: "ru"
 };
-function Et() {
+function At() {
 	let e = globalThis.crypto;
 	return e?.randomUUID ? e.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (e) => {
 		let t = Math.random() * 16 | 0;
 		return (e === "x" ? t : t & 3 | 8).toString(16);
 	});
 }
-function Dt(e = Date.now()) {
+function jt(e = Date.now()) {
 	return {
 		version: 27,
-		saveId: Et(),
+		saveId: At(),
 		createdAt: e,
 		updatedAt: e,
 		lastSeenAt: e,
@@ -13815,11 +17243,11 @@ function Dt(e = Date.now()) {
 			energy: 60,
 			energyUpdatedAt: e
 		},
-		settings: { ...V },
-		heroes: Tt(e),
-		team: B.map((e, t) => `h${t + 1}`),
+		settings: { ...H },
+		heroes: kt(e),
+		team: V.map((e, t) => `h${t + 1}`),
 		campaign: { stars: {} },
-		seq: B.length + 1,
+		seq: V.length + 1,
 		materials: {
 			xpTome: 5,
 			starDust: 0,
@@ -13834,7 +17262,7 @@ function Dt(e = Date.now()) {
 			soulEssence: 0,
 			awakenSigil: 0
 		},
-		sanctum: wt(),
+		sanctum: Ot(),
 		clan: {
 			coins: 0,
 			bought: {}
@@ -13895,15 +17323,15 @@ function Dt(e = Date.now()) {
 			used: 0,
 			extra: 0
 		},
-		presets: Ot(),
+		presets: Mt(),
 		idle: { lastClaimAt: e },
-		summon: kt(e),
+		summon: Nt(e),
 		shop: { bought: {} },
 		items: [],
 		gearRng: (e ^ 1374496523) >>> 0,
 		dungeons: {},
 		tower: { floor: 0 },
-		arena: At(),
+		arena: Pt(),
 		quests: {
 			day: "",
 			progress: {},
@@ -13949,7 +17377,7 @@ function Dt(e = Date.now()) {
 		friendShop: {}
 	};
 }
-function Ot() {
+function Mt() {
 	return [
 		{
 			name: "Состав 1",
@@ -13965,7 +17393,7 @@ function Ot() {
 		}
 	];
 }
-function kt(e) {
+function Nt(e) {
 	return {
 		rng: (e ^ 2654435769) >>> 0,
 		sinceLegendary: 0,
@@ -13975,7 +17403,7 @@ function kt(e) {
 		epicPity: {}
 	};
 }
-function At() {
+function Pt() {
 	return {
 		rating: 1e3,
 		wins: 0,
@@ -13987,7 +17415,7 @@ function At() {
 	};
 }
 // src/game/busy.ts
-function jt(e) {
+function Ft(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.heroes ?? []) n.awakenAt && t.add(n.uid);
 	for (let n of e.training?.slots ?? []) t.add(n.heroUid);
@@ -13995,15 +17423,15 @@ function jt(e) {
 	return t;
 }
 // src/game/research.ts
-function Mt(e, t) {
+function It(e, t) {
 	return Math.max(0, Math.min(5, e.research?.levels[t] ?? 0));
 }
-function H(e, t) {
-	let n = ye(t);
-	return n ? Mt(e, t) * n.per : 0;
+function U(e, t) {
+	let n = Te(t);
+	return n ? It(e, t) * n.per : 0;
 }
 // src/game/depth.ts
-var Nt = [
+var Lt = [
 	{
 		id: "m1",
 		branch: "might",
@@ -14079,7 +17507,7 @@ var Nt = [
 		tier: 4,
 		flat: { spd: 5 }
 	}
-], Pt = [
+], Rt = [
 	{
 		need: 3,
 		pct: .03
@@ -14093,28 +17521,28 @@ var Nt = [
 		pct: .1
 	}
 ];
-function Ft(e, n) {
-	let r = t.filter((e) => e.faction === n && !e.pool), i = new Set(e.heroes.map((e) => e.heroId)), a = r.filter((e) => i.has(e.id)).length, o = 0;
-	for (let e of Pt) a >= e.need && (o = e.pct);
+function zt(e, t) {
+	let n = i.filter((e) => e.faction === t && !e.pool), r = new Set(e.heroes.map((e) => e.heroId)), a = n.filter((e) => r.has(e.id)).length, o = 0;
+	for (let e of Rt) a >= e.need && (o = e.pct);
 	return {
 		have: a,
-		total: r.length,
+		total: n.length,
 		pct: o
 	};
 }
-function It(e, t) {
+function Bt(e, t) {
 	let n = {
 		flat: {},
 		pct: {}
 	};
 	for (let e of t.talents ?? []) {
-		let t = Nt.find((t) => t.id === e);
+		let t = Lt.find((t) => t.id === e);
 		if (t) {
 			for (let [e, r] of Object.entries(t.pct ?? {})) n.pct[e] = (n.pct[e] ?? 0) + r;
 			for (let [e, r] of Object.entries(t.flat ?? {})) n.flat[e] = (n.flat[e] ?? 0) + r;
 		}
 	}
-	let r = Ft(e, Re(t.heroId).faction).pct;
+	let r = zt(e, We(t.heroId).faction).pct;
 	if (r > 0) for (let e of [
 		"hp",
 		"atk",
@@ -14122,7 +17550,7 @@ function It(e, t) {
 	]) n.pct[e] = (n.pct[e] ?? 0) + r;
 	return n;
 }
-function Lt(e, t) {
+function Vt(e, t) {
 	let n = {
 		flat: { ...e.flat },
 		pct: { ...e.pct }
@@ -14132,56 +17560,56 @@ function Lt(e, t) {
 	return n;
 }
 // src/game/relics.ts
-var U = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
-function Rt(e) {
-	return v.filter((t) => t.stages.every((t) => U(e, t.id))).length;
+var W = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+function Ht(e) {
+	return b.filter((t) => t.stages.every((t) => W(e, t.id))).length;
 }
-function zt(e, t) {
+function Ut(e, t) {
 	let n = t.source;
 	if (n.kind === "chapter") {
-		let t = v.find((e) => e.id === n.chapter), r = t?.stages[t.stages.length - 1];
-		return !!r && U(e, r.id);
+		let t = b.find((e) => e.id === n.chapter), r = t?.stages[t.stages.length - 1];
+		return !!r && W(e, r.id);
 	}
 	if (n.kind === "branch") {
 		let t = n.path === "dawn" ? "dawn" : "ember";
-		return x.some((n) => n.path === t && n.stages.every((t) => U(e, t.id)));
+		return x.some((n) => n.path === t && n.stages.every((t) => W(e, t.id)));
 	}
 	return e.tower.floor >= n.floor;
 }
-function Bt(e) {
-	let t = Rt(e);
-	return me.filter((e) => t >= e).length;
+function Wt(e) {
+	let t = Ht(e);
+	return ye.filter((e) => t >= e).length;
 }
-function Vt(e, t) {
+function Gt(e, t) {
 	return Math.max(1, Math.min(5, e.relics.levels[t] ?? 1));
 }
-function Ht(e, t) {
+function Kt(e, t) {
 	return e.relics.facet[t] ?? "dawn";
 }
-function Ut(e, t) {
+function qt(e, t) {
 	return t === "dawn" ? e.story.path >= 4 : e.story.path <= -4;
 }
-function Wt(e) {
+function Jt(e) {
 	let t = {};
 	for (let n of e.relics.slots) {
-		let e = n ? ve(n) : void 0;
+		let e = n ? Ce(n) : void 0;
 		e && (t[e.constellation] = (t[e.constellation] ?? 0) + 1);
 	}
 	return t;
 }
-function Gt(e) {
-	let t = Bt(e), n = Wt(e), r = [];
+function Yt(e) {
+	let t = Wt(e), n = Jt(e), r = [];
 	e.relics.slots.slice(0, t).forEach((t) => {
-		let i = t ? ve(t) : void 0;
-		if (!i || !zt(e, i)) return;
-		let a = Ht(e, i.id), o = (n[i.constellation] ?? 0) >= 3;
+		let i = t ? Ce(t) : void 0;
+		if (!i || !Ut(e, i)) return;
+		let a = Kt(e, i.id), o = (n[i.constellation] ?? 0) >= 3;
 		r.push({
 			id: i.id,
 			effect: i[a],
-			power: _e(Vt(e, i.id), Ut(e, a), o)
+			power: Se(Gt(e, i.id), qt(e, a), o)
 		});
 	});
-	let i = H(e, "bossDmg");
+	let i = U(e, "bossDmg");
 	i > 0 && r.push({
 		id: "research:bossDmg",
 		effect: {
@@ -14192,7 +17620,7 @@ function Gt(e) {
 	});
 	for (let [e, t] of Object.entries(n)) {
 		if (t < 2) continue;
-		let n = ge[e];
+		let n = xe[e];
 		r.push({
 			id: `const:${e}`,
 			effect: {
@@ -14206,7 +17634,7 @@ function Gt(e) {
 	return r;
 }
 // src/game/battleSetup.ts
-function Kt(e, t) {
+function Xt(e, t) {
 	let n = {
 		defId: e.heroId,
 		kind: "hero",
@@ -14215,16 +17643,16 @@ function Kt(e, t) {
 		awaken: e.awaken
 	};
 	if (e.bond && (n.bond = e.bond), t) {
-		let r = Lt(St(bt(t, e.uid)), It(t, e));
+		let r = Vt(Et(wt(t, e.uid)), Bt(t, e));
 		if (n.bonus = r.flat, n.bonusPct = r.pct, t.research) {
 			let e = {
-				atk: H(t, "atk"),
-				hp: H(t, "hp"),
-				def: H(t, "def")
+				atk: U(t, "atk"),
+				hp: U(t, "hp"),
+				def: U(t, "def")
 			};
 			n.bonusPct = { ...n.bonusPct };
 			for (let [t, r] of Object.entries(e)) r && (n.bonusPct[t] = (n.bonusPct[t] ?? 0) + r);
-			let r = H(t, "crit");
+			let r = U(t, "crit");
 			r && (n.bonus = {
 				...n.bonus,
 				critRate: (n.bonus?.critRate ?? 0) + r
@@ -14233,16 +17661,16 @@ function Kt(e, t) {
 	}
 	if (e.skillLv?.some((e) => e > 1) && (n.skillLv = [...e.skillLv]), e.skin && (n.skin = e.skin), t) {
 		let r = {};
-		for (let n of de(e.heroId)) t.duos?.[n.id] && (r[n.id] = ce(t.duos[n.id]));
+		for (let n of ge(e.heroId)) t.duos?.[n.id] && (r[n.id] = pe(t.duos[n.id]));
 		Object.keys(r).length && (n.duo = r);
 	}
 	return n;
 }
-function qt(e) {
-	let t = jt(e);
+function Zt(e) {
+	let t = Ft(e);
 	return e.team.filter((e) => !t.has(e)).map((t) => e.heroes.find((e) => e.uid === t)).filter((e) => !!e);
 }
-function Jt(e) {
+function Qt(e) {
 	return {
 		defId: e.id,
 		kind: "enemy",
@@ -14254,15 +17682,15 @@ function Jt(e) {
 		...e.thorns ? { thorns: e.thorns } : {}
 	};
 }
-function Yt(e, t, n, r) {
+function $t(e, t, n, r) {
 	return {
 		allies: e,
-		waves: t.map((e) => e.map(Jt)),
+		waves: t.map((e) => e.map(Qt)),
 		seed: n,
 		...r ? { mech: r } : {}
 	};
 }
-var Xt = {
+var en = {
 	attacker: {
 		stat: "atk",
 		pct: .08
@@ -14280,20 +17708,20 @@ var Xt = {
 		pct: .08
 	}
 };
-function Zt(e) {
-	let t = qt(e)[0];
+function tn(e) {
+	let t = Zt(e)[0];
 	if (!t) return null;
-	let n = Re(t.heroId), r = Xt[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
+	let n = We(t.heroId), r = en[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
 	return {
 		heroId: n.id,
 		stat: r.stat,
 		pct: Math.round(r.pct * i * 1e3) / 1e3
 	};
 }
-function W(e) {
-	let t = Zt(e), n = e.relics ? Gt(e) : [];
-	return qt(e).map((r, i) => {
-		let a = Kt(r, e);
+function G(e) {
+	let t = tn(e), n = e.relics ? Yt(e) : [];
+	return Zt(e).map((r, i) => {
+		let a = Xt(r, e);
 		return t && (a.bonusPct = {
 			...a.bonusPct,
 			[t.stat]: (a.bonusPct?.[t.stat] ?? 0) + t.pct
@@ -14301,7 +17729,7 @@ function W(e) {
 	});
 }
 // src/game/liveops.ts
-var Qt = v.reduce((e, t) => e + t.stages.length * 3, 0), $t = "astral";
+var nn = b.reduce((e, t) => e + t.stages.length * 3, 0), rn = "astral";
 Array.from({ length: 50 }, (e, t) => {
 	let n = t + 1;
 	return {
@@ -14345,10 +17773,10 @@ Array.from({ length: 50 }, (e, t) => {
 			materials: { ore: 20 }
 		},
 		...n % 10 == 0 ? { big: !0 } : {},
-		...n === 50 ? { skin: $t } : {}
+		...n === 50 ? { skin: rn } : {}
 	};
 });
-var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, K = (e) => (t) => ({ shards: e * (t + 1) }), q = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), tn = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+var an = (e) => i.find((t) => t.id === e)?.rarity, K = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, q = (e) => (t) => ({ shards: e * (t + 1) }), J = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), on = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
 [
 	{
 		id: "wins",
@@ -14360,7 +17788,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			1e3,
 			3e3
 		],
-		reward: K(30),
+		reward: q(30),
 		value: (e) => e.stats.battlesWon
 	},
 	{
@@ -14374,7 +17802,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			100,
 			150
 		],
-		reward: q({
+		reward: J({
 			skillBook: 1,
 			awakenStone: 1
 		}),
@@ -14389,7 +17817,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			20,
 			30
 		],
-		reward: q({
+		reward: J({
 			ore: 40,
 			soulEssence: 20
 		}),
@@ -14402,9 +17830,9 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			15,
 			40,
 			70,
-			Te.length * 30
+			je.length * 30
 		],
-		reward: K(60),
+		reward: q(60),
 		value: (e) => Object.values(e.dungeons).reduce((e, t) => e + t, 0)
 	},
 	{
@@ -14416,7 +17844,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			100,
 			300
 		],
-		reward: K(40),
+		reward: q(40),
 		value: (e) => e.arena.wins
 	},
 	{
@@ -14459,7 +17887,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			5e6,
 			2e7
 		],
-		reward: K(70),
+		reward: q(70),
 		value: (e) => e.stats.raidBest ?? 0
 	},
 	{
@@ -14485,8 +17913,8 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			40,
 			50
 		],
-		reward: K(50),
-		value: (e) => G(e, () => !0)
+		reward: q(50),
+		value: (e) => K(e, () => !0)
 	},
 	{
 		id: "legendary",
@@ -14497,8 +17925,8 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			6,
 			10
 		],
-		reward: K(100),
-		value: (e) => G(e, (e) => en(e) === "legendary")
+		reward: q(100),
+		value: (e) => K(e, (e) => an(e) === "legendary")
 	},
 	{
 		id: "mythic",
@@ -14509,14 +17937,14 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			4
 		],
 		reward: (e) => ({ shards: 200 * (e + 1) }),
-		value: (e) => G(e, (e) => en(e) === "mythic")
+		value: (e) => K(e, (e) => an(e) === "mythic")
 	},
 	{
 		id: "fusion",
 		cat: "heroes",
 		steps: [1, 2],
 		reward: () => ({ materials: { voidScroll: 1 } }),
-		value: (e) => G(e, (e) => t.find((t) => t.id === e)?.pool === "fusion")
+		value: (e) => K(e, (e) => i.find((t) => t.id === e)?.pool === "fusion")
 	},
 	{
 		id: "sixstar",
@@ -14539,7 +17967,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			10,
 			20
 		],
-		reward: q({ xpTome: 10 }),
+		reward: J({ xpTome: 10 }),
 		value: (e) => e.heroes.filter((e) => e.level >= 60).length
 	},
 	{
@@ -14573,7 +18001,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			3,
 			8
 		],
-		reward: q({ soulEssence: 120 }),
+		reward: J({ soulEssence: 120 }),
 		value: (e) => e.heroes.filter((e) => (e.bond ?? 0) >= 5).length
 	},
 	{
@@ -14596,7 +18024,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			5,
 			15
 		],
-		reward: K(60),
+		reward: q(60),
 		value: (e) => e.skins.filter((e) => !e.startsWith("*:")).length
 	},
 	{
@@ -14607,10 +18035,12 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			2,
 			4,
 			6,
-			8
+			8,
+			13,
+			18
 		],
 		reward: (e) => ({ shards: 100 * (e + 1) }),
-		value: (e) => v.filter((t) => t.stages.every((t) => tn(e, t.id))).length
+		value: (e) => b.filter((t) => t.stages.every((t) => on(e, t.id))).length
 	},
 	{
 		id: "stars",
@@ -14619,11 +18049,12 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			30,
 			80,
 			140,
-			200,
-			Qt
+			240,
+			360,
+			nn
 		],
-		reward: K(40),
-		value: (e) => v.reduce((t, n) => t + n.stages.reduce((t, n) => t + (e.campaign.stars[n.id] ?? 0), 0), 0)
+		reward: q(40),
+		value: (e) => b.reduce((t, n) => t + n.stages.reduce((t, n) => t + (e.campaign.stars[n.id] ?? 0), 0), 0)
 	},
 	{
 		id: "choices",
@@ -14631,9 +18062,11 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 		steps: [
 			3,
 			8,
-			16
+			16,
+			26,
+			36
 		],
-		reward: K(50),
+		reward: q(50),
 		value: (e) => Object.keys(e.story.picks).length
 	},
 	{
@@ -14652,11 +18085,11 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 		steps: [
 			1,
 			4,
-			8,
-			x.length
+			9,
+			new Set(x.map((e) => e.chapter)).size
 		],
 		reward: (e) => ({ shards: 120 * (e + 1) }),
-		value: (e) => x.filter((t) => t.stages.every((t) => tn(e, t.id))).length
+		value: (e) => x.filter((t) => t.stages.every((t) => on(e, t.id))).length
 	},
 	{
 		id: "storyHeroes",
@@ -14664,10 +18097,11 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 		steps: [
 			1,
 			2,
-			4
+			4,
+			8
 		],
 		reward: (e) => ({ materials: { awakenStone: 4 * (e + 1) } }),
-		value: (e) => G(e, (e) => t.find((t) => t.id === e)?.pool === "story")
+		value: (e) => K(e, (e) => i.find((t) => t.id === e)?.pool === "story")
 	},
 	{
 		id: "gear",
@@ -14678,7 +18112,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			15,
 			30
 		],
-		reward: q({ ore: 50 }),
+		reward: J({ ore: 50 }),
 		value: (e) => e.items.filter((e) => e.level >= 15).length
 	},
 	{
@@ -14690,7 +18124,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			18,
 			36
 		],
-		reward: K(40),
+		reward: q(40),
 		value: (e) => e.items.filter((e) => e.rarity === "legendary").length
 	},
 	{
@@ -14701,7 +18135,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			3,
 			5
 		],
-		reward: q({
+		reward: J({
 			ore: 80,
 			starDust: 10
 		}),
@@ -14719,7 +18153,7 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			50,
 			200
 		],
-		reward: q({ soulEssence: 60 }),
+		reward: J({ soulEssence: 60 }),
 		value: (e) => e.sanctum.released
 	},
 	{
@@ -14780,12 +18214,12 @@ var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			90,
 			180
 		],
-		reward: K(60),
+		reward: q(60),
 		value: (e) => e.login.claimed
 	}
 ].reduce((e, t) => e + t.steps.length, 0), w("basic").rates, w("basic").pity.at, w("basic").floor.every, w("basic").soft.from;
 // src/game/clan.ts
-var nn = {
+var sn = {
 	createCost: 25e3,
 	createMinLevel: 5,
 	nameMin: 3,
@@ -14813,29 +18247,29 @@ var nn = {
 	},
 	maxCarry: 3
 };
-function rn(e) {
-	return o[(e % 6 + 6) % 6];
+function cn(e) {
+	return l[(e % 6 + 6) % 6];
 }
-function an(e) {
+function ln(e) {
 	return Math.round(3e5 * 1.25 ** Math.max(0, e - 1));
 }
-function on(e) {
+function un(e) {
 	return Math.min(100, 4 + 5 * e);
 }
-function sn(e, t, n) {
+function dn(e, t, n) {
 	return {
-		defId: u(t),
+		defId: p(t),
 		kind: "enemy",
-		level: on(e),
+		level: un(e),
 		boss: !0,
-		hpMax: an(e),
+		hpMax: ln(e),
 		hpNow: Math.max(1, n),
 		ccImmune: !0,
-		enrage: nn.enrage
+		enrage: sn.enrage
 	};
 }
 // src/game/war.ts
-var cn = {
+var fn = {
 	attacksPerDay: 2,
 	winBonus: .25,
 	garrison: {
@@ -14873,7 +18307,7 @@ var cn = {
 		}
 	},
 	maxIncomeZones: 10
-}, ln = {
+}, pn = {
 	mist: [
 		"wraith",
 		"hound",
@@ -14924,8 +18358,8 @@ var cn = {
 		"devourer_avatar"
 	]
 };
-function un(e, t) {
-	let n = Ne(e), r = new m(h(`war:${e}:${t}`)), i = ln[n.region], a = i.slice(0, 4), o = cn.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
+function mn(e, t) {
+	let n = ze(e), r = new _(v(`war:${e}:${t}`)), i = pn[n.region], a = i.slice(0, 4), o = fn.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
 		id: r.pick(a),
 		level: o,
 		tier: i === 0 && n.tier >= 2 ? "champion" : i < 1 + n.tier + e ? "elite" : "normal"
@@ -14950,21 +18384,21 @@ function un(e, t) {
 	return [s(0), c];
 }
 // src/game/verify.ts
-function dn(e, t, n, r) {
+function hn(e, t, n, r) {
 	return {
-		allies: W(e),
-		waves: [[sn(t, rn(n), an(t))]],
+		allies: G(e),
+		waves: [[dn(t, cn(n), ln(t))]],
 		seed: r,
-		bossTurns: nn.bossTurns
+		bossTurns: sn.bossTurns
 	};
 }
-function fn(e, t, n, r) {
-	let i = Ne(t);
-	return Yt(W(e), un(t, n), r, fe[i.region]);
+function gn(e, t, n, r) {
+	let i = ze(t);
+	return $t(G(e), mn(t, n), r, _e[i.region]);
 }
-function pn(e, t, n) {
+function _n(e, t, n) {
 	return {
-		allies: W(e),
+		allies: G(e),
 		waves: [t.map((e) => ({
 			...e,
 			kind: "hero"
@@ -14972,9 +18406,9 @@ function pn(e, t, n) {
 		seed: n
 	};
 }
-var mn = 1.3;
-function hn(e, t) {
-	let n = vt(e, Le, t.actions ?? [], !!t.surrendered);
+var vn = 1.3;
+function yn(e, t) {
+	let n = St(e, Ue, t.actions ?? [], !!t.surrendered);
 	if (n.ok) {
 		let e = n.result.damage ?? 0, r = t.damage <= e * 1.03 ? Math.min(t.damage, Math.round(e * 1.03)) : e;
 		return {
@@ -14983,7 +18417,7 @@ function hn(e, t) {
 			won: n.result.winner === "ally"
 		};
 	}
-	let r = _t(e, Le).result, i = Math.round((r.damage ?? 0) * mn);
+	let r = xt(e, Ue).result, i = Math.round((r.damage ?? 0) * vn);
 	return {
 		ok: !1,
 		reason: n.reason,
@@ -14992,7 +18426,7 @@ function hn(e, t) {
 	};
 }
 // src/game/features.ts
-var gn = [
+var bn = [
 	{
 		id: "training",
 		screen: "training",
@@ -15059,13 +18493,13 @@ var gn = [
 		icon: "✦",
 		level: 0
 	}
-], _n = {
+], xn = {
 	1: (e) => ({
 		...e,
 		version: 1
 	}),
 	2: (e) => {
-		let t = Tt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
+		let t = kt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
 		return {
 			...e,
 			version: 2,
@@ -15087,7 +18521,7 @@ var gn = [
 			starDust: 0,
 			awakenStone: 0
 		},
-		presets: Ot()
+		presets: Mt()
 	}),
 	4: (e) => {
 		let t = typeof e.updatedAt == "number" ? e.updatedAt : Date.now(), n = {
@@ -15099,7 +18533,7 @@ var gn = [
 			version: 4,
 			materials: n,
 			idle: { lastClaimAt: t },
-			summon: kt(t),
+			summon: Nt(t),
 			shop: { bought: {} }
 		};
 	},
@@ -15114,7 +18548,7 @@ var gn = [
 		...e,
 		version: 6,
 		tower: { floor: 0 },
-		arena: At(),
+		arena: Pt(),
 		quests: {
 			day: "",
 			progress: {},
@@ -15345,7 +18779,7 @@ var gn = [
 		}
 	}),
 	26: (e) => {
-		let t = Number(e.player?.level ?? 1), n = e.campaign?.stars ?? {}, r = gn.filter((e) => e.id === "relics" ? (n["1-10"] ?? 0) > 0 : t >= e.level).map((e) => e.id);
+		let t = Number(e.player?.level ?? 1), n = e.campaign?.stars ?? {}, r = bn.filter((e) => e.id === "relics" ? (n["1-10"] ?? 0) > 0 : t >= e.level).map((e) => e.id);
 		return {
 			...e,
 			version: 26,
@@ -15358,21 +18792,21 @@ var gn = [
 		friendPoints: 0,
 		friendShop: {}
 	})
-}, J = class extends Error {};
-function vn(e) {
+}, Sn = class extends Error {};
+function Cn(e) {
 	let t = e.version;
 	if (t === void 0) return 0;
-	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new J(`Некорректная версия сейва: ${String(t)}`);
+	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new Sn(`Некорректная версия сейва: ${String(t)}`);
 	return t;
 }
-function yn(e, t = 27, n = _n) {
-	let r = vn(e);
-	if (r > t) throw new J(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
+function wn(e, t = 27, n = xn) {
+	let r = Cn(e);
+	if (r > t) throw new Sn(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
 	let i = e;
 	for (; r < t;) {
 		let e = n[r + 1];
-		if (!e) throw new J(`Нет миграции ${r} → ${r + 1}`);
-		i = e(i), r += 1, vn(i) !== r && (i = {
+		if (!e) throw new Sn(`Нет миграции ${r} → ${r + 1}`);
+		i = e(i), r += 1, Cn(i) !== r && (i = {
 			...i,
 			version: r
 		});
@@ -15380,16 +18814,16 @@ function yn(e, t = 27, n = _n) {
 	return i;
 }
 // src/save/validate.ts
-var Y = (e) => typeof e == "object" && !!e && !Array.isArray(e), X = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, Z = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Q = (e, t) => typeof e == "boolean" ? e : t, bn = class extends Error {}, xn = [
+var Y = (e) => typeof e == "object" && !!e && !Array.isArray(e), X = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, Z = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Q = (e, t) => typeof e == "boolean" ? e : t, Tn = class extends Error {}, En = [
 	"common",
 	"rare",
 	"epic",
 	"legendary"
 ];
-function Sn(e) {
+function Dn(e) {
 	return Y(e) ? Object.fromEntries(Object.entries(e).filter(([, e]) => typeof e == "number" && Number.isFinite(e)).map(([e, t]) => [e, Math.max(0, Math.floor(t))])) : {};
 }
-function Cn(e, t) {
+function On(e, t) {
 	let n = Y(e) ? e : {}, r = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "string") : [], i = (Array.isArray(n.board) ? n.board : []).filter((e) => Y(e) && typeof e.id == "string").slice(0, 24).map((e) => {
 		let n = r(e.party).filter((e) => t.has(e)), i = {
 			id: e.id,
@@ -15397,10 +18831,10 @@ function Cn(e, t) {
 			hours: X(e.hours, 1, 0, 48),
 			size: Math.round(X(e.size, 1, 1, 5)),
 			minStars: Math.round(X(e.minStars, 1, 1, 7)),
-			needs: (Array.isArray(e.needs) ? e.needs : []).filter(wn),
+			needs: (Array.isArray(e.needs) ? e.needs : []).filter(kn),
 			reward: Y(e.reward) ? e.reward : {}
 		};
-		return wn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
+		return kn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
 	});
 	return {
 		day: typeof n.day == "string" ? n.day : "",
@@ -15410,14 +18844,14 @@ function Cn(e, t) {
 		board: i
 	};
 }
-function wn(e) {
+function kn(e) {
 	return Y(e) && [
 		"faction",
 		"element",
 		"role"
 	].includes(e.kind) && typeof e.value == "string";
 }
-function Tn(e) {
+function An(e) {
 	let t = Y(e) ? e : {};
 	return {
 		items: (Array.isArray(t.items) ? t.items : []).filter((e) => Y(e) && typeof e.id == "string" && typeof e.title == "string").slice(-60).map((e) => ({
@@ -15434,7 +18868,7 @@ function Tn(e) {
 		sent: (Array.isArray(t.sent) ? t.sent : []).filter((e) => typeof e == "string").slice(-200)
 	};
 }
-function En(e, t) {
+function jn(e, t) {
 	if (!Array.isArray(e)) return [];
 	let n = [], r = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
 	for (let a of e) {
@@ -15445,7 +18879,7 @@ function En(e, t) {
 			uid: a.uid,
 			slot: a.slot,
 			set: Z(a.set, "fury"),
-			rarity: xn.includes(a.rarity) ? a.rarity : "common",
+			rarity: En.includes(a.rarity) ? a.rarity : "common",
 			level: Math.round(X(a.level, 0, 0, 15)),
 			main: a.main,
 			subs: Array.isArray(a.subs) ? a.subs.filter((e) => Y(e) && typeof e.stat == "string").slice(0, 4).map((e) => ({
@@ -15460,7 +18894,7 @@ function En(e, t) {
 	}
 	return n;
 }
-function Dn(e, t) {
+function Mn(e, t) {
 	if (!Array.isArray(e)) return null;
 	let n = [], r = /* @__PURE__ */ new Set();
 	for (let i of e) Y(i) && typeof i.uid == "string" && typeof i.heroId == "string" && !r.has(i.uid) && (r.add(i.uid), n.push({
@@ -15480,17 +18914,17 @@ function Dn(e, t) {
 	}));
 	return n;
 }
-function On(e, t = Date.now()) {
-	if (!Y(e)) throw new bn("Сейв должен быть объектом");
-	let n = Dt(t), r = Y(e.player) ? e.player : {}, i = Y(e.currencies) ? e.currencies : {}, a = Y(e.settings) ? e.settings : {}, o = X(a.battleSpeed, V.battleSpeed, 1, 3), s = Dn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = Y(e.campaign) && Y(e.campaign.stars) ? e.campaign.stars : {}, d = {};
+function Nn(e, t = Date.now()) {
+	if (!Y(e)) throw new Tn("Сейв должен быть объектом");
+	let n = jt(t), r = Y(e.player) ? e.player : {}, i = Y(e.currencies) ? e.currencies : {}, a = Y(e.settings) ? e.settings : {}, o = X(a.battleSpeed, H.battleSpeed, 1, 3), s = Mn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = Y(e.campaign) && Y(e.campaign.stars) ? e.campaign.stars : {}, d = {};
 	for (let [e, t] of Object.entries(u)) typeof t == "number" && t >= 1 && t <= 3 && (d[e] = Math.round(t));
 	let f = Y(e.stats) ? e.stats : {}, p = Y(e.materials) ? e.materials : {}, m = { ...n.materials };
-	for (let e of Ct) m[e] = Math.floor(X(p[e], n.materials[e], 0));
+	for (let e of Dt) m[e] = Math.floor(X(p[e], n.materials[e], 0));
 	let h = Array.isArray(e.presets) ? e.presets.slice(0, 5).map((e, t) => ({
 		name: Z(Y(e) ? e.name : void 0, `Состав ${t + 1}`).slice(0, 20),
 		uids: Y(e) && Array.isArray(e.uids) ? e.uids.filter((e) => typeof e == "string" && c.has(e)).slice(0, 5) : []
-	})) : n.presets, g = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : V.locale, _ = Y(e.idle) ? e.idle : {}, v = Y(e.summon) ? e.summon : {}, y = Y(e.shop) && Y(e.shop.bought) ? e.shop.bought : {}, b = {};
-	for (let [e, t] of Object.entries(y)) Y(t) && typeof t.period == "string" && (b[e] = {
+	})) : n.presets, g = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : H.locale, _ = Y(e.idle) ? e.idle : {}, v = Y(e.summon) ? e.summon : {}, ee = Y(e.shop) && Y(e.shop.bought) ? e.shop.bought : {}, y = {};
+	for (let [e, t] of Object.entries(ee)) Y(t) && typeof t.period == "string" && (y[e] = {
 		period: t.period,
 		count: Math.floor(X(t.count, 0, 0))
 	});
@@ -15522,11 +18956,11 @@ function On(e, t = Date.now()) {
 			sinceLegendary: Math.floor(X(v.sinceLegendary, 0, 0)),
 			sinceEpic: Math.floor(X(v.sinceEpic, 0, 0)),
 			total: Math.floor(X(v.total, 0, 0)),
-			pity: Sn(v.pity),
-			epicPity: Sn(v.epicPity)
+			pity: Dn(v.pity),
+			epicPity: Dn(v.epicPity)
 		},
-		shop: { bought: b },
-		items: En(e.items, c),
+		shop: { bought: y },
+		items: jn(e.items, c),
 		tower: { floor: Math.floor(X(Y(e.tower) ? e.tower.floor : 0, 0, 0)) },
 		arena: (() => {
 			let t = Y(e.arena) ? e.arena : {};
@@ -15601,7 +19035,7 @@ function On(e, t = Date.now()) {
 			};
 		})(),
 		achievements: Array.isArray(e.achievements) ? e.achievements.filter((e) => typeof e == "string") : [],
-		expeditions: Cn(e.expeditions, c),
+		expeditions: On(e.expeditions, c),
 		raid: (() => {
 			let t = Y(e.raid) ? e.raid : {};
 			return {
@@ -15626,7 +19060,7 @@ function On(e, t = Date.now()) {
 				picks: r
 			};
 		})(),
-		mail: Tn(e.mail),
+		mail: An(e.mail),
 		trial: (() => {
 			let t = Y(e.trial) ? e.trial : {}, n = Y(t.best) ? t.best : {};
 			return {
@@ -15643,7 +19077,7 @@ function On(e, t = Date.now()) {
 				count: Math.floor(X(r.count, 0, 0))
 			});
 			return {
-				heat: Sn(t.heat),
+				heat: Dn(t.heat),
 				bought: n,
 				released: Math.floor(X(t.released, 0, 0)),
 				forged: Math.floor(X(t.forged, 0, 0))
@@ -15679,8 +19113,8 @@ function On(e, t = Date.now()) {
 		research: (() => {
 			let t = Y(e.research) ? e.research : {}, n = Y(t.active) ? t.active : null;
 			return {
-				levels: Object.fromEntries(Object.entries(Y(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && k.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(X(t, 0, 0, 5))])),
-				active: n && typeof n.id == "string" && k.some((e) => e.id === n.id) ? {
+				levels: Object.fromEntries(Object.entries(Y(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && we.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(X(t, 0, 0, 5))])),
+				active: n && typeof n.id == "string" && we.some((e) => e.id === n.id) ? {
 					id: n.id,
 					level: Math.round(X(n.level, 1, 1, 5)),
 					startAt: X(n.startAt, 0, 0),
@@ -15725,33 +19159,33 @@ function On(e, t = Date.now()) {
 			...typeof f.clan == "number" ? { clan: Math.floor(X(f.clan, 0, 0)) } : {}
 		},
 		settings: {
-			sound: Q(a.sound, V.sound),
-			volume: X(a.volume, V.volume, 0, 1),
-			music: Q(a.music, V.music),
-			musicVolume: X(a.musicVolume, V.musicVolume, 0, 1),
-			haptics: Q(a.haptics, V.haptics),
+			sound: Q(a.sound, H.sound),
+			volume: X(a.volume, H.volume, 0, 1),
+			music: Q(a.music, H.music),
+			musicVolume: X(a.musicVolume, H.musicVolume, 0, 1),
+			haptics: Q(a.haptics, H.haptics),
 			battleSpeed: Math.round(o),
-			autoBattle: Q(a.autoBattle, V.autoBattle),
-			manualUlts: Q(a.manualUlts, V.manualUlts),
-			notifications: Q(a.notifications, V.notifications),
+			autoBattle: Q(a.autoBattle, H.autoBattle),
+			manualUlts: Q(a.manualUlts, H.manualUlts),
+			notifications: Q(a.notifications, H.notifications),
 			locale: g
 		}
 	};
 }
 // tools/edge/verify-battle.ts
-var kn = {
+var Pn = {
 	"Access-Control-Allow-Origin": "*",
 	"Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 	"Access-Control-Allow-Methods": "POST, OPTIONS"
 }, $ = (e, t = 200) => new Response(JSON.stringify(e), {
 	status: t,
 	headers: {
-		...kn,
+		...Pn,
 		"Content-Type": "application/json"
 	}
 });
 Deno.serve(async (t) => {
-	if (t.method === "OPTIONS") return new Response("ok", { headers: kn });
+	if (t.method === "OPTIONS") return new Response("ok", { headers: Pn });
 	try {
 		let n = Deno.env.get("SUPABASE_URL"), r = Deno.env.get("SUPABASE_ANON_KEY"), i = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), a = t.headers.get("Authorization") ?? "", { data: o } = await e(n, r, { global: { headers: { Authorization: a } } }).auth.getUser(), s = o?.user;
 		if (!s) return $({ error: "auth" }, 401);
@@ -15764,22 +19198,22 @@ Deno.serve(async (t) => {
 			surrendered: l.surrendered === !0
 		}, { data: m, error: h } = await c.from("saves").select("data").eq("user_id", s.id).single();
 		if (h || !m) return $({ error: "no_save" }, 400);
-		let g = On(yn(m.data)), _;
+		let g = Nn(wn(m.data)), _;
 		if (u === "boss") {
 			let { data: e } = await c.from("clan_attempts").select("user_id, boss_level, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			_ = dn(g, e.boss_level, e.day, Number(e.seed) >>> 0);
+			_ = hn(g, e.boss_level, e.day, Number(e.seed) >>> 0);
 		} else if (u === "war") {
 			let { data: e } = await c.from("war_attempts").select("user_id, zone, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			_ = fn(g, e.zone, e.day, Number(e.seed) >>> 0);
+			_ = gn(g, e.zone, e.day, Number(e.seed) >>> 0);
 		} else if (u === "pvp") {
 			let { data: e } = await c.from("pvp_battles").select("attacker, defender, seed").eq("id", d).single();
 			if (!e || e.attacker !== s.id) return $({ error: "not_found" }, 400);
 			let { data: t } = await c.from("player_stats").select("team").eq("user_id", e.defender).single();
-			_ = pn(g, t?.team ?? [], Number(e.seed) >>> 0);
+			_ = _n(g, t?.team ?? [], Number(e.seed) >>> 0);
 		} else return $({ error: "bad_kind" }, 400);
-		let v = hn(_, p), { data: y, error: b } = await (u === "boss" ? c.rpc("boss_finish_srv", {
+		let v = yn(_, p), { data: ee, error: y } = await (u === "boss" ? c.rpc("boss_finish_srv", {
 			p_user: s.id,
 			p_attempt: d,
 			p_damage: v.damage
@@ -15793,8 +19227,8 @@ Deno.serve(async (t) => {
 			p_battle: d,
 			p_won: v.won
 		}));
-		return b ? $({ error: b.message }, 400) : $({
-			outcome: y,
+		return y ? $({ error: y.message }, 400) : $({
+			outcome: ee,
 			verified: v.ok,
 			reason: v.reason ?? null,
 			damage: v.damage,

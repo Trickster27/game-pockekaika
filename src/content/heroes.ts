@@ -1,4 +1,5 @@
 import type { HeroDef } from '@/core/content';
+import { HEROES_B3 } from './book3Heroes';
 
 /**
  * 30 героев: по 6 на фракцию.
@@ -673,6 +674,7 @@ export const HEROES: HeroDef[] = [
     mod: { critRate: 0.05, spd: 4 },
     lore: 'Последний из звездочётов Ордена. Его стрелы летят по линиям созвездий — и не промахиваются, пока звёзды видны.',
   },
+  ...HEROES_B3,
 ];
 
 /** Стартовая команда нового игрока. */

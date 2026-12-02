@@ -265,12 +265,12 @@ describe('контент', () => {
   it('без ошибок ссылок', () => {
     expect(validateContent()).toEqual([]);
   });
-  it('51 герой: 37 обычного пула (7–8 на фракцию), 4 сумрачных, 4 мифических, 2 слиянием и 4 из сюжета', () => {
-    expect(HEROES.length).toBe(51);
-    expect(HEROES.filter((h) => h.pool === 'story')).toHaveLength(4);
+  it('65 героев: 46 обычного пула, 4 сумрачных, 5 мифических, 2 слиянием и 8 из сюжета', () => {
+    expect(HEROES.length).toBe(65);
+    expect(HEROES.filter((h) => h.pool === 'story')).toHaveLength(8);
     expect(HEROES.filter((h) => h.pool === 'fusion')).toHaveLength(2);
     const base = HEROES.filter((h) => !h.pool);
-    expect(base.length).toBe(37);
+    expect(base.length).toBe(46);
     for (const f of ['order', 'grove', 'ash', 'abyss', 'forge'])
       expect(base.filter((h) => h.faction === f).length).toBeGreaterThanOrEqual(7);
     expect(

@@ -40,7 +40,17 @@ function speaker(who: StorySpeaker, locale: string): { name: string; art?: strin
     case 'storm_king':
     case 'star_devourer':
     case 'sun_eater':
-    case 'devourer_avatar': {
+    case 'devourer_avatar':
+    case 'morana':
+    case 'orvin':
+    case 'rot_mother':
+    case 'grand_engine':
+    case 'irel':
+    case 'kraken':
+    case 'ignar':
+    case 'nightmare_king':
+    case 'void_prince':
+    case 'devourer': {
       const d = enemyDef(who);
       return { name: d.name, art: d.art, side: 'r' };
     }
@@ -61,6 +71,21 @@ const BG: Record<string, string> = {
   glass: 'radial-gradient(120% 70% at 50% 20%, #c8904a, #2a1408 75%)',
   roots:
     'radial-gradient(80% 50% at 50% 75%, #9be07a55, transparent 70%), radial-gradient(120% 70% at 50% 40%, #1a3a1a, #050a05 75%)',
+  frost: 'radial-gradient(120% 70% at 50% 20%, #8ab0d8, #141e30 75%)',
+  ruins:
+    'radial-gradient(60% 40% at 50% 30%, #f0d89033, transparent 70%), radial-gradient(120% 70% at 50% 30%, #3e3452, #120e18 75%)',
+  swamp:
+    'radial-gradient(80% 50% at 50% 70%, #c8f07033, transparent 70%), radial-gradient(120% 70% at 50% 40%, #24321e, #070a05 75%)',
+  clock: 'radial-gradient(120% 70% at 50% 30%, #6a5238, #140e08 75%)',
+  moon: 'radial-gradient(50% 35% at 50% 22%, #e8eeff66, transparent 70%), radial-gradient(120% 70% at 50% 30%, #202a56, #06081a 75%)',
+  sea: 'radial-gradient(120% 70% at 50% 30%, #2a4662, #060e18 75%)',
+  dragon:
+    'radial-gradient(80% 50% at 50% 60%, #ff8a3a44, transparent 70%), radial-gradient(120% 70% at 50% 30%, #4a2218, #120604 75%)',
+  dream: 'radial-gradient(120% 70% at 50% 30%, #4a2e66, #10081c 75%)',
+  court:
+    'radial-gradient(60% 40% at 50% 60%, #ff5d7a22, transparent 70%), radial-gradient(120% 70% at 50% 30%, #180f28, #030206 75%)',
+  heart:
+    'radial-gradient(80% 50% at 50% 70%, #ffd36b55, transparent 70%), radial-gradient(120% 70% at 50% 40%, #3a1440, #08020c 75%)',
 };
 
 export function StoryOverlay() {

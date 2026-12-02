@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import rigs from '@/assets/art/rigs.json';
-import { CHAPTERS, CHAPTER_MECH, db, enemyDef } from '@/content';
+import { BRANCHES, CHAPTERS, CHAPTER_MECH, HEROES, STORY, db, enemyDef } from '@/content';
 import { simulate } from '@/core/battle';
 import type { BattleSetup, UnitSpec } from '@/core/battle';
 import type { MechId } from '@/content/mechanics';
@@ -76,5 +76,57 @@ describe('Книги III–IV: главы 9–18', () => {
     }
     // У каждого закона — фаза босса на половине здоровья.
     for (const [m, w] of Object.entries(what)) expect(w, m).toContain('phase');
+  });
+
+  it('сюжет: у каждой новой главы вступление, середина, босс и развязка с развилкой в две тропы', () => {
+    for (const c of late) {
+      for (const tr of ['intro', 'mid', 'boss', 'outro'] as const)
+        expect(
+          STORY.some((x) => x.chapter === c.id && x.trigger === tr && !x.stage.startsWith('b')),
+          `${c.id} ${tr}`,
+        ).toBe(true);
+      const out = STORY.find((x) => x.id === `c${c.id}-outro`)!;
+      expect(out.choice?.options).toHaveLength(2);
+      for (const o of out.choice!.options) {
+        const b = BRANCHES.find((x) => x.id === o.branch);
+        expect(b, `${o.branch}`).toBeTruthy();
+        expect(b!.flag).toBe(o.flag);
+        // У каждой тропы есть начало и конец.
+        expect(STORY.some((x) => x.stage === `${b!.id}-1` && x.trigger === 'intro')).toBe(true);
+        expect(STORY.some((x) => x.stage === `${b!.id}-3` && x.trigger === 'outro')).toBe(true);
+      }
+    }
+  });
+
+  it('все говорящие в сценах Книг III–IV существуют, у реплик есть перевод', () => {
+    for (const sc of STORY.filter((x) => x.chapter >= 9))
+      for (const l of [...sc.lines, ...(sc.choice?.options.flatMap((o) => o.reply) ?? [])]) {
+        expect(l.ru && l.en, sc.id).toBeTruthy();
+        if (l.who === 'narrator' || l.who === 'warden') continue;
+        expect(!!db.hero(l.who) || !!db.enemy(l.who), `${sc.id}: ${l.who}`).toBe(true);
+      }
+  });
+
+  it('искупленные боссы Книг III–IV — сюжетные герои с тропы Зари, остальные новые герои — в призыве', () => {
+    for (const id of ['morana_dawn', 'orvin_dawn', 'irel_dawn', 'ignar_dawn']) {
+      expect(HEROES.find((h) => h.id === id)?.pool).toBe('story');
+      expect(BRANCHES.find((b) => b.hero === id)?.path).toBe('dawn');
+    }
+    for (const id of [
+      'ingrid',
+      'edmund',
+      'yagna',
+      'freya',
+      'mirel',
+      'drake',
+      'raksar',
+      'somnia',
+      'kain',
+      'astrea',
+    ]) {
+      const h = HEROES.find((x) => x.id === id)!;
+      expect(h.art in rigs, id).toBe(true);
+      expect(h.pool === undefined || h.pool === 'gold', id).toBe(true);
+    }
   });
 });

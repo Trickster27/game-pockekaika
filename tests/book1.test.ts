@@ -56,6 +56,6 @@ describe('Книга I: героини, глава 6, облики', () => {
     expect(setHeroSkin(s, h.uid)).toBe(true);
     expect(h.skin).toBeUndefined();
     expect(SKINS.filter((s) => !s.reward)).toHaveLength(2);
-    expect(HEROES.length).toBe(51);
+    expect(HEROES.length).toBe(65);
   });
 });

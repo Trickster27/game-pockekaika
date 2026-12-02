@@ -1,4 +1,5 @@
 import type { PassiveSpec } from '@/core/content';
+import { PASSIVES_B3 } from './book3Heroes';
 
 /**
  * Пассивные способности героев: работают всегда, без нажатия. 12 видов, у каждого героя свой —
@@ -334,6 +335,7 @@ export const PASSIVES: Record<string, PassiveDef> = {
     ['A Job’s a Job', '+20% damage while below half HP.'],
     { value: 0.2 },
   ),
+  ...PASSIVES_B3,
 };
 
 /** Пассив героя по id героя или его арту (у части героев они различаются). */

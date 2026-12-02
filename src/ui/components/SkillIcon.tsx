@@ -245,6 +245,64 @@ const SIGNATURE: Record<string, (c: string) => ReactNode> = {
       <path d="M19 1 L20.5 4 L23 5 L20.5 6 L19 9 L17.5 6 L15 5 L17.5 4 Z" fill="#fff4c8" />
     </g>
   ),
+  clockwork: () => (
+    <g stroke="#0f0a14" strokeWidth="1">
+      <circle cx="10" cy="12" r="7" fill="#d8a040" strokeDasharray="3 2" />
+      <circle cx="10" cy="12" r="2.5" fill="#5a4630" />
+      <circle cx="18" cy="6" r="4" fill="#ffcc70" />
+    </g>
+  ),
+  broadside: () => (
+    <g stroke="#0f0a14" strokeWidth="1">
+      <path d="M2 16 H22 L20 21 H4 Z" fill="#5a3a1a" />
+      <circle cx="7" cy="12" r="2.6" fill="#2a2a32" />
+      <circle cx="13" cy="9" r="2.6" fill="#2a2a32" />
+      <circle cx="19" cy="6" r="2.6" fill="#ffb347" />
+    </g>
+  ),
+  dreamwake: () => (
+    <g>
+      <path d="M15 3 A9 9 0 1 0 21 15 A7 7 0 1 1 15 3 Z" fill="#d8b8ff" stroke="#0f0a14" strokeWidth="1" />
+      <path d="M8 21 V13 M5 16 L8 13 L11 16" stroke="#ffc8f0" strokeWidth="2" fill="none" />
+    </g>
+  ),
+  newdawn: () => (
+    <g>
+      <circle cx="12" cy="12" r="5" fill="#ffffff" stroke="#ffd36b" strokeWidth="1.5" />
+      <path
+        d="M12 1 V5 M12 19 V23 M1 12 H5 M19 12 H23 M4 4 L7 7 M17 17 L20 20 M4 20 L7 17 M17 7 L20 4"
+        stroke="#ffd36b"
+        strokeWidth="2"
+      />
+    </g>
+  ),
+  winterhush: () => (
+    <path
+      d="M12 2 V22 M3 7 L21 17 M3 17 L21 7 M9 4 L12 7 L15 4 M9 20 L12 17 L15 20"
+      stroke="#bfe8ff"
+      strokeWidth="2"
+      fill="none"
+    />
+  ),
+  dawnshard: () => (
+    <g>
+      <path d="M12 1 L17 10 L12 23 L7 10 Z" fill="#fff4c8" stroke="#ffd36b" strokeWidth="1.5" />
+      <path d="M12 5 L12 19" stroke="#ffffff" strokeWidth="1.2" />
+    </g>
+  ),
+  moonchains: () => (
+    <g fill="none" stroke="#c8d0ff" strokeWidth="2">
+      <path d="M16 2 A8 8 0 1 0 22 12 A6 6 0 1 1 16 2 Z" fill="#e8eeff" stroke="#0f0a14" strokeWidth="1" />
+      <ellipse cx="7" cy="15" rx="2.5" ry="4" />
+      <ellipse cx="7" cy="21" rx="4" ry="2.5" />
+    </g>
+  ),
+  dragonflame: () => (
+    <g stroke="#0f0a14" strokeWidth="1">
+      <path d="M3 20 Q6 10 12 12 Q10 6 15 2 Q16 8 20 10 Q23 16 18 21 Z" fill="#ff8a3a" />
+      <path d="M9 20 Q10 15 13 16 Q13 13 15 11 Q17 16 15 20 Z" fill="#ffd36b" />
+    </g>
+  ),
   bats: () => (
     <path
       d="M12 10 L7 6 L8 10 L3 9 L6 14 L12 12 L18 14 L21 9 L16 10 L17 6 Z"

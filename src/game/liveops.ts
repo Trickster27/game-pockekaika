@@ -534,14 +534,14 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'chapters',
     cat: 'story',
-    steps: [1, 2, 4, 6, 8],
+    steps: [1, 2, 4, 6, 8, 13, 18],
     reward: (i) => ({ shards: 100 * (i + 1) }),
     value: (s) => CHAPTERS.filter((c) => c.stages.every((st) => cleared(s, st.id))).length,
   },
   {
     id: 'stars',
     cat: 'story',
-    steps: [30, 80, 140, 200, CAMPAIGN_MAX_STARS],
+    steps: [30, 80, 140, 240, 360, CAMPAIGN_MAX_STARS],
     reward: shardsBy(40),
     value: (s) =>
       CHAPTERS.reduce((a, c) => a + c.stages.reduce((b, st) => b + (s.campaign.stars[st.id] ?? 0), 0), 0),
@@ -549,7 +549,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'choices',
     cat: 'story',
-    steps: [3, 8, 16],
+    steps: [3, 8, 16, 26, 36],
     reward: shardsBy(50),
     value: (s) => Object.keys(s.story.picks).length,
   },
@@ -563,14 +563,15 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'branches',
     cat: 'story',
-    steps: [1, 4, 8, BRANCHES.length],
+    // По одной тропе на главу: вторую закрывает выбор.
+    steps: [1, 4, 9, new Set(BRANCHES.map((b) => b.chapter)).size],
     reward: (i) => ({ shards: 120 * (i + 1) }),
     value: (s) => BRANCHES.filter((b) => b.stages.every((st) => cleared(s, st.id))).length,
   },
   {
     id: 'storyHeroes',
     cat: 'story',
-    steps: [1, 2, 4],
+    steps: [1, 2, 4, 8],
     reward: (i) => ({ materials: { awakenStone: 4 * (i + 1) } }),
     value: (s) => distinct(s, (id) => HEROES.find((d) => d.id === id)?.pool === 'story'),
   },

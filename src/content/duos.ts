@@ -408,6 +408,167 @@ export const DUOS: DuoDef[] = [
     ],
     fx: 'guard',
   },
+  // ═════════ Книги III–IV ═════════
+  {
+    id: 'thaw',
+    heroes: ['ingrid', 'morana_dawn'],
+    name: { ru: 'Оттепель', en: 'The Thaw' },
+    lore: {
+      ru: 'Охотница пришла убить ведьму, что увела её деревню в метель. Ведьма вернула деревню — и теперь они идут вместе.',
+      en: 'The huntress came to kill the witch who led her village into the blizzard. The witch gave the village back — now they walk together.',
+    },
+    combo: {
+      ru: 'Ледяной залп по цели (130% атаки) и замедление врагов',
+      en: 'Icy volley at the target (130% ATK) and slow the foes',
+    },
+    stat: 'critRate',
+    value: 0.05,
+    effects: [
+      { kind: 'damage', to: 'target', mult: 1.3 },
+      { kind: 'status', to: 'allEnemies', status: 'slow', turns: 1, chance: 0.5 },
+    ],
+    fx: 'strike',
+  },
+  {
+    id: 'chronicle',
+    heroes: ['edmund', 'orvin_dawn'],
+    name: { ru: 'Недописанная летопись', en: 'The Unfinished Chronicle' },
+    lore: {
+      ru: 'Летописец нашёл правду о расколотом Солнце. Тот, кто его расколол, попросил дописать её до конца.',
+      en: 'The chronicler found the truth about the shattered Sun. The one who shattered it asked him to finish writing it.',
+    },
+    combo: {
+      ru: 'Атака и защита всем союзникам',
+      en: 'Attack and defence for all allies',
+    },
+    stat: 'atk',
+    value: 0.07,
+    effects: [
+      { kind: 'status', to: 'allAllies', status: 'atkUp', turns: 2 },
+      { kind: 'status', to: 'allAllies', status: 'defUp', turns: 2 },
+    ],
+    fx: 'guard',
+  },
+  {
+    id: 'two_herbs',
+    heroes: ['yagna', 'somnia'],
+    name: { ru: 'Сон-трава', en: 'Sleepwort' },
+    lore: {
+      ru: 'Ягна варит сон-траву для тех, кому снятся кошмары. Сомния следит, чтобы после отвара снилось хорошее.',
+      en: 'Yagna brews sleepwort for those plagued by nightmares. Somnia makes sure the dreams after it are good ones.',
+    },
+    combo: {
+      ru: 'Лечение всех союзников (12%) и регенерация',
+      en: 'Heal all allies (12%) and regeneration',
+    },
+    stat: 'hp',
+    value: 0.08,
+    effects: [
+      { kind: 'heal', to: 'allAllies', pct: 0.12 },
+      { kind: 'status', to: 'allAllies', status: 'regen', turns: 2 },
+    ],
+    fx: 'mend',
+  },
+  {
+    id: 'moon_sisters',
+    heroes: ['mirel', 'irel_dawn'],
+    name: { ru: 'Сёстры серебра', en: 'Sisters of Silver' },
+    lore: {
+      ru: 'Послушница сбежала из храма, когда владычица решила усыпить мир. Вернулась — чтобы разбудить саму владычицу.',
+      en: 'The novice fled the temple when the sovereign chose to put the world to sleep. She came back — to wake the sovereign herself.',
+    },
+    combo: {
+      ru: 'Серебряная стрела по цели (140% атаки) и немота',
+      en: 'Silver arrow at the target (140% ATK) and silence',
+    },
+    stat: 'spd',
+    value: 5,
+    effects: [
+      { kind: 'damage', to: 'target', mult: 1.4 },
+      { kind: 'status', to: 'target', status: 'silence', turns: 1, chance: 0.6 },
+    ],
+    fx: 'hex',
+  },
+  {
+    id: 'clockwork_heart',
+    heroes: ['freya', 'edmund'],
+    name: { ru: 'Чертежи и летописи', en: 'Blueprints and Chronicles' },
+    lore: {
+      ru: 'Фрея знает, как машина собрана. Эдмунд знает, зачем её строили. Вместе они знают, как её остановить.',
+      en: 'Freya knows how the machine was built. Edmund knows why. Together they know how to stop it.',
+    },
+    combo: {
+      ru: '20% шкалы хода и ускорение союзникам',
+      en: '20% turn meter and haste for allies',
+    },
+    stat: 'spd',
+    value: 5,
+    effects: [
+      { kind: 'turnMeter', to: 'allAllies', amount: 0.2 },
+      { kind: 'status', to: 'allAllies', status: 'haste', turns: 1 },
+    ],
+    fx: 'haste',
+  },
+  {
+    id: 'dragon_blood',
+    heroes: ['raksar', 'ignar_dawn'],
+    name: { ru: 'Драконья кровь', en: 'Dragon Blood' },
+    lore: {
+      ru: 'Дракон вырастил рыцаря, рыцарь вернул дракону рассудок. Отец и сын снова летят в одну сторону.',
+      en: 'The dragon raised the knight; the knight gave the dragon back his mind. Father and son fly the same way again.',
+    },
+    combo: {
+      ru: 'Огонь по всем врагам (70% атаки) и горение',
+      en: 'Fire on all foes (70% ATK) and burn',
+    },
+    stat: 'def',
+    value: 0.08,
+    effects: [
+      { kind: 'damage', to: 'allEnemies', mult: 0.7 },
+      { kind: 'status', to: 'allEnemies', status: 'burn', turns: 2, chance: 0.5 },
+    ],
+    fx: 'strike',
+  },
+  {
+    id: 'sea_and_void',
+    heroes: ['drake', 'kain'],
+    name: { ru: 'Утонувшие', en: 'The Drowned Ones' },
+    lore: {
+      ru: 'Одного утащило море, другого — пустота. Оба вернулись злее, чем ушли, и оба знают, каково на дне.',
+      en: 'The sea took one, the void took the other. Both came back angrier than they left, and both know what the bottom is like.',
+    },
+    combo: {
+      ru: 'Двойной удар по цели (150% атаки), снижение защиты',
+      en: 'Double strike at the target (150% ATK), defence-down',
+    },
+    stat: 'atk',
+    value: 0.07,
+    effects: [
+      { kind: 'damage', to: 'target', mult: 1.5 },
+      { kind: 'status', to: 'target', status: 'defDown', turns: 2, chance: 0.7 },
+    ],
+    fx: 'strike',
+  },
+  {
+    id: 'last_light',
+    heroes: ['astrea', 'selesta'],
+    name: { ru: 'Последний свет', en: 'The Last Light' },
+    lore: {
+      ru: 'Жрица всю жизнь молилась свету, которого не видела. Звезда из сердца Пожирателя оказалась ответом на эти молитвы.',
+      en: 'The priestess prayed all her life to a light she had never seen. The star from the Devourer’s heart turned out to be the answer.',
+    },
+    combo: {
+      ru: 'Щит всем союзникам (12%) и очищение',
+      en: 'Shield all allies (12%) and cleanse',
+    },
+    stat: 'hp',
+    value: 0.08,
+    effects: [
+      { kind: 'shield', to: 'allAllies', pct: 0.12, turns: 2 },
+      { kind: 'cleanse', to: 'allAllies' },
+    ],
+    fx: 'guard',
+  },
 ];
 
 export const DUO_RANKS = [0, 10, 30, 70, 150] as const;

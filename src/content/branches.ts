@@ -188,6 +188,198 @@ const SPECS: Spec[] = [
     stageNames: ['Подъём', 'Стая пустоты', 'Вершина Разлома'],
     reward: { materials: { goldScroll: 2, voidScroll: 2 } },
   },
+  // ═════════ Книга III ═════════
+  {
+    id: 'b9d',
+    chapter: 9,
+    flag: 'c9.warm',
+    path: 'dawn',
+    name: ['Оттепель', 'The Thaw'],
+    stageNames: ['Тёплый ветер', 'Слёзы ведьмы', 'Первая капель'],
+    reward: { materials: { skillBook: 4, soulEssence: 600 } },
+    hero: 'morana_dawn',
+    boss: 'morana',
+  },
+  {
+    id: 'b9e',
+    chapter: 9,
+    flag: 'c9.crown',
+    path: 'ember',
+    name: ['Ледяная корона', 'The Crown of Ice'],
+    stageNames: ['Хрустальный трон', 'Стражи стужи', 'Корона зимы'],
+    reward: { shards: 1800, materials: { goldScroll: 2, awakenSigil: 6, awakenStone: 30 } },
+  },
+  {
+    id: 'b10d',
+    chapter: 10,
+    flag: 'c10.forgive',
+    path: 'dawn',
+    name: ['Суд города', 'The City’s Judgement'],
+    stageNames: ['Призраки братьев', 'Мост присяги', 'Дописанная страница'],
+    reward: { materials: { skillBook: 4, soulEssence: 700 } },
+    hero: 'orvin_dawn',
+    boss: 'orvin',
+  },
+  {
+    id: 'b10e',
+    chapter: 10,
+    flag: 'c10.shard',
+    path: 'ember',
+    name: ['Склеп Хранителей', 'The Wardens’ Crypt'],
+    stageNames: ['Спящие стражи', 'Зал мечей', 'Осколок рассвета'],
+    reward: { shards: 2000, materials: { goldScroll: 2, awakenSigil: 8, awakenStone: 35 } },
+  },
+  {
+    id: 'b11d',
+    chapter: 11,
+    flag: 'c11.cleanse',
+    path: 'dawn',
+    name: ['Чистая вода', 'Clean Water'],
+    stageNames: ['Первый исток', 'Грибная чаща', 'Луг'],
+    reward: { shards: 1500, materials: { soulEssence: 1200, awakenStone: 40, skillBook: 4 } },
+  },
+  {
+    id: 'b11e',
+    chapter: 11,
+    flag: 'c11.poison',
+    path: 'ember',
+    name: ['Чёрный омут', 'The Black Pool'],
+    stageNames: ['Кипящая вода', 'Рой', 'Котёл'],
+    reward: { shards: 2200, materials: { goldScroll: 3, voidScroll: 2, awakenSigil: 8 } },
+  },
+  {
+    id: 'b12d',
+    chapter: 12,
+    flag: 'c12.retune',
+    path: 'dawn',
+    name: ['Новый завод', 'A New Winding'],
+    stageNames: ['Сердечник', 'Слуги механизма', 'Главная пружина'],
+    reward: { shards: 1600, materials: { soulEssence: 1300, awakenStone: 45, skillBook: 5 } },
+  },
+  {
+    id: 'b12e',
+    chapter: 12,
+    flag: 'c12.melt',
+    path: 'ember',
+    name: ['Плавильня', 'The Furnace'],
+    stageNames: ['Нижний ярус', 'Строй стражей', 'Печь'],
+    reward: { shards: 2400, materials: { goldScroll: 3, voidScroll: 2, awakenSigil: 10 } },
+  },
+  {
+    id: 'b13d',
+    chapter: 13,
+    flag: 'c13.lift',
+    path: 'dawn',
+    name: ['Натянуть цепи', 'Pulling the Chains Taut'],
+    stageNames: ['Колонны купола', 'Стражи без короны', 'Последние цепи'],
+    reward: { materials: { skillBook: 5, soulEssence: 900 } },
+    hero: 'irel_dawn',
+    boss: 'irel',
+  },
+  {
+    id: 'b13e',
+    chapter: 13,
+    flag: 'c13.silver',
+    path: 'ember',
+    name: ['Купол звёзд', 'The Dome of Stars'],
+    stageNames: ['Серебряные слитки', 'Копья храма', 'Лунное серебро'],
+    reward: { shards: 2600, materials: { goldScroll: 3, voidScroll: 3, awakenSigil: 10 } },
+  },
+  // ═════════ Книга IV ═════════
+  {
+    id: 'b14d',
+    chapter: 14,
+    flag: 'c14.calm',
+    path: 'dawn',
+    name: ['Тихая вода', 'Still Water'],
+    stageNames: ['Первый риф', 'Второй риф', 'Колыбельная глубины'],
+    reward: { shards: 1800, materials: { soulEssence: 1500, awakenStone: 50, skillBook: 5 } },
+  },
+  {
+    id: 'b14e',
+    chapter: 14,
+    flag: 'c14.fleet',
+    path: 'ember',
+    name: ['Флот Дрейка', 'Drake’s Fleet'],
+    stageNames: ['Паруса на горизонте', 'Абордаж', 'Бортовой залп'],
+    reward: { shards: 2800, materials: { goldScroll: 4, voidScroll: 2, awakenSigil: 12 } },
+  },
+  {
+    id: 'b15d',
+    chapter: 15,
+    flag: 'c15.dream',
+    path: 'dawn',
+    name: ['Сон дракона', 'The Dragon’s Dream'],
+    stageNames: ['Зелёные горы', 'Чёрная тень', 'Отец'],
+    reward: { materials: { skillBook: 6, soulEssence: 1100 } },
+    hero: 'ignar_dawn',
+    boss: 'ignar',
+  },
+  {
+    id: 'b15e',
+    chapter: 15,
+    flag: 'c15.fire',
+    path: 'ember',
+    name: ['Пик бури', 'Storm Peak'],
+    stageNames: ['Лиловый огонь', 'Стражи гнезда', 'Огонь в руках'],
+    reward: { shards: 3000, materials: { goldScroll: 4, voidScroll: 3, awakenSigil: 12 } },
+  },
+  {
+    id: 'b16d',
+    chapter: 16,
+    flag: 'c16.wakeall',
+    path: 'dawn',
+    name: ['Колыбельная наоборот', 'A Lullaby in Reverse'],
+    stageNames: ['Первый город', 'Цепкие кошмары', 'Доброе утро'],
+    reward: { shards: 2000, materials: { soulEssence: 1800, awakenStone: 60, skillBook: 6 } },
+  },
+  {
+    id: 'b16e',
+    chapter: 16,
+    flag: 'c16.crown',
+    path: 'ember',
+    name: ['Трон кошмаров', 'The Throne of Nightmares'],
+    stageNames: ['Холод короны', 'Испытание', 'Хозяин снов'],
+    reward: { shards: 3200, materials: { goldScroll: 4, voidScroll: 3, awakenSigil: 14 } },
+  },
+  {
+    id: 'b17d',
+    chapter: 17,
+    flag: 'c17.prisoners',
+    path: 'dawn',
+    name: ['Души домой', 'Souls Going Home'],
+    stageNames: ['Клетки из снов', 'Светлая тропа', 'Свободные'],
+    reward: { shards: 2200, materials: { soulEssence: 2000, awakenStone: 70, skillBook: 7 } },
+  },
+  {
+    id: 'b17e',
+    chapter: 17,
+    flag: 'c17.feast',
+    path: 'ember',
+    name: ['Пир', 'The Feast'],
+    stageNames: ['Бесконечный стол', 'Сытая стража', 'Пустой стол'],
+    reward: { shards: 3500, materials: { goldScroll: 5, voidScroll: 3, awakenSigil: 15 } },
+  },
+  {
+    id: 'b18d',
+    chapter: 18,
+    flag: 'c18.newsun',
+    path: 'dawn',
+    name: ['Новое Солнце', 'A New Sun'],
+    stageNames: ['Жилы пустоты', 'Последнее дыхание', 'Целое Солнце'],
+    reward: { shards: 5000, materials: { goldScroll: 5, soulEssence: 3000, awakenSigil: 15, skillBook: 8 } },
+    boss: 'devourer',
+  },
+  {
+    id: 'b18e',
+    chapter: 18,
+    flag: 'c18.star',
+    path: 'ember',
+    name: ['Голодная звезда', 'The Hungry Star'],
+    stageNames: ['Сопротивление солнц', 'Сердце в руках', 'Новая звезда'],
+    reward: { shards: 5000, materials: { goldScroll: 6, voidScroll: 4, awakenSigil: 20 } },
+    boss: 'devourer',
+  },
 ];
 
 function build(spec: Spec): BranchDef {
@@ -204,26 +396,54 @@ function build(spec: Spec): BranchDef {
   ];
   const rng = new Rng(hashSeed(`branch:${spec.id}`));
   const stages: StageDef[] = spec.stageNames.map((name, i) => {
-    const level = chapterBoss.level + 2 + i * 2;
+    // Тропы выше уровнем, чем босс главы, — но в конце Книги IV (там финалы сюжета) мягче:
+    // иначе концовку не увидит даже полностью раскачанный отряд (сверено симуляцией).
+    const lift = spec.chapter >= 16 ? -(spec.chapter - 15) * 9 : 2;
+    const level = chapterBoss.level + lift + i * 2;
     const waves: StageEnemy[][] = [];
     for (let w = 0; w < 3; w++) {
       const last = w === 2 && i === 2;
+      // Финальные тропы Книги IV (главы 16–18) — без чемпионов и с меньшей свитой босса.
+      const soft = spec.chapter >= 16;
       if (last) {
-        waves.push([
-          { id: rng.pick(minions), level, tier: 'champion' },
-          { id: rng.pick(minions), level, tier: 'elite' },
-          { id: spec.boss ?? chapterBoss.id, level: level + 3, boss: true, ccImmune: spec.chapter >= 4 },
-          { id: rng.pick(minions), level, tier: 'elite' },
-          { id: rng.pick(minions), level, tier: 'champion' },
-        ]);
+        waves.push(
+          soft
+            ? [
+                { id: rng.pick(minions), level, tier: 'elite' },
+                {
+                  id: spec.boss ?? chapterBoss.id,
+                  level: level + 3,
+                  boss: true,
+                  ccImmune: true,
+                  ...(chapterBoss.enrage ? { enrage: chapterBoss.enrage } : {}),
+                },
+                { id: rng.pick(minions), level, tier: 'elite' },
+              ]
+            : [
+                { id: rng.pick(minions), level, tier: 'champion' },
+                { id: rng.pick(minions), level, tier: 'elite' },
+                {
+                  id: spec.boss ?? chapterBoss.id,
+                  level: level + 3,
+                  boss: true,
+                  ccImmune: spec.chapter >= 4,
+                },
+                { id: rng.pick(minions), level, tier: 'elite' },
+                { id: rng.pick(minions), level, tier: 'champion' },
+              ],
+        );
         continue;
       }
       waves.push(
-        Array.from({ length: 5 }, (_, k) => ({
+        Array.from({ length: soft ? 4 : 5 }, (_, k) => ({
           id: rng.pick(minions),
           level,
           tier:
-            k === 0 && w > 0 ? ('champion' as const) : k < 2 + i ? ('elite' as const) : ('normal' as const),
+            k === 0 && w > 0 && !soft
+              ? ('champion' as const)
+              : k < (soft ? 1 : 2) + i
+                ? ('elite' as const)
+                : ('normal' as const),
         })),
       );
     }
