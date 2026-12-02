@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 348 тестов, ~3 с
+npx vitest run         # 354 теста, ~3 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -127,6 +127,8 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - **Герой друга в помощь** (миграция `0008_friend_help.sql`: `use_helper`, `helper_state`, `claim_friend_points`):
   кнопка `HelperButton` в кампании/подземельях/башне, `withHelper` ставит героя друга в отряд (`UnitSpec.helper`),
   3 раза в день, по разу от друга; другу +10 очков дружбы. Очки и лавка — `FriendPoints` на экране друзей (`game/friends.ts`).
+- **Новости клана в чате** (0009): штурм/оборона зоны (`warAtk/warDef`), захват/потеря/удержание (`zoneTaken/zoneLost/zoneHeld`),
+  мощный удар по Стражу (`bossHit`, ≥20% здоровья). Текст — `systemText` в `state/clan.ts` (зоны по названию, числа коротко).
 - **Онлайн**: `src/online/supabase.ts` (настоящий), `demo.ts` + `*Sim.ts` (демо). Статистику для арены и
   рейтингов сервер собирает из облачного сейва триггером `saves_to_stats` (миграция 0005).
 - **Арт**: генерируется Python-скриптами `tools/art/` (`kit.py` — система риггинга, модули фракций/мобов).
@@ -175,7 +177,8 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - Миграции `supabase/migrations/0001`–`0005` владельцем **уже выполнены**. `0006_rework.sql` (Страж с переносом урона,
   пробуждение/узы в защите арены, потолок силы 400 тыс., война кланов, **обнуление прогресса всех игроков**) владельцем
   **выполнен** (декабрь 2026). `0007_verify.sql` (проверка боёв, пометки сейвов) — генератор `tools/sql/gen0007.py`,
-  отдан владельцу вместе с Edge Function. `0008_friend_help.sql` — помощь друзей. Собирается `tools/sql/gen0006.py` — править генератор, не файл. SQL-сценарий войны — `supabase/tests/war_scenario.sql`. Локально SQL гонять через stdin
+  отдан владельцу вместе с Edge Function. `0008_friend_help.sql` — помощь друзей. `0009_clan_news.sql` — новости клана (генератор `tools/sql/gen0009.py`).
+  0007–0009 отданы владельцу, **ждут выполнения** (по порядку), затем — развернуть Edge Function и включить проверку. Собирается `tools/sql/gen0006.py` — править генератор, не файл. SQL-сценарий войны — `supabase/tests/war_scenario.sql`. Локально SQL гонять через stdin
   (`su postgres -c "psql -d <db>" < file`): права на папку scratchpad сбрасываются.
 
 ## Что предлагалось дальше (владелец ещё не выбрал)

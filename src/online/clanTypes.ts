@@ -86,7 +86,22 @@ export interface ClanMessage {
 }
 
 export interface ClanSystemBody {
-  k: 'created' | 'join' | 'leave' | 'kick' | 'promote' | 'demote' | 'leader' | 'kill' | 'levelUp';
+  k:
+    | 'created'
+    | 'join'
+    | 'leave'
+    | 'kick'
+    | 'promote'
+    | 'demote'
+    | 'leader'
+    | 'kill'
+    | 'levelUp'
+    | 'warAtk'
+    | 'warDef'
+    | 'zoneTaken'
+    | 'zoneLost'
+    | 'zoneHeld'
+    | 'bossHit';
   a?: Record<string, string | number>;
 }
 

@@ -542,6 +542,9 @@ export class ClanSim {
     const dmg = Math.max(0, Math.min(Math.floor(damage), damageCap(power), bossHp(a.level)));
     a.damage = dmg;
     const c = this.db.clans.find((x) => x.id === a.clanId);
+    // Мощный удар (больше 20% здоровья Стража) — в чат клана.
+    if (c && dmg >= bossHp(a.level) * 0.2)
+      this.sys(c.id, { k: 'bossHit', a: { name: this.profiles(userId)?.nickname ?? '?', damage: dmg } }, now);
     const m = this.memberOf(userId);
     if (!c) return { damage: dmg, level: a.level, killed: false, bossLevel: 0, bossHp: 0 };
     const w = this.weekRow(c.id, weekIndex(a.day));
@@ -631,10 +634,25 @@ export class ClanSim {
     // Ленивый подсчёт: все дни до сегодняшнего, которые ещё не подведены.
     while (w.resolved < today - 1) {
       w.resolved += 1;
-      w.owners = resolveWarDay(
-        w.owners,
-        w.points.filter((p) => p.day === w.resolved),
-      );
+      const rows = w.points.filter((p) => p.day === w.resolved);
+      const next = resolveWarDay(w.owners, rows);
+      // Новости клана: захват, потеря и удержание зон.
+      const at = (w.resolved + 1) * 86_400_000;
+      const tag = (id: string) => this.db.clans.find((x) => x.id === id)?.tag ?? '?';
+      for (const z of ZONES) {
+        const was = w.owners[z.id] ?? null;
+        const now2 = next[z.id] ?? null;
+        if (now2 && now2 !== was) {
+          this.sys(now2, { k: 'zoneTaken', a: { zone: z.id } }, at);
+          if (was) this.sys(was, { k: 'zoneLost', a: { zone: z.id, tag: tag(now2) } }, at);
+        } else if (was) {
+          const atk = rows
+            .filter((p) => p.zone === z.id && p.clan !== was && p.atk > 0)
+            .sort((a, b) => b.atk - a.atk)[0];
+          if (atk) this.sys(was, { k: 'zoneHeld', a: { zone: z.id, tag: tag(atk.clan) } }, at);
+        }
+      }
+      w.owners = next;
     }
     w.points = w.points.filter((p) => p.day >= today - 2);
     return w;
@@ -707,6 +725,14 @@ export class ClanSim {
     let row = w.points.find((p) => p.day === day && p.zone === a.zone && p.clan === a.clanId);
     if (!row) w.points.push((row = { day, zone: a.zone, clan: a.clanId, atk: 0, def: 0 }));
     row[kind] += points;
+    this.sys(
+      a.clanId,
+      {
+        k: kind === 'def' ? 'warDef' : 'warAtk',
+        a: { name: this.profiles(userId)?.nickname ?? '?', zone: a.zone, points },
+      },
+      now,
+    );
     return { points, kind };
   }
 

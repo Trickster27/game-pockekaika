@@ -1009,7 +1009,13 @@
       "demote": "{name} is no longer an officer",
       "leader": "{name} is the new clan leader",
       "kill": "Rift Warden lv. {level} defeated! Final blow: {name}",
-      "levelUp": "The clan reached level {level}!"
+      "levelUp": "The clan reached level {level}!",
+      "warAtk": "⚔ {name} assaults “{zone}”: +{points} siege points",
+      "warDef": "🛡 {name} defends “{zone}”: +{points} points",
+      "zoneTaken": "🏴 The clan captured “{zone}”!",
+      "zoneLost": "💔 “{zone}” was lost — taken by [{tag}]",
+      "zoneHeld": "🛡 “{zone}” held: the [{tag}] siege was repelled",
+      "bossHit": "💥 {name} landed a mighty blow on the Warden: {damage}"
     },
     "system": "Clan",
     "chestsTitle": "Chests per attempt",

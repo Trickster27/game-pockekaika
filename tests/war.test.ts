@@ -121,6 +121,11 @@ describe('война в демо-симуляторе', () => {
     expect(st2.owners[edge]).toBe(st2.myClan);
     expect(st2.attacksLeft).toBe(WAR.attacksPerDay);
     expect(s.claimWarIncome('a', next)).toMatchObject({ gold: 3000, coins: 10 });
+    // Новости клана: штурм и захват зоны.
+    const db = (s as unknown as { db: { messages: { clanId: string; body: string }[] } }).db;
+    const kinds = db.messages.filter((m) => m.clanId === st2.myClan).map((m) => JSON.parse(m.body).k);
+    expect(kinds).toContain('warAtk');
+    expect(kinds).toContain('zoneTaken');
     expect(s.claimWarIncome('a', next)).toBeNull();
     expect(s.claimWarIncome('b', next)).toBeNull();
   });

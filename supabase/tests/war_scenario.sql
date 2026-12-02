@@ -38,3 +38,8 @@ select 'd inner now reachable' as step, (war_begin(:'inner_zone')->>'zone') = :'
 select t_as('00000000-0000-0000-0000-00000000000e');
 select 'e income (no zones)' as step, coalesce(claim_war_income()::text, 'null');
 reset role;
+-- Новости клана (миграция 0009): штурм и захват зоны.
+select 'news: attack' as step, count(*) > 0 from clan_messages
+  where kind = 'system' and body::jsonb ->> 'k' = 'warAtk' and clan_id = (select id from clans where tag = 'СЕВ');
+select 'news: zone taken' as step, count(*) > 0 from clan_messages
+  where kind = 'system' and body::jsonb ->> 'k' = 'zoneTaken' and clan_id = (select id from clans where tag = 'СЕВ');

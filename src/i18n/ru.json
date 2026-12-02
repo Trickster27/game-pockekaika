@@ -1009,7 +1009,13 @@
       "demote": "{name} больше не офицер",
       "leader": "{name} — новый глава клана",
       "kill": "Страж Разлома {level} ур. повержен! Последний удар: {name}",
-      "levelUp": "Клан достиг {level} уровня!"
+      "levelUp": "Клан достиг {level} уровня!",
+      "warAtk": "⚔ {name} штурмует «{zone}»: +{points} очков осады",
+      "warDef": "🛡 {name} держит оборону «{zone}»: +{points} очков",
+      "zoneTaken": "🏴 Клан захватил «{zone}»!",
+      "zoneLost": "💔 «{zone}» потеряна — её взял клан [{tag}]",
+      "zoneHeld": "🛡 «{zone}» удержана: осада клана [{tag}] отбита",
+      "bossHit": "💥 {name} нанёс Стражу мощный удар: {damage}"
     },
     "system": "Клан",
     "chestsTitle": "Сундуки за попытку",

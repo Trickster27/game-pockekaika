@@ -33,7 +33,7 @@ import {
 } from '@/game';
 import type { BattleResult } from '@/core/battle';
 import type { Item } from '@/save/schema';
-import { formatNumber, tr } from '@/i18n';
+import { formatCompact, formatNumber, tr } from '@/i18n';
 import { SETS, SLOT_NAME, type Slot } from '@/content';
 import { platform } from './services';
 import { useGame, type RewardLine } from './store';
@@ -116,7 +116,14 @@ function listen() {
 export function systemText(m: ClanMessage): string {
   try {
     const b = JSON.parse(m.body) as ClanSystemBody;
-    return tr(`clan.sys.${b.k}`, b.a);
+    const a: Record<string, string | number> = { ...b.a };
+    // Зоны — по названию на языке игрока, крупные числа — коротко.
+    if (typeof a.zone === 'string') {
+      const z = zoneDef(a.zone);
+      if (z) a.zone = useI18n.getState().locale === 'en' ? z.name.en : z.name.ru;
+    }
+    for (const k of ['points', 'damage']) if (typeof a[k] === 'number') a[k] = formatCompact(a[k] as number);
+    return tr(`clan.sys.${b.k}`, a);
   } catch {
     return m.body;
   }
