@@ -8493,5 +8493,3584 @@
     ],
     "hand": [34, -77.8],
     "top": 110
+  },
+  "frost_wolf": {
+    "parts": [
+      {
+        "id": "tail",
+        "pivot": [-25.2, -31.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 10,
+          "period": 1.4,
+          "phase": 0
+        },
+        "follow": true
+      },
+      {
+        "id": "legsBack",
+        "pivot": [0, -27.3]
+      },
+      {
+        "id": "body",
+        "pivot": [0, -2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.03,
+          "period": 1.6,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "legsFront",
+        "pivot": [0, -27.3]
+      },
+      {
+        "id": "head",
+        "pivot": [25.2, -39.9],
+        "motion": {
+          "kind": "sway",
+          "amp": 4,
+          "period": 1.6,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      }
+    ],
+    "hand": [50.4, -42.0],
+    "top": 70,
+    "idle": "bob"
+  },
+  "rime_archer": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -72.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.6,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "quiver",
+        "pivot": [-10, -72.4],
+        "follow": true
+      },
+      {
+        "id": "hairBack",
+        "pivot": [0, -88.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 3,
+          "period": 1.68,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armBack",
+        "pivot": [-11, -69.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 2.8,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 2.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -78.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 2.8,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -88.7],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -100.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.7999999999999998,
+          "period": 1.68,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [11, -69.4],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 2.8,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "spark",
+        "pivot": [34, -76.4],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.5,
+          "period": 1.6,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [34, -76.4],
+    "top": 110
+  },
+  "frost_troll": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-21, -75.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.4,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.4,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -85.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -109.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.4,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [21, -75.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.4,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [44, -108.2],
+    "top": 116,
+    "idle": "heavy"
+  },
+  "ice_maiden": {
+    "parts": [
+      {
+        "id": "hairBack",
+        "pivot": [0, -87.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 4.0,
+          "period": 1.7999999999999998,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armBack",
+        "pivot": [-11, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -87.0],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -98.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 1.7999999999999998,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -98.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [11, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "morana": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -78.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.6,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "hairBack",
+        "pivot": [0, -95.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 4.0,
+          "period": 1.7999999999999998,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armBack",
+        "pivot": [-11, -75.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -84.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -95.7],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -107.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 1.7999999999999998,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -107.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [11, -75.1],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -129.2],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -129.2],
+    "top": 120
+  },
+  "warden_ghost": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -75.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -71.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -42.4]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -38.4],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -81.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -103.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -71.3],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -65.7],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 2.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [42, -107.1],
+    "top": 110
+  },
+  "gargoyle": {
+    "parts": [
+      {
+        "id": "wings",
+        "pivot": [0, -70],
+        "motion": {
+          "kind": "sway",
+          "amp": 5,
+          "period": 2.4,
+          "phase": 0
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-21, -69.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.4,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -41.6]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -37.6],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.4,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -79.6],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -101.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.4,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [21, -69.8],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.4,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [44, -104.1],
+    "top": 108,
+    "idle": "heavy"
+  },
+  "lich_scribe": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -71.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.6,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-14, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -97.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [14, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "oath_knight": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -75.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -71.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -42.4]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -38.4],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -81.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -103.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -71.3],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -107.1],
+    "top": 110,
+    "idle": "heavy"
+  },
+  "orvin": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -79.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -75.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -85.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -109.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -75.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -69.4],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 2.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [42, -110.2],
+    "top": 116
+  },
+  "bog_toad": {
+    "parts": [
+      {
+        "id": "tail",
+        "pivot": [-22.8, -28.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 10,
+          "period": 1.4,
+          "phase": 0
+        },
+        "follow": true
+      },
+      {
+        "id": "legsBack",
+        "pivot": [0, -24.7]
+      },
+      {
+        "id": "body",
+        "pivot": [0, -2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.03,
+          "period": 1.6,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "legsFront",
+        "pivot": [0, -24.7]
+      },
+      {
+        "id": "head",
+        "pivot": [22.8, -36.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 4,
+          "period": 1.6,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      }
+    ],
+    "hand": [45.6, -38.0],
+    "top": 60,
+    "idle": "bob"
+  },
+  "mire_wisp": {
+    "parts": [
+      {
+        "id": "tail",
+        "pivot": [0, -25.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 5,
+          "period": 1.8,
+          "phase": 0
+        }
+      },
+      {
+        "id": "body",
+        "pivot": [0, -51.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.05,
+          "period": 1.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -56.1],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.5,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [0, -56.1],
+    "top": 84,
+    "idle": "float"
+  },
+  "rot_golem": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-21, -78.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.4,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -46.4]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -42.4],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.4,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -88.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [21, -78.4],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.4,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [44, -110.3],
+    "top": 120,
+    "idle": "heavy"
+  },
+  "plague_doctor": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-14, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -97.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [14, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "rot_mother": {
+    "parts": [
+      {
+        "id": "aura",
+        "pivot": [0, -60],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 3,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -20]
+      },
+      {
+        "id": "body",
+        "pivot": [0, -10],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.025,
+          "period": 2.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "maw",
+        "pivot": [0, -40],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.08,
+          "period": 2.8,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -80],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [40, -60],
+        "motion": {
+          "kind": "swing",
+          "amp": 3,
+          "period": 2.8,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [58, -18],
+    "top": 132,
+    "idle": "heavy"
+  },
+  "clock_guard": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-19, -71.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -42.4]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -38.4],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -81.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -103.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -71.3],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -107.1],
+    "top": 110,
+    "idle": "heavy"
+  },
+  "steam_spider": {
+    "parts": [
+      {
+        "id": "legs",
+        "pivot": [0, -26],
+        "motion": {
+          "kind": "sway",
+          "amp": 2,
+          "period": 0.8,
+          "phase": 0
+        }
+      },
+      {
+        "id": "body",
+        "pivot": [0, -30],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.04,
+          "period": 1.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "steam",
+        "pivot": [0, -60],
+        "motion": {
+          "kind": "bob",
+          "amp": 4,
+          "period": 1.6,
+          "phase": 0.0
+        },
+        "role": "fx"
+      }
+    ],
+    "hand": [0, -36],
+    "top": 86,
+    "idle": "bob"
+  },
+  "brass_gunner": {
+    "parts": [
+      {
+        "id": "quiver",
+        "pivot": [-10, -72.4],
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-13, -69.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 2.8,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 2.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -78.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 2.8,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -88.7],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -99.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.7999999999999998,
+          "period": 1.68,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -99.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 2.8,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [13, -69.4],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 2.8,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "spark",
+        "pivot": [34, -76.4],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.5,
+          "period": 1.6,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [34, -76.4],
+    "top": 110
+  },
+  "gear_tinker": {
+    "parts": [
+      {
+        "id": "hairBack",
+        "pivot": [0, -76.6],
+        "motion": {
+          "kind": "sway",
+          "amp": 4.0,
+          "period": 1.7999999999999998,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armBack",
+        "pivot": [-14, -59.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -35.2]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -31.2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -67.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -76.6],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -85.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 1.7999999999999998,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -85.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [14, -59.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -117.8],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -117.8],
+    "top": 98
+  },
+  "grand_engine": {
+    "parts": [
+      {
+        "id": "aura",
+        "pivot": [0, -60],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 3,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -20]
+      },
+      {
+        "id": "body",
+        "pivot": [0, -10],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.025,
+          "period": 2.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -80],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "horns",
+        "pivot": [0, -96],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 2.8,
+          "phase": 0
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [40, -60],
+        "motion": {
+          "kind": "swing",
+          "amp": 3,
+          "period": 2.8,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [58, -18],
+    "top": 132,
+    "idle": "heavy"
+  },
+  "moon_moth": {
+    "parts": [
+      {
+        "id": "wings",
+        "pivot": [0, -54.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 10,
+          "period": 1.2,
+          "phase": 0
+        },
+        "follow": true
+      },
+      {
+        "id": "body",
+        "pivot": [0, -54.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.05,
+          "period": 1.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -59.4],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.5,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [0, -59.4],
+    "top": 88,
+    "idle": "float"
+  },
+  "werewolf": {
+    "parts": [
+      {
+        "id": "mane",
+        "pivot": [0, -80],
+        "motion": {
+          "kind": "sway",
+          "amp": 3,
+          "period": 2,
+          "phase": 0
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-21, -74.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.4,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.4,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -84.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -107.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.4,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [21, -74.1],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.4,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [44, -107.2],
+    "top": 114,
+    "idle": "heavy"
+  },
+  "silver_sentinel": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -75.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -71.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -42.4]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -38.4],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -81.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -103.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -71.3],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -107.1],
+    "top": 110,
+    "idle": "heavy"
+  },
+  "moon_priestess": {
+    "parts": [
+      {
+        "id": "hairBack",
+        "pivot": [0, -87.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 4.0,
+          "period": 1.7999999999999998,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armBack",
+        "pivot": [-11, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -87.0],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -98.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 1.7999999999999998,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -98.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [11, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "irel": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -79.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.6,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "hairBack",
+        "pivot": [0, -97.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 4.0,
+          "period": 1.7999999999999998,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armBack",
+        "pivot": [-11, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -85.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -97.4],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -109.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 1.7999999999999998,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -109.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [11, -76.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -130.2],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -130.2],
+    "top": 122
+  },
+  "corsair": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -72.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -68.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -78.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -99.4],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -68.4],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -105.0],
+    "top": 106
+  },
+  "sharkman": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-21, -75.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.4,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.4,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -85.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -109.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.4,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [21, -75.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.4,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [44, -108.2],
+    "top": 116,
+    "idle": "heavy"
+  },
+  "reef_golem": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-21, -79.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.4,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -47.2]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -43.2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.4,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -90.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [21, -79.8],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.4,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [44, -111.4],
+    "top": 122,
+    "idle": "heavy"
+  },
+  "sea_witch": {
+    "parts": [
+      {
+        "id": "hairBack",
+        "pivot": [0, -87.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 4.0,
+          "period": 1.7999999999999998,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armBack",
+        "pivot": [-11, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -87.0],
+        "motion": {
+          "kind": "blink",
+          "period": 4.0,
+          "phase": 0.7
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "hairFront",
+        "pivot": [0, -98.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 1.7999999999999998,
+          "phase": 1.1
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [11, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "kraken": {
+    "parts": [
+      {
+        "id": "aura",
+        "pivot": [0, -60],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 3,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "tentacles",
+        "pivot": [0, -10],
+        "motion": {
+          "kind": "sway",
+          "amp": 6,
+          "period": 2.2,
+          "phase": 0
+        }
+      },
+      {
+        "id": "body",
+        "pivot": [0, -40],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.03,
+          "period": 2.6,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -50],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.3,
+          "period": 1.6,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [40, -40],
+        "motion": {
+          "kind": "swing",
+          "amp": 5,
+          "period": 2.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [64, -98],
+    "top": 128,
+    "idle": "heavy"
+  },
+  "drakonid": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-19, -72.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -43.2]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -39.2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -82.6],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -105.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -72.7],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -108.2],
+    "top": 112
+  },
+  "wyvern": {
+    "parts": [
+      {
+        "id": "tail",
+        "pivot": [-25.2, -31.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 10,
+          "period": 1.4,
+          "phase": 0
+        },
+        "follow": true
+      },
+      {
+        "id": "legsBack",
+        "pivot": [0, -27.3]
+      },
+      {
+        "id": "body",
+        "pivot": [0, -2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.03,
+          "period": 1.6,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "legsFront",
+        "pivot": [0, -27.3]
+      },
+      {
+        "id": "head",
+        "pivot": [25.2, -39.9],
+        "motion": {
+          "kind": "sway",
+          "amp": 4,
+          "period": 1.6,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      }
+    ],
+    "hand": [50.4, -42.0],
+    "top": 78,
+    "idle": "bob"
+  },
+  "dragon_guard": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-19, -75.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -85.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -109.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -75.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -110.2],
+    "top": 116,
+    "idle": "heavy"
+  },
+  "ash_shaman": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-14, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -97.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [14, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "ignar": {
+    "parts": [
+      {
+        "id": "aura",
+        "pivot": [-8, -60],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 3,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "wings",
+        "pivot": [-8, -80],
+        "motion": {
+          "kind": "sway",
+          "amp": 4,
+          "period": 2.6,
+          "phase": 0
+        }
+      },
+      {
+        "id": "tail",
+        "pivot": [-34, -30],
+        "motion": {
+          "kind": "sway",
+          "amp": 8,
+          "period": 2.2,
+          "phase": 0
+        }
+      },
+      {
+        "id": "legs",
+        "pivot": [-8, -20]
+      },
+      {
+        "id": "body",
+        "pivot": [-8, -40],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.025,
+          "period": 2.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [20, -88],
+        "motion": {
+          "kind": "sway",
+          "amp": 3,
+          "period": 2.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [22, -50],
+        "motion": {
+          "kind": "swing",
+          "amp": 3,
+          "period": 2.8,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [54, -90],
+    "top": 130,
+    "idle": "heavy"
+  },
+  "sleep_wisp": {
+    "parts": [
+      {
+        "id": "tail",
+        "pivot": [0, -25.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 5,
+          "period": 1.8,
+          "phase": 0
+        }
+      },
+      {
+        "id": "body",
+        "pivot": [0, -51.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.05,
+          "period": 1.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -56.1],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.5,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [0, -56.1],
+    "top": 84,
+    "idle": "float"
+  },
+  "nightmare": {
+    "parts": [
+      {
+        "id": "tail",
+        "pivot": [-27.6, -34.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 10,
+          "period": 1.4,
+          "phase": 0
+        },
+        "follow": true
+      },
+      {
+        "id": "legsBack",
+        "pivot": [0, -29.9]
+      },
+      {
+        "id": "body",
+        "pivot": [0, -2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.03,
+          "period": 1.6,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "legsFront",
+        "pivot": [0, -29.9]
+      },
+      {
+        "id": "head",
+        "pivot": [27.6, -43.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 4,
+          "period": 1.6,
+          "phase": 0.5
+        },
+        "follow": true,
+        "role": "head"
+      }
+    ],
+    "hand": [55.2, -46.0],
+    "top": 78,
+    "idle": "bob"
+  },
+  "dream_keeper": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -75.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -71.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -42.4]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -38.4],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -81.1],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -103.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -71.3],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -107.1],
+    "top": 110,
+    "idle": "heavy"
+  },
+  "faceless": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -76.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -72.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -43.2]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -39.2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -82.6],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -105.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -72.7],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -108.2],
+    "top": 112
+  },
+  "nightmare_king": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -83.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -79.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -47.2]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -43.2],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -90.3],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -115.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -79.8],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -73.2],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 2.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [42, -113.4],
+    "top": 122
+  },
+  "soul_eater": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-21, -75.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.4,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.4,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -85.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.4,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [21, -75.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.4,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "souls",
+        "pivot": [0, -60],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.5,
+          "period": 1.8,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [44, -108.2],
+    "top": 116,
+    "idle": "heavy"
+  },
+  "void_jester": {
+    "parts": [
+      {
+        "id": "armBack",
+        "pivot": [-14, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -97.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [14, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "void_knight": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -79.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -75.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -44.8]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -40.8],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -85.7],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -109.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -75.5],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [42, -110.2],
+    "top": 116,
+    "idle": "heavy"
+  },
+  "void_prince": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -85.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-19, -81.2],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.2,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -48.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -44.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.2,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -91.8],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.2,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -117.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.2,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [19, -81.2],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.2,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -74.4],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 2.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [42, -114.4],
+    "top": 124
+  },
+  "void_maw": {
+    "parts": [
+      {
+        "id": "tail",
+        "pivot": [0, -33.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 5,
+          "period": 1.8,
+          "phase": 0
+        }
+      },
+      {
+        "id": "body",
+        "pivot": [0, -66.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.05,
+          "period": 1.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "glow",
+        "pivot": [0, -72.6],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.5,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [0, -72.6],
+    "top": 100,
+    "idle": "float"
+  },
+  "star_shepherd": {
+    "parts": [
+      {
+        "id": "cape",
+        "pivot": [0, -71.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.6,
+          "period": 3,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "armBack",
+        "pivot": [-14, -68.0],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 3.0,
+          "phase": 2.0
+        },
+        "follow": true
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -40.0]
+      },
+      {
+        "id": "torso",
+        "pivot": [0, -36.0],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.018,
+          "period": 3.0,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "head",
+        "pivot": [0, -76.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.8,
+          "period": 3.0,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "headgear",
+        "pivot": [0, -97.5],
+        "motion": {
+          "kind": "sway",
+          "amp": 2.4,
+          "period": 3.0,
+          "phase": 0.9
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [14, -68.0],
+        "motion": {
+          "kind": "swing",
+          "amp": 2.2,
+          "period": 3.0,
+          "phase": 1.3
+        },
+        "follow": true,
+        "role": "weapon"
+      },
+      {
+        "id": "orb",
+        "pivot": [26, -124.0],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.6,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "fx"
+      }
+    ],
+    "hand": [26, -124.0],
+    "top": 110
+  },
+  "devourer": {
+    "parts": [
+      {
+        "id": "aura",
+        "pivot": [0, -60],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 3,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "legs",
+        "pivot": [0, -20]
+      },
+      {
+        "id": "body",
+        "pivot": [0, -10],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.025,
+          "period": 2.8,
+          "phase": 0.0
+        }
+      },
+      {
+        "id": "maw",
+        "pivot": [0, -40],
+        "motion": {
+          "kind": "breathe",
+          "amp": 0.08,
+          "period": 2.8,
+          "phase": 0.5
+        },
+        "follow": true
+      },
+      {
+        "id": "eyes",
+        "pivot": [0, -80],
+        "motion": {
+          "kind": "pulse",
+          "amp": 0.4,
+          "period": 1.4,
+          "phase": 0.0
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "horns",
+        "pivot": [0, -96],
+        "motion": {
+          "kind": "sway",
+          "amp": 1.5,
+          "period": 2.8,
+          "phase": 0
+        },
+        "follow": true,
+        "role": "head"
+      },
+      {
+        "id": "armFront",
+        "pivot": [40, -60],
+        "motion": {
+          "kind": "swing",
+          "amp": 3,
+          "period": 2.8,
+          "phase": 0.4
+        },
+        "follow": true,
+        "role": "weapon"
+      }
+    ],
+    "hand": [58, -18],
+    "top": 132,
+    "idle": "heavy"
   }
 }

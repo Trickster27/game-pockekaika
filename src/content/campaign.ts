@@ -30,7 +30,7 @@ export interface ChapterDef {
   name: string;
   desc: string;
   /** Ключ фона для рендера. */
-  scene: 'mist' | 'cathedral' | 'forge' | 'dusk' | 'sky' | 'rift' | 'glass' | 'roots';
+  scene: import('@/render/pixi/battle/background').SceneKey;
   stages: StageDef[];
 }
 
@@ -41,8 +41,12 @@ interface ChapterSpec {
   /** Прислужники главы: первые два — с первых этапов, остальные появляются дальше. */
   minions: [string, string, ...string[]];
   boss: string;
-  baseLevel: number;
+  /** Уровень врагов на первом этапе и у босса. Кривая сверена симуляцией профилей игрока (день 1…150). */
+  levels: [number, number];
   energy: number;
+  /** Ярость босса (прирост атаки за его ход) и иммунитет к оглушению. */
+  bossEnrage?: number;
+  bossCcImmune?: boolean;
   stageNames: string[];
 }
 
@@ -53,7 +57,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'mist',
     minions: ['wraith', 'hound', 'shade_archer', 'gloom_knight'],
     boss: 'colossus',
-    baseLevel: 1,
+    levels: [1, 13],
     energy: 6,
     stageNames: [
       'Опушка Мглы',
@@ -74,7 +78,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'cathedral',
     minions: ['drowned', 'eel', 'siren', 'crab'],
     boss: 'abbess',
-    baseLevel: 15,
+    levels: [15, 30],
     energy: 8,
     stageNames: [
       'Затопленная паперть',
@@ -95,7 +99,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'forge',
     minions: ['imp', 'golem', 'firedrake', 'cultist'],
     boss: 'emberlord',
-    baseLevel: 31,
+    levels: [32, 52],
     energy: 10,
     stageNames: [
       'Пепельный тракт',
@@ -116,7 +120,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'dusk',
     minions: ['dusk_wisp', 'eclipse_wolf', 'shard_golem', 'dusk_priest', 'star_lancer'],
     boss: 'eclipse_queen',
-    baseLevel: 47,
+    levels: [52, 75],
     energy: 12,
     stageNames: [
       'Граница теней',
@@ -137,7 +141,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'sky',
     minions: ['sky_sentinel', 'storm_harpy', 'sun_acolyte', 'cloud_serpent', 'gilded_knight'],
     boss: 'storm_king',
-    baseLevel: 62,
+    levels: [72, 96],
     energy: 14,
     stageNames: [
       'Облачный мост',
@@ -158,7 +162,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'rift',
     minions: ['rift_spawn', 'void_mirror', 'star_wraith', 'null_priest', 'rift_spawn'],
     boss: 'void_herald',
-    baseLevel: 76,
+    levels: [92, 120],
     energy: 16,
     stageNames: [
       'Край трещины',
@@ -180,7 +184,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'glass',
     minions: ['glass_scorpion', 'star_eater', 'glass_knight', 'dune_priest'],
     boss: 'sun_eater',
-    baseLevel: 92,
+    levels: [116, 150],
     energy: 18,
     stageNames: [
       'Кромка стекла',
@@ -201,7 +205,7 @@ const SPECS: ChapterSpec[] = [
     scene: 'roots',
     minions: ['root_horror', 'heart_warden', 'devourer_spawn', 'star_eater'],
     boss: 'devourer_avatar',
-    baseLevel: 108,
+    levels: [146, 184],
     energy: 20,
     stageNames: [
       'Спуск в корни',
@@ -216,6 +220,236 @@ const SPECS: ChapterSpec[] = [
       'Сердце мира',
     ],
   },
+  // ═════════ Книга III: Пепел звёзд ═════════
+  {
+    name: 'Ледяной предел',
+    desc: 'Без целого Солнца север замёрз. Метель здесь живая — и служит той, что крадёт тепло у костров.',
+    scene: 'frost',
+    minions: ['frost_wolf', 'rime_archer', 'frost_troll', 'ice_maiden'],
+    boss: 'morana',
+    levels: [178, 192],
+    energy: 20,
+    bossEnrage: 0.03,
+    stageNames: [
+      'Последний костёр',
+      'Волчий наст',
+      'Замёрзший тракт',
+      'Ледяные зубья',
+      'Деревня без огня',
+      'Тролличий перевал',
+      'Хрустальная роща',
+      'Озеро зеркал',
+      'Врата метели',
+      'Чертог Мораны',
+    ],
+  },
+  {
+    name: 'Город Первых Хранителей',
+    desc: 'Руины столицы Ордена, которой нет на картах. Здесь первые Хранители решили разбить Солнце — и камень это помнит.',
+    scene: 'ruins',
+    minions: ['warden_ghost', 'gargoyle', 'lich_scribe', 'oath_knight'],
+    boss: 'orvin',
+    levels: [190, 214],
+    energy: 20,
+    bossEnrage: 0.03,
+    stageNames: [
+      'Заросшие ворота',
+      'Улица статуй',
+      'Площадь клятв',
+      'Горгульи шпили',
+      'Великая библиотека',
+      'Зал летописей',
+      'Склеп Хранителей',
+      'Мост присяги',
+      'Башня звездочётов',
+      'Трон Первого Хранителя',
+    ],
+  },
+  {
+    name: 'Чумные топи',
+    desc: 'Там, куда упала кровь раненого Пожирателя, земля сгнила в болото. Туман здесь кашляет.',
+    scene: 'swamp',
+    minions: ['bog_toad', 'mire_wisp', 'rot_golem', 'plague_doctor'],
+    boss: 'rot_mother',
+    levels: [208, 226],
+    energy: 20,
+    bossEnrage: 0.035,
+    bossCcImmune: true,
+    stageNames: [
+      'Гнилая гать',
+      'Жабьи кочки',
+      'Огоньки на воде',
+      'Деревня на сваях',
+      'Чумной лазарет',
+      'Топь костей',
+      'Грибной лес',
+      'Чёрный омут',
+      'Гнездо мух',
+      'Колыбель Матери Гнили',
+    ],
+  },
+  {
+    name: 'Часовой город',
+    desc: 'Гномы строили машину, чтобы собрать Солнце заново. Машина достроила себя сама — и решила, что люди ей мешают.',
+    scene: 'clock',
+    minions: ['clock_guard', 'steam_spider', 'brass_gunner', 'gear_tinker'],
+    boss: 'grand_engine',
+    levels: [220, 232],
+    energy: 20,
+    bossEnrage: 0.035,
+    bossCcImmune: true,
+    stageNames: [
+      'Паровые ворота',
+      'Улица шестерён',
+      'Литейный квартал',
+      'Паучьи пути',
+      'Башня маятника',
+      'Цех латуни',
+      'Мастерская мастеров',
+      'Сердечник',
+      'Главная пружина',
+      'Зал Великого Механизма',
+    ],
+  },
+  {
+    name: 'Лунный храм',
+    desc: 'Луна — сестра Солнца — сто лет держала цепи Пожирателя. Теперь её жрицы решили, что мир должен уснуть, чтобы цепи не порвались.',
+    scene: 'moon',
+    minions: ['moon_moth', 'werewolf', 'silver_sentinel', 'moon_priestess'],
+    boss: 'irel',
+    levels: [228, 244],
+    energy: 22,
+    bossEnrage: 0.04,
+    bossCcImmune: true,
+    stageNames: [
+      'Серебряная лестница',
+      'Сад мотыльков',
+      'Волчья ночь',
+      'Зеркальный пруд',
+      'Галерея затмений',
+      'Келья сна',
+      'Колоннада стражей',
+      'Купол звёзд',
+      'Лунные цепи',
+      'Алтарь Ирэль',
+    ],
+  },
+  // ═════════ Книга IV: Последний рассвет ═════════
+  {
+    name: 'Море бурь',
+    desc: 'Цепи Луны ослабли, и Пожиратель потянулся к миру через море. Корабли идут ко дну, а из глубины поднимается Кракен.',
+    scene: 'sea',
+    minions: ['corsair', 'sharkman', 'reef_golem', 'sea_witch'],
+    boss: 'kraken',
+    levels: [250, 300],
+    energy: 22,
+    bossEnrage: 0.04,
+    bossCcImmune: true,
+    stageNames: [
+      'Гавань утопленных',
+      'Палуба корсаров',
+      'Акульи рифы',
+      'Остров-маяк',
+      'Кладбище кораблей',
+      'Штормовой пролив',
+      'Коралловый храм',
+      'Око шторма',
+      'Бездонная впадина',
+      'Логово Кракена',
+    ],
+  },
+  {
+    name: 'Драконий хребет',
+    desc: 'Последние драконы спят на хребте, согревая горы своим огнём. Пустота шепчет им во сне — и один уже проснулся.',
+    scene: 'dragon',
+    minions: ['drakonid', 'wyvern', 'dragon_guard', 'ash_shaman'],
+    boss: 'ignar',
+    levels: [280, 306],
+    energy: 22,
+    bossEnrage: 0.045,
+    bossCcImmune: true,
+    stageNames: [
+      'Подножие пепла',
+      'Гнёзда виверн',
+      'Тропа чешуи',
+      'Святилище огня',
+      'Кладка драконов',
+      'Обсидиановый мост',
+      'Перевал дыхания',
+      'Сокровищница',
+      'Пик бури',
+      'Гнездо Игнара',
+    ],
+  },
+  {
+    name: 'Чертоги Сна',
+    desc: 'Пожиратель не может войти в мир, пока мир не спит. Поэтому он пришёл в сны — и строит там свою дорогу.',
+    scene: 'dream',
+    minions: ['sleep_wisp', 'nightmare', 'dream_keeper', 'faceless'],
+    boss: 'nightmare_king',
+    levels: [310, 355],
+    energy: 24,
+    bossEnrage: 0.045,
+    bossCcImmune: true,
+    stageNames: [
+      'Порог дрёмы',
+      'Лестница вниз',
+      'Детская комната',
+      'Бесконечный коридор',
+      'Сад чужих снов',
+      'Безликий бал',
+      'Перевёрнутый город',
+      'Колодец страхов',
+      'Дорога кошмаров',
+      'Трон Короля Кошмаров',
+    ],
+  },
+  {
+    name: 'Пустотный двор',
+    desc: 'За краем снов — двор Пожирателя. Здесь служат те, кто уже был им съеден, и они рады гостям.',
+    scene: 'court',
+    minions: ['soul_eater', 'void_jester', 'void_knight', 'devourer_spawn'],
+    boss: 'void_prince',
+    levels: [350, 425],
+    energy: 24,
+    bossEnrage: 0.05,
+    bossCcImmune: true,
+    stageNames: [
+      'Ворота без стен',
+      'Аллея съеденных',
+      'Зал шутов',
+      'Пиршественный стол',
+      'Галерея пустых рам',
+      'Казармы теней',
+      'Тронный путь',
+      'Зеркало голода',
+      'Покои Князя',
+      'Престол Князя Пустоты',
+    ],
+  },
+  {
+    name: 'Сердце Пожирателя',
+    desc: 'Внутри бога, который ест звёзды, бьётся сердце из всех проглоченных солнц. Последний бой — за рассвет.',
+    scene: 'heart',
+    minions: ['void_maw', 'star_shepherd', 'void_knight', 'star_wraith'],
+    boss: 'devourer',
+    levels: [410, 468],
+    energy: 24,
+    bossEnrage: 0.05,
+    bossCcImmune: true,
+    stageNames: [
+      'Глотка мира',
+      'Река мёртвых звёзд',
+      'Кладбище солнц',
+      'Пасти без конца',
+      'Пастбище звёзд',
+      'Жилы пустоты',
+      'Свет внутри',
+      'Последний страж',
+      'Порог сердца',
+      'Сердце Пожирателя',
+    ],
+  },
 ];
 
 export const STAGES_PER_CHAPTER = 10;
@@ -223,8 +457,10 @@ export const STAGES_PER_CHAPTER = 10;
 function buildStage(spec: ChapterSpec, chapter: number, index: number): StageDef {
   const id = `${chapter}-${index}`;
   const rng = new Rng(hashSeed(`stage:${id}`));
-  const g = (chapter - 1) * STAGES_PER_CHAPTER + index; // сквозной номер этапа 1..30
-  const level = Math.round(spec.baseLevel + (index - 1) * (chapter === 1 ? 1.25 : 1.4));
+  const g = (chapter - 1) * STAGES_PER_CHAPTER + index; // сквозной номер этапа
+  const [from, to] = spec.levels;
+  // Уровень растёт по главе ровно: первый этап — from, босс — to (у босса ещё +2).
+  const level = Math.round(from + ((to - 2 - from) * (index - 1)) / (STAGES_PER_CHAPTER - 1));
   const boss = index === STAGES_PER_CHAPTER;
   const waveCount = index <= 3 ? 2 : 3;
   const waves: StageEnemy[][] = [];
@@ -233,7 +469,13 @@ function buildStage(spec: ChapterSpec, chapter: number, index: number): StageDef
     if (boss && last) {
       waves.push([
         { id: spec.minions[0], level },
-        { id: spec.boss, level: level + 2, boss: true },
+        {
+          id: spec.boss,
+          level: level + 2,
+          boss: true,
+          ...(spec.bossEnrage ? { enrage: spec.bossEnrage } : {}),
+          ...(spec.bossCcImmune ? { ccImmune: true } : {}),
+        },
         { id: spec.minions[1], level },
       ]);
       continue;
@@ -243,9 +485,10 @@ function buildStage(spec: ChapterSpec, chapter: number, index: number): StageDef
     const size = Math.min(5, baseSize + (last && index >= 7 ? 1 : 0));
     const wave: StageEnemy[] = [];
     const pool = index <= 2 ? spec.minions.slice(0, 2) : index <= 5 ? spec.minions.slice(0, 3) : spec.minions;
-    // Элита и чемпионы появляются чаще ближе к концу главы и в поздних главах.
-    const eliteChance = chapter === 1 && index < 3 ? 0 : 0.06 + 0.025 * index + 0.05 * (chapter - 1);
-    const champChance = index >= 6 ? 0.03 + 0.02 * (chapter - 1) : 0;
+    // Элита и чемпионы появляются чаще ближе к концу главы и в поздних главах (с потолком).
+    const eliteChance =
+      chapter === 1 && index < 3 ? 0 : Math.min(0.55, 0.06 + 0.025 * index + 0.05 * (chapter - 1));
+    const champChance = index >= 6 ? Math.min(0.3, 0.03 + 0.02 * (chapter - 1)) : 0;
     for (let i = 0; i < size; i++) {
       const r = rng.next();
       const tier = r < champChance ? 'champion' : r < champChance + eliteChance ? 'elite' : 'normal';
@@ -262,7 +505,7 @@ function buildStage(spec: ChapterSpec, chapter: number, index: number): StageDef
     waves,
     energy: spec.energy,
     rewards: { gold: 120 + 45 * g, heroXp: 60 + 30 * g, playerXp: 10 + 3 * g },
-    firstClear: { gold: 300 + 60 * g, shards: boss ? 120 : 30 },
+    firstClear: { gold: 300 + 60 * g, shards: boss ? (chapter >= 9 ? 200 : 120) : chapter >= 9 ? 45 : 30 },
   };
 }
 

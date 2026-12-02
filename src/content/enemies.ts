@@ -1,4 +1,5 @@
 import type { EnemyDef } from '@/core/content';
+import { ENEMIES_B3 } from './book3Enemies';
 
 export const ENEMIES: EnemyDef[] = [
   // Глава 1: Мглистые пустоши
@@ -397,4 +398,5 @@ export const ENEMIES: EnemyDef[] = [
     boss: true,
     thorns: 0.15,
   },
+  ...ENEMIES_B3,
 ];

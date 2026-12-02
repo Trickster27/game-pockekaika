@@ -116,6 +116,8 @@ export interface BattleUnit {
   phased?: boolean;
   /** Враг уже вставал (утопленники). */
   rose?: boolean;
+  /** Мираж (закон «Сон»): первый удар по врагу почти не наносит урона. */
+  mirage?: boolean;
 }
 
 export type BattleEvent =
@@ -149,7 +151,27 @@ export type BattleEvent =
   | { t: 'immune'; uid: string; what: 'stun' | 'tm' }
   | { t: 'enrage'; uid: string; stacks: number; atk: number }
   /** Механика врагов сработала (закон главы, фаза босса): uid — кто, what — что именно. */
-  | { t: 'mech'; mech: string; uid: string; what: 'veil' | 'rise' | 'storm' | 'blast' | 'phase' }
+  | {
+      t: 'mech';
+      mech: string;
+      uid: string;
+      what:
+        | 'veil'
+        | 'rise'
+        | 'storm'
+        | 'blast'
+        | 'phase'
+        | 'chill'
+        | 'rage'
+        | 'rot'
+        | 'gear'
+        | 'moon'
+        | 'wave'
+        | 'flame'
+        | 'mirage'
+        | 'hunger'
+        | 'doom';
+    }
   /** Совместный приём парной связки: напарник (uid) отвечает на ульту героя from. */
   | { t: 'duo'; duo: string; uid: string; from: string; targets: string[]; fx: string }
   | { t: 'end'; winner: Side | 'draw'; stars: number; turns: number };

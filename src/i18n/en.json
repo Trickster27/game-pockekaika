@@ -164,6 +164,7 @@
     "firstClear": "First clear",
     "power": "Team power",
     "fight": "Fight",
+    "book": "Book {n}",
     "expand": "Stage details",
     "collapse": "Collapse",
     "energy": "⚡ {n}",
@@ -1551,7 +1552,16 @@
     "dispel": "Buffs removed",
     "revive": "Revived!",
     "phase": "Second phase!",
-    "rise": "Rises!"
+    "rise": "Rises!",
+    "chill": "Frozen!",
+    "rage": "Rage!",
+    "rot": "Rot",
+    "gear": "Wind-up!",
+    "wave": "Wave!",
+    "flame": "Ablaze",
+    "mirage": "Mirage!",
+    "hunger": "Devoured",
+    "doom": "A star dies"
   },
   "time": {
     "dh": "{d}d {h}h",

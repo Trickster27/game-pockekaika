@@ -534,13 +534,30 @@ export class BattleView {
           const v = this.views.get(e.uid);
           const md = mechDef(e.mech as MechId);
           const name = md ? (useI18n.getState().locale === 'en' ? md.name.en : md.name.ru) : '';
-          if (e.what === 'veil' && !this.mechShown) {
+          if (e.what !== 'phase' && !this.mechShown) {
             this.mechShown = true;
             this.banner(`${md?.icon ?? ''} ${name}`, '#cdb8ff');
           }
           if (e.what === 'phase') this.banner(`${md?.icon ?? ''} ${tr('fx.phase')}`, '#ff8a6a');
           if (v) {
             if (e.what === 'rise') this.label(v, tr('fx.rise'), '#7fd8ff');
+            // Законы Книг III–IV: короткая подпись над бойцом и вспышка своего цвета.
+            const MECH_FX: Partial<Record<string, [string, string]>> = {
+              chill: ['fx.chill', '#bfe8ff'],
+              rage: ['fx.rage', '#ffb070'],
+              rot: ['fx.rot', '#9be07a'],
+              gear: ['fx.gear', '#f0c860'],
+              wave: ['fx.wave', '#7fd8ff'],
+              flame: ['fx.flame', '#ff8a4a'],
+              mirage: ['fx.mirage', '#d8c8ff'],
+              hunger: ['fx.hunger', '#c88aff'],
+              doom: ['fx.doom', '#ff6a8a'],
+            };
+            const mf = MECH_FX[e.what];
+            if (mf) {
+              this.label(v, tr(mf[0]), mf[1]);
+              this.ring(v.x, v.y - v.top * 0.5, mf[1], 50 * v.scale, 3, 300);
+            }
             if (e.what === 'storm') {
               this.burst(v.x, v.y - v.top - 40, 18, ['#cfe6ff', '#ffffff', '#8ab8ff'], {
                 sp: [80, 240],

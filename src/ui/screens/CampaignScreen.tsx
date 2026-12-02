@@ -44,7 +44,27 @@ const CHAPTER_COLOR = [
   '#e0a0ff',
   '#ffd36b',
   '#5fb070',
+  // Книги III–IV
+  '#9fd8ff',
+  '#f0d890',
+  '#9be07a',
+  '#f0b860',
+  '#c8d0ff',
+  '#4fd6e0',
+  '#ff8a4a',
+  '#ffa8e8',
+  '#c88aff',
+  '#ffd36b',
 ];
+
+/** Книги кампании: вкладки глав показываются по книге, чтобы 18 глав не занимали полэкрана. */
+const BOOKS = [
+  { n: 1, from: 1, to: 6 },
+  { n: 2, from: 7, to: 8 },
+  { n: 3, from: 9, to: 13 },
+  { n: 4, from: 14, to: 18 },
+] as const;
+const bookOf = (chapter: number) => BOOKS.find((b) => chapter >= b.from && chapter <= b.to) ?? BOOKS[0];
 
 const Star = ({ on }: { on: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -71,6 +91,7 @@ export default function CampaignScreen() {
   };
   const [chron, setChron] = useState(false);
   const ch = CHAPTERS[chapter - 1]!;
+  const book = bookOf(chapter);
   const color = CHAPTER_COLOR[chapter - 1]!;
   const branches = chapterBranches(chapter);
   const sel = [...ch.stages, ...branches.flatMap((b) => b.stages)].find((s) => s.id === selId) ?? null;
@@ -100,8 +121,29 @@ export default function CampaignScreen() {
 
   return (
     <>
+      <div className="book-tabs" role="tablist">
+        {BOOKS.map((bk) => {
+          const open = isStageUnlocked(save, `${bk.from}-1`);
+          return (
+            <button
+              key={bk.n}
+              type="button"
+              role="tab"
+              aria-selected={book.n === bk.n}
+              disabled={!open}
+              onClick={() =>
+                pickChapter(Math.min(bk.to, Math.max(bk.from, book.n === bk.n ? chapter : bk.from)))
+              }
+            >
+              {t('campaign.book', { n: ['I', 'II', 'III', 'IV'][bk.n - 1]! })}
+              {!open && ' 🔒'}
+            </button>
+          );
+        })}
+      </div>
       <div className="chap-tabs">
-        {CHAPTERS.map((c, i) => {
+        {CHAPTERS.filter((c) => c.id >= book.from && c.id <= book.to).map((c) => {
+          const i = c.id - 1;
           const unlocked = isStageUnlocked(save, c.stages[0]!.id);
           return (
             <button

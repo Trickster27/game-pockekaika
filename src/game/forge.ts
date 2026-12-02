@@ -71,5 +71,8 @@ export function rollGearDrop(save: SaveData, weights: RarityWeights, chance: num
 export function campaignDropWeights(chapter: number): RarityWeights {
   if (chapter <= 1) return { common: 70, rare: 25, epic: 5, legendary: 0 };
   if (chapter === 2) return { common: 40, rare: 40, epic: 17, legendary: 3 };
+  // Книги III–IV: трофеи лучше — иначе за силой для глав 9–18 не угнаться.
+  if (chapter >= 14) return { common: 0, rare: 22, epic: 50, legendary: 28 };
+  if (chapter >= 9) return { common: 5, rare: 33, epic: 44, legendary: 18 };
   return { common: 20, rare: 40, epic: 32, legendary: 8 };
 }

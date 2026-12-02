@@ -5,7 +5,26 @@ import type { RegionId } from './territory';
  * Обычные враги главы живут по её закону, а босс на половине здоровья входит во вторую фазу.
  * Те же законы действуют в боях за зоны карты войны (по области) и на тропах после боссов.
  */
-export type MechId = 'veil' | 'drowned' | 'molten' | 'dusk' | 'storm' | 'rift' | 'glass' | 'roots';
+export type MechId =
+  | 'veil'
+  | 'drowned'
+  | 'molten'
+  | 'dusk'
+  | 'storm'
+  | 'rift'
+  | 'glass'
+  | 'roots'
+  // Книги III–IV
+  | 'frost'
+  | 'memory'
+  | 'rot'
+  | 'clockwork'
+  | 'lunar'
+  | 'tide'
+  | 'dragonfire'
+  | 'dream'
+  | 'hunger'
+  | 'end';
 
 export interface MechDef {
   id: MechId;
@@ -123,9 +142,178 @@ export const MECHS: MechDef[] = [
     phase: { ru: 'Корни поднимают павших прислужников (50%).', en: 'Roots raise the fallen minions (50%).' },
     tip: { ru: 'Удары по всем: урон не теряется.', en: 'Area attacks: no damage is wasted.' },
   },
+  // ═════════ Книга III ═════════
+  {
+    id: 'frost',
+    icon: '❄',
+    name: { ru: 'Стужа', en: 'Deep Frost' },
+    desc: {
+      ru: 'Удар врага может заморозить героя: замедление на 2 хода (25%).',
+      en: 'An enemy hit may freeze a hero: slowed for 2 turns (25%).',
+    },
+    phase: {
+      ru: 'Ледяной панцирь (20%), отряд скован холодом, один герой застывает.',
+      en: 'Ice armour (20%), the team is chilled and one hero freezes solid.',
+    },
+    tip: {
+      ru: 'Очищение, ускорение и сопротивление; оберег не даёт замёрзнуть.',
+      en: 'Cleanse, haste and resistance; ward stops the freeze.',
+    },
+  },
+  {
+    id: 'memory',
+    icon: '🗿',
+    name: { ru: 'Память камня', en: 'Stone Memory' },
+    desc: {
+      ru: 'Павший враг злит остальных: +8% атаки каждому выжившему.',
+      en: 'A fallen enemy angers the rest: +8% ATK to every survivor.',
+    },
+    phase: {
+      ru: 'Босс поднимает павших (30%) и впадает в ярость.',
+      en: 'The boss raises the fallen (30%) and flies into a rage.',
+    },
+    tip: {
+      ru: 'Бить по всем ровно и добивать разом; ослабление атаки.',
+      en: 'Spread damage evenly and finish them together; attack-down.',
+    },
+  },
+  {
+    id: 'rot',
+    icon: '☣',
+    name: { ru: 'Гниль', en: 'The Rot' },
+    desc: {
+      ru: 'Удар врага может отравить героя (25%).',
+      en: 'An enemy hit may poison a hero (25%).',
+    },
+    phase: {
+      ru: 'Чумное облако: по два яда каждому герою, босс регенерирует.',
+      en: 'Plague cloud: two poisons on every hero, the boss regenerates.',
+    },
+    tip: { ru: 'Очищение, лечение всем, регенерация.', en: 'Cleanse, group heals, regeneration.' },
+  },
+  {
+    id: 'clockwork',
+    icon: '⚙',
+    name: { ru: 'Заводной ритм', en: 'Clockwork Rhythm' },
+    desc: {
+      ru: 'Каждый 3-й ход врагов механизмы взводятся: +18% шкалы хода всем врагам.',
+      en: 'Every 3rd enemy turn the gears wind up: +18% turn meter to all enemies.',
+    },
+    phase: {
+      ru: 'Перегрев: босс ускоряется, усиливается и чинится на 10%.',
+      en: 'Overclock: the boss speeds up, powers up and repairs 10%.',
+    },
+    tip: {
+      ru: 'Замедление, оглушение и сбив шкалы хода.',
+      en: 'Slow, stun and turn-meter reduction.',
+    },
+  },
+  {
+    id: 'lunar',
+    icon: '🌙',
+    name: { ru: 'Лунный свет', en: 'Moonlight' },
+    desc: {
+      ru: 'Враги лечатся на 15% нанесённого урона (босс — на половину).',
+      en: 'Enemies heal for 15% of damage dealt (the boss for half).',
+    },
+    phase: {
+      ru: 'Полнолуние: босс очищается, лечится на 15% и берёт оберег.',
+      en: 'Full moon: the boss cleanses, heals 15% and gains a ward.',
+    },
+    tip: {
+      ru: 'Ослабление атаки, щиты; горение режет их лечение.',
+      en: 'Attack-down and shields; burn cuts their healing.',
+    },
+  },
+  // ═════════ Книга IV ═════════
+  {
+    id: 'tide',
+    icon: '🌊',
+    name: { ru: 'Прилив', en: 'High Tide' },
+    desc: {
+      ru: 'Каждый 3-й ход врагов волна смывает 12% шкалы хода всем героям.',
+      en: 'Every 3rd enemy turn a wave washes 12% turn meter off every hero.',
+    },
+    phase: {
+      ru: 'Девятый вал: 8% здоровья каждому герою и замедление.',
+      en: 'The ninth wave: 8% HP to every hero and slow.',
+    },
+    tip: {
+      ru: 'Скорость, ускорение и прибавка шкалы хода.',
+      en: 'Speed, haste and turn-meter boosts.',
+    },
+  },
+  {
+    id: 'dragonfire',
+    icon: '🐉',
+    name: { ru: 'Драконье пламя', en: 'Dragonfire' },
+    desc: {
+      ru: 'Удар врага может поджечь героя (22%): горение режет лечение.',
+      en: 'An enemy hit may set a hero ablaze (22%): burn cuts healing.',
+    },
+    phase: {
+      ru: 'Дыхание дракона: 10% здоровья каждому герою и горение.',
+      en: 'Dragon breath: 10% HP to every hero and burn.',
+    },
+    tip: {
+      ru: 'Очищение, оберег, сопротивление и щиты.',
+      en: 'Cleanse, ward, resistance and shields.',
+    },
+  },
+  {
+    id: 'dream',
+    icon: '💤',
+    name: { ru: 'Миражи', en: 'Mirages' },
+    desc: {
+      ru: 'У каждого врага мираж: первый удар по нему почти не ранит (15%).',
+      en: 'Every enemy has a mirage: the first hit on it barely hurts (15%).',
+    },
+    phase: {
+      ru: 'Босс прячется за новым миражом и погружает отряд в немоту.',
+      en: 'The boss hides behind a new mirage and silences the team.',
+    },
+    tip: {
+      ru: 'Многократные удары и удары по всем рассеивают миражи.',
+      en: 'Multi-hits and area attacks dispel the mirages.',
+    },
+  },
+  {
+    id: 'hunger',
+    icon: '🕳',
+    name: { ru: 'Голод пустоты', en: 'Void Hunger' },
+    desc: {
+      ru: 'Удар врага может сожрать одно усиление героя (35%).',
+      en: 'An enemy hit may devour one of the hero’s buffs (35%).',
+    },
+    phase: {
+      ru: 'Пиршество: босс выпивает 8% здоровья каждого героя и лечится.',
+      en: 'The feast: the boss drains 8% HP from every hero and heals.',
+    },
+    tip: {
+      ru: 'Щиты и лечение вместо усилений; быстрый урон.',
+      en: 'Shields and heals instead of buffs; fast damage.',
+    },
+  },
+  {
+    id: 'end',
+    icon: '☄',
+    name: { ru: 'Конец звёзд', en: 'End of Stars' },
+    desc: {
+      ru: 'Каждый 4-й ход врагов звёзды гаснут: +5% атаки всем врагам.',
+      en: 'Every 4th enemy turn a star dies: +5% ATK to all enemies.',
+    },
+    phase: {
+      ru: 'Пожиратель сбрасывает облик: щит (30%), павшие встают (30%), ускорение.',
+      en: 'The Devourer sheds its form: shield (30%), the fallen rise (30%), haste.',
+    },
+    tip: {
+      ru: 'Решает скорость: сильнейший отряд и быстрые убийства.',
+      en: 'Speed decides it: your strongest team and fast kills.',
+    },
+  },
 ];
 
-/** Закон каждой главы кампании (по номеру главы 1..8). */
+/** Закон каждой главы кампании (по номеру главы 1..18). */
 export const CHAPTER_MECH: Record<number, MechId> = {
   1: 'veil',
   2: 'drowned',
@@ -135,6 +323,16 @@ export const CHAPTER_MECH: Record<number, MechId> = {
   6: 'rift',
   7: 'glass',
   8: 'roots',
+  9: 'frost',
+  10: 'memory',
+  11: 'rot',
+  12: 'clockwork',
+  13: 'lunar',
+  14: 'tide',
+  15: 'dragonfire',
+  16: 'dream',
+  17: 'hunger',
+  18: 'end',
 };
 
 /** Закон области на карте войны. */
@@ -168,4 +366,26 @@ export const MECH = {
   glassCrit: 1.35,
   split: 0.3,
   rootsRaise: 0.5,
+  chill: 0.25,
+  frostPhase: 0.2,
+  memory: 0.08,
+  memoryRaise: 0.3,
+  rot: 0.25,
+  clockEvery: 3,
+  clockTm: 0.18,
+  clockPhaseHeal: 0.1,
+  moonLeech: 0.15,
+  lunarPhaseHeal: 0.15,
+  tideEvery: 3,
+  tideTm: 0.12,
+  tidePhase: 0.08,
+  ignite: 0.22,
+  breath: 0.1,
+  mirage: 0.15,
+  steal: 0.35,
+  hungerPhase: 0.08,
+  doomEvery: 4,
+  doom: 0.05,
+  endPhase: 0.3,
+  endRaise: 0.3,
 } as const;

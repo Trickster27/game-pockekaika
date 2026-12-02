@@ -1,7 +1,25 @@
 import { Texture } from 'pixi.js';
 import { Rng } from '@/core/rng';
 
-export type SceneKey = 'mist' | 'cathedral' | 'forge' | 'dusk' | 'sky' | 'rift' | 'glass' | 'roots';
+export type SceneKey =
+  | 'mist'
+  | 'cathedral'
+  | 'forge'
+  | 'dusk'
+  | 'sky'
+  | 'rift'
+  | 'glass'
+  | 'roots'
+  | 'frost'
+  | 'ruins'
+  | 'swamp'
+  | 'clock'
+  | 'moon'
+  | 'sea'
+  | 'dragon'
+  | 'dream'
+  | 'court'
+  | 'heart';
 export const FIELD = { width: 360, height: 520 } as const;
 const LEAD = '#0a0710';
 
@@ -64,6 +82,76 @@ const PALETTES: Record<
     near: ['#2a2014', '#34281a', '#241c10', '#3a2e1e'],
     light: [180, 330, 240, '#9be07a'],
     seed: 123,
+  },
+  frost: {
+    sky: ['#2a3a5a', '#34466a', '#3e527a', '#28385a'],
+    mid: ['#5a7aa0', '#6a8ab0', '#4e6e94'],
+    near: ['#c8dcef', '#d8e8f6', '#b8cce2', '#e6f0fa'],
+    light: [270, 60, 230, '#d8f0ff'],
+    seed: 131,
+  },
+  ruins: {
+    sky: ['#2a2438', '#342c46', '#3e3452', '#262032'],
+    mid: ['#4a4252', '#564c5e', '#423a4a'],
+    near: ['#5a5044', '#665a4c', '#4e463c', '#6e6250'],
+    light: [90, 50, 220, '#f0d890'],
+    seed: 137,
+  },
+  swamp: {
+    sky: ['#1e2a1a', '#24321e', '#2a3a22', '#1a2416'],
+    mid: ['#2e3e24', '#36462a', '#2a381f'],
+    near: ['#22301e', '#2a3a24', '#1e2a1a', '#334428'],
+    light: [200, 300, 240, '#c8f070'],
+    seed: 149,
+  },
+  clock: {
+    sky: ['#3a2a1a', '#4a3420', '#56402a', '#342414'],
+    mid: ['#5a4630', '#6a5238', '#4e3c28'],
+    near: ['#3a2e22', '#46382a', '#33281e', '#52422e'],
+    light: [180, 90, 230, '#ffcc70'],
+    seed: 157,
+  },
+  moon: {
+    sky: ['#141a3a', '#1a2248', '#202a56', '#121834'],
+    mid: ['#2a3460', '#323e6e', '#26305a'],
+    near: ['#3a4270', '#444c7e', '#343c66', '#4c5488'],
+    light: [100, 60, 220, '#e8eeff'],
+    seed: 163,
+  },
+  sea: {
+    sky: ['#1a2e44', '#223a54', '#2a4662', '#18283c'],
+    mid: ['#1e4a5e', '#24566c', '#1a4254'],
+    near: ['#163e50', '#1c4a5e', '#12384a', '#225468'],
+    light: [280, 50, 210, '#cfefff'],
+    seed: 167,
+  },
+  dragon: {
+    sky: ['#3a1a14', '#4a2218', '#5a2a1c', '#321612'],
+    mid: ['#4a2a22', '#56322a', '#42241e'],
+    near: ['#2a1c18', '#34221e', '#241814', '#3c2822'],
+    light: [250, 120, 260, '#ffa050'],
+    seed: 173,
+  },
+  dream: {
+    sky: ['#2a1a44', '#341f54', '#3e2464', '#24163a'],
+    mid: ['#4a2e66', '#563476', '#422a5c'],
+    near: ['#3a2a5a', '#44306a', '#33264e', '#4c3674'],
+    light: [180, 200, 260, '#ffc8f0'],
+    seed: 179,
+  },
+  court: {
+    sky: ['#0c0814', '#120c1e', '#180f28', '#0a0610'],
+    mid: ['#1e1430', '#24183a', '#1a1028'],
+    near: ['#20142e', '#281a38', '#1a1026', '#2e1e42'],
+    light: [180, 120, 240, '#ff5d7a'],
+    seed: 181,
+  },
+  heart: {
+    sky: ['#14081e', '#1e0c2a', '#280f36', '#100618'],
+    mid: ['#3a1440', '#46184c', '#321238'],
+    near: ['#2a0e2e', '#34123a', '#240c28', '#3e1644'],
+    light: [180, 300, 280, '#ffd36b'],
+    seed: 191,
   },
 };
 
@@ -445,6 +533,316 @@ export function sceneTexture(key: SceneKey, resolution = 2): Texture {
     x.fillStyle = g;
     x.fillRect(0, 200, 360, 260);
     x.globalCompositeOperation = 'source-over';
+  } else if (key === 'frost') {
+    // Заснеженные пики, луна-льдинка и метель.
+    x.fillStyle = '#c8dcef';
+    for (const pts of [
+      [
+        [0, 170],
+        [40, 92],
+        [70, 120],
+        [104, 70],
+        [150, 170],
+      ],
+      [
+        [170, 170],
+        [220, 100],
+        [250, 126],
+        [300, 76],
+        [360, 140],
+        [360, 170],
+      ],
+    ]) {
+      poly(x, pts);
+      x.fill();
+      x.stroke();
+    }
+    x.fillStyle = '#ffffff';
+    for (const pts of [
+      [
+        [93, 86],
+        [104, 70],
+        [116, 88],
+        [104, 82],
+      ],
+      [
+        [288, 92],
+        [300, 76],
+        [313, 94],
+        [300, 88],
+      ],
+    ]) {
+      poly(x, pts);
+      x.fill();
+    }
+    x.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 70; i++) {
+      x.fillStyle = 'rgba(230,245,255,.5)';
+      x.fillRect((i * 83) % 360, (i * 131) % 500, 2, 2);
+    }
+    x.globalCompositeOperation = 'source-over';
+  } else if (key === 'ruins') {
+    // Обломки колонн и арка древнего города.
+    x.fillStyle = '#2e2838';
+    for (const [cx, h] of [
+      [30, 120],
+      [80, 70],
+      [280, 110],
+      [330, 90],
+    ] as const) {
+      x.fillRect(cx - 12, 170 - h, 24, h);
+      x.strokeRect(cx - 12, 170 - h, 24, h);
+    }
+    x.beginPath();
+    x.moveTo(140, 170);
+    x.lineTo(140, 90);
+    x.quadraticCurveTo(180, 40, 220, 90);
+    x.lineTo(220, 170);
+    x.lineTo(204, 170);
+    x.lineTo(204, 96);
+    x.quadraticCurveTo(180, 64, 156, 96);
+    x.lineTo(156, 170);
+    x.closePath();
+    x.fill();
+    x.stroke();
+    x.globalCompositeOperation = 'lighter';
+    const gg = x.createRadialGradient(180, 110, 0, 180, 110, 50);
+    gg.addColorStop(0, 'rgba(240,216,144,.45)');
+    gg.addColorStop(1, 'rgba(240,216,144,0)');
+    x.fillStyle = gg;
+    x.fillRect(120, 60, 120, 110);
+    x.globalCompositeOperation = 'source-over';
+  } else if (key === 'swamp') {
+    // Кривые деревья, огоньки над топью.
+    x.lineCap = 'round';
+    for (const d of [
+      'M40 175 Q30 120 60 80 M48 120 Q20 100 10 70',
+      'M310 175 Q330 110 300 70 M318 120 Q350 96 356 66',
+    ]) {
+      const pp = new Path2D(d);
+      x.strokeStyle = LEAD;
+      x.lineWidth = 16;
+      x.stroke(pp);
+      x.strokeStyle = '#2a2418';
+      x.lineWidth = 11;
+      x.stroke(pp);
+    }
+    x.globalCompositeOperation = 'lighter';
+    for (const [cx, cy] of [
+      [120, 230],
+      [220, 260],
+      [170, 330],
+      [270, 380],
+      [80, 400],
+    ] as const) {
+      const g2 = x.createRadialGradient(cx, cy, 0, cx, cy, 22);
+      g2.addColorStop(0, 'rgba(200,240,112,.6)');
+      g2.addColorStop(1, 'rgba(200,240,112,0)');
+      x.fillStyle = g2;
+      x.fillRect(cx - 22, cy - 22, 44, 44);
+    }
+    x.globalCompositeOperation = 'source-over';
+  } else if (key === 'clock') {
+    // Огромные шестерни и циферблат.
+    const gear = (cx: number, cy: number, r: number, n: number) => {
+      x.beginPath();
+      for (let i = 0; i < n * 2; i++) {
+        const a = (i / (n * 2)) * Math.PI * 2;
+        const rr = i % 2 ? r : r * 1.18;
+        x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      }
+      x.closePath();
+      x.fillStyle = '#6a5238';
+      x.fill();
+      x.stroke();
+      x.beginPath();
+      x.arc(cx, cy, r * 0.35, 0, Math.PI * 2);
+      x.fillStyle = '#3a2e22';
+      x.fill();
+      x.stroke();
+    };
+    gear(40, 110, 46, 10);
+    gear(320, 70, 40, 9);
+    gear(300, 150, 22, 7);
+    x.beginPath();
+    x.arc(180, 80, 50, 0, Math.PI * 2);
+    x.fillStyle = '#f0e0b0';
+    x.fill();
+    x.stroke();
+    x.beginPath();
+    x.moveTo(180, 80);
+    x.lineTo(180, 44);
+    x.moveTo(180, 80);
+    x.lineTo(204, 92);
+    x.stroke();
+  } else if (key === 'moon') {
+    // Огромная луна и колонны храма.
+    x.globalCompositeOperation = 'lighter';
+    const mg = x.createRadialGradient(180, 80, 30, 180, 80, 120);
+    mg.addColorStop(0, 'rgba(232,238,255,.6)');
+    mg.addColorStop(1, 'rgba(160,170,255,0)');
+    x.fillStyle = mg;
+    x.fillRect(40, 0, 280, 220);
+    x.globalCompositeOperation = 'source-over';
+    x.beginPath();
+    x.arc(180, 80, 44, 0, Math.PI * 2);
+    x.fillStyle = '#e8eeff';
+    x.fill();
+    x.stroke();
+    x.fillStyle = 'rgba(160,170,210,.6)';
+    for (const [cx, cy, r] of [
+      [166, 70, 8],
+      [196, 96, 6],
+      [190, 62, 4],
+    ] as const) {
+      x.beginPath();
+      x.arc(cx, cy, r, 0, Math.PI * 2);
+      x.fill();
+    }
+    x.fillStyle = '#2a3460';
+    for (const cx of [24, 70, 290, 336]) {
+      x.fillRect(cx - 10, 60, 20, 120);
+      x.strokeRect(cx - 10, 60, 20, 120);
+    }
+  } else if (key === 'sea') {
+    // Волны, мачты затонувших кораблей и молнии.
+    x.globalCompositeOperation = 'lighter';
+    x.strokeStyle = 'rgba(207,239,255,.35)';
+    x.lineWidth = 3;
+    for (const d of [
+      'M0 200 Q45 180 90 200 T180 200 T270 200 T360 200',
+      'M0 320 Q60 296 120 320 T240 320 T360 320',
+    ])
+      x.stroke(new Path2D(d));
+    x.strokeStyle = 'rgba(255,255,220,.8)';
+    x.lineWidth = 2;
+    x.stroke(new Path2D('M300 0 L284 40 L296 44 L276 96'));
+    x.globalCompositeOperation = 'source-over';
+    x.strokeStyle = LEAD;
+    x.fillStyle = '#2a2018';
+    poly(x, [
+      [40, 190],
+      [46, 80],
+      [52, 190],
+    ]);
+    x.fill();
+    x.stroke();
+    poly(x, [
+      [52, 100],
+      [100, 130],
+      [52, 140],
+    ]);
+    x.fillStyle = '#6a7a80';
+    x.fill();
+    x.stroke();
+  } else if (key === 'dragon') {
+    // Острые пики, драконий череп в скале, пепел.
+    x.fillStyle = '#1e1210';
+    for (const pts of [
+      [
+        [0, 170],
+        [30, 60],
+        [60, 110],
+        [90, 40],
+        [130, 170],
+      ],
+      [
+        [230, 170],
+        [270, 50],
+        [300, 100],
+        [330, 30],
+        [360, 90],
+        [360, 170],
+      ],
+    ]) {
+      poly(x, pts);
+      x.fill();
+      x.stroke();
+    }
+    x.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 40; i++) {
+      x.fillStyle = 'rgba(255,160,80,.55)';
+      x.fillRect((i * 71) % 360, 150 + ((i * 43) % 340), 2, 2);
+    }
+    const dg = x.createRadialGradient(180, 140, 0, 180, 140, 90);
+    dg.addColorStop(0, 'rgba(255,120,40,.35)');
+    dg.addColorStop(1, 'rgba(255,120,40,0)');
+    x.fillStyle = dg;
+    x.fillRect(80, 50, 200, 180);
+    x.globalCompositeOperation = 'source-over';
+  } else if (key === 'dream') {
+    // Перевёрнутые лестницы и плывущие двери.
+    x.lineWidth = 2;
+    for (const [cx, cy, a] of [
+      [70, 90, -0.3],
+      [290, 120, 0.4],
+      [180, 40, 3.1],
+    ] as const) {
+      x.save();
+      x.translate(cx, cy);
+      x.rotate(a);
+      x.fillStyle = '#5a3a7a';
+      x.fillRect(-14, -24, 28, 48);
+      x.strokeRect(-14, -24, 28, 48);
+      x.fillStyle = '#ffc8f0';
+      x.beginPath();
+      x.arc(8, 2, 2.5, 0, Math.PI * 2);
+      x.fill();
+      x.restore();
+    }
+    x.strokeStyle = 'rgba(255,200,240,.4)';
+    for (let i = 0; i < 6; i++) {
+      x.beginPath();
+      x.moveTo(120 + i * 14, 180 - i * 12);
+      x.lineTo(134 + i * 14, 180 - i * 12);
+      x.stroke();
+    }
+    x.strokeStyle = LEAD;
+  } else if (key === 'court') {
+    // Пустые рамы и красные глаза во тьме.
+    x.lineWidth = 4;
+    for (const [cx, cy, w, h] of [
+      [50, 90, 50, 70],
+      [180, 70, 64, 90],
+      [310, 96, 46, 64],
+    ] as const) {
+      x.strokeStyle = '#6a4a2a';
+      x.strokeRect(cx - w / 2, cy - h / 2, w, h);
+    }
+    x.strokeStyle = LEAD;
+    x.globalCompositeOperation = 'lighter';
+    for (const [cx, cy] of [
+      [40, 220],
+      [120, 260],
+      [250, 230],
+      [320, 280],
+      [180, 300],
+    ] as const) {
+      x.fillStyle = 'rgba(255,93,122,.8)';
+      x.fillRect(cx - 5, cy, 3, 2);
+      x.fillRect(cx + 3, cy, 3, 2);
+    }
+    x.globalCompositeOperation = 'source-over';
+  } else if (key === 'heart') {
+    // Пульсирующие жилы и ядро проглоченных солнц.
+    x.lineCap = 'round';
+    for (const d of ['M-10 60 Q100 120 180 300', 'M370 50 Q260 140 180 300', 'M180 -10 Q160 150 180 300']) {
+      const pp = new Path2D(d);
+      x.strokeStyle = LEAD;
+      x.lineWidth = 22;
+      x.stroke(pp);
+      x.strokeStyle = '#5a1a4a';
+      x.lineWidth = 16;
+      x.stroke(pp);
+    }
+    x.globalCompositeOperation = 'lighter';
+    const hg = x.createRadialGradient(180, 300, 0, 180, 300, 110);
+    hg.addColorStop(0, 'rgba(255,230,140,.55)');
+    hg.addColorStop(0.5, 'rgba(255,110,90,.25)');
+    hg.addColorStop(1, 'rgba(255,90,120,0)');
+    x.fillStyle = hg;
+    x.fillRect(0, 180, 360, 260);
+    x.globalCompositeOperation = 'source-over';
   } else {
     x.fillStyle = '#1a090b';
     poly(x, [
@@ -513,4 +911,14 @@ export const SCENE_TINT: Record<SceneKey, string> = {
   rift: '#c79cff',
   glass: '#ffd36b',
   roots: '#9be07a',
+  frost: '#d8f0ff',
+  ruins: '#f0d890',
+  swamp: '#c8f070',
+  clock: '#ffcc70',
+  moon: '#e8eeff',
+  sea: '#7fd8ff',
+  dragon: '#ffa050',
+  dream: '#ffc8f0',
+  court: '#ff5d7a',
+  heart: '#ffd36b',
 };

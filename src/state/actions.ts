@@ -49,8 +49,6 @@ import {
 import { countWin } from '@/game';
 import type { UnitSpec } from '@/core/battle';
 
-const SCENES = ['mist', 'cathedral', 'forge', 'dusk', 'sky', 'rift'] as const;
-
 export function newSeed(): number {
   return (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
 }
@@ -87,7 +85,7 @@ export function startCampaignStage(
   g.startBattle({
     title: `${stage.id} · ${stage.name}`,
     subtitle: chapter.name,
-    scene: SCENES[stage.chapter - 1] ?? 'mist',
+    scene: chapter.scene,
     setup: makeSetup(withHelper(teamSpecs(save), opts.helper), stage.waves, newSeed(), stageMech(stage)),
     returnTo: 'campaign',
     repeatable: true,

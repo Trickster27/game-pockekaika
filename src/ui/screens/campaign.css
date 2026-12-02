@@ -1,3 +1,31 @@
+.book-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--line-2);
+}
+.book-tabs button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 34px;
+  border-radius: 9px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.book-tabs button[aria-selected='true'] {
+  background: color-mix(in srgb, var(--gold) 22%, var(--panel));
+  color: var(--fg);
+}
+.book-tabs button:disabled {
+  opacity: 0.45;
+}
 .chap-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

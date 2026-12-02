@@ -867,6 +867,2645 @@ var t = [
 	}
 ], n = [
 	{
+		id: "frost_wolf",
+		name: "Ледяной волк",
+		element: "tide",
+		role: "attacker",
+		art: "frost_wolf",
+		skills: ["fw_bite", "fw_pack"],
+		mod: {
+			spd: 8,
+			hp: -.1
+		}
+	},
+	{
+		id: "rime_archer",
+		name: "Инеевая лучница",
+		element: "tide",
+		role: "attacker",
+		art: "rime_archer",
+		skills: ["ra_shot", "ra_volley"],
+		mod: { critRate: .08 }
+	},
+	{
+		id: "frost_troll",
+		name: "Снежный тролль",
+		element: "stone",
+		role: "defender",
+		art: "frost_troll",
+		skills: ["ft_club", "ft_hide"],
+		mod: {
+			hp: .25,
+			def: .1,
+			spd: -6
+		}
+	},
+	{
+		id: "ice_maiden",
+		name: "Ледяная дева",
+		element: "tide",
+		role: "support",
+		art: "ice_maiden",
+		skills: ["im_kiss", "im_veil"],
+		mod: { acc: 25 }
+	},
+	{
+		id: "morana",
+		name: "Морана, Зимняя ведьма",
+		element: "tide",
+		role: "support",
+		art: "morana",
+		skills: [
+			"mo_shard",
+			"mo_blizzard",
+			"mo_heart",
+			"mo_eternal"
+		],
+		mod: {
+			hp: .2,
+			atk: .12
+		},
+		boss: !0
+	},
+	{
+		id: "warden_ghost",
+		name: "Призрак Хранителя",
+		element: "light",
+		role: "attacker",
+		art: "warden_ghost",
+		skills: ["wg_blade", "wg_judgement"],
+		mod: { atk: .08 }
+	},
+	{
+		id: "gargoyle",
+		name: "Горгулья",
+		element: "stone",
+		role: "defender",
+		art: "gargoyle",
+		skills: ["ga_claw", "ga_perch"],
+		mod: {
+			def: .2,
+			hp: .1
+		},
+		thorns: .08
+	},
+	{
+		id: "lich_scribe",
+		name: "Лич-летописец",
+		element: "dark",
+		role: "support",
+		art: "lich_scribe",
+		skills: ["ls_ink", "ls_page"],
+		mod: { acc: 30 }
+	},
+	{
+		id: "oath_knight",
+		name: "Клятвенный рыцарь",
+		element: "light",
+		role: "defender",
+		art: "oath_knight",
+		skills: ["ok_strike", "ok_vow"],
+		mod: {
+			hp: .15,
+			def: .12
+		}
+	},
+	{
+		id: "orvin",
+		name: "Орвин, Первый Хранитель",
+		element: "light",
+		role: "attacker",
+		art: "orvin",
+		skills: [
+			"or_shard",
+			"or_sentence",
+			"or_oath",
+			"or_shatter"
+		],
+		mod: {
+			atk: .15,
+			hp: .2
+		},
+		boss: !0
+	},
+	{
+		id: "bog_toad",
+		name: "Болотная жаба",
+		element: "thorn",
+		role: "attacker",
+		art: "bog_toad",
+		skills: ["bt_tongue", "bt_spit"],
+		mod: { hp: .1 }
+	},
+	{
+		id: "mire_wisp",
+		name: "Болотный огонёк",
+		element: "thorn",
+		role: "support",
+		art: "mire_wisp",
+		skills: ["mw_lure", "mw_glow"],
+		mod: {
+			spd: 10,
+			hp: -.15
+		}
+	},
+	{
+		id: "rot_golem",
+		name: "Гнилой голем",
+		element: "thorn",
+		role: "defender",
+		art: "rot_golem",
+		skills: ["rg_slam", "rg_bloat"],
+		mod: {
+			hp: .3,
+			spd: -8
+		},
+		thorns: .1
+	},
+	{
+		id: "plague_doctor",
+		name: "Чумной лекарь",
+		element: "dark",
+		role: "healer",
+		art: "plague_doctor",
+		skills: ["pd_lancet", "pd_cure"],
+		mod: { acc: 20 }
+	},
+	{
+		id: "rot_mother",
+		name: "Мать Гнили",
+		element: "thorn",
+		role: "support",
+		art: "rot_mother",
+		skills: [
+			"rm_lash",
+			"rm_swarm",
+			"rm_brood",
+			"rm_bloom"
+		],
+		mod: {
+			hp: .3,
+			atk: .1
+		},
+		boss: !0,
+		thorns: .1
+	},
+	{
+		id: "clock_guard",
+		name: "Заводной страж",
+		element: "stone",
+		role: "defender",
+		art: "clock_guard",
+		skills: ["cg_piston", "cg_plate"],
+		mod: {
+			def: .2,
+			hp: .1
+		}
+	},
+	{
+		id: "steam_spider",
+		name: "Паровой паук",
+		element: "fire",
+		role: "attacker",
+		art: "steam_spider",
+		skills: ["ss_leg", "ss_steam"],
+		mod: { spd: 8 }
+	},
+	{
+		id: "brass_gunner",
+		name: "Латунный канонир",
+		element: "fire",
+		role: "attacker",
+		art: "brass_gunner",
+		skills: ["bg_shot", "bg_cannon"],
+		mod: {
+			atk: .1,
+			critDmg: .2
+		}
+	},
+	{
+		id: "gear_tinker",
+		name: "Ведун шестерён",
+		element: "stone",
+		role: "support",
+		art: "gear_tinker",
+		skills: ["gt_wrench", "gt_wind"],
+		mod: { spd: 6 }
+	},
+	{
+		id: "grand_engine",
+		name: "Великий Механизм",
+		element: "stone",
+		role: "defender",
+		art: "grand_engine",
+		skills: [
+			"ge_hammer",
+			"ge_gears",
+			"ge_repair",
+			"ge_core"
+		],
+		mod: {
+			hp: .3,
+			def: .15
+		},
+		boss: !0,
+		thorns: .05
+	},
+	{
+		id: "moon_moth",
+		name: "Лунная моль",
+		element: "dark",
+		role: "support",
+		art: "moon_moth",
+		skills: ["mm_dust", "mm_wings"],
+		mod: {
+			spd: 10,
+			hp: -.15
+		}
+	},
+	{
+		id: "werewolf",
+		name: "Оборотень",
+		element: "dark",
+		role: "attacker",
+		art: "werewolf",
+		skills: ["ww_rend", "ww_frenzy"],
+		mod: {
+			atk: .12,
+			spd: 6
+		}
+	},
+	{
+		id: "silver_sentinel",
+		name: "Серебряный страж",
+		element: "light",
+		role: "defender",
+		art: "silver_sentinel",
+		skills: ["sv_bash", "sv_ward"],
+		mod: {
+			def: .18,
+			hp: .15
+		}
+	},
+	{
+		id: "moon_priestess",
+		name: "Лунная жрица",
+		element: "light",
+		role: "healer",
+		art: "moon_priestess",
+		skills: ["mp_ray", "mp_hymn"],
+		mod: { acc: 20 }
+	},
+	{
+		id: "irel",
+		name: "Ирэль, Лунная владычица",
+		element: "dark",
+		role: "support",
+		art: "irel",
+		skills: [
+			"ir_crescent",
+			"ir_eclipse",
+			"ir_tide",
+			"ir_sleep"
+		],
+		mod: {
+			hp: .25,
+			atk: .05,
+			spd: 4
+		},
+		boss: !0
+	},
+	{
+		id: "corsair",
+		name: "Корсар-утопленник",
+		element: "tide",
+		role: "attacker",
+		art: "corsair",
+		skills: ["co_cutlass", "co_pistol"],
+		mod: {
+			atk: .1,
+			critRate: .06
+		}
+	},
+	{
+		id: "sharkman",
+		name: "Акулолюд",
+		element: "tide",
+		role: "attacker",
+		art: "sharkman",
+		skills: ["sm_bite", "sm_frenzy"],
+		mod: {
+			atk: .15,
+			hp: .1
+		}
+	},
+	{
+		id: "reef_golem",
+		name: "Рифовый голем",
+		element: "stone",
+		role: "defender",
+		art: "reef_golem",
+		skills: ["rf_slam", "rf_shell"],
+		mod: {
+			hp: .3,
+			def: .15,
+			spd: -8
+		},
+		thorns: .12
+	},
+	{
+		id: "sea_witch",
+		name: "Морская ведьма",
+		element: "tide",
+		role: "support",
+		art: "sea_witch",
+		skills: ["sw_hex", "sw_storm"],
+		mod: { acc: 25 }
+	},
+	{
+		id: "kraken",
+		name: "Кракен",
+		element: "tide",
+		role: "attacker",
+		art: "kraken",
+		skills: [
+			"kr_tentacle",
+			"kr_whirl",
+			"kr_ink",
+			"kr_deep"
+		],
+		mod: {
+			hp: .4,
+			atk: .15
+		},
+		boss: !0
+	},
+	{
+		id: "drakonid",
+		name: "Драконид",
+		element: "fire",
+		role: "attacker",
+		art: "drakonid",
+		skills: ["dk_claw", "dk_roar"],
+		mod: {
+			atk: .12,
+			def: .05
+		}
+	},
+	{
+		id: "wyvern",
+		name: "Виверна",
+		element: "fire",
+		role: "attacker",
+		art: "wyvern",
+		skills: ["wv_dive", "wv_sting"],
+		mod: {
+			spd: 10,
+			hp: -.05
+		}
+	},
+	{
+		id: "dragon_guard",
+		name: "Страж гнезда",
+		element: "stone",
+		role: "defender",
+		art: "dragon_guard",
+		skills: ["dg_tail", "dg_scale"],
+		mod: {
+			hp: .25,
+			def: .18
+		},
+		thorns: .08
+	},
+	{
+		id: "ash_shaman",
+		name: "Шаман пепла",
+		element: "fire",
+		role: "healer",
+		art: "ash_shaman",
+		skills: ["as_ember", "as_rite"],
+		mod: { acc: 20 }
+	},
+	{
+		id: "ignar",
+		name: "Игнар, Древний дракон",
+		element: "fire",
+		role: "attacker",
+		art: "ignar",
+		skills: [
+			"ig_bite",
+			"ig_wings",
+			"ig_scales",
+			"ig_inferno"
+		],
+		mod: {
+			hp: .3,
+			atk: .12
+		},
+		boss: !0,
+		thorns: .05
+	},
+	{
+		id: "sleep_wisp",
+		name: "Дрёма",
+		element: "light",
+		role: "support",
+		art: "sleep_wisp",
+		skills: ["sl_yawn", "sl_lull"],
+		mod: {
+			spd: 10,
+			hp: -.15
+		}
+	},
+	{
+		id: "nightmare",
+		name: "Кошмар",
+		element: "dark",
+		role: "attacker",
+		art: "nightmare",
+		skills: ["nm_trample", "nm_gallop"],
+		mod: {
+			spd: 8,
+			atk: .1
+		}
+	},
+	{
+		id: "dream_keeper",
+		name: "Страж снов",
+		element: "light",
+		role: "defender",
+		art: "dream_keeper",
+		skills: ["dkp_bash", "dkp_lull"],
+		mod: {
+			hp: .2,
+			def: .15
+		}
+	},
+	{
+		id: "faceless",
+		name: "Безликий",
+		element: "dark",
+		role: "attacker",
+		art: "faceless",
+		skills: ["fl_mirror", "fl_erase"],
+		mod: {
+			atk: .15,
+			critRate: .08
+		}
+	},
+	{
+		id: "nightmare_king",
+		name: "Король Кошмаров",
+		element: "dark",
+		role: "support",
+		art: "nightmare_king",
+		skills: [
+			"nk_terror",
+			"nk_maze",
+			"nk_crown",
+			"nk_endless"
+		],
+		mod: {
+			hp: .35,
+			atk: .18,
+			spd: 6
+		},
+		boss: !0
+	},
+	{
+		id: "soul_eater",
+		name: "Душеед",
+		element: "dark",
+		role: "attacker",
+		art: "soul_eater",
+		skills: ["se_drain", "se_feast"],
+		mod: { atk: .15 }
+	},
+	{
+		id: "void_jester",
+		name: "Шут пустоты",
+		element: "dark",
+		role: "support",
+		art: "void_jester",
+		skills: ["vj_trick", "vj_laugh"],
+		mod: {
+			spd: 10,
+			acc: 30
+		}
+	},
+	{
+		id: "void_knight",
+		name: "Рыцарь пустоты",
+		element: "dark",
+		role: "defender",
+		art: "void_knight",
+		skills: ["vk_blade", "vk_oath"],
+		mod: {
+			hp: .25,
+			def: .2
+		},
+		thorns: .1
+	},
+	{
+		id: "void_prince",
+		name: "Князь Пустоты",
+		element: "dark",
+		role: "attacker",
+		art: "void_prince",
+		skills: [
+			"vp_grasp",
+			"vp_court",
+			"vp_crown",
+			"vp_devour"
+		],
+		mod: {
+			hp: .4,
+			atk: .22
+		},
+		boss: !0,
+		thorns: .1
+	},
+	{
+		id: "void_maw",
+		name: "Пасть пустоты",
+		element: "dark",
+		role: "attacker",
+		art: "void_maw",
+		skills: ["vm2_bite", "vm2_gulp"],
+		mod: {
+			atk: .18,
+			hp: .1
+		}
+	},
+	{
+		id: "star_shepherd",
+		name: "Пастырь мёртвых звёзд",
+		element: "light",
+		role: "healer",
+		art: "star_shepherd",
+		skills: ["sh_crook", "sh_flock"],
+		mod: {
+			acc: 25,
+			hp: .1
+		}
+	},
+	{
+		id: "devourer",
+		name: "Пожиратель звёзд",
+		element: "dark",
+		role: "attacker",
+		art: "devourer",
+		skills: [
+			"dv_maw",
+			"dv_starfall",
+			"dv_hunger",
+			"dv_end"
+		],
+		mod: {
+			hp: .5,
+			atk: .25,
+			spd: 6
+		},
+		boss: !0,
+		thorns: .12
+	}
+], r = [
+	{
+		id: "fw_bite",
+		name: "Ледяные клыки",
+		desc: "Укус; может замедлить.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.3
+		}, {
+			kind: "status",
+			status: "slow",
+			turns: 2,
+			chance: .3
+		}]
+	},
+	{
+		id: "fw_pack",
+		name: "Вой стаи",
+		desc: "Ускоряет союзников.",
+		cooldown: 3,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "haste",
+			turns: 2
+		}, {
+			kind: "turnMeter",
+			to: "allAllies",
+			amount: .15
+		}]
+	},
+	{
+		id: "ra_shot",
+		name: "Инеевая стрела",
+		desc: "Точный выстрел.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "arrow",
+		effects: [{
+			kind: "damage",
+			mult: 1.45
+		}]
+	},
+	{
+		id: "ra_volley",
+		name: "Град сосулек",
+		desc: "Залп по всем героям; может замедлить.",
+		cooldown: 3,
+		target: "none",
+		fx: "volley",
+		effects: [{
+			kind: "damage",
+			mult: .95,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "slow",
+			turns: 1,
+			chance: .35
+		}]
+	},
+	{
+		id: "ft_club",
+		name: "Ледяная дубина",
+		desc: "Тяжёлый удар от здоровья.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: .16,
+			stat: "hp"
+		}]
+	},
+	{
+		id: "ft_hide",
+		name: "Шкура вечной мерзлоты",
+		desc: "Щит себе и провокация.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "self",
+			pct: .2,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "self",
+			status: "taunt",
+			turns: 2
+		}]
+	},
+	{
+		id: "im_kiss",
+		name: "Холодный поцелуй",
+		desc: "Удар; может оглушить.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.15
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .2
+		}]
+	},
+	{
+		id: "im_veil",
+		name: "Морозная вуаль",
+		desc: "Щит и оберег союзникам.",
+		cooldown: 4,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "allAllies",
+			pct: .12,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "ward",
+			turns: 1
+		}]
+	},
+	{
+		id: "mo_shard",
+		name: "Осколок зимы",
+		desc: "Удар льдом; замедляет.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.6
+		}, {
+			kind: "status",
+			status: "slow",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "mo_blizzard",
+		name: "Метель",
+		desc: "Буря по всем героям, сбивает шкалу хода.",
+		cooldown: 3,
+		target: "none",
+		fx: "storm",
+		effects: [{
+			kind: "damage",
+			mult: 1.25,
+			to: "allEnemies"
+		}, {
+			kind: "turnMeter",
+			to: "allEnemies",
+			amount: -.15
+		}]
+	},
+	{
+		id: "mo_heart",
+		name: "Ледяное сердце",
+		desc: "Крадёт тепло: лечит союзников и даёт им защиту.",
+		cooldown: 4,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .12
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "defUp",
+			turns: 2
+		}]
+	},
+	{
+		id: "mo_eternal",
+		name: "Вечная зима",
+		desc: "Сокрушительный холод: урон всем, может оглушить.",
+		cooldown: 5,
+		target: "none",
+		fx: "tide",
+		effects: [{
+			kind: "damage",
+			mult: 1.8,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "stun",
+			turns: 1,
+			chance: .3
+		}]
+	},
+	{
+		id: "wg_blade",
+		name: "Клинок клятвы",
+		desc: "Удар, игнорирует 25% защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.35,
+			defIgnore: .25
+		}]
+	},
+	{
+		id: "wg_judgement",
+		name: "Суд Ордена",
+		desc: "Мощный удар, сильнее по ослабленным.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "pillars",
+		effects: [{
+			kind: "damage",
+			mult: 2.1,
+			perDebuff: .15
+		}]
+	},
+	{
+		id: "ga_claw",
+		name: "Каменные когти",
+		desc: "Удар от защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.25,
+			stat: "def"
+		}]
+	},
+	{
+		id: "ga_perch",
+		name: "Каменная стража",
+		desc: "Защита себе и союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "defUp",
+			turns: 2
+		}, {
+			kind: "status",
+			to: "self",
+			status: "taunt",
+			turns: 1
+		}]
+	},
+	{
+		id: "ls_ink",
+		name: "Чернила забвения",
+		desc: "Удар; может наложить немоту.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "debuff",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, {
+			kind: "status",
+			status: "silence",
+			turns: 1,
+			chance: .3
+		}]
+	},
+	{
+		id: "ls_page",
+		name: "Вырванная страница",
+		desc: "Снимает усиления со всех героев и ослабляет их.",
+		cooldown: 4,
+		target: "none",
+		fx: "debuff",
+		effects: [{
+			kind: "dispel",
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "atkDown",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "ok_strike",
+		name: "Удар щитом",
+		desc: "Удар; может оглушить.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.2
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .2
+		}]
+	},
+	{
+		id: "ok_vow",
+		name: "Нерушимый обет",
+		desc: "Щит союзникам и провокация.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "allAllies",
+			pct: .14,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "self",
+			status: "taunt",
+			turns: 2
+		}]
+	},
+	{
+		id: "or_shard",
+		name: "Осколок Солнца",
+		desc: "Удар осколком, поджигает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.6
+		}, {
+			kind: "status",
+			status: "burn",
+			turns: 2,
+			chance: .4
+		}]
+	},
+	{
+		id: "or_sentence",
+		name: "Приговор",
+		desc: "Огромный урон по цели, казнит раненых.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "pillars",
+		effects: [{
+			kind: "damage",
+			mult: 2.6,
+			execute: .5
+		}]
+	},
+	{
+		id: "or_oath",
+		name: "Клятва первых",
+		desc: "Поднимает дух: атака и ускорение союзникам.",
+		cooldown: 4,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "atkUp",
+			turns: 2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "haste",
+			turns: 2
+		}]
+	},
+	{
+		id: "or_shatter",
+		name: "Расколотое Солнце",
+		desc: "Повторяет удар, разбивший Солнце: урон всем и метка.",
+		cooldown: 5,
+		target: "none",
+		fx: "meteor",
+		effects: [{
+			kind: "damage",
+			mult: 1.85,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "mark",
+			turns: 2,
+			chance: .6
+		}]
+	},
+	{
+		id: "bt_tongue",
+		name: "Липкий язык",
+		desc: "Удар; может отравить.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.3
+		}, {
+			kind: "status",
+			status: "poison",
+			turns: 2,
+			chance: .4
+		}]
+	},
+	{
+		id: "bt_spit",
+		name: "Ядовитый плевок",
+		desc: "Плевок по всем; яд.",
+		cooldown: 3,
+		target: "none",
+		fx: "poison",
+		effects: [{
+			kind: "damage",
+			mult: .85,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "poison",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "mw_lure",
+		name: "Заманивание",
+		desc: "Удар; сбивает шкалу хода.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.05
+		}, {
+			kind: "turnMeter",
+			amount: -.2
+		}]
+	},
+	{
+		id: "mw_glow",
+		name: "Гнилой свет",
+		desc: "Регенерация и ускорение союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "regen",
+			turns: 2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "haste",
+			turns: 1
+		}]
+	},
+	{
+		id: "rg_slam",
+		name: "Удар гнилью",
+		desc: "Тяжёлый удар от здоровья; яд.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: .15,
+			stat: "hp"
+		}, {
+			kind: "status",
+			status: "poison",
+			turns: 2,
+			chance: .35
+		}]
+	},
+	{
+		id: "rg_bloat",
+		name: "Вздутие",
+		desc: "Провокация и регенерация себе.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "status",
+			to: "self",
+			status: "taunt",
+			turns: 2
+		}, {
+			kind: "status",
+			to: "self",
+			status: "regen",
+			turns: 3
+		}]
+	},
+	{
+		id: "pd_lancet",
+		name: "Ланцет",
+		desc: "Удар; ослабляет защиту.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, {
+			kind: "status",
+			status: "defDown",
+			turns: 2,
+			chance: .35
+		}]
+	},
+	{
+		id: "pd_cure",
+		name: "Чумное лекарство",
+		desc: "Лечит союзников и очищает.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .16
+		}, {
+			kind: "cleanse",
+			to: "allAllies"
+		}]
+	},
+	{
+		id: "rm_lash",
+		name: "Гнилая плеть",
+		desc: "Удар; два яда.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.5
+			},
+			{
+				kind: "status",
+				status: "poison",
+				turns: 3,
+				chance: .6
+			},
+			{
+				kind: "status",
+				status: "poison",
+				turns: 3,
+				chance: .4
+			}
+		]
+	},
+	{
+		id: "rm_swarm",
+		name: "Мушиный рой",
+		desc: "Рой по всем героям: яд и ослабление атаки.",
+		cooldown: 3,
+		target: "none",
+		fx: "poison",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.05,
+				to: "allEnemies"
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "poison",
+				turns: 2,
+				chance: .6
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "atkDown",
+				turns: 2,
+				chance: .4
+			}
+		]
+	},
+	{
+		id: "rm_brood",
+		name: "Выводок",
+		desc: "Лечит союзников и даёт им регенерацию.",
+		cooldown: 4,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .15
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "regen",
+			turns: 2
+		}]
+	},
+	{
+		id: "rm_bloom",
+		name: "Чумное цветение",
+		desc: "Урон всем, сильнее по ослабленным.",
+		cooldown: 5,
+		target: "none",
+		fx: "roots",
+		effects: [{
+			kind: "damage",
+			mult: 1.6,
+			to: "allEnemies",
+			perDebuff: .12
+		}]
+	},
+	{
+		id: "cg_piston",
+		name: "Поршневой удар",
+		desc: "Удар от защиты; сбивает шкалу хода.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1,
+			stat: "def"
+		}, {
+			kind: "turnMeter",
+			amount: -.1
+		}]
+	},
+	{
+		id: "cg_plate",
+		name: "Латунные пластины",
+		desc: "Щит себе и союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "allAllies",
+			pct: .15,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "self",
+			status: "taunt",
+			turns: 1
+		}]
+	},
+	{
+		id: "ss_leg",
+		name: "Острые лапы",
+		desc: "Два удара.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: .75,
+			hits: 2
+		}]
+	},
+	{
+		id: "ss_steam",
+		name: "Выброс пара",
+		desc: "Пар по всем; поджигает.",
+		cooldown: 3,
+		target: "none",
+		fx: "fire",
+		effects: [{
+			kind: "damage",
+			mult: .95,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "burn",
+			turns: 2,
+			chance: .4
+		}]
+	},
+	{
+		id: "bg_shot",
+		name: "Картечь",
+		desc: "Выстрел картечью.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "volley",
+		effects: [{
+			kind: "damage",
+			mult: 1.35
+		}]
+	},
+	{
+		id: "bg_cannon",
+		name: "Пушечный залп",
+		desc: "Мощный выстрел, игнорирует 30% защиты.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "meteor",
+		effects: [{
+			kind: "damage",
+			mult: 2.3,
+			defIgnore: .3
+		}]
+	},
+	{
+		id: "gt_wrench",
+		name: "Гаечный ключ",
+		desc: "Удар; может оглушить.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .2
+		}]
+	},
+	{
+		id: "gt_wind",
+		name: "Подзавод",
+		desc: "Шкала хода и атака союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "turnMeter",
+			to: "allAllies",
+			amount: .2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "atkUp",
+			turns: 2
+		}]
+	},
+	{
+		id: "ge_hammer",
+		name: "Паровой молот",
+		desc: "Удар от защиты; оглушает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.15,
+			stat: "def"
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .25
+		}]
+	},
+	{
+		id: "ge_gears",
+		name: "Вращение шестерён",
+		desc: "Удар по всем; сбивает шкалу хода.",
+		cooldown: 3,
+		target: "none",
+		fx: "shockwave",
+		effects: [{
+			kind: "damage",
+			mult: .85,
+			to: "allEnemies",
+			stat: "def"
+		}, {
+			kind: "turnMeter",
+			to: "allEnemies",
+			amount: -.15
+		}]
+	},
+	{
+		id: "ge_repair",
+		name: "Самопочинка",
+		desc: "Чинит себя, щит и защита.",
+		cooldown: 4,
+		target: "none",
+		fx: "shield",
+		effects: [
+			{
+				kind: "heal",
+				to: "self",
+				pct: .12
+			},
+			{
+				kind: "shield",
+				to: "self",
+				pct: .15,
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "self",
+				status: "defUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "ge_core",
+		name: "Перегрузка ядра",
+		desc: "Взрыв котла: огромный урон всем, горение.",
+		cooldown: 5,
+		target: "none",
+		fx: "meteor",
+		effects: [{
+			kind: "damage",
+			mult: 1.25,
+			to: "allEnemies",
+			stat: "def"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "burn",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "mm_dust",
+		name: "Сонная пыльца",
+		desc: "Удар; может оглушить.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "debuff",
+		effects: [{
+			kind: "damage",
+			mult: 1
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .25
+		}]
+	},
+	{
+		id: "mm_wings",
+		name: "Серебряные крылья",
+		desc: "Ослабляет атаку всех героев.",
+		cooldown: 3,
+		target: "none",
+		fx: "debuff",
+		effects: [{
+			kind: "status",
+			to: "allEnemies",
+			status: "atkDown",
+			turns: 2,
+			chance: .55
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "slow",
+			turns: 1,
+			chance: .35
+		}]
+	},
+	{
+		id: "ww_rend",
+		name: "Разрывающий удар",
+		desc: "Удар с вампиризмом.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.4,
+			lifesteal: .25
+		}]
+	},
+	{
+		id: "ww_frenzy",
+		name: "Лунное безумие",
+		desc: "Удары по трём случайным героям.",
+		cooldown: 3,
+		target: "none",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: .95,
+			to: "randomEnemies3"
+		}]
+	},
+	{
+		id: "sv_bash",
+		name: "Серебряный щит",
+		desc: "Удар от защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.25,
+			stat: "def"
+		}]
+	},
+	{
+		id: "sv_ward",
+		name: "Лунный оберег",
+		desc: "Оберег и щит союзникам.",
+		cooldown: 4,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "status",
+			to: "allAllies",
+			status: "ward",
+			turns: 2
+		}, {
+			kind: "shield",
+			to: "allAllies",
+			pct: .12,
+			turns: 2
+		}]
+	},
+	{
+		id: "mp_ray",
+		name: "Луч луны",
+		desc: "Удар; немота.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, {
+			kind: "status",
+			status: "silence",
+			turns: 1,
+			chance: .3
+		}]
+	},
+	{
+		id: "mp_hymn",
+		name: "Колыбельная",
+		desc: "Лечит союзников, сбивает шкалу хода героям.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .15
+		}, {
+			kind: "turnMeter",
+			to: "allEnemies",
+			amount: -.15
+		}]
+	},
+	{
+		id: "ir_crescent",
+		name: "Серп луны",
+		desc: "Удар серпом с вампиризмом.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.5,
+			lifesteal: .2
+		}]
+	},
+	{
+		id: "ir_eclipse",
+		name: "Лунное затмение",
+		desc: "Тьма по всем: немота и метка.",
+		cooldown: 3,
+		target: "none",
+		fx: "debuff",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.15,
+				to: "allEnemies"
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "silence",
+				turns: 1,
+				chance: .3
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "mark",
+				turns: 2,
+				chance: .45
+			}
+		]
+	},
+	{
+		id: "ir_tide",
+		name: "Прилив серебра",
+		desc: "Лечит союзников, очищает и даёт оберег.",
+		cooldown: 4,
+		target: "none",
+		fx: "heal",
+		effects: [
+			{
+				kind: "heal",
+				to: "allAllies",
+				pct: .15
+			},
+			{
+				kind: "cleanse",
+				to: "allAllies"
+			},
+			{
+				kind: "status",
+				to: "allAllies",
+				status: "ward",
+				turns: 1
+			}
+		]
+	},
+	{
+		id: "ir_sleep",
+		name: "Вечный сон",
+		desc: "Мир засыпает: урон всем и оглушение.",
+		cooldown: 5,
+		target: "none",
+		fx: "tide",
+		effects: [{
+			kind: "damage",
+			mult: 1.6,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "stun",
+			turns: 1,
+			chance: .2
+		}]
+	},
+	{
+		id: "co_cutlass",
+		name: "Абордажная сабля",
+		desc: "Удар; ослабляет защиту.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.4
+		}, {
+			kind: "status",
+			status: "defDown",
+			turns: 2,
+			chance: .3
+		}]
+	},
+	{
+		id: "co_pistol",
+		name: "Залп пистолей",
+		desc: "Выстрелы по случайным героям.",
+		cooldown: 3,
+		target: "none",
+		fx: "volley",
+		effects: [{
+			kind: "damage",
+			mult: 1.1,
+			to: "randomEnemies3"
+		}]
+	},
+	{
+		id: "sm_bite",
+		name: "Кровавый укус",
+		desc: "Укус с вампиризмом; казнит раненых.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.45,
+			lifesteal: .2,
+			execute: .4
+		}]
+	},
+	{
+		id: "sm_frenzy",
+		name: "Запах крови",
+		desc: "Усиливает себя и ускоряется.",
+		cooldown: 3,
+		target: "none",
+		fx: "buff",
+		effects: [{
+			kind: "status",
+			to: "self",
+			status: "atkUp",
+			turns: 3
+		}, {
+			kind: "status",
+			to: "self",
+			status: "haste",
+			turns: 2
+		}]
+	},
+	{
+		id: "rf_slam",
+		name: "Коралловый кулак",
+		desc: "Удар от здоровья.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: .15,
+			stat: "hp"
+		}]
+	},
+	{
+		id: "rf_shell",
+		name: "Коралловый панцирь",
+		desc: "Щит себе и провокация.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [{
+			kind: "shield",
+			to: "self",
+			pct: .22,
+			turns: 2
+		}, {
+			kind: "status",
+			to: "self",
+			status: "taunt",
+			turns: 2
+		}]
+	},
+	{
+		id: "sw_hex",
+		name: "Проклятье глубин",
+		desc: "Удар; замедление.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "tide",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, {
+			kind: "status",
+			status: "slow",
+			turns: 2,
+			chance: .4
+		}]
+	},
+	{
+		id: "sw_storm",
+		name: "Зов шторма",
+		desc: "Сбивает шкалу хода героям, ускоряет своих.",
+		cooldown: 4,
+		target: "none",
+		fx: "storm",
+		effects: [{
+			kind: "turnMeter",
+			to: "allEnemies",
+			amount: -.2
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "haste",
+			turns: 2
+		}]
+	},
+	{
+		id: "kr_tentacle",
+		name: "Щупальце",
+		desc: "Удар; оглушает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.6
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .3
+		}]
+	},
+	{
+		id: "kr_whirl",
+		name: "Водоворот",
+		desc: "Урон всем, сбивает шкалу хода и замедляет.",
+		cooldown: 3,
+		target: "none",
+		fx: "tide",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.25,
+				to: "allEnemies"
+			},
+			{
+				kind: "turnMeter",
+				to: "allEnemies",
+				amount: -.2
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "slow",
+				turns: 2,
+				chance: .5
+			}
+		]
+	},
+	{
+		id: "kr_ink",
+		name: "Чернильное облако",
+		desc: "Ослабляет атаку и меткость героев, лечит себя.",
+		cooldown: 4,
+		target: "none",
+		fx: "debuff",
+		effects: [{
+			kind: "status",
+			to: "allEnemies",
+			status: "atkDown",
+			turns: 2,
+			chance: .6
+		}, {
+			kind: "heal",
+			to: "self",
+			pct: .1
+		}]
+	},
+	{
+		id: "kr_deep",
+		name: "Из глубины",
+		desc: "Утягивает на дно: огромный урон всем.",
+		cooldown: 5,
+		target: "none",
+		fx: "meteor",
+		effects: [{
+			kind: "damage",
+			mult: 1.95,
+			to: "allEnemies"
+		}]
+	},
+	{
+		id: "dk_claw",
+		name: "Огненные когти",
+		desc: "Удар; поджигает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.4
+		}, {
+			kind: "status",
+			status: "burn",
+			turns: 2,
+			chance: .35
+		}]
+	},
+	{
+		id: "dk_roar",
+		name: "Рык",
+		desc: "Удар по всем; ослабляет защиту.",
+		cooldown: 3,
+		target: "none",
+		fx: "shockwave",
+		effects: [{
+			kind: "damage",
+			mult: .95,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "defDown",
+			turns: 2,
+			chance: .45
+		}]
+	},
+	{
+		id: "wv_dive",
+		name: "Пикирование",
+		desc: "Удар, игнорирует 30% защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.35,
+			defIgnore: .3
+		}]
+	},
+	{
+		id: "wv_sting",
+		name: "Жало",
+		desc: "Яд и горение.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "poison",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.6
+			},
+			{
+				kind: "status",
+				status: "poison",
+				turns: 2,
+				chance: .6
+			},
+			{
+				kind: "status",
+				status: "burn",
+				turns: 2,
+				chance: .5
+			}
+		]
+	},
+	{
+		id: "dg_tail",
+		name: "Удар хвостом",
+		desc: "Удар от защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.15,
+			stat: "def"
+		}]
+	},
+	{
+		id: "dg_scale",
+		name: "Чешуйчатая стена",
+		desc: "Защита и щит союзникам; провокация.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [
+			{
+				kind: "status",
+				to: "allAllies",
+				status: "defUp",
+				turns: 2
+			},
+			{
+				kind: "shield",
+				to: "allAllies",
+				pct: .1,
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "self",
+				status: "taunt",
+				turns: 1
+			}
+		]
+	},
+	{
+		id: "as_ember",
+		name: "Тлеющий уголь",
+		desc: "Удар; горение.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "fire",
+		effects: [{
+			kind: "damage",
+			mult: 1.15
+		}, {
+			kind: "status",
+			status: "burn",
+			turns: 2,
+			chance: .4
+		}]
+	},
+	{
+		id: "as_rite",
+		name: "Огненный обряд",
+		desc: "Лечит союзников и усиливает атаку.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .15
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "atkUp",
+			turns: 2
+		}]
+	},
+	{
+		id: "ig_bite",
+		name: "Драконья пасть",
+		desc: "Укус; поджигает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.7
+		}, {
+			kind: "status",
+			status: "burn",
+			turns: 2,
+			chance: .6
+		}]
+	},
+	{
+		id: "ig_wings",
+		name: "Буря крыльев",
+		desc: "Удар по всем, сбивает шкалу хода.",
+		cooldown: 3,
+		target: "none",
+		fx: "storm",
+		effects: [{
+			kind: "damage",
+			mult: 1.25,
+			to: "allEnemies"
+		}, {
+			kind: "turnMeter",
+			to: "allEnemies",
+			amount: -.15
+		}]
+	},
+	{
+		id: "ig_scales",
+		name: "Раскалённая чешуя",
+		desc: "Очищается, щит и атака себе.",
+		cooldown: 4,
+		target: "none",
+		fx: "shield",
+		effects: [
+			{
+				kind: "cleanse",
+				to: "self"
+			},
+			{
+				kind: "shield",
+				to: "self",
+				pct: .18,
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "self",
+				status: "atkUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "ig_inferno",
+		name: "Великое пламя",
+		desc: "Огонь древних: огромный урон всем, горение.",
+		cooldown: 5,
+		target: "none",
+		fx: "fire",
+		effects: [{
+			kind: "damage",
+			mult: 1.75,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "burn",
+			turns: 2,
+			chance: .55
+		}]
+	},
+	{
+		id: "sl_yawn",
+		name: "Зевота",
+		desc: "Удар; сбивает шкалу хода.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1
+		}, {
+			kind: "turnMeter",
+			amount: -.25
+		}]
+	},
+	{
+		id: "sl_lull",
+		name: "Убаюкивание",
+		desc: "Замедляет всех героев.",
+		cooldown: 3,
+		target: "none",
+		fx: "debuff",
+		effects: [{
+			kind: "status",
+			to: "allEnemies",
+			status: "slow",
+			turns: 2,
+			chance: .6
+		}]
+	},
+	{
+		id: "nm_trample",
+		name: "Копыта ужаса",
+		desc: "Удар; ослабляет атаку.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.4
+		}, {
+			kind: "status",
+			status: "atkDown",
+			turns: 2,
+			chance: .35
+		}]
+	},
+	{
+		id: "nm_gallop",
+		name: "Бешеный галоп",
+		desc: "Удар по всем, сильнее по ослабленным.",
+		cooldown: 3,
+		target: "none",
+		fx: "shockwave",
+		effects: [{
+			kind: "damage",
+			mult: 1,
+			to: "allEnemies",
+			perDebuff: .12
+		}]
+	},
+	{
+		id: "dkp_bash",
+		name: "Удар подушкой-щитом",
+		desc: "Удар от защиты; оглушает.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "hammer",
+		effects: [{
+			kind: "damage",
+			mult: 1.2,
+			stat: "def"
+		}, {
+			kind: "status",
+			status: "stun",
+			turns: 1,
+			chance: .2
+		}]
+	},
+	{
+		id: "dkp_lull",
+		name: "Сладкий сон",
+		desc: "Лечит и регенерация союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [{
+			kind: "heal",
+			to: "allAllies",
+			pct: .12
+		}, {
+			kind: "status",
+			to: "allAllies",
+			status: "regen",
+			turns: 2
+		}]
+	},
+	{
+		id: "fl_mirror",
+		name: "Чужое лицо",
+		desc: "Удар, игнорирует 35% защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.45,
+			defIgnore: .35
+		}]
+	},
+	{
+		id: "fl_erase",
+		name: "Стирание",
+		desc: "Снимает усиления и бьёт.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "debuff",
+		effects: [{ kind: "dispel" }, {
+			kind: "damage",
+			mult: 2
+		}]
+	},
+	{
+		id: "nk_terror",
+		name: "Ужас",
+		desc: "Удар; немота.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "debuff",
+		effects: [{
+			kind: "damage",
+			mult: 1.6
+		}, {
+			kind: "status",
+			status: "silence",
+			turns: 1,
+			chance: .45
+		}]
+	},
+	{
+		id: "nk_maze",
+		name: "Лабиринт снов",
+		desc: "Урон всем, замедляет и сбивает шкалу хода.",
+		cooldown: 3,
+		target: "none",
+		fx: "shockwave",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.2,
+				to: "allEnemies"
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "slow",
+				turns: 2,
+				chance: .5
+			},
+			{
+				kind: "turnMeter",
+				to: "allEnemies",
+				amount: -.15
+			}
+		]
+	},
+	{
+		id: "nk_crown",
+		name: "Корона кошмаров",
+		desc: "Ускоряет и усиливает союзников, очищает их.",
+		cooldown: 4,
+		target: "none",
+		fx: "buff",
+		effects: [
+			{
+				kind: "cleanse",
+				to: "allAllies"
+			},
+			{
+				kind: "status",
+				to: "allAllies",
+				status: "haste",
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "allAllies",
+				status: "atkUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "nk_endless",
+		name: "Бесконечная ночь",
+		desc: "Кошмар наяву: огромный урон всем и оглушение.",
+		cooldown: 5,
+		target: "none",
+		fx: "meteor",
+		effects: [{
+			kind: "damage",
+			mult: 1.85,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "stun",
+			turns: 1,
+			chance: .3
+		}]
+	},
+	{
+		id: "se_drain",
+		name: "Глоток души",
+		desc: "Удар с вампиризмом.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.5,
+			lifesteal: .3
+		}]
+	},
+	{
+		id: "se_feast",
+		name: "Пир",
+		desc: "Огромный удар, казнит раненых.",
+		cooldown: 3,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 2.3,
+			execute: .6
+		}]
+	},
+	{
+		id: "vj_trick",
+		name: "Злая шутка",
+		desc: "Удар; снимает усиление.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "debuff",
+		effects: [{
+			kind: "damage",
+			mult: 1.1
+		}, { kind: "dispel" }]
+	},
+	{
+		id: "vj_laugh",
+		name: "Безумный смех",
+		desc: "Немота и метка всем героям.",
+		cooldown: 4,
+		target: "none",
+		fx: "debuff",
+		effects: [{
+			kind: "status",
+			to: "allEnemies",
+			status: "silence",
+			turns: 1,
+			chance: .4
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "mark",
+			turns: 2,
+			chance: .5
+		}]
+	},
+	{
+		id: "vk_blade",
+		name: "Пустой клинок",
+		desc: "Удар от защиты, игнорирует 20% защиты.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.3,
+			stat: "def",
+			defIgnore: .2
+		}]
+	},
+	{
+		id: "vk_oath",
+		name: "Обет пустоты",
+		desc: "Провокация, щит и защита союзникам.",
+		cooldown: 3,
+		target: "none",
+		fx: "shield",
+		effects: [
+			{
+				kind: "status",
+				to: "self",
+				status: "taunt",
+				turns: 2
+			},
+			{
+				kind: "shield",
+				to: "allAllies",
+				pct: .12,
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "allAllies",
+				status: "defUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "vp_grasp",
+		name: "Хватка пустоты",
+		desc: "Удар с вампиризмом; снимает усиления.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.7,
+			lifesteal: .25
+		}, { kind: "dispel" }]
+	},
+	{
+		id: "vp_court",
+		name: "Суд двора",
+		desc: "Урон всем и метка.",
+		cooldown: 3,
+		target: "none",
+		fx: "pillars",
+		effects: [{
+			kind: "damage",
+			mult: 1.3,
+			to: "allEnemies"
+		}, {
+			kind: "status",
+			to: "allEnemies",
+			status: "mark",
+			turns: 2,
+			chance: .6
+		}]
+	},
+	{
+		id: "vp_crown",
+		name: "Корона голода",
+		desc: "Щит, атака и ускорение себе.",
+		cooldown: 4,
+		target: "none",
+		fx: "buff",
+		effects: [
+			{
+				kind: "shield",
+				to: "self",
+				pct: .2,
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "self",
+				status: "atkUp",
+				turns: 2
+			},
+			{
+				kind: "status",
+				to: "self",
+				status: "haste",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "vp_devour",
+		name: "Пожрать",
+		desc: "Пасть пустоты: огромный урон всем, сильнее по ослабленным.",
+		cooldown: 5,
+		target: "none",
+		fx: "meteor",
+		effects: [{
+			kind: "damage",
+			mult: 1.8,
+			to: "allEnemies",
+			perDebuff: .1
+		}]
+	},
+	{
+		id: "vm2_bite",
+		name: "Бездонный укус",
+		desc: "Тяжёлый укус с вампиризмом.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.6,
+			lifesteal: .2
+		}]
+	},
+	{
+		id: "vm2_gulp",
+		name: "Глоток",
+		desc: "Удар по всем, сбивает шкалу хода.",
+		cooldown: 3,
+		target: "none",
+		fx: "shockwave",
+		effects: [{
+			kind: "damage",
+			mult: 1.05,
+			to: "allEnemies"
+		}, {
+			kind: "turnMeter",
+			to: "allEnemies",
+			amount: -.15
+		}]
+	},
+	{
+		id: "sh_crook",
+		name: "Посох пастыря",
+		desc: "Удар; немота.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "ray",
+		effects: [{
+			kind: "damage",
+			mult: 1.15
+		}, {
+			kind: "status",
+			status: "silence",
+			turns: 1,
+			chance: .3
+		}]
+	},
+	{
+		id: "sh_flock",
+		name: "Стадо звёзд",
+		desc: "Лечит союзников, щит и очищение.",
+		cooldown: 3,
+		target: "none",
+		fx: "heal",
+		effects: [
+			{
+				kind: "heal",
+				to: "allAllies",
+				pct: .15
+			},
+			{
+				kind: "shield",
+				to: "allAllies",
+				pct: .1,
+				turns: 2
+			},
+			{
+				kind: "cleanse",
+				to: "allAllies"
+			}
+		]
+	},
+	{
+		id: "dv_maw",
+		name: "Пасть бога",
+		desc: "Укус; снижает защиту, вампиризм.",
+		cooldown: 0,
+		target: "enemy",
+		fx: "slash",
+		effects: [{
+			kind: "damage",
+			mult: 1.8,
+			lifesteal: .2
+		}, {
+			kind: "status",
+			status: "defDown",
+			turns: 2,
+			chance: .6
+		}]
+	},
+	{
+		id: "dv_starfall",
+		name: "Звездопад",
+		desc: "Падают проглоченные звёзды: урон всем, горение и метка.",
+		cooldown: 3,
+		target: "none",
+		fx: "meteor",
+		effects: [
+			{
+				kind: "damage",
+				mult: 1.35,
+				to: "allEnemies"
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "burn",
+				turns: 2,
+				chance: .5
+			},
+			{
+				kind: "status",
+				to: "allEnemies",
+				status: "mark",
+				turns: 2,
+				chance: .5
+			}
+		]
+	},
+	{
+		id: "dv_hunger",
+		name: "Вечный голод",
+		desc: "Снимает усиления со всех героев и лечится.",
+		cooldown: 4,
+		target: "none",
+		fx: "debuff",
+		effects: [
+			{
+				kind: "dispel",
+				to: "allEnemies"
+			},
+			{
+				kind: "heal",
+				to: "self",
+				pct: .12
+			},
+			{
+				kind: "status",
+				to: "self",
+				status: "atkUp",
+				turns: 2
+			}
+		]
+	},
+	{
+		id: "dv_end",
+		name: "Конец света",
+		desc: "Последний вздох вселенной: сокрушительный урон всем.",
+		cooldown: 5,
+		target: "none",
+		fx: "meteor",
+		effects: [{
+			kind: "damage",
+			mult: 2.05,
+			to: "allEnemies"
+		}]
+	}
+], i = [
+	{
 		id: "wraith",
 		name: "Призрак Мглы",
 		element: "dark",
@@ -1345,8 +3984,9 @@ var t = [
 		},
 		boss: !0,
 		thorns: .15
-	}
-], r = [
+	},
+	...n
+], a = [
 	{
 		id: "knight_strike",
 		name: "Удар зари",
@@ -5304,15 +7944,16 @@ var t = [
 			perDebuff: .15,
 			defIgnore: .2
 		}]
-	}
-], i = [
+	},
+	...r
+], o = [
 	"fire",
 	"thorn",
 	"stone",
 	"tide",
 	"light",
 	"dark"
-], a = [
+], s = [
 	{
 		id: "rift_rend",
 		name: "Раскол",
@@ -5387,24 +8028,24 @@ var t = [
 			turns: 2
 		}]
 	}
-], o = "Страж Разлома", s = i.map((e) => ({
-	id: c(e),
-	name: o,
+], c = "Страж Разлома", l = o.map((e) => ({
+	id: u(e),
+	name: c,
 	element: e,
 	role: "attacker",
 	art: `rift_${e}`,
-	skills: a.map((e) => e.id),
+	skills: s.map((e) => e.id),
 	mod: {
 		def: .1,
 		spd: -4
 	},
 	boss: !0
 }));
-function c(e) {
+function u(e) {
 	return `rift_warden_${e}`;
 }
 // src/content/passives.ts
-var l = (e, t, n, r = {}) => ({
+var d = (e, t, n, r = {}) => ({
 	kind: e,
 	...r,
 	name: {
@@ -5415,104 +8056,104 @@ var l = (e, t, n, r = {}) => ({
 		ru: t[1],
 		en: n[1]
 	}
-}), u = {
-	sahra: l("onHit", ["Песок в глаза", "Обычная атака с шансом 35% снижает атаку цели."], ["Sand in the Eyes", "Basic attack has a 35% chance to lower the target’s attack."], {
+}), f = {
+	sahra: d("onHit", ["Песок в глаза", "Обычная атака с шансом 35% снижает атаку цели."], ["Sand in the Eyes", "Basic attack has a 35% chance to lower the target’s attack."], {
 		status: "atkDown",
 		turns: 2,
 		chance: .35
 	}),
-	kaelen: l("execute", ["Падающая звезда", "+25% урона по целям с HP ниже 35%."], ["Falling Star", "+25% damage to targets below 35% HP."], { value: .25 }),
-	irma: l("healBoost", ["Свет под водой", "Лечение Ирмы на 20% сильнее."], ["Light Beneath the Water", "Irma’s healing is 20% stronger."], { value: .2 }),
-	ashkar: l("thorns", ["Раскалённая броня", "Возвращает 15% полученного урона."], ["Red-Hot Armor", "Reflects 15% of damage taken."], { value: .15 }),
-	nyxara: l("vsDebuffed", ["Дочь затмения", "+25% урона по ослабленным врагам."], ["Daughter of the Eclipse", "+25% damage to debuffed enemies."], { value: .25 }),
-	varkan: l("killRush", ["Гроза не ждёт", "За добивание — 35% шкалы хода."], ["The Storm Won’t Wait", "On a kill — 35% turn meter."], { value: .35 }),
-	ardan: l("guardian", ["Щит рассвета", "Пока Ардан на ногах, союзники получают на 10% меньше урона."], ["Dawn Shield", "While Ardan stands, allies take 10% less damage."], { value: .1 }),
-	selesta: l("healBoost", ["Слепая вера", "Лечение Селесты сильнее на 20%."], ["Blind Faith", "Celeste’s healing is 20% stronger."], { value: .2 }),
-	mirna: l("vsDebuffed", ["Рыбацкий глаз", "+20% урона по ослабленным целям."], ["Fisher’s Eye", "+20% damage to debuffed targets."], { value: .2 }),
-	rikht: l("desperate", ["Упрямство", "+20% урона, пока Рихт ранен больше чем наполовину."], ["Stubborn", "+20% damage while Rikht is below half HP."], { value: .2 }),
-	valeria: l("onHit", ["Кара", "Обычная атака с шансом 30% снижает атаку цели."], ["Smite", "Basic attack has a 30% chance to lower the target’s attack."], {
+	kaelen: d("execute", ["Падающая звезда", "+25% урона по целям с HP ниже 35%."], ["Falling Star", "+25% damage to targets below 35% HP."], { value: .25 }),
+	irma: d("healBoost", ["Свет под водой", "Лечение Ирмы на 20% сильнее."], ["Light Beneath the Water", "Irma’s healing is 20% stronger."], { value: .2 }),
+	ashkar: d("thorns", ["Раскалённая броня", "Возвращает 15% полученного урона."], ["Red-Hot Armor", "Reflects 15% of damage taken."], { value: .15 }),
+	nyxara: d("vsDebuffed", ["Дочь затмения", "+25% урона по ослабленным врагам."], ["Daughter of the Eclipse", "+25% damage to debuffed enemies."], { value: .25 }),
+	varkan: d("killRush", ["Гроза не ждёт", "За добивание — 35% шкалы хода."], ["The Storm Won’t Wait", "On a kill — 35% turn meter."], { value: .35 }),
+	ardan: d("guardian", ["Щит рассвета", "Пока Ардан на ногах, союзники получают на 10% меньше урона."], ["Dawn Shield", "While Ardan stands, allies take 10% less damage."], { value: .1 }),
+	selesta: d("healBoost", ["Слепая вера", "Лечение Селесты сильнее на 20%."], ["Blind Faith", "Celeste’s healing is 20% stronger."], { value: .2 }),
+	mirna: d("vsDebuffed", ["Рыбацкий глаз", "+20% урона по ослабленным целям."], ["Fisher’s Eye", "+20% damage to debuffed targets."], { value: .2 }),
+	rikht: d("desperate", ["Упрямство", "+20% урона, пока Рихт ранен больше чем наполовину."], ["Stubborn", "+20% damage while Rikht is below half HP."], { value: .2 }),
+	valeria: d("onHit", ["Кара", "Обычная атака с шансом 30% снижает атаку цели."], ["Smite", "Basic attack has a 30% chance to lower the target’s attack."], {
 		status: "atkDown",
 		turns: 2,
 		chance: .3
 	}),
-	tobias: l("firstStrike", ["Взведённый арбалет", "Начинает бой с 40% шкалы хода."], ["Cocked Crossbow", "Starts the battle with 40% turn meter."], { value: .4 }),
-	aurel: l("healBoost", ["Свет полудня", "Лечение Аурэля сильнее на 25%."], ["Noon Light", "Aurel’s healing is 25% stronger."], { value: .25 }),
-	solarion: l("execute", ["Закат империи", "+30% урона по целям с HP ниже 35%."], ["Empire’s Sunset", "+30% damage to targets below 35% HP."], { value: .3 }),
-	ilia: l("startStatus", ["Рассвет для всех", "В начале боя все союзники получают усиление защиты."], ["Dawn for All", "At the start of battle all allies gain defense up."], {
+	tobias: d("firstStrike", ["Взведённый арбалет", "Начинает бой с 40% шкалы хода."], ["Cocked Crossbow", "Starts the battle with 40% turn meter."], { value: .4 }),
+	aurel: d("healBoost", ["Свет полудня", "Лечение Аурэля сильнее на 25%."], ["Noon Light", "Aurel’s healing is 25% stronger."], { value: .25 }),
+	solarion: d("execute", ["Закат империи", "+30% урона по целям с HP ниже 35%."], ["Empire’s Sunset", "+30% damage to targets below 35% HP."], { value: .3 }),
+	ilia: d("startStatus", ["Рассвет для всех", "В начале боя все союзники получают усиление защиты."], ["Dawn for All", "At the start of battle all allies gain defense up."], {
 		status: "defUp",
 		turns: 2,
 		allies: !0
 	}),
-	marina: l("healBoost", ["Жемчужный свет", "Лечение Марины сильнее на 15%."], ["Pearl Light", "Marina’s healing is 15% stronger."], { value: .15 }),
-	liel: l("onHit", ["Шип в стреле", "Обычная атака с шансом 35% отравляет."], ["Thorned Arrow", "Basic attack has a 35% chance to poison."], {
+	marina: d("healBoost", ["Жемчужный свет", "Лечение Марины сильнее на 15%."], ["Pearl Light", "Marina’s healing is 15% stronger."], { value: .15 }),
+	liel: d("onHit", ["Шип в стреле", "Обычная атака с шансом 35% отравляет."], ["Thorned Arrow", "Basic attack has a 35% chance to poison."], {
 		status: "poison",
 		turns: 2,
 		chance: .35
 	}),
-	saira: l("firstStrike", ["Попутный ветер", "Начинает бой с 35% шкалы хода."], ["Tailwind", "Starts the battle with 35% turn meter."], { value: .35 }),
-	tirn: l("thorns", ["Колючая кора", "Возвращает 15% полученного урона."], ["Thorny Bark", "Returns 15% of damage taken."], { value: .15 }),
-	ivy: l("healBoost", ["Роса", "Лечение Ивушки сильнее на 15%."], ["Dew", "Ivy’s healing is 15% stronger."], { value: .15 }),
-	olkha: l("lastStand", ["Медвежья ярость", "Когда HP впервые падает ниже 35% — щит 25% и усиление атаки."], ["Bear Fury", "When HP first drops below 35% — a 25% shield and attack up."], { value: .25 }),
-	fyu: l("startStatus", ["Танец светлячков", "В начале боя все союзники ускоряются."], ["Firefly Dance", "At the start of battle all allies gain haste."], {
+	saira: d("firstStrike", ["Попутный ветер", "Начинает бой с 35% шкалы хода."], ["Tailwind", "Starts the battle with 35% turn meter."], { value: .35 }),
+	tirn: d("thorns", ["Колючая кора", "Возвращает 15% полученного урона."], ["Thorny Bark", "Returns 15% of damage taken."], { value: .15 }),
+	ivy: d("healBoost", ["Роса", "Лечение Ивушки сильнее на 15%."], ["Dew", "Ivy’s healing is 15% stronger."], { value: .15 }),
+	olkha: d("lastStand", ["Медвежья ярость", "Когда HP впервые падает ниже 35% — щит 25% и усиление атаки."], ["Bear Fury", "When HP first drops below 35% — a 25% shield and attack up."], { value: .25 }),
+	fyu: d("startStatus", ["Танец светлячков", "В начале боя все союзники ускоряются."], ["Firefly Dance", "At the start of battle all allies gain haste."], {
 		status: "haste",
 		turns: 1,
 		allies: !0
 	}),
-	iren: l("vsDebuffed", ["Звёздная метка", "+20% урона по ослабленным целям."], ["Star Mark", "+20% damage to debuffed targets."], { value: .2 }),
-	verdis: l("healBoost", ["Корни мира", "Лечение Вердис сильнее на 25%."], ["World Roots", "Verdis’s healing is 25% stronger."], { value: .25 }),
-	taira: l("killRush", ["Охота прайда", "За добивание — 50% шкалы хода."], ["Pride Hunt", "On a kill — 50% turn meter."], { value: .5 }),
-	veila: l("onHit", ["Песнь утопленницы", "Обычная атака с шансом 30% замедляет."], ["Drowned Song", "Basic attack has a 30% chance to slow."], {
+	iren: d("vsDebuffed", ["Звёздная метка", "+20% урона по ослабленным целям."], ["Star Mark", "+20% damage to debuffed targets."], { value: .2 }),
+	verdis: d("healBoost", ["Корни мира", "Лечение Вердис сильнее на 25%."], ["World Roots", "Verdis’s healing is 25% stronger."], { value: .25 }),
+	taira: d("killRush", ["Охота прайда", "За добивание — 50% шкалы хода."], ["Pride Hunt", "On a kill — 50% turn meter."], { value: .5 }),
+	veila: d("onHit", ["Песнь утопленницы", "Обычная атака с шансом 30% замедляет."], ["Drowned Song", "Basic attack has a 30% chance to slow."], {
 		status: "slow",
 		turns: 2,
 		chance: .3
 	}),
-	necro: l("lifesteal", ["Пепел к пеплу", "Лечит себя на 15% нанесённого урона."], ["Ash to Ash", "Heals himself for 15% of damage dealt."], { value: .15 }),
-	karr: l("vsDebuffed", ["Мор", "+25% урона по ослабленным целям."], ["Pestilence", "+25% damage to debuffed targets."], { value: .25 }),
-	grav: l("lastStand", ["Кости не сдаются", "Когда HP впервые падает ниже 35% — щит 30%."], ["Bones Don’t Yield", "When HP first drops below 35% — a 30% shield."], { value: .3 }),
-	ragna: l("lifesteal", ["Клятва мёртвой", "Лечит себя на 15% нанесённого урона."], ["Oath of the Dead", "Heals herself for 15% of damage dealt."], { value: .15 }),
-	whisper: l("execute", ["Удар из тени", "+30% урона по целям с HP ниже 35%."], ["Strike from Shadow", "+30% damage to targets below 35% HP."], { value: .3 }),
-	morok: l("startStatus", ["Маскарад", "В начале боя все союзники усиливают атаку."], ["Masquerade", "At the start of battle all allies gain attack up."], {
+	necro: d("lifesteal", ["Пепел к пеплу", "Лечит себя на 15% нанесённого урона."], ["Ash to Ash", "Heals himself for 15% of damage dealt."], { value: .15 }),
+	karr: d("vsDebuffed", ["Мор", "+25% урона по ослабленным целям."], ["Pestilence", "+25% damage to debuffed targets."], { value: .25 }),
+	grav: d("lastStand", ["Кости не сдаются", "Когда HP впервые падает ниже 35% — щит 30%."], ["Bones Don’t Yield", "When HP first drops below 35% — a 30% shield."], { value: .3 }),
+	ragna: d("lifesteal", ["Клятва мёртвой", "Лечит себя на 15% нанесённого урона."], ["Oath of the Dead", "Heals herself for 15% of damage dealt."], { value: .15 }),
+	whisper: d("execute", ["Удар из тени", "+30% урона по целям с HP ниже 35%."], ["Strike from Shadow", "+30% damage to targets below 35% HP."], { value: .3 }),
+	morok: d("startStatus", ["Маскарад", "В начале боя все союзники усиливают атаку."], ["Masquerade", "At the start of battle all allies gain attack up."], {
 		status: "atkUp",
 		turns: 2,
 		allies: !0
 	}),
-	thalassa: l("guardian", ["Прилив хранит", "Пока Таласса жива, союзники получают на 8% меньше урона."], ["The Tide Protects", "While Thalassa lives, allies take 8% less damage."], { value: .08 }),
-	elvira: l("lifesteal", ["Жажда", "Лечит себя на 20% нанесённого урона."], ["Thirst", "Heals herself for 20% of damage dealt."], { value: .2 }),
-	demon: l("desperate", ["Ярость князя", "+25% урона, пока HP ниже половины."], ["Prince’s Rage", "+25% damage while below half HP."], { value: .25 }),
-	sirra: l("onHit", ["Огненный хлыст", "Обычная атака с шансом 35% поджигает (яд)."], ["Fire Whip", "Basic attack has a 35% chance to set ablaze (poison)."], {
+	thalassa: d("guardian", ["Прилив хранит", "Пока Таласса жива, союзники получают на 8% меньше урона."], ["The Tide Protects", "While Thalassa lives, allies take 8% less damage."], { value: .08 }),
+	elvira: d("lifesteal", ["Жажда", "Лечит себя на 20% нанесённого урона."], ["Thirst", "Heals herself for 20% of damage dealt."], { value: .2 }),
+	demon: d("desperate", ["Ярость князя", "+25% урона, пока HP ниже половины."], ["Prince’s Rage", "+25% damage while below half HP."], { value: .25 }),
+	sirra: d("onHit", ["Огненный хлыст", "Обычная атака с шансом 35% поджигает (яд)."], ["Fire Whip", "Basic attack has a 35% chance to set ablaze (poison)."], {
 		status: "poison",
 		turns: 2,
 		chance: .35
 	}),
-	azgar: l("vsDebuffed", ["Око Бездны", "+20% урона по ослабленным целям."], ["Eye of the Abyss", "+20% damage to debuffed targets."], { value: .2 }),
-	chirk: l("firstStrike", ["Шустрый бес", "Начинает бой с 45% шкалы хода."], ["Nimble Imp", "Starts the battle with 45% turn meter."], { value: .45 }),
-	ifrita: l("startStatus", ["Огонь в крови", "В начале боя все союзники усиливают атаку."], ["Fire in the Blood", "At the start of battle all allies gain attack up."], {
+	azgar: d("vsDebuffed", ["Око Бездны", "+20% урона по ослабленным целям."], ["Eye of the Abyss", "+20% damage to debuffed targets."], { value: .2 }),
+	chirk: d("firstStrike", ["Шустрый бес", "Начинает бой с 45% шкалы хода."], ["Nimble Imp", "Starts the battle with 45% turn meter."], { value: .45 }),
+	ifrita: d("startStatus", ["Огонь в крови", "В начале боя все союзники усиливают атаку."], ["Fire in the Blood", "At the start of battle all allies gain attack up."], {
 		status: "atkUp",
 		turns: 2,
 		allies: !0
 	}),
-	grom: l("thorns", ["Шкура огра", "Возвращает 15% полученного урона."], ["Ogre Hide", "Returns 15% of damage taken."], { value: .15 }),
-	nocta: l("execute", ["Чёрные раны", "+30% урона по целям с HP ниже 35%."], ["Black Wounds", "+30% damage to targets below 35% HP."], { value: .3 }),
-	skarn: l("killRush", ["Голос четырёх", "За добивание — 40% шкалы хода."], ["Voice of Four", "On a kill — 40% turn meter."], { value: .4 }),
-	lilith: l("onHit", ["Сладкий яд", "Обычная атака с шансом 35% снижает атаку цели."], ["Sweet Poison", "Basic attack has a 35% chance to lower the target’s attack."], {
+	grom: d("thorns", ["Шкура огра", "Возвращает 15% полученного урона."], ["Ogre Hide", "Returns 15% of damage taken."], { value: .15 }),
+	nocta: d("execute", ["Чёрные раны", "+30% урона по целям с HP ниже 35%."], ["Black Wounds", "+30% damage to targets below 35% HP."], { value: .3 }),
+	skarn: d("killRush", ["Голос четырёх", "За добивание — 40% шкалы хода."], ["Voice of Four", "On a kill — 40% turn meter."], { value: .4 }),
+	lilith: d("onHit", ["Сладкий яд", "Обычная атака с шансом 35% снижает атаку цели."], ["Sweet Poison", "Basic attack has a 35% chance to lower the target’s attack."], {
 		status: "atkDown",
 		turns: 2,
 		chance: .35
 	}),
-	torvald: l("guardian", ["Печать горна", "Пока Торвальд стоит, союзники получают на 10% меньше урона."], ["Forge Seal", "While Torvald stands, allies take 10% less damage."], { value: .1 }),
-	grimsa: l("execute", ["Калибр побольше", "+25% урона по целям с HP ниже 35%."], ["Bigger Caliber", "+25% damage to targets below 35% HP."], { value: .25 }),
-	dwarf: l("thorns", ["Шипованный щит", "Возвращает 20% полученного урона."], ["Spiked Shield", "Returns 20% of damage taken."], { value: .2 }),
-	dorn: l("healBoost", ["Крепкий эль", "Лечение Дорна сильнее на 20%."], ["Strong Ale", "Dorn’s healing is 20% stronger."], { value: .2 }),
-	sigrun: l("lastStand", ["Не в этот раз", "Когда HP впервые падает ниже 35% — щит 25%."], ["Not This Time", "When HP first drops below 35% — a 25% shield."], { value: .25 }),
-	vint: l("firstStrike", ["Разогретый котёл", "Начинает бой с 30% шкалы хода."], ["Warm Boiler", "Starts the battle with 30% turn meter."], { value: .3 }),
-	gorran: l("guardian", ["Сердце горы", "Пока Горран стоит, союзники получают на 12% меньше урона."], ["Mountain’s Heart", "While Gorran stands, allies take 12% less damage."], { value: .12 }),
-	aerin: l("desperate", ["Работа есть работа", "+20% урона, пока HP ниже половины."], ["A Job’s a Job", "+20% damage while below half HP."], { value: .2 })
+	torvald: d("guardian", ["Печать горна", "Пока Торвальд стоит, союзники получают на 10% меньше урона."], ["Forge Seal", "While Torvald stands, allies take 10% less damage."], { value: .1 }),
+	grimsa: d("execute", ["Калибр побольше", "+25% урона по целям с HP ниже 35%."], ["Bigger Caliber", "+25% damage to targets below 35% HP."], { value: .25 }),
+	dwarf: d("thorns", ["Шипованный щит", "Возвращает 20% полученного урона."], ["Spiked Shield", "Returns 20% of damage taken."], { value: .2 }),
+	dorn: d("healBoost", ["Крепкий эль", "Лечение Дорна сильнее на 20%."], ["Strong Ale", "Dorn’s healing is 20% stronger."], { value: .2 }),
+	sigrun: d("lastStand", ["Не в этот раз", "Когда HP впервые падает ниже 35% — щит 25%."], ["Not This Time", "When HP first drops below 35% — a 25% shield."], { value: .25 }),
+	vint: d("firstStrike", ["Разогретый котёл", "Начинает бой с 30% шкалы хода."], ["Warm Boiler", "Starts the battle with 30% turn meter."], { value: .3 }),
+	gorran: d("guardian", ["Сердце горы", "Пока Горран стоит, союзники получают на 12% меньше урона."], ["Mountain’s Heart", "While Gorran stands, allies take 12% less damage."], { value: .12 }),
+	aerin: d("desperate", ["Работа есть работа", "+20% урона, пока HP ниже половины."], ["A Job’s a Job", "+20% damage while below half HP."], { value: .2 })
 };
-function d(e, t) {
-	return u[e] ?? (t ? u[t] : void 0);
+function p(e, t) {
+	return f[e] ?? (t ? f[t] : void 0);
 }
 // src/core/rng.ts
-var f = class e {
+var m = class e {
 	constructor(e) {
 		this.s = e >>> 0;
 	}
@@ -5555,13 +8196,13 @@ var f = class e {
 		return t;
 	}
 };
-function p(e) {
+function h(e) {
 	let t = 2166136261;
 	for (let n = 0; n < e.length; n++) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
 	return t >>> 0;
 }
 // src/content/campaign.ts
-var m = [
+var g = [
 	{
 		name: "Мглистые пустоши",
 		desc: "Пустоши у края Мглы. Здесь бродят призраки и гончие с кристаллами на спине.",
@@ -5573,7 +8214,7 @@ var m = [
 			"gloom_knight"
 		],
 		boss: "colossus",
-		baseLevel: 1,
+		levels: [1, 13],
 		energy: 6,
 		stageNames: [
 			"Опушка Мглы",
@@ -5599,7 +8240,7 @@ var m = [
 			"crab"
 		],
 		boss: "abbess",
-		baseLevel: 15,
+		levels: [15, 30],
 		energy: 8,
 		stageNames: [
 			"Затопленная паперть",
@@ -5625,7 +8266,7 @@ var m = [
 			"cultist"
 		],
 		boss: "emberlord",
-		baseLevel: 31,
+		levels: [32, 52],
 		energy: 10,
 		stageNames: [
 			"Пепельный тракт",
@@ -5652,7 +8293,7 @@ var m = [
 			"star_lancer"
 		],
 		boss: "eclipse_queen",
-		baseLevel: 47,
+		levels: [52, 75],
 		energy: 12,
 		stageNames: [
 			"Граница теней",
@@ -5679,7 +8320,7 @@ var m = [
 			"gilded_knight"
 		],
 		boss: "storm_king",
-		baseLevel: 62,
+		levels: [72, 96],
 		energy: 14,
 		stageNames: [
 			"Облачный мост",
@@ -5706,7 +8347,7 @@ var m = [
 			"rift_spawn"
 		],
 		boss: "void_herald",
-		baseLevel: 76,
+		levels: [92, 120],
 		energy: 16,
 		stageNames: [
 			"Край трещины",
@@ -5732,7 +8373,7 @@ var m = [
 			"dune_priest"
 		],
 		boss: "sun_eater",
-		baseLevel: 92,
+		levels: [116, 150],
 		energy: 18,
 		stageNames: [
 			"Кромка стекла",
@@ -5758,7 +8399,7 @@ var m = [
 			"star_eater"
 		],
 		boss: "devourer_avatar",
-		baseLevel: 108,
+		levels: [146, 184],
 		energy: 20,
 		stageNames: [
 			"Спуск в корни",
@@ -5772,48 +8413,328 @@ var m = [
 			"Преддверие ядра",
 			"Сердце мира"
 		]
+	},
+	{
+		name: "Ледяной предел",
+		desc: "Без целого Солнца север замёрз. Метель здесь живая — и служит той, что крадёт тепло у костров.",
+		scene: "frost",
+		minions: [
+			"frost_wolf",
+			"rime_archer",
+			"frost_troll",
+			"ice_maiden"
+		],
+		boss: "morana",
+		levels: [178, 192],
+		energy: 20,
+		bossEnrage: .03,
+		stageNames: [
+			"Последний костёр",
+			"Волчий наст",
+			"Замёрзший тракт",
+			"Ледяные зубья",
+			"Деревня без огня",
+			"Тролличий перевал",
+			"Хрустальная роща",
+			"Озеро зеркал",
+			"Врата метели",
+			"Чертог Мораны"
+		]
+	},
+	{
+		name: "Город Первых Хранителей",
+		desc: "Руины столицы Ордена, которой нет на картах. Здесь первые Хранители решили разбить Солнце — и камень это помнит.",
+		scene: "ruins",
+		minions: [
+			"warden_ghost",
+			"gargoyle",
+			"lich_scribe",
+			"oath_knight"
+		],
+		boss: "orvin",
+		levels: [190, 214],
+		energy: 20,
+		bossEnrage: .03,
+		stageNames: [
+			"Заросшие ворота",
+			"Улица статуй",
+			"Площадь клятв",
+			"Горгульи шпили",
+			"Великая библиотека",
+			"Зал летописей",
+			"Склеп Хранителей",
+			"Мост присяги",
+			"Башня звездочётов",
+			"Трон Первого Хранителя"
+		]
+	},
+	{
+		name: "Чумные топи",
+		desc: "Там, куда упала кровь раненого Пожирателя, земля сгнила в болото. Туман здесь кашляет.",
+		scene: "swamp",
+		minions: [
+			"bog_toad",
+			"mire_wisp",
+			"rot_golem",
+			"plague_doctor"
+		],
+		boss: "rot_mother",
+		levels: [208, 226],
+		energy: 20,
+		bossEnrage: .035,
+		bossCcImmune: !0,
+		stageNames: [
+			"Гнилая гать",
+			"Жабьи кочки",
+			"Огоньки на воде",
+			"Деревня на сваях",
+			"Чумной лазарет",
+			"Топь костей",
+			"Грибной лес",
+			"Чёрный омут",
+			"Гнездо мух",
+			"Колыбель Матери Гнили"
+		]
+	},
+	{
+		name: "Часовой город",
+		desc: "Гномы строили машину, чтобы собрать Солнце заново. Машина достроила себя сама — и решила, что люди ей мешают.",
+		scene: "clock",
+		minions: [
+			"clock_guard",
+			"steam_spider",
+			"brass_gunner",
+			"gear_tinker"
+		],
+		boss: "grand_engine",
+		levels: [220, 232],
+		energy: 20,
+		bossEnrage: .035,
+		bossCcImmune: !0,
+		stageNames: [
+			"Паровые ворота",
+			"Улица шестерён",
+			"Литейный квартал",
+			"Паучьи пути",
+			"Башня маятника",
+			"Цех латуни",
+			"Мастерская мастеров",
+			"Сердечник",
+			"Главная пружина",
+			"Зал Великого Механизма"
+		]
+	},
+	{
+		name: "Лунный храм",
+		desc: "Луна — сестра Солнца — сто лет держала цепи Пожирателя. Теперь её жрицы решили, что мир должен уснуть, чтобы цепи не порвались.",
+		scene: "moon",
+		minions: [
+			"moon_moth",
+			"werewolf",
+			"silver_sentinel",
+			"moon_priestess"
+		],
+		boss: "irel",
+		levels: [228, 244],
+		energy: 22,
+		bossEnrage: .04,
+		bossCcImmune: !0,
+		stageNames: [
+			"Серебряная лестница",
+			"Сад мотыльков",
+			"Волчья ночь",
+			"Зеркальный пруд",
+			"Галерея затмений",
+			"Келья сна",
+			"Колоннада стражей",
+			"Купол звёзд",
+			"Лунные цепи",
+			"Алтарь Ирэль"
+		]
+	},
+	{
+		name: "Море бурь",
+		desc: "Цепи Луны ослабли, и Пожиратель потянулся к миру через море. Корабли идут ко дну, а из глубины поднимается Кракен.",
+		scene: "sea",
+		minions: [
+			"corsair",
+			"sharkman",
+			"reef_golem",
+			"sea_witch"
+		],
+		boss: "kraken",
+		levels: [250, 300],
+		energy: 22,
+		bossEnrage: .04,
+		bossCcImmune: !0,
+		stageNames: [
+			"Гавань утопленных",
+			"Палуба корсаров",
+			"Акульи рифы",
+			"Остров-маяк",
+			"Кладбище кораблей",
+			"Штормовой пролив",
+			"Коралловый храм",
+			"Око шторма",
+			"Бездонная впадина",
+			"Логово Кракена"
+		]
+	},
+	{
+		name: "Драконий хребет",
+		desc: "Последние драконы спят на хребте, согревая горы своим огнём. Пустота шепчет им во сне — и один уже проснулся.",
+		scene: "dragon",
+		minions: [
+			"drakonid",
+			"wyvern",
+			"dragon_guard",
+			"ash_shaman"
+		],
+		boss: "ignar",
+		levels: [280, 306],
+		energy: 22,
+		bossEnrage: .045,
+		bossCcImmune: !0,
+		stageNames: [
+			"Подножие пепла",
+			"Гнёзда виверн",
+			"Тропа чешуи",
+			"Святилище огня",
+			"Кладка драконов",
+			"Обсидиановый мост",
+			"Перевал дыхания",
+			"Сокровищница",
+			"Пик бури",
+			"Гнездо Игнара"
+		]
+	},
+	{
+		name: "Чертоги Сна",
+		desc: "Пожиратель не может войти в мир, пока мир не спит. Поэтому он пришёл в сны — и строит там свою дорогу.",
+		scene: "dream",
+		minions: [
+			"sleep_wisp",
+			"nightmare",
+			"dream_keeper",
+			"faceless"
+		],
+		boss: "nightmare_king",
+		levels: [310, 355],
+		energy: 24,
+		bossEnrage: .045,
+		bossCcImmune: !0,
+		stageNames: [
+			"Порог дрёмы",
+			"Лестница вниз",
+			"Детская комната",
+			"Бесконечный коридор",
+			"Сад чужих снов",
+			"Безликий бал",
+			"Перевёрнутый город",
+			"Колодец страхов",
+			"Дорога кошмаров",
+			"Трон Короля Кошмаров"
+		]
+	},
+	{
+		name: "Пустотный двор",
+		desc: "За краем снов — двор Пожирателя. Здесь служат те, кто уже был им съеден, и они рады гостям.",
+		scene: "court",
+		minions: [
+			"soul_eater",
+			"void_jester",
+			"void_knight",
+			"devourer_spawn"
+		],
+		boss: "void_prince",
+		levels: [350, 425],
+		energy: 24,
+		bossEnrage: .05,
+		bossCcImmune: !0,
+		stageNames: [
+			"Ворота без стен",
+			"Аллея съеденных",
+			"Зал шутов",
+			"Пиршественный стол",
+			"Галерея пустых рам",
+			"Казармы теней",
+			"Тронный путь",
+			"Зеркало голода",
+			"Покои Князя",
+			"Престол Князя Пустоты"
+		]
+	},
+	{
+		name: "Сердце Пожирателя",
+		desc: "Внутри бога, который ест звёзды, бьётся сердце из всех проглоченных солнц. Последний бой — за рассвет.",
+		scene: "heart",
+		minions: [
+			"void_maw",
+			"star_shepherd",
+			"void_knight",
+			"star_wraith"
+		],
+		boss: "devourer",
+		levels: [410, 468],
+		energy: 24,
+		bossEnrage: .05,
+		bossCcImmune: !0,
+		stageNames: [
+			"Глотка мира",
+			"Река мёртвых звёзд",
+			"Кладбище солнц",
+			"Пасти без конца",
+			"Пастбище звёзд",
+			"Жилы пустоты",
+			"Свет внутри",
+			"Последний страж",
+			"Порог сердца",
+			"Сердце Пожирателя"
+		]
 	}
 ];
-function h(e, t, n) {
-	let r = `${t}-${n}`, i = new f(p(`stage:${r}`)), a = (t - 1) * 10 + n, o = Math.round(e.baseLevel + (n - 1) * (t === 1 ? 1.25 : 1.4)), s = n === 10, c = n <= 3 ? 2 : 3, l = [];
-	for (let r = 0; r < c; r++) {
-		let a = r === c - 1;
-		if (s && a) {
-			l.push([
+function _(e, t, n) {
+	let r = `${t}-${n}`, i = new m(h(`stage:${r}`)), a = (t - 1) * 10 + n, [o, s] = e.levels, c = Math.round(o + (s - 2 - o) * (n - 1) / 9), l = n === 10, u = n <= 3 ? 2 : 3, d = [];
+	for (let r = 0; r < u; r++) {
+		let a = r === u - 1;
+		if (l && a) {
+			d.push([
 				{
 					id: e.minions[0],
-					level: o
+					level: c
 				},
 				{
 					id: e.boss,
-					level: o + 2,
-					boss: !0
+					level: c + 2,
+					boss: !0,
+					...e.bossEnrage ? { enrage: e.bossEnrage } : {},
+					...e.bossCcImmune ? { ccImmune: !0 } : {}
 				},
 				{
 					id: e.minions[1],
-					level: o
+					level: c
 				}
 			]);
 			continue;
 		}
-		let u = Math.min(5, (t === 1 ? n <= 2 ? 2 : n <= 5 ? 3 : 4 : n <= 3 ? 4 : 5) + (a && n >= 7 ? 1 : 0)), d = [], f = n <= 2 ? e.minions.slice(0, 2) : n <= 5 ? e.minions.slice(0, 3) : e.minions, p = t === 1 && n < 3 ? 0 : .06 + .025 * n + .05 * (t - 1), m = n >= 6 ? .03 + .02 * (t - 1) : 0;
-		for (let e = 0; e < u; e++) {
+		let o = Math.min(5, (t === 1 ? n <= 2 ? 2 : n <= 5 ? 3 : 4 : n <= 3 ? 4 : 5) + (a && n >= 7 ? 1 : 0)), s = [], f = n <= 2 ? e.minions.slice(0, 2) : n <= 5 ? e.minions.slice(0, 3) : e.minions, p = t === 1 && n < 3 ? 0 : Math.min(.55, .06 + .025 * n + .05 * (t - 1)), m = n >= 6 ? Math.min(.3, .03 + .02 * (t - 1)) : 0;
+		for (let e = 0; e < o; e++) {
 			let e = i.next(), t = e < m ? "champion" : e < m + p ? "elite" : "normal";
-			d.push({
+			s.push({
 				id: i.pick(f),
-				level: Math.max(1, o - +(r === 0)),
+				level: Math.max(1, c - +(r === 0)),
 				tier: t
 			});
 		}
-		l.push(d);
+		d.push(s);
 	}
 	return {
 		id: r,
 		chapter: t,
 		index: n,
 		name: e.stageNames[n - 1] ?? `Этап ${r}`,
-		boss: s,
-		waves: l,
+		boss: l,
+		waves: d,
 		energy: e.energy,
 		rewards: {
 			gold: 120 + 45 * a,
@@ -5822,24 +8743,24 @@ function h(e, t, n) {
 		},
 		firstClear: {
 			gold: 300 + 60 * a,
-			shards: s ? 120 : 30
+			shards: l ? t >= 9 ? 200 : 120 : t >= 9 ? 45 : 30
 		}
 	};
 }
-var g = m.map((e, t) => ({
+var v = g.map((e, t) => ({
 	id: t + 1,
 	name: e.name,
 	desc: e.desc,
 	scene: e.scene,
-	stages: Array.from({ length: 10 }, (n, r) => h(e, t + 1, r + 1))
+	stages: Array.from({ length: 10 }, (n, r) => _(e, t + 1, r + 1))
 }));
-g.flatMap((e) => e.stages);
-var _ = [];
-function v(e) {
-	for (let t of e) _.some((e) => e.id === t.id) || _.push(t);
+v.flatMap((e) => e.stages);
+var y = [];
+function b(e) {
+	for (let t of e) y.some((e) => e.id === t.id) || y.push(t);
 }
 // src/content/branches.ts
-var y = [
+var ee = [
 	{
 		id: "b7d",
 		chapter: 7,
@@ -6110,8 +9031,8 @@ var y = [
 		} }
 	}
 ];
-function b(e) {
-	let t = g[e.chapter - 1], n = t.stages.at(-1), r = n.waves.flat().find((e) => e.boss), i = [...new Set(t.stages.flatMap((e) => e.waves.flat()).filter((e) => !e.boss).map((e) => e.id))], a = new f(p(`branch:${e.id}`)), o = e.stageNames.map((t, o) => {
+function te(e) {
+	let t = v[e.chapter - 1], n = t.stages.at(-1), r = n.waves.flat().find((e) => e.boss), i = [...new Set(t.stages.flatMap((e) => e.waves.flat()).filter((e) => !e.boss).map((e) => e.id))], a = new m(h(`branch:${e.id}`)), o = e.stageNames.map((t, o) => {
 		let s = r.level + 2 + o * 2, c = [];
 		for (let t = 0; t < 3; t++) t === 2 && o === 2 ? c.push([
 			{
@@ -6180,10 +9101,10 @@ function b(e) {
 		stages: o
 	};
 }
-var x = y.map(b);
-v(x.flatMap((e) => e.stages));
+var x = ee.map(te);
+b(x.flatMap((e) => e.stages));
 // src/content/scrolls.ts
-var S = (e) => !e.pool, C = (e) => e.rarity !== "common", ee = [
+var S = (e) => !e.pool, C = (e) => e.rarity !== "common", ne = [
 	{
 		id: "basic",
 		material: "scroll",
@@ -6313,7 +9234,7 @@ var S = (e) => !e.pool, C = (e) => e.rarity !== "common", ee = [
 	}
 ];
 function w(e) {
-	return ee.find((t) => t.id === e);
+	return ne.find((t) => t.id === e);
 }
 // src/content/storyKit.ts
 var T = (e, t, n) => ({
@@ -6325,12 +9246,12 @@ var T = (e, t, n) => ({
 	ru: n,
 	en: r,
 	if: e
-}), te = (e, t, n, r) => ({
+}), re = (e, t, n, r) => ({
 	who: t,
 	ru: n,
 	en: r,
 	ifNot: e
-}), ne = [
+}), ie = [
 	{
 		id: "c1-intro",
 		chapter: 1,
@@ -6808,7 +9729,7 @@ var T = (e, t, n) => ({
 		},
 		lines: [T("torvald", "Семь гнёзд под семь осколков. Тот, кто наденет корону на целое Солнце, зажжёт его на весь мир.", "Seven sockets for seven shards. Whoever puts the crown on a whole Sun will light it for the whole world."), T("kharras", "А мы теперь знаем, как она устроена. И как её сломать.", "And now we know how it’s built. And how to break it.")]
 	}
-], re = [
+], ae = [
 	{
 		id: "c4-intro",
 		chapter: 4,
@@ -7206,7 +10127,7 @@ var T = (e, t, n) => ({
 			T("selesta", "Трещина закроется не до конца. Пожиратель знает, где мы. Но теперь можно решить, что он увидит.", "The crack won’t close completely. The Devourer knows where we are. But now we can decide what he will see."),
 			E("c5.crown", "kharras", "Корона. Мы можем повесить её в Разломе, как ложный маяк. Пусть Пожиратель летит не к нам, а в ловушку.", "The crown. We can hang it in the Rift like a false beacon. Let the Devourer fly not to us, but into a trap."),
 			E("c4.share", "nyxara", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind."),
-			te("c4.share", "selesta", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind.")
+			re("c4.share", "selesta", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind.")
 		],
 		choice: {
 			prompt: {
@@ -7280,7 +10201,7 @@ var T = (e, t, n) => ({
 		},
 		lines: [T("narrator", "В Разломе сияет ложное Солнце. Пожиратель повернул к нему — и Каэлмор получил время.", "A false Sun shines in the Rift. The Devourer turned toward it — and Kaelmor gained time."), T("narrator", "Конец первой книги «Осколков зари». Ловушка не удержит бога вечно — но каждую неделю он будет биться о неё.", "The end of the first book of “Dawn Shards”. The trap won’t hold a god forever — but every week he will crash against it.")]
 	}
-], ie = [
+], oe = [
 	{
 		id: "c7-intro",
 		chapter: 7,
@@ -7590,19 +10511,19 @@ var T = (e, t, n) => ({
 		},
 		lines: [
 			T("narrator", "Удар ядра пробивает Пожирателя насквозь. Он отползает в пустоту — раненый, впервые за вечность.", "The core’s strike pierces the Devourer through. He crawls back into the void — wounded, for the first time in eternity."),
-			te("c4.share", "selesta", "Он вернётся, когда залечит рану. Но теперь он знает: здесь его ждут с оружием.", "He will return once his wound heals. But now he knows: here he is awaited with weapons."),
+			re("c4.share", "selesta", "Он вернётся, когда залечит рану. Но теперь он знает: здесь его ждут с оружием.", "He will return once his wound heals. But now he knows: here he is awaited with weapons."),
 			E("c4.share", "nyxara", "Отец, если ты видишь… мы больше не прячемся.", "Father, if you can see… we hide no longer."),
 			T("narrator", "Конец «Осколков зари». Путь Пепла завершён — сила ядра теперь в руках Хранителя, и Каэлмор готовится к войне с небом.", "The end of “Dawn Shards”. The Path of Ember is complete — the core’s power is now in the Warden’s hands, and Kaelmor prepares for war with the sky.")
 		]
 	}
 ];
 [
-	...ne,
-	...re,
-	...ie
+	...ie,
+	...ae,
+	...oe
 ];
 // src/content/duos.ts
-var ae = [
+var se = [
 	{
 		id: "last_dawn",
 		heroes: ["ardan", "selesta"],
@@ -8234,22 +11155,22 @@ var ae = [
 	150
 ];
 D.length;
-function oe(e) {
+function ce(e) {
 	let t = 1;
 	for (let n = 1; n < D.length; n++) e >= D[n] && (t = n + 1);
 	return t;
 }
-function se(e) {
+function le(e) {
 	return 1 + .25 * (Math.max(1, e) - 1);
 }
-function ce(e) {
+function ue(e) {
 	return 1 + .15 * (Math.max(1, e) - 1);
 }
-function le(e) {
-	return ae.filter((t) => t.heroes.includes(e));
+function de(e) {
+	return se.filter((t) => t.heroes.includes(e));
 }
 // src/content/mechanics.ts
-var ue = {
+var fe = {
 	mist: "veil",
 	lake: "drowned",
 	forge: "molten",
@@ -8271,8 +11192,30 @@ var ue = {
 	glassNormal: .85,
 	glassCrit: 1.35,
 	split: .3,
-	rootsRaise: .5
-}, de = [
+	rootsRaise: .5,
+	chill: .25,
+	frostPhase: .2,
+	memory: .08,
+	memoryRaise: .3,
+	rot: .25,
+	clockEvery: 3,
+	clockTm: .18,
+	clockPhaseHeal: .1,
+	moonLeech: .15,
+	lunarPhaseHeal: .15,
+	tideEvery: 3,
+	tideTm: .12,
+	tidePhase: .08,
+	ignite: .22,
+	breath: .1,
+	mirage: .15,
+	steal: .35,
+	hungerPhase: .08,
+	doomEvery: 4,
+	doom: .05,
+	endPhase: .3,
+	endRaise: .3
+}, pe = [
 	{
 		id: "colossus",
 		name: {
@@ -8582,11 +11525,11 @@ var ue = {
 			floor: 100
 		}
 	}
-], fe = [
+], me = [
 	1,
 	3,
 	5
-], pe = 1.4, me = {
+], he = 1.4, ge = {
 	crown: {
 		name: {
 			ru: "Корона",
@@ -8624,11 +11567,11 @@ var ue = {
 		icon: "💧"
 	}
 };
-function he(e, t, n = !1) {
-	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? pe : 1) * (n ? 1.2 : 1);
+function _e(e, t, n = !1) {
+	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? he : 1) * (n ? 1.2 : 1);
 }
-function ge(e) {
-	return de.find((t) => t.id === e);
+function ve(e) {
+	return pe.find((t) => t.id === e);
 }
 // src/content/research.ts
 var k = [
@@ -8753,11 +11696,11 @@ var k = [
 		mat: "starDust"
 	}
 ];
-function _e(e) {
+function ye(e) {
 	return k.find((t) => t.id === e);
 }
 // src/content/tales.ts
-var ve = {
+var be = {
 	hp: {
 		base: [
 			220,
@@ -8857,7 +11800,7 @@ var ve = {
 		],
 		perLevel: .22
 	}
-}, ye = {
+}, xe = {
 	hp: [90, 160],
 	atk: [8, 14],
 	def: [7, 12],
@@ -8869,7 +11812,7 @@ var ve = {
 	critDmg: [.03, .06],
 	acc: [6, 12],
 	res: [6, 12]
-}, be = [
+}, Se = [
 	{
 		id: "fury",
 		name: "Ярость",
@@ -8957,7 +11900,7 @@ var ve = {
 			critRate: .05
 		}
 	}
-], xe = {
+], Ce = {
 	hp: {
 		key: "hp",
 		pct: !1
@@ -9002,12 +11945,12 @@ var ve = {
 		key: "res",
 		pct: !1
 	}
-}, Se = {
+}, we = {
 	common: 0,
 	rare: 1,
 	epic: 2,
 	legendary: 3
-}, Ce = [
+}, Te = [
 	{
 		id: "crypt",
 		name: "Склеп снаряжения",
@@ -9102,14 +12045,14 @@ var ve = {
 			}
 		}
 	}
-], we = [
+], Ee = [
 	"mist",
 	"lake",
 	"forge",
 	"dusk",
 	"glass",
 	"sky"
-], Te = {
+], De = {
 	mist: [
 		["Врата Мглы", "Mist Gates"],
 		["Плачущие камни", "Weeping Stones"],
@@ -9160,7 +12103,7 @@ var ve = {
 		["Гнилая чаща", "Rotten Thicket"],
 		["Стражи сердца", "Heart Wardens"]
 	]
-}, Ee = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, De = [
+}, Oe = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, ke = [
 	[1, 0],
 	[1, -1],
 	[0, -1],
@@ -9168,23 +12111,23 @@ var ve = {
 	[-1, 1],
 	[0, 1]
 ];
-function Oe(e, t) {
+function Ae(e, t) {
 	return {
 		x: Math.sqrt(3) * (e + t / 2),
 		y: 1.5 * t
 	};
 }
-function ke() {
+function je() {
 	let e = [];
-	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) Ee(t, n) <= 3 && e.push({
+	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) Oe(t, n) <= 3 && e.push({
 		q: t,
 		r: n
 	});
 	let t = {}, n = e.map(({ q: e, r: t }) => {
-		let n = Ee(e, t), { x: r, y: i } = Oe(e, t), a = "roots";
+		let n = Oe(e, t), { x: r, y: i } = Ae(e, t), a = "roots";
 		if (n >= 2) {
 			let e = (Math.atan2(i, r) + Math.PI * 2 + Math.PI / 6 + .01) % (Math.PI * 2);
-			a = we[Math.floor(e / (Math.PI / 3)) % 6];
+			a = Ee[Math.floor(e / (Math.PI / 3)) % 6];
 		}
 		return {
 			q: e,
@@ -9194,7 +12137,7 @@ function ke() {
 			ang: Math.atan2(i, r)
 		};
 	}).sort((e, t) => e.tier - t.tier || e.ang - t.ang).map((e) => {
-		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : Te[e.region][(n - 1) % Te[e.region].length] ?? ["", ""];
+		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : De[e.region][(n - 1) % De[e.region].length] ?? ["", ""];
 		return {
 			id: e.tier === 4 ? "heart" : `${e.region}-${n}`,
 			region: e.region,
@@ -9208,16 +12151,16 @@ function ke() {
 			}
 		};
 	});
-	for (let e of n) e.near = De.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
+	for (let e of n) e.near = ke.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
 	return n;
 }
-var Ae = ke();
-function je(e) {
-	return Ae.find((t) => t.id === e);
+var Me = je();
+function Ne(e) {
+	return Me.find((t) => t.id === e);
 }
 // src/content/index.ts
 for (let e of t) {
-	let t = d(e.id, e.art);
+	let t = p(e.id, e.art);
 	t && (e.passive = {
 		kind: t.kind,
 		value: t.value,
@@ -9227,18 +12170,18 @@ for (let e of t) {
 		allies: t.allies
 	});
 }
-var Me = new Map(t.map((e) => [e.id, e])), Ne = new Map([...n, ...s].map((e) => [e.id, e])), Pe = new Map([...r, ...a].map((e) => [e.id, e])), Fe = {
-	hero: (e) => Me.get(e),
-	enemy: (e) => Ne.get(e),
-	skill: (e) => Pe.get(e)
+var Pe = new Map(t.map((e) => [e.id, e])), Fe = new Map([...i, ...l].map((e) => [e.id, e])), Ie = new Map([...a, ...s].map((e) => [e.id, e])), Le = {
+	hero: (e) => Pe.get(e),
+	enemy: (e) => Fe.get(e),
+	skill: (e) => Ie.get(e)
 };
-function Ie(e) {
-	let t = Me.get(e);
+function Re(e) {
+	let t = Pe.get(e);
 	if (!t) throw Error(`Нет героя ${e}`);
 	return t;
 }
 // src/core/elements.ts
-var Le = {
+var ze = {
 	fire: ["thorn"],
 	thorn: ["stone"],
 	stone: ["tide"],
@@ -9247,7 +12190,7 @@ var Le = {
 	dark: ["light"]
 };
 function A(e, t) {
-	return Le[e].includes(t) ? "strong" : Le[t].includes(e) ? "weak" : "neutral";
+	return ze[e].includes(t) ? "strong" : ze[t].includes(e) ? "weak" : "neutral";
 }
 var j = {
 	damage: {
@@ -9265,7 +12208,7 @@ var j = {
 		weak: -.05,
 		neutral: 0
 	}
-}, M = {
+}, Be = {
 	order: {
 		3: { def: .15 },
 		4: {
@@ -9321,44 +12264,44 @@ var j = {
 			res: 35
 		}
 	}
-}, Re = [
+}, Ve = [
 	"hp",
 	"atk",
 	"def"
 ];
-function ze(e) {
+function He(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) n && t.set(n, (t.get(n) ?? 0) + 1);
 	return t;
 }
-function Be(e, t) {
-	return t >= 5 ? M[e][5] : t >= 4 ? M[e][4] : t >= 3 ? M[e][3] : null;
+function Ue(e, t) {
+	return t >= 5 ? Be[e][5] : t >= 4 ? Be[e][4] : t >= 3 ? Be[e][3] : null;
 }
-function N(e, t) {
+function We(e, t) {
 	if (!t) return e;
 	let n = { ...e };
-	for (let [e, r] of Object.entries(t)) n[e] = Re.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
+	for (let [e, r] of Object.entries(t)) n[e] = Ve.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
 	return n;
 }
-function Ve(e) {
+function Ge(e) {
 	let t = Math.max(0, e);
 	return t / (t + 600);
 }
-function He(e, t) {
-	let n = P(e.critRate + j.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - P(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * j.damage[e.affinity] * i * (1 - Ve(a)) * o;
+function Ke(e, t) {
+	let n = M(e.critRate + j.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - M(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * j.damage[e.affinity] * i * (1 - Ge(a)) * o;
 	return {
 		amount: Math.max(1, Math.round(s)),
 		crit: r
 	};
 }
-function Ue(e, t, n, r) {
-	return P(e + (t - n) / 400 + j.debuff[r], .05, 1);
+function qe(e, t, n, r) {
+	return M(e + (t - n) / 400 + j.debuff[r], .05, 1);
 }
-function P(e, t, n) {
+function M(e, t, n) {
 	return Math.min(n, Math.max(t, e));
 }
 // src/core/stats.ts
-var We = {
+var Je = {
 	attacker: {
 		hp: 1100,
 		atk: 125,
@@ -9399,7 +12342,7 @@ var We = {
 		acc: 15,
 		res: 20
 	}
-}, Ge = {
+}, Ye = {
 	common: {
 		core: .85,
 		spd: 0,
@@ -9425,19 +12368,19 @@ var We = {
 		spd: 12,
 		accRes: 40
 	}
-}, Ke = {
+}, Xe = {
 	core: 1.55,
 	spd: 7,
 	accRes: 25
 };
-function qe(e) {
+function Ze(e) {
 	return e.pool === "story";
 }
-var Je = {
+var Qe = {
 	core: 1,
 	spd: 0,
 	accRes: 0
-}, Ye = [
+}, $e = [
 	{
 		k: 1,
 		spd: 0
@@ -9455,8 +12398,8 @@ var Je = {
 		spd: 14
 	}
 ];
-function Xe(e, t, n = {}, r = !1) {
-	let i = We[e], a = r ? Ke : t ? Ge[t] : Je, o = (e) => Math.round(i[e] * a.core * (1 + (n[e] ?? 0)));
+function et(e, t, n = {}, r = !1) {
+	let i = Je[e], a = r ? Xe : t ? Ye[t] : Qe, o = (e) => Math.round(i[e] * a.core * (1 + (n[e] ?? 0)));
 	return {
 		hp: o("hp"),
 		atk: o("atk"),
@@ -9468,8 +12411,8 @@ function Xe(e, t, n = {}, r = !1) {
 		res: i.res + a.accRes + (n.res ?? 0)
 	};
 }
-function Ze(e, t, n = 1, r = 0, i = 0) {
-	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = Ye[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
+function tt(e, t, n = 1, r = 0, i = 0) {
+	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = $e[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
 	return {
 		hp: Math.round(e.hp * l),
 		atk: Math.round(e.atk * l),
@@ -9482,14 +12425,14 @@ function Ze(e, t, n = 1, r = 0, i = 0) {
 	};
 }
 // src/core/content.ts
-var Qe = [
+var nt = [
 	"atkUp",
 	"defUp",
 	"haste",
 	"taunt",
 	"regen",
 	"ward"
-], F = [
+], N = [
 	"stun",
 	"poison",
 	"defDown",
@@ -9498,7 +12441,7 @@ var Qe = [
 	"burn",
 	"mark",
 	"silence"
-], I = {
+], P = {
 	atkUp: .25,
 	atkDown: .25,
 	defUp: .5,
@@ -9511,23 +12454,23 @@ var Qe = [
 	burnHeal: .5,
 	mark: .25,
 	regen: .07
-}, $e = (e) => e.effects.some((e) => e.kind === "heal"), et = (e) => e.effects.some((e) => e.kind === "damage"), tt = (e) => e.effects.some((e) => e.kind === "revive"), L = (e) => e.hp / e.stats.hp;
-function nt(e, t) {
+}, rt = (e) => e.effects.some((e) => e.kind === "heal"), it = (e) => e.effects.some((e) => e.kind === "damage"), at = (e) => e.effects.some((e) => e.kind === "revive"), F = (e) => e.hp / e.stats.hp;
+function ot(e, t) {
 	let n = e.aliveOf(t.side), r = e.units.some((e) => e.side === t.side && !e.alive && !e.revived && !e.pooled), i = t.skills.map((e, t) => ({
 		s: e,
 		i: t
 	})).sort((e, t) => t.s.cooldown - e.s.cooldown || t.i - e.i);
 	for (let { s: a, i: o } of i) if (e.isReady(t, o)) {
-		if (tt(a) && !et(a)) {
+		if (at(a) && !it(a)) {
 			if (r) return { skillIndex: o };
-			if (!$e(a)) continue;
+			if (!rt(a)) continue;
 		}
-		if ($e(a) && !et(a)) {
-			let e = n.filter((e) => L(e) < .6);
+		if (rt(a) && !it(a)) {
+			let e = n.filter((e) => F(e) < .6);
 			if (!e.length) continue;
 			return a.target === "ally" ? {
 				skillIndex: o,
-				targetUid: e.reduce((e, t) => L(e) <= L(t) ? e : t).uid
+				targetUid: e.reduce((e, t) => F(e) <= F(t) ? e : t).uid
 			} : { skillIndex: o };
 		}
 		return a.target === "ally" ? {
@@ -9535,29 +12478,29 @@ function nt(e, t) {
 			targetUid: (n.find((e) => e.role === "attacker" && e !== t) ?? t).uid
 		} : a.target === "none" ? { skillIndex: o } : {
 			skillIndex: o,
-			targetUid: rt(e, t, a)?.uid
+			targetUid: st(e, t, a)?.uid
 		};
 	}
 	return {
 		skillIndex: 0,
-		targetUid: rt(e, t, t.skills[0])?.uid
+		targetUid: st(e, t, t.skills[0])?.uid
 	};
 }
-function rt(e, t, n) {
+function st(e, t, n) {
 	let r = e.validTargets(t, n);
 	if (!r.length) return;
 	let i = (e) => {
-		let n = 1 - L(e), r = A(t.element, e.element);
+		let n = 1 - F(e), r = A(t.element, e.element);
 		return r === "strong" && (n += .35), r === "weak" && (n -= .35), e.hp < t.stats.atk * 1.5 && (n += 1), e.role === "healer" && (n += .15), n;
 	};
 	return r.reduce((e, t) => i(t) > i(e) ? t : e);
 }
 // src/core/battle/engine.ts
-var R = 1e3, it = 300, at = 1.2, ot = .5, z = {
+var I = 1e3, ct = 300, lt = 1.2, ut = .5, L = {
 	hp: 3.2,
 	atk: 1.15,
 	def: 1.2
-}, st = {
+}, dt = {
 	normal: {
 		hp: 1,
 		atk: 1,
@@ -9580,19 +12523,19 @@ var R = 1e3, it = 300, at = 1.2, ot = .5, z = {
 		acc: 20
 	}
 };
-function ct(e, t, n, r, i) {
+function ft(e, t, n, r, i) {
 	let a = e.kind === "hero" ? r.hero(e.defId) : r.enemy(e.defId);
 	if (!a) throw Error(`Нет описания бойца: ${e.kind}/${e.defId}`);
-	let o = "rarity" in a ? a.rarity : null, s = "pool" in a && qe(a), c = e.kind === "hero" && !s ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, l = Ze(Xe(a.role, o, a.mod, s), e.level, e.stars ?? 1, c, e.bond ?? 0), u = e.boss ?? ("boss" in a && a.boss === !0);
+	let o = "rarity" in a ? a.rarity : null, s = "pool" in a && Ze(a), c = e.kind === "hero" && !s ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, l = tt(et(a.role, o, a.mod, s), e.level, e.stars ?? 1, c, e.bond ?? 0), u = e.boss ?? ("boss" in a && a.boss === !0);
 	u && (l = {
 		...l,
-		hp: Math.round(l.hp * z.hp),
-		atk: Math.round(l.atk * z.atk),
-		def: Math.round(l.def * z.def)
+		hp: Math.round(l.hp * L.hp),
+		atk: Math.round(l.atk * L.atk),
+		def: Math.round(l.def * L.def)
 	});
 	let d = e.tier ?? "normal";
 	if (d !== "normal") {
-		let e = st[d];
+		let e = dt[d];
 		l = {
 			...l,
 			hp: Math.round(l.hp * e.hp),
@@ -9613,9 +12556,9 @@ function ct(e, t, n, r, i) {
 	let f = a.skills.map((t, n) => {
 		let i = r.skill(t);
 		if (!i) throw Error(`Нет навыка ${t} у ${a.id}`);
-		let o = dt(i, e.skillLv?.[n] ?? 1);
-		return c >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? lt(o, a.role) : o;
-	}), p = "passive" in a && a.passive ? c >= 3 ? ut(a.passive) : a.passive : void 0;
+		let o = ht(i, e.skillLv?.[n] ?? 1);
+		return c >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? pt(o, a.role) : o;
+	}), p = "passive" in a && a.passive ? c >= 3 ? mt(a.passive) : a.passive : void 0;
 	return e.hpMax && (l = {
 		...l,
 		hp: Math.round(e.hpMax)
@@ -9651,7 +12594,7 @@ function ct(e, t, n, r, i) {
 		enrageStacks: 0
 	};
 }
-function lt(e, t) {
+function pt(e, t) {
 	let n = e.effects.map((e) => e.kind === "damage" ? {
 		...e,
 		mult: e.mult * 1.3,
@@ -9679,7 +12622,7 @@ function lt(e, t) {
 		awakened: !0
 	};
 }
-function ut(e) {
+function mt(e) {
 	return {
 		...e,
 		...e.value == null ? {} : { value: e.kind === "thorns" ? Math.min(.6, e.value * 1.5) : e.value * 1.5 },
@@ -9687,7 +12630,7 @@ function ut(e) {
 		...e.turns == null ? {} : { turns: e.turns + 1 }
 	};
 }
-function dt(e, t) {
+function ht(e, t) {
 	let n = Math.max(1, Math.min(4, Math.floor(t)));
 	if (n === 1) return e;
 	let r = 1 + .1 * (n - 1);
@@ -9703,27 +12646,27 @@ function dt(e, t) {
 		} : e)
 	};
 }
-function B(e) {
+function R(e) {
 	let t = (t) => e.statuses.some((e) => e.id === t), n = { ...e.stats };
-	return t("atkUp") && (n.atk *= 1 + I.atkUp), t("atkDown") && (n.atk *= 1 - I.atkDown), t("defUp") && (n.def *= 1 + I.defUp), t("defDown") && (n.def *= 1 - I.defDown), t("haste") && (n.spd *= 1 + I.haste), t("slow") && (n.spd *= 1 - I.slow), n;
+	return t("atkUp") && (n.atk *= 1 + P.atkUp), t("atkDown") && (n.atk *= 1 - P.atkDown), t("defUp") && (n.def *= 1 + P.defUp), t("defDown") && (n.def *= 1 - P.defDown), t("haste") && (n.spd *= 1 + P.haste), t("slow") && (n.spd *= 1 - P.slow), n;
 }
-var ft = class {
+var gt = class {
 	constructor(e, t) {
-		this.setup = e, this.db = t, this.log = [], this.units = [], this.wave = 0, this.turn = 0, this.result = null, this.uidSeq = 0, this.damage = 0, this.damageBy = {}, this.bossTurns = 0, this.stats = /* @__PURE__ */ new Map(), this.pendingPassives = [], this.curSkill = -1, this.duos = [], this.fromPassive = !1, this.allyActions = [], this.relic = {
+		this.setup = e, this.db = t, this.log = [], this.units = [], this.wave = 0, this.turn = 0, this.result = null, this.uidSeq = 0, this.damage = 0, this.damageBy = {}, this.bossTurns = 0, this.enemyTurns = 0, this.stats = /* @__PURE__ */ new Map(), this.pendingPassives = [], this.curSkill = -1, this.duos = [], this.fromPassive = !1, this.allyActions = [], this.relic = {
 			bossDmg: 0,
 			killHeal: 0,
 			guardian: 0,
 			critBurn: 0,
 			execute: 0,
 			lifesteal: 0
-		}, this.guardianUsed = !1, this.rng = new f(e.seed), this.maxTurns = e.maxTurns ?? it;
-		let n = e.allies.map((e, n) => ct(e, "ally", n, t, `a${n}`));
+		}, this.guardianUsed = !1, this.rng = new m(e.seed), this.maxTurns = e.maxTurns ?? ct;
+		let n = e.allies.map((e, n) => ft(e, "ally", n, t, `a${n}`));
 		if (e.factionBonus !== !1) {
-			let t = ze(n.map((e) => e.faction));
+			let t = He(n.map((e) => e.faction));
 			for (let r of n) {
 				if (!r.faction) continue;
-				let n = Be(r.faction, t.get(r.faction) ?? 0);
-				n && (r.stats = N(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
+				let n = Ue(r.faction, t.get(r.faction) ?? 0);
+				n && (r.stats = We(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
 			}
 		}
 		this.units = n, e.duos !== !1 && this.initDuos(n, e.allies);
@@ -9752,7 +12695,7 @@ var ft = class {
 	spawnWave(e) {
 		let t = this.setup.waves[e] ?? [];
 		this.units = this.units.filter((e) => e.side === "ally");
-		let n = t.map((t, n) => ct(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
+		let n = t.map((t, n) => ft(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
 		this.units.push(...n);
 		for (let e of n) this.track(e);
 		this.wave = e, this.setup.duos !== !1 && n.some((e) => e.kind === "hero") && (this.duos = this.duos.filter((e) => e.a.side === "ally"), this.initDuos(n, t)), e > 0 && this.emit({
@@ -9762,10 +12705,10 @@ var ft = class {
 		}), e > 0 && this.initPassives(n), e > 0 ? this.initMech(n) : this.pendingPassives = n;
 	}
 	initDuos(e, t) {
-		for (let n of ae) {
+		for (let n of se) {
 			let r = e.find((e) => e.kind === "hero" && e.defId === n.heroes[0]), i = e.find((e) => e.kind === "hero" && e.defId === n.heroes[1]);
 			if (!r || !i || r.side !== i.side) continue;
-			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * se(a);
+			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * le(a);
 			for (let e of [r, i]) {
 				let t = e.hp / Math.max(1, e.stats.hp);
 				e.stats = n.stat === "spd" ? {
@@ -9774,7 +12717,7 @@ var ft = class {
 				} : n.stat === "critRate" ? {
 					...e.stats,
 					critRate: e.stats.critRate + o
-				} : N(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
+				} : We(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
 			}
 			this.duos.push({
 				def: n,
@@ -9800,7 +12743,7 @@ var ft = class {
 			let r = n.a === e ? n.b : n.a;
 			if (!r.alive || this.turn < n.readyAt || r.statuses.some((e) => e.id === "stun")) continue;
 			n.readyAt = this.turn + 3;
-			let i = ce(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
+			let i = ue(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
 				...e,
 				mult: e.mult * i
 			} : e.kind === "heal" || e.kind === "shield" || e.kind === "revive" ? {
@@ -9828,7 +12771,7 @@ var ft = class {
 		this.pendingPassives = [];
 		for (let e of t) {
 			let t = e.passive;
-			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(R, e.tm + (t.value ?? 0) * R)), t.kind === "startStatus" && t.status)) {
+			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(I, e.tm + (t.value ?? 0) * I)), t.kind === "startStatus" && t.status)) {
 				let n = t.allies ? this.aliveOf(e.side) : [e];
 				for (let r of n) this.applyStatus(e, r, t.status, t.turns ?? 2, 1);
 			}
@@ -9838,7 +12781,7 @@ var ft = class {
 		let n = e.passive;
 		if (!n) return 1;
 		let r = n.value ?? 0;
-		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => F.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
+		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => N.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
 	}
 	guardOf(e) {
 		let t = 0;
@@ -9849,11 +12792,11 @@ var ft = class {
 		for (; !this.result;) {
 			let e = this.units.filter((e) => e.alive), t = null, n = Infinity;
 			for (let r of e) {
-				let e = Math.max(1, B(r).spd), i = Math.max(0, (R - r.tm) / e);
+				let e = Math.max(1, R(r).spd), i = Math.max(0, (I - r.tm) / e);
 				(i < n - 1e-9 || Math.abs(i - n) <= 1e-9 && t && this.tieBreak(r, t)) && (n = i, t = r);
 			}
 			if (!t) return null;
-			for (let t of e) t.tm += Math.max(1, B(t).spd) * n;
+			for (let t of e) t.tm += Math.max(1, R(t).spd) * n;
 			if (t.tm = 0, this.turn += 1, this.turn > this.maxTurns) return this.finish("draw"), null;
 			this.emit({
 				t: "turn",
@@ -9887,7 +12830,7 @@ var ft = class {
 			}
 			if (t.alive && t.statuses.some((e) => e.id === "regen")) {
 				let e = t.hp;
-				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * I.regen)), t.hp > e && this.emit({
+				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * P.regen)), t.hp > e && this.emit({
 					t: "heal",
 					uid: t.uid,
 					amount: t.hp - e,
@@ -9904,19 +12847,19 @@ var ft = class {
 		return null;
 	}
 	tieBreak(e, t) {
-		let n = B(e).spd, r = B(t).spd;
+		let n = R(e).spd, r = R(t).spd;
 		return n === r ? e.side === t.side ? e.slot < t.slot : e.side === "ally" : n > r;
 	}
 	previewOrder(e) {
 		let t = this.units.filter((e) => e.alive).map((e) => ({
 			u: e,
 			tm: e.tm,
-			spd: Math.max(1, B(e).spd)
+			spd: Math.max(1, R(e).spd)
 		})), n = [];
 		for (; n.length < e && t.length;) {
 			let e = t[0], r = Infinity;
 			for (let n of t) {
-				let t = Math.max(0, (R - n.tm) / n.spd);
+				let t = Math.max(0, (I - n.tm) / n.spd);
 				(t < r - 1e-9 || Math.abs(t - r) <= 1e-9 && this.tieBreak(n.u, e.u)) && (r = t, e = n);
 			}
 			for (let e of t) e.tm += e.spd * r;
@@ -9929,7 +12872,7 @@ var ft = class {
 	}
 	healAmount(e, t) {
 		let n = e.statuses.some((e) => e.id === "burn");
-		return Math.round(t * (n ? 1 - I.burnHeal : 1));
+		return Math.round(t * (n ? 1 - P.burnHeal : 1));
 	}
 	validTargets(e, t) {
 		if (t.target === "none") return [];
@@ -9988,14 +12931,14 @@ var ft = class {
 	applyEffect(e, t, n) {
 		switch (n.kind) {
 			case "damage": {
-				let r = n.hits ?? 1, i = B(e), a = B(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
-				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + I.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
-					let e = Math.min(4, t.statuses.filter((e) => F.includes(e.id)).length);
+				let r = n.hits ?? 1, i = R(e), a = R(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
+				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + P.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
+					let e = Math.min(4, t.statuses.filter((e) => N.includes(e.id)).length);
 					c *= 1 + n.perDebuff * e;
 				}
 				let l = 0;
 				for (let o = 0; o < r && t.alive; o++) {
-					let o = He({
+					let o = Ke({
 						power: s,
 						multiplier: n.mult / r * c,
 						def: a.def,
@@ -10063,7 +13006,7 @@ var ft = class {
 				this.applyStatus(e, t, n.status, n.turns, n.chance ?? 1);
 				return;
 			case "turnMeter": {
-				let r = t.tm, i = n.amount * R;
+				let r = t.tm, i = n.amount * I;
 				if (i < 0 && t.side !== e.side && t.ccImmune) {
 					this.emit({
 						t: "immune",
@@ -10073,10 +13016,10 @@ var ft = class {
 					return;
 				}
 				if (i < 0 && t.side !== e.side) {
-					let n = Ue(1, B(e).acc, B(t).res, A(e.element, t.element));
+					let n = qe(1, R(e).acc, R(t).res, A(e.element, t.element));
 					this.rng.chance(n) || (i = 0);
 				}
-				t.tm = Math.max(0, Math.min(R, t.tm + i)), this.emit({
+				t.tm = Math.max(0, Math.min(I, t.tm + i)), this.emit({
 					t: "tm",
 					uid: t.uid,
 					delta: t.tm - r,
@@ -10085,8 +13028,8 @@ var ft = class {
 				return;
 			}
 			case "cleanse": {
-				let e = t.statuses.filter((e) => F.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !F.includes(e.id)), e.length && this.emit({
+				let e = t.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !N.includes(e.id)), e.length && this.emit({
 					t: "cleanse",
 					uid: t.uid,
 					removed: e
@@ -10095,8 +13038,8 @@ var ft = class {
 			}
 			case "dispel": {
 				if (!t.alive) return;
-				let e = t.statuses.filter((e) => Qe.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !Qe.includes(e.id));
+				let e = t.statuses.filter((e) => nt.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !nt.includes(e.id));
 				let n = t.shield > 0;
 				t.shield = 0, t.shieldTurns = 0, (e.length || n) && this.emit({
 					t: "dispel",
@@ -10125,7 +13068,7 @@ var ft = class {
 			});
 			return;
 		}
-		let a = F.includes(n);
+		let a = N.includes(n);
 		if (a && t.side !== e.side && t.statuses.some((e) => e.id === "ward")) {
 			this.emit({
 				t: "status",
@@ -10137,7 +13080,7 @@ var ft = class {
 			return;
 		}
 		if (a && t.side !== e.side) {
-			let a = Ue(i, B(e).acc, B(t).res, A(e.element, t.element));
+			let a = qe(i, R(e).acc, R(t).res, A(e.element, t.element));
 			if (!this.rng.chance(a)) {
 				this.emit({
 					t: "status",
@@ -10152,13 +13095,13 @@ var ft = class {
 		let o = e.uid === t.uid;
 		if (n === "poison") {
 			let i = t.statuses.filter((e) => e.id === "poison");
-			if (i.length >= I.poisonStacks) {
+			if (i.length >= P.poisonStacks) {
 				let e = i.reduce((e, t) => e.turns <= t.turns ? e : t);
 				e.turns = Math.max(e.turns, r);
 			} else t.statuses.push({
 				id: n,
 				turns: r,
-				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * I.poison, e.stats.atk * at) : t.stats.hp * I.poison) * (this.fromPassive ? ot : 1))),
+				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * P.poison, e.stats.atk * lt) : t.stats.hp * P.poison) * (this.fromPassive ? ut : 1))),
 				source: e.uid,
 				fresh: o
 			});
@@ -10172,7 +13115,7 @@ var ft = class {
 				slow: "haste"
 			}[n];
 			i && (t.statuses = t.statuses.filter((e) => e.id !== i));
-			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * I.burn)) : 0;
+			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * P.burn)) : 0;
 			a ? (a.turns = Math.max(a.turns, r), a.fresh = a.fresh || o, s > a.value && (a.value = s, a.source = e.uid)) : t.statuses.push({
 				id: n,
 				turns: r,
@@ -10191,7 +13134,12 @@ var ft = class {
 	}
 	dealDamage(e, t, n, r, i = !1, a = !1) {
 		let o = this.setup.mech;
-		if (o === "glass" && !i && !a && t.side === "enemy" && e.side === "ally" && (n = Math.max(1, Math.round(n * (r ? O.glassCrit : O.glassNormal)))), o === "roots" && !i && !a && t.side === "enemy" && e.side === "ally") {
+		if (o === "dream" && t.mirage && !i && !a && e.side === "ally" && t.side === "enemy" && (t.mirage = !1, n = Math.max(1, Math.round(n * O.mirage)), this.emit({
+			t: "mech",
+			mech: o,
+			uid: t.uid,
+			what: "mirage"
+		})), o === "glass" && !i && !a && t.side === "enemy" && e.side === "ally" && (n = Math.max(1, Math.round(n * (r ? O.glassCrit : O.glassNormal)))), o === "roots" && !i && !a && t.side === "enemy" && e.side === "ally") {
 			let r = this.aliveOf("enemy").filter((e) => e !== t);
 			if (r.length) {
 				let t = Math.floor(n * O.split / r.length);
@@ -10243,14 +13191,14 @@ var ft = class {
 			amount: t.shield
 		}), this.applyStatus(t, t, "atkUp", 2, 1)), !t.alive && e.alive && e.side !== t.side && e.passive?.kind === "killRush") {
 			let t = e.tm;
-			e.tm = Math.min(R, e.tm + (e.passive.value ?? 0) * R), this.emit({
+			e.tm = Math.min(I, e.tm + (e.passive.value ?? 0) * I), this.emit({
 				t: "tm",
 				uid: e.uid,
 				delta: e.tm - t,
 				tm: e.tm
 			});
 		}
-		if (!i && !a && t.thorns > 0 && e.alive && e.side !== t.side && l + c > 0) {
+		if (o && !i && !a && e.side === "enemy" && t.side === "ally" && l + c > 0 && this.mechOnHit(o, e, t, l + c), !i && !a && t.thorns > 0 && e.alive && e.side !== t.side && l + c > 0) {
 			let n = Math.max(1, Math.round((l + c) * t.thorns));
 			this.dealDamage(t, e, n, !1, !0);
 		}
@@ -10306,7 +13254,7 @@ var ft = class {
 				}), this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * O.storm)), !1, !1, !0), this.checkEnd();
 			}
 		}
-		if (e.side !== "enemy" || !e.boss) return;
+		if (e.side === "enemy" && !this.result && this.mechRhythm(e), e.side !== "enemy" || !e.boss) return;
 		this.bossTurns += 1, e.alive && e.enrage > 0 && (e.enrageStacks += 1, e.stats = {
 			...e.stats,
 			atk: Math.round(e.stats.atk * (1 + e.enrage))
@@ -10336,7 +13284,7 @@ var ft = class {
 						} : e.stat === "critRate" || e.stat === "critDmg" ? {
 							...n.stats,
 							[e.stat]: n.stats[e.stat] + r
-						} : N(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
+						} : We(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
 					}
 					break;
 				case "startShield":
@@ -10347,7 +13295,7 @@ var ft = class {
 					});
 					break;
 				case "startTm":
-					for (let e of t) e.tm = Math.min(R, e.tm + r * R);
+					for (let e of t) e.tm = Math.min(I, e.tm + r * I);
 					break;
 				case "startRegen":
 					for (let r of t) this.applyStatus(r, r, "regen", Math.round(e.v + (n.power - 1) * 2), 1);
@@ -10370,7 +13318,7 @@ var ft = class {
 			t: "shield",
 			uid: n.uid,
 			amount: n.shield
-		})), t === "molten" && !n.boss && (n.thorns = Math.max(n.thorns, O.thorns)), t === "dusk" && this.applyStatus(n, n, "regen", 99, 1));
+		})), t === "molten" && !n.boss && (n.thorns = Math.max(n.thorns, O.thorns)), t === "dusk" && this.applyStatus(n, n, "regen", 99, 1), t === "dream" && !n.boss && (n.mirage = !0));
 	}
 	bossPhase(e) {
 		let t = this.setup.mech;
@@ -10404,8 +13352,8 @@ var ft = class {
 				for (let t of n) this.applyStatus(e, t, "burn", 2, .8);
 				return;
 			case "dusk": {
-				let t = e.statuses.filter((e) => F.includes(e.id)).map((e) => e.id);
-				e.statuses = e.statuses.filter((e) => !F.includes(e.id)), t.length && this.emit({
+				let t = e.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
+				e.statuses = e.statuses.filter((e) => !N.includes(e.id)), t.length && this.emit({
 					t: "cleanse",
 					uid: e.uid,
 					removed: t
@@ -10430,26 +13378,208 @@ var ft = class {
 					atk: Math.round(e.stats.atk * 1.3)
 				};
 				return;
+			case "frost":
+				e.shield = Math.max(e.shield, Math.round(e.stats.hp * O.frostPhase)), e.shieldTurns = 99, this.emit({
+					t: "shield",
+					uid: e.uid,
+					amount: e.shield
+				});
+				for (let t of n) this.applyStatus(e, t, "slow", 2, .9);
+				n.length && this.applyStatus(e, this.rng.pick(n), "stun", 1, .8);
+				return;
+			case "memory":
+				r(O.memoryRaise), this.applyStatus(e, e, "atkUp", 3, 1);
+				return;
+			case "rot":
+				for (let t of n) this.applyStatus(e, t, "poison", 3, .9), this.applyStatus(e, t, "poison", 3, .9);
+				this.applyStatus(e, e, "regen", 3, 1);
+				return;
+			case "clockwork":
+				this.applyStatus(e, e, "haste", 3, 1), this.applyStatus(e, e, "atkUp", 3, 1), this.healMech(e, O.clockPhaseHeal);
+				return;
+			case "lunar": {
+				let t = e.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
+				e.statuses = e.statuses.filter((e) => !N.includes(e.id)), t.length && this.emit({
+					t: "cleanse",
+					uid: e.uid,
+					removed: t
+				}), this.applyStatus(e, e, "ward", 2, 1), this.healMech(e, O.lunarPhaseHeal);
+				return;
+			}
+			case "tide":
+				for (let t of n) this.dealDamage(e, t, Math.max(1, Math.round(t.stats.hp * O.tidePhase)), !1, !1, !0), this.applyStatus(e, t, "slow", 2, .8);
+				return;
+			case "dragonfire":
+				for (let t of n) this.dealDamage(e, t, Math.max(1, Math.round(t.stats.hp * O.breath)), !1, !1, !0), this.applyStatus(e, t, "burn", 2, .9);
+				return;
+			case "dream":
+				e.mirage = !0;
+				for (let t of n) this.applyStatus(e, t, "silence", 1, .7);
+				return;
+			case "hunger": {
+				let t = 0;
+				for (let r of n) {
+					let n = Math.max(1, Math.round(r.stats.hp * O.hungerPhase));
+					t += this.dealDamage(e, r, n, !1, !1, !0);
+				}
+				this.healMech(e, 0, t);
+				return;
+			}
+			case "end":
+				e.shield = Math.max(e.shield, Math.round(e.stats.hp * O.endPhase)), e.shieldTurns = 99, this.emit({
+					t: "shield",
+					uid: e.uid,
+					amount: e.shield
+				}), r(O.endRaise), this.applyStatus(e, e, "haste", 3, 1);
+				return;
+		}
+	}
+	healMech(e, t, n = 0) {
+		if (!e.alive) return;
+		let r = e.hp;
+		e.hp = Math.min(e.stats.hp, e.hp + Math.round(e.stats.hp * t + n)), e.hp > r && this.emit({
+			t: "heal",
+			uid: e.uid,
+			amount: e.hp - r,
+			hp: e.hp
+		});
+	}
+	mechOnHit(e, t, n, r) {
+		switch (e) {
+			case "frost":
+				n.alive && this.rng.chance(O.chill) && (this.emit({
+					t: "mech",
+					mech: e,
+					uid: n.uid,
+					what: "chill"
+				}), this.applyStatus(t, n, "slow", 2, 1));
+				return;
+			case "rot":
+				n.alive && this.rng.chance(O.rot) && (this.emit({
+					t: "mech",
+					mech: e,
+					uid: n.uid,
+					what: "rot"
+				}), this.applyStatus(t, n, "poison", 2, 1));
+				return;
+			case "dragonfire":
+				n.alive && this.rng.chance(O.ignite) && (this.emit({
+					t: "mech",
+					mech: e,
+					uid: n.uid,
+					what: "flame"
+				}), this.applyStatus(t, n, "burn", 2, 1));
+				return;
+			case "lunar":
+				t.alive && !t.boss ? this.healMech(t, 0, r * O.moonLeech) : t.alive && this.healMech(t, 0, r * O.moonLeech * .5);
+				return;
+			case "hunger": {
+				let t = n.statuses.filter((e) => nt.includes(e.id));
+				if (n.alive && t.length && this.rng.chance(O.steal)) {
+					let r = this.rng.pick(t);
+					n.statuses = n.statuses.filter((e) => e !== r), this.emit({
+						t: "mech",
+						mech: e,
+						uid: n.uid,
+						what: "hunger"
+					}), this.emit({
+						t: "dispel",
+						uid: n.uid,
+						removed: [r.id]
+					});
+				}
+				return;
+			}
+		}
+	}
+	mechRhythm(e) {
+		let t = this.setup.mech;
+		if (t !== "clockwork" && t !== "tide" && t !== "end") return;
+		this.enemyTurns += 1;
+		let n = this.aliveOf("enemy");
+		if (t === "clockwork" && this.enemyTurns % O.clockEvery === 0) {
+			this.emit({
+				t: "mech",
+				mech: t,
+				uid: e.uid,
+				what: "gear"
+			});
+			for (let e of n) {
+				let t = e.tm;
+				e.tm = Math.min(I, e.tm + O.clockTm * I), this.emit({
+					t: "tm",
+					uid: e.uid,
+					delta: e.tm - t,
+					tm: e.tm
+				});
+			}
+		}
+		if (t === "tide" && this.enemyTurns % O.tideEvery === 0) {
+			let e = this.aliveOf("ally");
+			e[0] && this.emit({
+				t: "mech",
+				mech: t,
+				uid: e[0].uid,
+				what: "wave"
+			});
+			for (let t of e) {
+				let e = t.tm;
+				t.tm = Math.max(0, t.tm - O.tideTm * I), this.emit({
+					t: "tm",
+					uid: t.uid,
+					delta: t.tm - e,
+					tm: t.tm
+				});
+			}
+		}
+		if (t === "end" && this.enemyTurns % O.doomEvery === 0) {
+			this.emit({
+				t: "mech",
+				mech: t,
+				uid: e.uid,
+				what: "doom"
+			});
+			for (let e of n) e.stats = {
+				...e.stats,
+				atk: Math.round(e.stats.atk * (1 + O.doom))
+			};
 		}
 	}
 	kill(e) {
-		if (e.alive && (e.diedAt = this.turn * 100 + this.log.length, e.alive = !1, e.hp = 0, e.statuses = [], e.shield = 0, e.tm = 0, this.emit({
-			t: "death",
-			uid: e.uid
-		}), e.side === "ally" && this.relic.guardian && !this.guardianUsed && !e.revived && (this.guardianUsed = !0, e.alive = !0, e.revived = !0, e.hp = Math.max(1, Math.round(e.stats.hp * Math.min(1, this.relic.guardian))), this.stat(e).alive = !0, this.emit({
-			t: "revive",
-			uid: e.uid,
-			hp: e.hp
-		})), this.setup.mech === "rift" && e.side === "enemy" && !e.boss && !this.result)) {
-			let t = this.aliveOf("ally");
-			if (t.length) {
-				this.emit({
-					t: "mech",
-					mech: "rift",
-					uid: e.uid,
-					what: "blast"
-				});
-				for (let n of t) this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * O.blast)), !1, !1, !0);
+		if (e.alive) {
+			if (e.diedAt = this.turn * 100 + this.log.length, e.alive = !1, e.hp = 0, e.statuses = [], e.shield = 0, e.tm = 0, this.emit({
+				t: "death",
+				uid: e.uid
+			}), e.side === "ally" && this.relic.guardian && !this.guardianUsed && !e.revived && (this.guardianUsed = !0, e.alive = !0, e.revived = !0, e.hp = Math.max(1, Math.round(e.stats.hp * Math.min(1, this.relic.guardian))), this.stat(e).alive = !0, this.emit({
+				t: "revive",
+				uid: e.uid,
+				hp: e.hp
+			})), this.setup.mech === "memory" && e.side === "enemy" && !e.boss && !this.result) {
+				let t = this.aliveOf("enemy");
+				if (t.length) {
+					this.emit({
+						t: "mech",
+						mech: "memory",
+						uid: e.uid,
+						what: "rage"
+					});
+					for (let e of t) e.stats = {
+						...e.stats,
+						atk: Math.round(e.stats.atk * (1 + O.memory))
+					};
+				}
+			}
+			if (this.setup.mech === "rift" && e.side === "enemy" && !e.boss && !this.result) {
+				let t = this.aliveOf("ally");
+				if (t.length) {
+					this.emit({
+						t: "mech",
+						mech: "rift",
+						uid: e.uid,
+						what: "blast"
+					});
+					for (let n of t) this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * O.blast)), !1, !1, !0);
+				}
 			}
 		}
 	}
@@ -10501,22 +13631,22 @@ var ft = class {
 		for (;;) {
 			let e = this.nextActor();
 			if (!e) break;
-			let t = nt(this, e);
+			let t = ot(this, e);
 			this.act(e.uid, t.skillIndex, t.targetUid);
 		}
 		return this.result;
 	}
 };
-function pt(e, t) {
-	let n = new ft(e, t);
+function _t(e, t) {
+	let n = new gt(e, t);
 	return {
 		result: n.run(),
 		log: n.log,
 		battle: n
 	};
 }
-function mt(e, t, n, r = !1) {
-	let i = new ft(e, t), a = 0;
+function vt(e, t, n, r = !1) {
+	let i = new gt(e, t), a = 0;
 	for (;;) {
 		let e = i.nextActor();
 		if (!e) break;
@@ -10549,7 +13679,7 @@ function mt(e, t, n, r = !1) {
 				};
 			}
 		} else {
-			let t = nt(i, e);
+			let t = ot(i, e);
 			i.act(e.uid, t.skillIndex, t.targetUid);
 		}
 	}
@@ -10562,40 +13692,40 @@ function mt(e, t, n, r = !1) {
 		result: i.result
 	};
 }
-Object.keys(ye);
-function ht(e) {
-	let t = ve[e.main];
-	return t ? (t.base[Se[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
+Object.keys(xe);
+function yt(e) {
+	let t = be[e.main];
+	return t ? (t.base[we[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
 }
-function gt(e, t) {
+function bt(e, t) {
 	return e.items.filter((e) => e.heroUid === t);
 }
-function _t(e) {
+function xt(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.set, (t.get(n.set) ?? 0) + 1);
 	return t;
 }
-function V(e, t, n) {
-	let r = xe[t];
+function z(e, t, n) {
+	let r = Ce[t];
 	if (r.pct) {
 		let t = r.key;
 		e.pct[t] = (e.pct[t] ?? 0) + n;
 	} else e.flat[r.key] = (e.flat[r.key] ?? 0) + n;
 }
-function vt(e) {
+function St(e) {
 	let t = {
 		flat: {},
 		pct: {}
 	};
 	for (let n of e) {
-		V(t, n.main, ht(n));
-		for (let e of n.subs) V(t, e.stat, e.value);
+		z(t, n.main, yt(n));
+		for (let e of n.subs) z(t, e.stat, e.value);
 	}
-	for (let [n, r] of _t(e)) {
-		let e = be.find((e) => e.id === n);
+	for (let [n, r] of xt(e)) {
+		let e = Se.find((e) => e.id === n);
 		if (e) {
-			if (r >= 2) for (let [n, r] of Object.entries(e.two)) V(t, n, r);
-			if (r >= 4) for (let [n, r] of Object.entries(e.four)) V(t, n, r);
+			if (r >= 2) for (let [n, r] of Object.entries(e.two)) z(t, n, r);
+			if (r >= 4) for (let [n, r] of Object.entries(e.four)) z(t, n, r);
 		}
 	}
 	for (let e of [
@@ -10608,7 +13738,7 @@ function vt(e) {
 	]) t.flat[e] !== void 0 && (t.flat[e] = Math.round(t.flat[e]));
 	return t;
 }
-var yt = [
+var Ct = [
 	"xpTome",
 	"starDust",
 	"awakenStone",
@@ -10622,7 +13752,7 @@ var yt = [
 	"soulEssence",
 	"awakenSigil"
 ];
-function bt() {
+function wt() {
 	return {
 		heat: {},
 		bought: {},
@@ -10630,15 +13760,15 @@ function bt() {
 		forged: 0
 	};
 }
-var H = [
+var B = [
 	"rikht",
 	"ivy",
 	"grav",
 	"chirk",
 	"dorn"
 ];
-function xt(e) {
-	return H.map((t, n) => ({
+function Tt(e) {
+	return B.map((t, n) => ({
 		uid: `h${n + 1}`,
 		heroId: t,
 		level: 1,
@@ -10648,7 +13778,7 @@ function xt(e) {
 		obtainedAt: e
 	}));
 }
-var U = {
+var V = {
 	sound: !0,
 	volume: .7,
 	music: !0,
@@ -10660,17 +13790,17 @@ var U = {
 	notifications: !0,
 	locale: "ru"
 };
-function St() {
+function Et() {
 	let e = globalThis.crypto;
 	return e?.randomUUID ? e.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (e) => {
 		let t = Math.random() * 16 | 0;
 		return (e === "x" ? t : t & 3 | 8).toString(16);
 	});
 }
-function Ct(e = Date.now()) {
+function Dt(e = Date.now()) {
 	return {
 		version: 27,
-		saveId: St(),
+		saveId: Et(),
 		createdAt: e,
 		updatedAt: e,
 		lastSeenAt: e,
@@ -10685,11 +13815,11 @@ function Ct(e = Date.now()) {
 			energy: 60,
 			energyUpdatedAt: e
 		},
-		settings: { ...U },
-		heroes: xt(e),
-		team: H.map((e, t) => `h${t + 1}`),
+		settings: { ...V },
+		heroes: Tt(e),
+		team: B.map((e, t) => `h${t + 1}`),
 		campaign: { stars: {} },
-		seq: H.length + 1,
+		seq: B.length + 1,
 		materials: {
 			xpTome: 5,
 			starDust: 0,
@@ -10704,7 +13834,7 @@ function Ct(e = Date.now()) {
 			soulEssence: 0,
 			awakenSigil: 0
 		},
-		sanctum: bt(),
+		sanctum: wt(),
 		clan: {
 			coins: 0,
 			bought: {}
@@ -10765,15 +13895,15 @@ function Ct(e = Date.now()) {
 			used: 0,
 			extra: 0
 		},
-		presets: wt(),
+		presets: Ot(),
 		idle: { lastClaimAt: e },
-		summon: Tt(e),
+		summon: kt(e),
 		shop: { bought: {} },
 		items: [],
 		gearRng: (e ^ 1374496523) >>> 0,
 		dungeons: {},
 		tower: { floor: 0 },
-		arena: Et(),
+		arena: At(),
 		quests: {
 			day: "",
 			progress: {},
@@ -10819,7 +13949,7 @@ function Ct(e = Date.now()) {
 		friendShop: {}
 	};
 }
-function wt() {
+function Ot() {
 	return [
 		{
 			name: "Состав 1",
@@ -10835,7 +13965,7 @@ function wt() {
 		}
 	];
 }
-function Tt(e) {
+function kt(e) {
 	return {
 		rng: (e ^ 2654435769) >>> 0,
 		sinceLegendary: 0,
@@ -10845,7 +13975,7 @@ function Tt(e) {
 		epicPity: {}
 	};
 }
-function Et() {
+function At() {
 	return {
 		rating: 1e3,
 		wins: 0,
@@ -10857,7 +13987,7 @@ function Et() {
 	};
 }
 // src/game/busy.ts
-function Dt(e) {
+function jt(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.heroes ?? []) n.awakenAt && t.add(n.uid);
 	for (let n of e.training?.slots ?? []) t.add(n.heroUid);
@@ -10865,15 +13995,15 @@ function Dt(e) {
 	return t;
 }
 // src/game/research.ts
-function Ot(e, t) {
+function Mt(e, t) {
 	return Math.max(0, Math.min(5, e.research?.levels[t] ?? 0));
 }
-function W(e, t) {
-	let n = _e(t);
-	return n ? Ot(e, t) * n.per : 0;
+function H(e, t) {
+	let n = ye(t);
+	return n ? Mt(e, t) * n.per : 0;
 }
 // src/game/depth.ts
-var kt = [
+var Nt = [
 	{
 		id: "m1",
 		branch: "might",
@@ -10949,7 +14079,7 @@ var kt = [
 		tier: 4,
 		flat: { spd: 5 }
 	}
-], At = [
+], Pt = [
 	{
 		need: 3,
 		pct: .03
@@ -10963,28 +14093,28 @@ var kt = [
 		pct: .1
 	}
 ];
-function jt(e, n) {
+function Ft(e, n) {
 	let r = t.filter((e) => e.faction === n && !e.pool), i = new Set(e.heroes.map((e) => e.heroId)), a = r.filter((e) => i.has(e.id)).length, o = 0;
-	for (let e of At) a >= e.need && (o = e.pct);
+	for (let e of Pt) a >= e.need && (o = e.pct);
 	return {
 		have: a,
 		total: r.length,
 		pct: o
 	};
 }
-function Mt(e, t) {
+function It(e, t) {
 	let n = {
 		flat: {},
 		pct: {}
 	};
 	for (let e of t.talents ?? []) {
-		let t = kt.find((t) => t.id === e);
+		let t = Nt.find((t) => t.id === e);
 		if (t) {
 			for (let [e, r] of Object.entries(t.pct ?? {})) n.pct[e] = (n.pct[e] ?? 0) + r;
 			for (let [e, r] of Object.entries(t.flat ?? {})) n.flat[e] = (n.flat[e] ?? 0) + r;
 		}
 	}
-	let r = jt(e, Ie(t.heroId).faction).pct;
+	let r = Ft(e, Re(t.heroId).faction).pct;
 	if (r > 0) for (let e of [
 		"hp",
 		"atk",
@@ -10992,7 +14122,7 @@ function Mt(e, t) {
 	]) n.pct[e] = (n.pct[e] ?? 0) + r;
 	return n;
 }
-function Nt(e, t) {
+function Lt(e, t) {
 	let n = {
 		flat: { ...e.flat },
 		pct: { ...e.pct }
@@ -11002,56 +14132,56 @@ function Nt(e, t) {
 	return n;
 }
 // src/game/relics.ts
-var Pt = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
-function Ft(e) {
-	return g.filter((t) => t.stages.every((t) => Pt(e, t.id))).length;
+var U = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+function Rt(e) {
+	return v.filter((t) => t.stages.every((t) => U(e, t.id))).length;
 }
-function It(e, t) {
+function zt(e, t) {
 	let n = t.source;
 	if (n.kind === "chapter") {
-		let t = g.find((e) => e.id === n.chapter), r = t?.stages[t.stages.length - 1];
-		return !!r && Pt(e, r.id);
+		let t = v.find((e) => e.id === n.chapter), r = t?.stages[t.stages.length - 1];
+		return !!r && U(e, r.id);
 	}
 	if (n.kind === "branch") {
 		let t = n.path === "dawn" ? "dawn" : "ember";
-		return x.some((n) => n.path === t && n.stages.every((t) => Pt(e, t.id)));
+		return x.some((n) => n.path === t && n.stages.every((t) => U(e, t.id)));
 	}
 	return e.tower.floor >= n.floor;
 }
-function Lt(e) {
-	let t = Ft(e);
-	return fe.filter((e) => t >= e).length;
+function Bt(e) {
+	let t = Rt(e);
+	return me.filter((e) => t >= e).length;
 }
-function Rt(e, t) {
+function Vt(e, t) {
 	return Math.max(1, Math.min(5, e.relics.levels[t] ?? 1));
 }
-function zt(e, t) {
+function Ht(e, t) {
 	return e.relics.facet[t] ?? "dawn";
 }
-function Bt(e, t) {
+function Ut(e, t) {
 	return t === "dawn" ? e.story.path >= 4 : e.story.path <= -4;
 }
-function Vt(e) {
+function Wt(e) {
 	let t = {};
 	for (let n of e.relics.slots) {
-		let e = n ? ge(n) : void 0;
+		let e = n ? ve(n) : void 0;
 		e && (t[e.constellation] = (t[e.constellation] ?? 0) + 1);
 	}
 	return t;
 }
-function Ht(e) {
-	let t = Lt(e), n = Vt(e), r = [];
+function Gt(e) {
+	let t = Bt(e), n = Wt(e), r = [];
 	e.relics.slots.slice(0, t).forEach((t) => {
-		let i = t ? ge(t) : void 0;
-		if (!i || !It(e, i)) return;
-		let a = zt(e, i.id), o = (n[i.constellation] ?? 0) >= 3;
+		let i = t ? ve(t) : void 0;
+		if (!i || !zt(e, i)) return;
+		let a = Ht(e, i.id), o = (n[i.constellation] ?? 0) >= 3;
 		r.push({
 			id: i.id,
 			effect: i[a],
-			power: he(Rt(e, i.id), Bt(e, a), o)
+			power: _e(Vt(e, i.id), Ut(e, a), o)
 		});
 	});
-	let i = W(e, "bossDmg");
+	let i = H(e, "bossDmg");
 	i > 0 && r.push({
 		id: "research:bossDmg",
 		effect: {
@@ -11062,7 +14192,7 @@ function Ht(e) {
 	});
 	for (let [e, t] of Object.entries(n)) {
 		if (t < 2) continue;
-		let n = me[e];
+		let n = ge[e];
 		r.push({
 			id: `const:${e}`,
 			effect: {
@@ -11076,7 +14206,7 @@ function Ht(e) {
 	return r;
 }
 // src/game/battleSetup.ts
-function Ut(e, t) {
+function Kt(e, t) {
 	let n = {
 		defId: e.heroId,
 		kind: "hero",
@@ -11085,16 +14215,16 @@ function Ut(e, t) {
 		awaken: e.awaken
 	};
 	if (e.bond && (n.bond = e.bond), t) {
-		let r = Nt(vt(gt(t, e.uid)), Mt(t, e));
+		let r = Lt(St(bt(t, e.uid)), It(t, e));
 		if (n.bonus = r.flat, n.bonusPct = r.pct, t.research) {
 			let e = {
-				atk: W(t, "atk"),
-				hp: W(t, "hp"),
-				def: W(t, "def")
+				atk: H(t, "atk"),
+				hp: H(t, "hp"),
+				def: H(t, "def")
 			};
 			n.bonusPct = { ...n.bonusPct };
 			for (let [t, r] of Object.entries(e)) r && (n.bonusPct[t] = (n.bonusPct[t] ?? 0) + r);
-			let r = W(t, "crit");
+			let r = H(t, "crit");
 			r && (n.bonus = {
 				...n.bonus,
 				critRate: (n.bonus?.critRate ?? 0) + r
@@ -11103,16 +14233,16 @@ function Ut(e, t) {
 	}
 	if (e.skillLv?.some((e) => e > 1) && (n.skillLv = [...e.skillLv]), e.skin && (n.skin = e.skin), t) {
 		let r = {};
-		for (let n of le(e.heroId)) t.duos?.[n.id] && (r[n.id] = oe(t.duos[n.id]));
+		for (let n of de(e.heroId)) t.duos?.[n.id] && (r[n.id] = ce(t.duos[n.id]));
 		Object.keys(r).length && (n.duo = r);
 	}
 	return n;
 }
-function Wt(e) {
-	let t = Dt(e);
+function qt(e) {
+	let t = jt(e);
 	return e.team.filter((e) => !t.has(e)).map((t) => e.heroes.find((e) => e.uid === t)).filter((e) => !!e);
 }
-function Gt(e) {
+function Jt(e) {
 	return {
 		defId: e.id,
 		kind: "enemy",
@@ -11124,15 +14254,15 @@ function Gt(e) {
 		...e.thorns ? { thorns: e.thorns } : {}
 	};
 }
-function Kt(e, t, n, r) {
+function Yt(e, t, n, r) {
 	return {
 		allies: e,
-		waves: t.map((e) => e.map(Gt)),
+		waves: t.map((e) => e.map(Jt)),
 		seed: n,
 		...r ? { mech: r } : {}
 	};
 }
-var qt = {
+var Xt = {
 	attacker: {
 		stat: "atk",
 		pct: .08
@@ -11150,20 +14280,20 @@ var qt = {
 		pct: .08
 	}
 };
-function Jt(e) {
-	let t = Wt(e)[0];
+function Zt(e) {
+	let t = qt(e)[0];
 	if (!t) return null;
-	let n = Ie(t.heroId), r = qt[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
+	let n = Re(t.heroId), r = Xt[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
 	return {
 		heroId: n.id,
 		stat: r.stat,
 		pct: Math.round(r.pct * i * 1e3) / 1e3
 	};
 }
-function Yt(e) {
-	let t = Jt(e), n = e.relics ? Ht(e) : [];
-	return Wt(e).map((r, i) => {
-		let a = Ut(r, e);
+function W(e) {
+	let t = Zt(e), n = e.relics ? Gt(e) : [];
+	return qt(e).map((r, i) => {
+		let a = Kt(r, e);
 		return t && (a.bonusPct = {
 			...a.bonusPct,
 			[t.stat]: (a.bonusPct?.[t.stat] ?? 0) + t.pct
@@ -11171,7 +14301,7 @@ function Yt(e) {
 	});
 }
 // src/game/liveops.ts
-var Xt = g.reduce((e, t) => e + t.stages.length * 3, 0), Zt = "astral";
+var Qt = v.reduce((e, t) => e + t.stages.length * 3, 0), $t = "astral";
 Array.from({ length: 50 }, (e, t) => {
 	let n = t + 1;
 	return {
@@ -11215,10 +14345,10 @@ Array.from({ length: 50 }, (e, t) => {
 			materials: { ore: 20 }
 		},
 		...n % 10 == 0 ? { big: !0 } : {},
-		...n === 50 ? { skin: Zt } : {}
+		...n === 50 ? { skin: $t } : {}
 	};
 });
-var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, K = (e) => (t) => ({ shards: e * (t + 1) }), q = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), $t = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+var en = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, K = (e) => (t) => ({ shards: e * (t + 1) }), q = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), tn = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
 [
 	{
 		id: "wins",
@@ -11272,7 +14402,7 @@ var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			15,
 			40,
 			70,
-			Ce.length * 30
+			Te.length * 30
 		],
 		reward: K(60),
 		value: (e) => Object.values(e.dungeons).reduce((e, t) => e + t, 0)
@@ -11368,7 +14498,7 @@ var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			10
 		],
 		reward: K(100),
-		value: (e) => G(e, (e) => Qt(e) === "legendary")
+		value: (e) => G(e, (e) => en(e) === "legendary")
 	},
 	{
 		id: "mythic",
@@ -11379,7 +14509,7 @@ var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			4
 		],
 		reward: (e) => ({ shards: 200 * (e + 1) }),
-		value: (e) => G(e, (e) => Qt(e) === "mythic")
+		value: (e) => G(e, (e) => en(e) === "mythic")
 	},
 	{
 		id: "fusion",
@@ -11480,7 +14610,7 @@ var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			8
 		],
 		reward: (e) => ({ shards: 100 * (e + 1) }),
-		value: (e) => g.filter((t) => t.stages.every((t) => $t(e, t.id))).length
+		value: (e) => v.filter((t) => t.stages.every((t) => tn(e, t.id))).length
 	},
 	{
 		id: "stars",
@@ -11490,10 +14620,10 @@ var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			80,
 			140,
 			200,
-			Xt
+			Qt
 		],
 		reward: K(40),
-		value: (e) => g.reduce((t, n) => t + n.stages.reduce((t, n) => t + (e.campaign.stars[n.id] ?? 0), 0), 0)
+		value: (e) => v.reduce((t, n) => t + n.stages.reduce((t, n) => t + (e.campaign.stars[n.id] ?? 0), 0), 0)
 	},
 	{
 		id: "choices",
@@ -11526,7 +14656,7 @@ var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			x.length
 		],
 		reward: (e) => ({ shards: 120 * (e + 1) }),
-		value: (e) => x.filter((t) => t.stages.every((t) => $t(e, t.id))).length
+		value: (e) => x.filter((t) => t.stages.every((t) => tn(e, t.id))).length
 	},
 	{
 		id: "storyHeroes",
@@ -11655,7 +14785,7 @@ var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 	}
 ].reduce((e, t) => e + t.steps.length, 0), w("basic").rates, w("basic").pity.at, w("basic").floor.every, w("basic").soft.from;
 // src/game/clan.ts
-var en = {
+var nn = {
 	createCost: 25e3,
 	createMinLevel: 5,
 	nameMin: 3,
@@ -11683,29 +14813,29 @@ var en = {
 	},
 	maxCarry: 3
 };
-function tn(e) {
-	return i[(e % 6 + 6) % 6];
+function rn(e) {
+	return o[(e % 6 + 6) % 6];
 }
-function nn(e) {
+function an(e) {
 	return Math.round(3e5 * 1.25 ** Math.max(0, e - 1));
 }
-function rn(e) {
+function on(e) {
 	return Math.min(100, 4 + 5 * e);
 }
-function an(e, t, n) {
+function sn(e, t, n) {
 	return {
-		defId: c(t),
+		defId: u(t),
 		kind: "enemy",
-		level: rn(e),
+		level: on(e),
 		boss: !0,
-		hpMax: nn(e),
+		hpMax: an(e),
 		hpNow: Math.max(1, n),
 		ccImmune: !0,
-		enrage: en.enrage
+		enrage: nn.enrage
 	};
 }
 // src/game/war.ts
-var on = {
+var cn = {
 	attacksPerDay: 2,
 	winBonus: .25,
 	garrison: {
@@ -11743,7 +14873,7 @@ var on = {
 		}
 	},
 	maxIncomeZones: 10
-}, sn = {
+}, ln = {
 	mist: [
 		"wraith",
 		"hound",
@@ -11794,8 +14924,8 @@ var on = {
 		"devourer_avatar"
 	]
 };
-function cn(e, t) {
-	let n = je(e), r = new f(p(`war:${e}:${t}`)), i = sn[n.region], a = i.slice(0, 4), o = on.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
+function un(e, t) {
+	let n = Ne(e), r = new m(h(`war:${e}:${t}`)), i = ln[n.region], a = i.slice(0, 4), o = cn.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
 		id: r.pick(a),
 		level: o,
 		tier: i === 0 && n.tier >= 2 ? "champion" : i < 1 + n.tier + e ? "elite" : "normal"
@@ -11820,21 +14950,21 @@ function cn(e, t) {
 	return [s(0), c];
 }
 // src/game/verify.ts
-function ln(e, t, n, r) {
+function dn(e, t, n, r) {
 	return {
-		allies: Yt(e),
-		waves: [[an(t, tn(n), nn(t))]],
+		allies: W(e),
+		waves: [[sn(t, rn(n), an(t))]],
 		seed: r,
-		bossTurns: en.bossTurns
+		bossTurns: nn.bossTurns
 	};
 }
-function un(e, t, n, r) {
-	let i = je(t);
-	return Kt(Yt(e), cn(t, n), r, ue[i.region]);
+function fn(e, t, n, r) {
+	let i = Ne(t);
+	return Yt(W(e), un(t, n), r, fe[i.region]);
 }
-function dn(e, t, n) {
+function pn(e, t, n) {
 	return {
-		allies: Yt(e),
+		allies: W(e),
 		waves: [t.map((e) => ({
 			...e,
 			kind: "hero"
@@ -11842,9 +14972,9 @@ function dn(e, t, n) {
 		seed: n
 	};
 }
-var fn = 1.3;
-function pn(e, t) {
-	let n = mt(e, Fe, t.actions ?? [], !!t.surrendered);
+var mn = 1.3;
+function hn(e, t) {
+	let n = vt(e, Le, t.actions ?? [], !!t.surrendered);
 	if (n.ok) {
 		let e = n.result.damage ?? 0, r = t.damage <= e * 1.03 ? Math.min(t.damage, Math.round(e * 1.03)) : e;
 		return {
@@ -11853,7 +14983,7 @@ function pn(e, t) {
 			won: n.result.winner === "ally"
 		};
 	}
-	let r = pt(e, Fe).result, i = Math.round((r.damage ?? 0) * fn);
+	let r = _t(e, Le).result, i = Math.round((r.damage ?? 0) * mn);
 	return {
 		ok: !1,
 		reason: n.reason,
@@ -11862,7 +14992,7 @@ function pn(e, t) {
 	};
 }
 // src/game/features.ts
-var mn = [
+var gn = [
 	{
 		id: "training",
 		screen: "training",
@@ -11929,13 +15059,13 @@ var mn = [
 		icon: "✦",
 		level: 0
 	}
-], hn = {
+], _n = {
 	1: (e) => ({
 		...e,
 		version: 1
 	}),
 	2: (e) => {
-		let t = xt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
+		let t = Tt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
 		return {
 			...e,
 			version: 2,
@@ -11957,7 +15087,7 @@ var mn = [
 			starDust: 0,
 			awakenStone: 0
 		},
-		presets: wt()
+		presets: Ot()
 	}),
 	4: (e) => {
 		let t = typeof e.updatedAt == "number" ? e.updatedAt : Date.now(), n = {
@@ -11969,7 +15099,7 @@ var mn = [
 			version: 4,
 			materials: n,
 			idle: { lastClaimAt: t },
-			summon: Tt(t),
+			summon: kt(t),
 			shop: { bought: {} }
 		};
 	},
@@ -11984,7 +15114,7 @@ var mn = [
 		...e,
 		version: 6,
 		tower: { floor: 0 },
-		arena: Et(),
+		arena: At(),
 		quests: {
 			day: "",
 			progress: {},
@@ -12215,7 +15345,7 @@ var mn = [
 		}
 	}),
 	26: (e) => {
-		let t = Number(e.player?.level ?? 1), n = e.campaign?.stars ?? {}, r = mn.filter((e) => e.id === "relics" ? (n["1-10"] ?? 0) > 0 : t >= e.level).map((e) => e.id);
+		let t = Number(e.player?.level ?? 1), n = e.campaign?.stars ?? {}, r = gn.filter((e) => e.id === "relics" ? (n["1-10"] ?? 0) > 0 : t >= e.level).map((e) => e.id);
 		return {
 			...e,
 			version: 26,
@@ -12228,21 +15358,21 @@ var mn = [
 		friendPoints: 0,
 		friendShop: {}
 	})
-}, gn = class extends Error {};
-function _n(e) {
+}, J = class extends Error {};
+function vn(e) {
 	let t = e.version;
 	if (t === void 0) return 0;
-	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new gn(`Некорректная версия сейва: ${String(t)}`);
+	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new J(`Некорректная версия сейва: ${String(t)}`);
 	return t;
 }
-function vn(e, t = 27, n = hn) {
-	let r = _n(e);
-	if (r > t) throw new gn(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
+function yn(e, t = 27, n = _n) {
+	let r = vn(e);
+	if (r > t) throw new J(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
 	let i = e;
 	for (; r < t;) {
 		let e = n[r + 1];
-		if (!e) throw new gn(`Нет миграции ${r} → ${r + 1}`);
-		i = e(i), r += 1, _n(i) !== r && (i = {
+		if (!e) throw new J(`Нет миграции ${r} → ${r + 1}`);
+		i = e(i), r += 1, vn(i) !== r && (i = {
 			...i,
 			version: r
 		});
@@ -12250,78 +15380,78 @@ function vn(e, t = 27, n = hn) {
 	return i;
 }
 // src/save/validate.ts
-var J = (e) => typeof e == "object" && !!e && !Array.isArray(e), Y = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, X = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Z = (e, t) => typeof e == "boolean" ? e : t, yn = class extends Error {}, bn = [
+var Y = (e) => typeof e == "object" && !!e && !Array.isArray(e), X = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, Z = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Q = (e, t) => typeof e == "boolean" ? e : t, bn = class extends Error {}, xn = [
 	"common",
 	"rare",
 	"epic",
 	"legendary"
 ];
-function Q(e) {
-	return J(e) ? Object.fromEntries(Object.entries(e).filter(([, e]) => typeof e == "number" && Number.isFinite(e)).map(([e, t]) => [e, Math.max(0, Math.floor(t))])) : {};
+function Sn(e) {
+	return Y(e) ? Object.fromEntries(Object.entries(e).filter(([, e]) => typeof e == "number" && Number.isFinite(e)).map(([e, t]) => [e, Math.max(0, Math.floor(t))])) : {};
 }
-function xn(e, t) {
-	let n = J(e) ? e : {}, r = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "string") : [], i = (Array.isArray(n.board) ? n.board : []).filter((e) => J(e) && typeof e.id == "string").slice(0, 24).map((e) => {
+function Cn(e, t) {
+	let n = Y(e) ? e : {}, r = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "string") : [], i = (Array.isArray(n.board) ? n.board : []).filter((e) => Y(e) && typeof e.id == "string").slice(0, 24).map((e) => {
 		let n = r(e.party).filter((e) => t.has(e)), i = {
 			id: e.id,
-			tier: Math.round(Y(e.tier, 1, 1, 5)),
-			hours: Y(e.hours, 1, 0, 48),
-			size: Math.round(Y(e.size, 1, 1, 5)),
-			minStars: Math.round(Y(e.minStars, 1, 1, 7)),
-			needs: (Array.isArray(e.needs) ? e.needs : []).filter(Sn),
-			reward: J(e.reward) ? e.reward : {}
+			tier: Math.round(X(e.tier, 1, 1, 5)),
+			hours: X(e.hours, 1, 0, 48),
+			size: Math.round(X(e.size, 1, 1, 5)),
+			minStars: Math.round(X(e.minStars, 1, 1, 7)),
+			needs: (Array.isArray(e.needs) ? e.needs : []).filter(wn),
+			reward: Y(e.reward) ? e.reward : {}
 		};
-		return Sn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
+		return wn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
 	});
 	return {
 		day: typeof n.day == "string" ? n.day : "",
 		freeUsed: n.freeUsed === !0,
-		paid: Math.floor(Y(n.paid, 0, 0, 100)),
-		seq: Math.floor(Y(n.seq, 0, 0)),
+		paid: Math.floor(X(n.paid, 0, 0, 100)),
+		seq: Math.floor(X(n.seq, 0, 0)),
 		board: i
 	};
 }
-function Sn(e) {
-	return J(e) && [
+function wn(e) {
+	return Y(e) && [
 		"faction",
 		"element",
 		"role"
 	].includes(e.kind) && typeof e.value == "string";
 }
-function Cn(e) {
-	let t = J(e) ? e : {};
+function Tn(e) {
+	let t = Y(e) ? e : {};
 	return {
-		items: (Array.isArray(t.items) ? t.items : []).filter((e) => J(e) && typeof e.id == "string" && typeof e.title == "string").slice(-60).map((e) => ({
+		items: (Array.isArray(t.items) ? t.items : []).filter((e) => Y(e) && typeof e.id == "string" && typeof e.title == "string").slice(-60).map((e) => ({
 			id: e.id,
 			title: e.title,
 			body: typeof e.body == "string" ? e.body : "",
-			...J(e.params) ? { params: e.params } : {},
-			...J(e.reward) ? { reward: e.reward } : {},
-			at: Y(e.at, 0, 0),
+			...Y(e.params) ? { params: e.params } : {},
+			...Y(e.reward) ? { reward: e.reward } : {},
+			at: X(e.at, 0, 0),
 			...e.read === !0 ? { read: !0 } : {},
 			...e.claimed === !0 ? { claimed: !0 } : {}
 		})),
-		seq: Math.floor(Y(t.seq, 0, 0)),
+		seq: Math.floor(X(t.seq, 0, 0)),
 		sent: (Array.isArray(t.sent) ? t.sent : []).filter((e) => typeof e == "string").slice(-200)
 	};
 }
-function wn(e, t) {
+function En(e, t) {
 	if (!Array.isArray(e)) return [];
 	let n = [], r = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
 	for (let a of e) {
-		if (!J(a) || typeof a.uid != "string" || r.has(a.uid) || typeof a.slot != "string" || typeof a.main != "string") continue;
+		if (!Y(a) || typeof a.uid != "string" || r.has(a.uid) || typeof a.slot != "string" || typeof a.main != "string") continue;
 		r.add(a.uid);
 		let e = typeof a.heroUid == "string" && t.has(a.heroUid) ? a.heroUid : null;
 		e && i.has(`${e}:${a.slot}`) && (e = null), e && i.add(`${e}:${a.slot}`), n.push({
 			uid: a.uid,
 			slot: a.slot,
-			set: X(a.set, "fury"),
-			rarity: bn.includes(a.rarity) ? a.rarity : "common",
-			level: Math.round(Y(a.level, 0, 0, 15)),
+			set: Z(a.set, "fury"),
+			rarity: xn.includes(a.rarity) ? a.rarity : "common",
+			level: Math.round(X(a.level, 0, 0, 15)),
 			main: a.main,
-			subs: Array.isArray(a.subs) ? a.subs.filter((e) => J(e) && typeof e.stat == "string").slice(0, 4).map((e) => ({
+			subs: Array.isArray(a.subs) ? a.subs.filter((e) => Y(e) && typeof e.stat == "string").slice(0, 4).map((e) => ({
 				stat: e.stat,
-				value: Y(e.value, 0, 0),
-				rolls: Math.round(Y(e.rolls, 1, 1, 6)),
+				value: X(e.value, 0, 0),
+				rolls: Math.round(X(e.rolls, 1, 1, 6)),
 				...e.reforged === !0 ? { reforged: !0 } : {}
 			})) : [],
 			heroUid: e,
@@ -12330,90 +15460,90 @@ function wn(e, t) {
 	}
 	return n;
 }
-function Tn(e, t) {
+function Dn(e, t) {
 	if (!Array.isArray(e)) return null;
 	let n = [], r = /* @__PURE__ */ new Set();
-	for (let i of e) J(i) && typeof i.uid == "string" && typeof i.heroId == "string" && !r.has(i.uid) && (r.add(i.uid), n.push({
+	for (let i of e) Y(i) && typeof i.uid == "string" && typeof i.heroId == "string" && !r.has(i.uid) && (r.add(i.uid), n.push({
 		uid: i.uid,
 		heroId: i.heroId,
-		level: Math.round(Y(i.level, 1, 1, 60)),
-		xp: Math.floor(Y(i.xp, 0, 0)),
-		stars: Math.round(Y(i.stars, 1, 1, 6)),
-		awaken: Math.round(Y(i.awaken, 0, 0, 3)),
+		level: Math.round(X(i.level, 1, 1, 60)),
+		xp: Math.floor(X(i.xp, 0, 0)),
+		stars: Math.round(X(i.stars, 1, 1, 6)),
+		awaken: Math.round(X(i.awaken, 0, 0, 3)),
 		...typeof i.awakenAt == "number" && i.awakenAt > 0 ? { awakenAt: i.awakenAt } : {},
-		...typeof i.bond == "number" && i.bond > 0 ? { bond: Math.round(Y(i.bond, 0, 0, 5)) } : {},
+		...typeof i.bond == "number" && i.bond > 0 ? { bond: Math.round(X(i.bond, 0, 0, 5)) } : {},
 		...i.locked === !0 ? { locked: !0 } : {},
-		obtainedAt: Y(i.obtainedAt, t, 0),
-		...Array.isArray(i.skillLv) ? { skillLv: i.skillLv.slice(0, 4).map((e) => Math.round(Y(e, 1, 1, 4))) } : {},
+		obtainedAt: X(i.obtainedAt, t, 0),
+		...Array.isArray(i.skillLv) ? { skillLv: i.skillLv.slice(0, 4).map((e) => Math.round(X(e, 1, 1, 4))) } : {},
 		...Array.isArray(i.talents) ? { talents: i.talents.filter((e) => typeof e == "string").slice(0, 12) } : {},
 		...typeof i.skin == "string" && i.skin.length < 40 ? { skin: i.skin } : {}
 	}));
 	return n;
 }
-function En(e, t = Date.now()) {
-	if (!J(e)) throw new yn("Сейв должен быть объектом");
-	let n = Ct(t), r = J(e.player) ? e.player : {}, i = J(e.currencies) ? e.currencies : {}, a = J(e.settings) ? e.settings : {}, o = Y(a.battleSpeed, U.battleSpeed, 1, 3), s = Tn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = J(e.campaign) && J(e.campaign.stars) ? e.campaign.stars : {}, d = {};
+function On(e, t = Date.now()) {
+	if (!Y(e)) throw new bn("Сейв должен быть объектом");
+	let n = Dt(t), r = Y(e.player) ? e.player : {}, i = Y(e.currencies) ? e.currencies : {}, a = Y(e.settings) ? e.settings : {}, o = X(a.battleSpeed, V.battleSpeed, 1, 3), s = Dn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = Y(e.campaign) && Y(e.campaign.stars) ? e.campaign.stars : {}, d = {};
 	for (let [e, t] of Object.entries(u)) typeof t == "number" && t >= 1 && t <= 3 && (d[e] = Math.round(t));
-	let f = J(e.stats) ? e.stats : {}, p = J(e.materials) ? e.materials : {}, m = { ...n.materials };
-	for (let e of yt) m[e] = Math.floor(Y(p[e], n.materials[e], 0));
+	let f = Y(e.stats) ? e.stats : {}, p = Y(e.materials) ? e.materials : {}, m = { ...n.materials };
+	for (let e of Ct) m[e] = Math.floor(X(p[e], n.materials[e], 0));
 	let h = Array.isArray(e.presets) ? e.presets.slice(0, 5).map((e, t) => ({
-		name: X(J(e) ? e.name : void 0, `Состав ${t + 1}`).slice(0, 20),
-		uids: J(e) && Array.isArray(e.uids) ? e.uids.filter((e) => typeof e == "string" && c.has(e)).slice(0, 5) : []
-	})) : n.presets, g = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : U.locale, _ = J(e.idle) ? e.idle : {}, v = J(e.summon) ? e.summon : {}, y = J(e.shop) && J(e.shop.bought) ? e.shop.bought : {}, b = {};
-	for (let [e, t] of Object.entries(y)) J(t) && typeof t.period == "string" && (b[e] = {
+		name: Z(Y(e) ? e.name : void 0, `Состав ${t + 1}`).slice(0, 20),
+		uids: Y(e) && Array.isArray(e.uids) ? e.uids.filter((e) => typeof e == "string" && c.has(e)).slice(0, 5) : []
+	})) : n.presets, g = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : V.locale, _ = Y(e.idle) ? e.idle : {}, v = Y(e.summon) ? e.summon : {}, y = Y(e.shop) && Y(e.shop.bought) ? e.shop.bought : {}, b = {};
+	for (let [e, t] of Object.entries(y)) Y(t) && typeof t.period == "string" && (b[e] = {
 		period: t.period,
-		count: Math.floor(Y(t.count, 0, 0))
+		count: Math.floor(X(t.count, 0, 0))
 	});
 	return {
-		version: Y(e.version, n.version),
-		saveId: X(e.saveId, n.saveId),
-		createdAt: Y(e.createdAt, t, 0),
-		updatedAt: Y(e.updatedAt, t, 0),
-		lastSeenAt: Y(e.lastSeenAt, t, 0),
+		version: X(e.version, n.version),
+		saveId: Z(e.saveId, n.saveId),
+		createdAt: X(e.createdAt, t, 0),
+		updatedAt: X(e.updatedAt, t, 0),
+		lastSeenAt: X(e.lastSeenAt, t, 0),
 		player: {
-			name: X(r.name, n.player.name).slice(0, 24),
-			level: Math.round(Y(r.level, 1, 1, 999)),
-			xp: Y(r.xp, 0, 0)
+			name: Z(r.name, n.player.name).slice(0, 24),
+			level: Math.round(X(r.level, 1, 1, 999)),
+			xp: X(r.xp, 0, 0)
 		},
 		currencies: {
-			gold: Math.floor(Y(i.gold, n.currencies.gold, 0)),
-			shards: Math.floor(Y(i.shards, n.currencies.shards, 0)),
-			energy: Math.floor(Y(i.energy, n.currencies.energy, 0)),
-			energyUpdatedAt: Y(i.energyUpdatedAt, t, 0)
+			gold: Math.floor(X(i.gold, n.currencies.gold, 0)),
+			shards: Math.floor(X(i.shards, n.currencies.shards, 0)),
+			energy: Math.floor(X(i.energy, n.currencies.energy, 0)),
+			energyUpdatedAt: X(i.energyUpdatedAt, t, 0)
 		},
 		heroes: s ?? n.heroes,
 		team: l ?? n.team,
 		campaign: { stars: d },
 		materials: m,
 		presets: h,
-		idle: { lastClaimAt: Math.min(t, Y(_.lastClaimAt, t, 0)) },
+		idle: { lastClaimAt: Math.min(t, X(_.lastClaimAt, t, 0)) },
 		summon: {
-			rng: Math.floor(Y(v.rng, n.summon.rng, 0)) >>> 0,
-			sinceLegendary: Math.floor(Y(v.sinceLegendary, 0, 0)),
-			sinceEpic: Math.floor(Y(v.sinceEpic, 0, 0)),
-			total: Math.floor(Y(v.total, 0, 0)),
-			pity: Q(v.pity),
-			epicPity: Q(v.epicPity)
+			rng: Math.floor(X(v.rng, n.summon.rng, 0)) >>> 0,
+			sinceLegendary: Math.floor(X(v.sinceLegendary, 0, 0)),
+			sinceEpic: Math.floor(X(v.sinceEpic, 0, 0)),
+			total: Math.floor(X(v.total, 0, 0)),
+			pity: Sn(v.pity),
+			epicPity: Sn(v.epicPity)
 		},
 		shop: { bought: b },
-		items: wn(e.items, c),
-		tower: { floor: Math.floor(Y(J(e.tower) ? e.tower.floor : 0, 0, 0)) },
+		items: En(e.items, c),
+		tower: { floor: Math.floor(X(Y(e.tower) ? e.tower.floor : 0, 0, 0)) },
 		arena: (() => {
-			let t = J(e.arena) ? e.arena : {};
+			let t = Y(e.arena) ? e.arena : {};
 			return {
-				rating: Math.round(Y(t.rating, 1e3, 0, 5e3)),
-				wins: Math.floor(Y(t.wins, 0, 0)),
-				losses: Math.floor(Y(t.losses, 0, 0)),
+				rating: Math.round(X(t.rating, 1e3, 0, 5e3)),
+				wins: Math.floor(X(t.wins, 0, 0)),
+				losses: Math.floor(X(t.losses, 0, 0)),
 				day: typeof t.day == "string" ? t.day : "",
-				battlesToday: Math.floor(Y(t.battlesToday, 0, 0)),
+				battlesToday: Math.floor(X(t.battlesToday, 0, 0)),
 				leagueClaimedDay: typeof t.leagueClaimedDay == "string" ? t.leagueClaimedDay : "",
-				refresh: Math.floor(Y(t.refresh, 0, 0)),
-				...typeof t.season == "number" ? { season: Math.floor(Y(t.season, 0, 0)) } : {},
-				...typeof t.seasonBest == "number" ? { seasonBest: Math.round(Y(t.seasonBest, 1e3, 0, 5e3)) } : {}
+				refresh: Math.floor(X(t.refresh, 0, 0)),
+				...typeof t.season == "number" ? { season: Math.floor(X(t.season, 0, 0)) } : {},
+				...typeof t.seasonBest == "number" ? { seasonBest: Math.round(X(t.seasonBest, 1e3, 0, 5e3)) } : {}
 			};
 		})(),
 		quests: (() => {
-			let t = J(e.quests) ? e.quests : {}, n = J(t.progress) ? t.progress : {};
+			let t = Y(e.quests) ? e.quests : {}, n = Y(t.progress) ? t.progress : {};
 			return {
 				day: typeof t.day == "string" ? t.day : "",
 				progress: Object.fromEntries(Object.entries(n).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(t)])),
@@ -12422,163 +15552,163 @@ function En(e, t = Date.now()) {
 			};
 		})(),
 		login: (() => {
-			let t = J(e.login) ? e.login : {};
+			let t = Y(e.login) ? e.login : {};
 			return {
 				lastClaimDay: typeof t.lastClaimDay == "string" ? t.lastClaimDay : "",
-				claimed: Math.floor(Y(t.claimed, 0, 0))
+				claimed: Math.floor(X(t.claimed, 0, 0))
 			};
 		})(),
 		clan: (() => {
-			let t = J(e.clan) ? e.clan : {}, n = J(t.bought) ? t.bought : {};
+			let t = Y(e.clan) ? e.clan : {}, n = Y(t.bought) ? t.bought : {};
 			return {
-				coins: Math.floor(Y(t.coins, 0, 0)),
-				bought: Object.fromEntries(Object.entries(n).filter(([, e]) => J(e) && typeof e.period == "string" && typeof e.count == "number").map(([e, t]) => {
+				coins: Math.floor(X(t.coins, 0, 0)),
+				bought: Object.fromEntries(Object.entries(n).filter(([, e]) => Y(e) && typeof e.period == "string" && typeof e.count == "number").map(([e, t]) => {
 					let n = t;
 					return [e, {
 						period: n.period,
-						count: Math.floor(Y(n.count, 0, 0))
+						count: Math.floor(X(n.count, 0, 0))
 					}];
 				}))
 			};
 		})(),
-		training: { slots: (Array.isArray(J(e.training) ? e.training.slots : null) ? e.training.slots : []).filter((e) => J(e) && typeof e.heroUid == "string" && c.has(e.heroUid)).slice(0, 5).map((e) => ({
+		training: { slots: (Array.isArray(Y(e.training) ? e.training.slots : null) ? e.training.slots : []).filter((e) => Y(e) && typeof e.heroUid == "string" && c.has(e.heroUid)).slice(0, 5).map((e) => ({
 			heroUid: e.heroUid,
-			startAt: Y(e.startAt, t, 0),
-			endAt: Y(e.endAt, t, 0),
-			xpPerHour: Math.floor(Y(e.xpPerHour, 0, 0, 1e5)),
-			gold: Math.floor(Y(e.gold, 0, 0))
+			startAt: X(e.startAt, t, 0),
+			endAt: X(e.endAt, t, 0),
+			xpPerHour: Math.floor(X(e.xpPerHour, 0, 0, 1e5)),
+			gold: Math.floor(X(e.gold, 0, 0))
 		})) },
 		events: (() => {
-			let t = J(e.events) ? e.events : {};
+			let t = Y(e.events) ? e.events : {};
 			return {
 				key: typeof t.key == "string" ? t.key : "",
-				points: Math.floor(Y(t.points, 0, 0)),
+				points: Math.floor(X(t.points, 0, 0)),
 				claimed: Array.isArray(t.claimed) ? t.claimed.filter((e) => typeof e == "number") : []
 			};
 		})(),
 		pass: (() => {
-			let t = J(e.pass) ? e.pass : {}, n = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "number") : [];
+			let t = Y(e.pass) ? e.pass : {}, n = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "number") : [];
 			return {
-				season: Math.floor(Y(t.season, -1, -1)),
-				xp: Math.floor(Y(t.xp, 0, 0)),
+				season: Math.floor(X(t.season, -1, -1)),
+				xp: Math.floor(X(t.xp, 0, 0)),
 				premium: t.premium === !0,
 				free: n(t.free),
 				prem: n(t.prem),
 				week: typeof t.week == "string" ? t.week : "",
-				wprog: Object.fromEntries(Object.entries(J(t.wprog) ? t.wprog : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(Y(t, 0, 0))])),
+				wprog: Object.fromEntries(Object.entries(Y(t.wprog) ? t.wprog : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(X(t, 0, 0))])),
 				wdone: Array.isArray(t.wdone) ? t.wdone.filter((e) => typeof e == "string") : [],
-				bonus: Math.floor(Y(t.bonus, 0, 0))
+				bonus: Math.floor(X(t.bonus, 0, 0))
 			};
 		})(),
 		achievements: Array.isArray(e.achievements) ? e.achievements.filter((e) => typeof e == "string") : [],
-		expeditions: xn(e.expeditions, c),
+		expeditions: Cn(e.expeditions, c),
 		raid: (() => {
-			let t = J(e.raid) ? e.raid : {};
+			let t = Y(e.raid) ? e.raid : {};
 			return {
 				week: typeof t.week == "string" ? t.week : "",
-				damage: Math.floor(Y(t.damage, 0, 0)),
-				best: Math.floor(Y(t.best, 0, 0)),
+				damage: Math.floor(X(t.damage, 0, 0)),
+				best: Math.floor(X(t.best, 0, 0)),
 				claimed: Array.isArray(t.claimed) ? t.claimed.filter((e) => typeof e == "number") : [],
 				day: typeof t.day == "string" ? t.day : "",
-				used: Math.floor(Y(t.used, 0, 0, 10)),
-				extra: Math.floor(Y(t.extra, 0, 0, 10)),
-				unlocked: Math.floor(Y(t.unlocked, 0, 0, 5)),
-				...typeof t.diff == "number" ? { diff: Math.floor(Y(t.diff, 0, 0, 5)) } : {}
+				used: Math.floor(X(t.used, 0, 0, 10)),
+				extra: Math.floor(X(t.extra, 0, 0, 10)),
+				unlocked: Math.floor(X(t.unlocked, 0, 0, 5)),
+				...typeof t.diff == "number" ? { diff: Math.floor(X(t.diff, 0, 0, 5)) } : {}
 			};
 		})(),
 		story: (() => {
-			let t = J(e.story) ? e.story : {}, n = (e, t) => (Array.isArray(e) ? e : []).filter((e) => typeof e == "string").slice(0, t), r = {};
-			for (let [e, n] of Object.entries(J(t.picks) ? t.picks : {})) typeof n == "string" && e.length < 40 && (r[e] = n.slice(0, 40));
+			let t = Y(e.story) ? e.story : {}, n = (e, t) => (Array.isArray(e) ? e : []).filter((e) => typeof e == "string").slice(0, t), r = {};
+			for (let [e, n] of Object.entries(Y(t.picks) ? t.picks : {})) typeof n == "string" && e.length < 40 && (r[e] = n.slice(0, 40));
 			return {
 				seen: n(t.seen, 300),
 				flags: n(t.flags, 200),
-				path: Math.round(Y(t.path, 0, -50, 50)),
+				path: Math.round(X(t.path, 0, -50, 50)),
 				picks: r
 			};
 		})(),
-		mail: Cn(e.mail),
+		mail: Tn(e.mail),
 		trial: (() => {
-			let t = J(e.trial) ? e.trial : {}, n = J(t.best) ? t.best : {};
+			let t = Y(e.trial) ? e.trial : {}, n = Y(t.best) ? t.best : {};
 			return {
 				day: typeof t.day == "string" ? t.day : "",
-				used: Math.floor(Y(t.used, 0, 0, 20)),
-				best: Object.fromEntries(Object.entries(n).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(Y(t, 0, 0, 20))]))
+				used: Math.floor(X(t.used, 0, 0, 20)),
+				best: Object.fromEntries(Object.entries(n).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(X(t, 0, 0, 20))]))
 			};
 		})(),
 		skins: (Array.isArray(e.skins) ? e.skins : []).filter((e) => typeof e == "string").slice(0, 200),
 		sanctum: (() => {
-			let t = J(e.sanctum) ? e.sanctum : {}, n = {};
-			for (let [e, r] of Object.entries(J(t.bought) ? t.bought : {})) J(r) && typeof r.period == "string" && (n[e] = {
+			let t = Y(e.sanctum) ? e.sanctum : {}, n = {};
+			for (let [e, r] of Object.entries(Y(t.bought) ? t.bought : {})) Y(r) && typeof r.period == "string" && (n[e] = {
 				period: r.period,
-				count: Math.floor(Y(r.count, 0, 0))
+				count: Math.floor(X(r.count, 0, 0))
 			});
 			return {
-				heat: Q(t.heat),
+				heat: Sn(t.heat),
 				bought: n,
-				released: Math.floor(Y(t.released, 0, 0)),
-				forged: Math.floor(Y(t.forged, 0, 0))
+				released: Math.floor(X(t.released, 0, 0)),
+				forged: Math.floor(X(t.forged, 0, 0))
 			};
 		})(),
-		camp: { level: Math.round(Y(J(e.camp) ? e.camp.level : 1, 1, 1, 10)) },
+		camp: { level: Math.round(X(Y(e.camp) ? e.camp.level : 1, 1, 1, 10)) },
 		tutorial: (() => {
-			let t = J(e.tutorial) ? e.tutorial : {};
+			let t = Y(e.tutorial) ? e.tutorial : {};
 			return {
-				step: Math.floor(Y(t.step, 0, 0, 100)),
+				step: Math.floor(X(t.step, 0, 0, 100)),
 				done: t.done === !0,
 				...t.rewarded === !0 ? { rewarded: !0 } : {}
 			};
 		})(),
-		gearRng: Math.floor(Y(e.gearRng, n.gearRng, 0)) >>> 0,
-		dungeons: Object.fromEntries(Object.entries(J(e.dungeons) ? e.dungeons : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(Y(t, 0, 0, 30))])),
-		seq: Math.max(Math.round(Y(e.seq, n.seq, 1)), (s?.length ?? 0) + 1),
-		friendPoints: Math.floor(Y(e.friendPoints, 0, 0, 1e5)),
-		friendShop: Object.fromEntries(Object.entries(J(e.friendShop) ? e.friendShop : {}).filter(([, e]) => J(e) && typeof e.period == "string" && typeof e.count == "number").map(([e, t]) => [e, {
+		gearRng: Math.floor(X(e.gearRng, n.gearRng, 0)) >>> 0,
+		dungeons: Object.fromEntries(Object.entries(Y(e.dungeons) ? e.dungeons : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(X(t, 0, 0, 30))])),
+		seq: Math.max(Math.round(X(e.seq, n.seq, 1)), (s?.length ?? 0) + 1),
+		friendPoints: Math.floor(X(e.friendPoints, 0, 0, 1e5)),
+		friendShop: Object.fromEntries(Object.entries(Y(e.friendShop) ? e.friendShop : {}).filter(([, e]) => Y(e) && typeof e.period == "string" && typeof e.count == "number").map(([e, t]) => [e, {
 			period: t.period,
-			count: Math.floor(Y(t.count, 0, 0))
+			count: Math.floor(X(t.count, 0, 0))
 		}])),
 		seenFeatures: Array.isArray(e.seenFeatures) ? e.seenFeatures.filter((e) => typeof e == "string").slice(0, 50) : [],
 		tale: (() => {
-			let t = J(e.tale) ? e.tale : {};
+			let t = Y(e.tale) ? e.tale : {};
 			return {
-				week: Math.floor(Y(t.week, -1, -1)),
+				week: Math.floor(X(t.week, -1, -1)),
 				cleared: Array.isArray(t.cleared) ? t.cleared.filter((e) => typeof e == "number" && e >= 0 && e < 5) : [],
-				tokens: Math.floor(Y(t.tokens, 0, 0)),
-				bought: Object.fromEntries(Object.entries(J(t.bought) ? t.bought : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(Y(t, 0, 0))]))
+				tokens: Math.floor(X(t.tokens, 0, 0)),
+				bought: Object.fromEntries(Object.entries(Y(t.bought) ? t.bought : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(X(t, 0, 0))]))
 			};
 		})(),
 		research: (() => {
-			let t = J(e.research) ? e.research : {}, n = J(t.active) ? t.active : null;
+			let t = Y(e.research) ? e.research : {}, n = Y(t.active) ? t.active : null;
 			return {
-				levels: Object.fromEntries(Object.entries(J(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && k.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(Y(t, 0, 0, 5))])),
+				levels: Object.fromEntries(Object.entries(Y(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && k.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(X(t, 0, 0, 5))])),
 				active: n && typeof n.id == "string" && k.some((e) => e.id === n.id) ? {
 					id: n.id,
-					level: Math.round(Y(n.level, 1, 1, 5)),
-					startAt: Y(n.startAt, 0, 0),
-					endAt: Y(n.endAt, 0, 0)
+					level: Math.round(X(n.level, 1, 1, 5)),
+					startAt: X(n.startAt, 0, 0),
+					endAt: X(n.endAt, 0, 0)
 				} : null
 			};
 		})(),
 		rift: (() => {
-			let t = J(e.rift) ? e.rift : {}, n = J(t.run) ? t.run : null;
+			let t = Y(e.rift) ? e.rift : {}, n = Y(t.run) ? t.run : null;
 			return {
-				week: Math.floor(Y(t.week, -1, -1)),
-				best: Math.floor(Y(t.best, 0, 0, 12)),
+				week: Math.floor(X(t.week, -1, -1)),
+				best: Math.floor(X(t.best, 0, 0, 12)),
 				claimed: Array.isArray(t.claimed) ? t.claimed.filter((e) => typeof e == "number") : [],
 				run: n && Array.isArray(n.team) ? {
-					seed: Math.floor(Y(n.seed, 1)),
-					layer: Math.floor(Y(n.layer, -1, -1, 11)),
+					seed: Math.floor(X(n.seed, 1)),
+					layer: Math.floor(X(n.layer, -1, -1, 11)),
 					lane: typeof n.lane == "number" ? n.lane : null,
 					team: n.team.filter((e) => typeof e == "string").slice(0, 5),
-					hp: Object.fromEntries(Object.entries(J(n.hp) ? n.hp : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Y(t, 0, 0, 1)])),
+					hp: Object.fromEntries(Object.entries(Y(n.hp) ? n.hp : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, X(t, 0, 0, 1)])),
 					echoes: Array.isArray(n.echoes) ? n.echoes.filter((e) => typeof e == "string") : [],
-					coins: Math.floor(Y(n.coins, 0, 0)),
-					pending: J(n.pending) ? n.pending : null,
+					coins: Math.floor(X(n.coins, 0, 0)),
+					pending: Y(n.pending) ? n.pending : null,
 					...n.over === "lost" || n.over === "won" ? { over: n.over } : {}
 				} : null
 			};
 		})(),
 		relics: (() => {
-			let t = J(e.relics) ? e.relics : {}, n = Object.fromEntries(Object.entries(J(t.levels) ? t.levels : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(Y(t, 1, 1, 5))])), r = Object.fromEntries(Object.entries(J(t.facet) ? t.facet : {}).filter(([, e]) => e === "dawn" || e === "ash")), i = (Array.isArray(t.slots) ? t.slots : []).slice(0, 3).map((e) => typeof e == "string" ? e : null);
+			let t = Y(e.relics) ? e.relics : {}, n = Object.fromEntries(Object.entries(Y(t.levels) ? t.levels : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(X(t, 1, 1, 5))])), r = Object.fromEntries(Object.entries(Y(t.facet) ? t.facet : {}).filter(([, e]) => e === "dawn" || e === "ash")), i = (Array.isArray(t.slots) ? t.slots : []).slice(0, 3).map((e) => typeof e == "string" ? e : null);
 			for (; i.length < 3;) i.push(null);
 			return {
 				levels: n,
@@ -12586,42 +15716,42 @@ function En(e, t = Date.now()) {
 				slots: i
 			};
 		})(),
-		duos: Object.fromEntries(Object.entries(J(e.duos) ? e.duos : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(Y(t, 0, 0))])),
+		duos: Object.fromEntries(Object.entries(Y(e.duos) ? e.duos : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(X(t, 0, 0))])),
 		stats: {
-			battlesWon: Math.floor(Y(f.battlesWon, 0, 0)),
-			battlesLost: Math.floor(Y(f.battlesLost, 0, 0)),
-			...typeof f.expeditions == "number" ? { expeditions: Math.floor(Y(f.expeditions, 0, 0)) } : {},
-			...typeof f.raidBest == "number" ? { raidBest: Math.floor(Y(f.raidBest, 0, 0)) } : {},
-			...typeof f.clan == "number" ? { clan: Math.floor(Y(f.clan, 0, 0)) } : {}
+			battlesWon: Math.floor(X(f.battlesWon, 0, 0)),
+			battlesLost: Math.floor(X(f.battlesLost, 0, 0)),
+			...typeof f.expeditions == "number" ? { expeditions: Math.floor(X(f.expeditions, 0, 0)) } : {},
+			...typeof f.raidBest == "number" ? { raidBest: Math.floor(X(f.raidBest, 0, 0)) } : {},
+			...typeof f.clan == "number" ? { clan: Math.floor(X(f.clan, 0, 0)) } : {}
 		},
 		settings: {
-			sound: Z(a.sound, U.sound),
-			volume: Y(a.volume, U.volume, 0, 1),
-			music: Z(a.music, U.music),
-			musicVolume: Y(a.musicVolume, U.musicVolume, 0, 1),
-			haptics: Z(a.haptics, U.haptics),
+			sound: Q(a.sound, V.sound),
+			volume: X(a.volume, V.volume, 0, 1),
+			music: Q(a.music, V.music),
+			musicVolume: X(a.musicVolume, V.musicVolume, 0, 1),
+			haptics: Q(a.haptics, V.haptics),
 			battleSpeed: Math.round(o),
-			autoBattle: Z(a.autoBattle, U.autoBattle),
-			manualUlts: Z(a.manualUlts, U.manualUlts),
-			notifications: Z(a.notifications, U.notifications),
+			autoBattle: Q(a.autoBattle, V.autoBattle),
+			manualUlts: Q(a.manualUlts, V.manualUlts),
+			notifications: Q(a.notifications, V.notifications),
 			locale: g
 		}
 	};
 }
 // tools/edge/verify-battle.ts
-var Dn = {
+var kn = {
 	"Access-Control-Allow-Origin": "*",
 	"Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 	"Access-Control-Allow-Methods": "POST, OPTIONS"
 }, $ = (e, t = 200) => new Response(JSON.stringify(e), {
 	status: t,
 	headers: {
-		...Dn,
+		...kn,
 		"Content-Type": "application/json"
 	}
 });
 Deno.serve(async (t) => {
-	if (t.method === "OPTIONS") return new Response("ok", { headers: Dn });
+	if (t.method === "OPTIONS") return new Response("ok", { headers: kn });
 	try {
 		let n = Deno.env.get("SUPABASE_URL"), r = Deno.env.get("SUPABASE_ANON_KEY"), i = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), a = t.headers.get("Authorization") ?? "", { data: o } = await e(n, r, { global: { headers: { Authorization: a } } }).auth.getUser(), s = o?.user;
 		if (!s) return $({ error: "auth" }, 401);
@@ -12634,22 +15764,22 @@ Deno.serve(async (t) => {
 			surrendered: l.surrendered === !0
 		}, { data: m, error: h } = await c.from("saves").select("data").eq("user_id", s.id).single();
 		if (h || !m) return $({ error: "no_save" }, 400);
-		let g = En(vn(m.data)), _;
+		let g = On(yn(m.data)), _;
 		if (u === "boss") {
 			let { data: e } = await c.from("clan_attempts").select("user_id, boss_level, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			_ = ln(g, e.boss_level, e.day, Number(e.seed) >>> 0);
+			_ = dn(g, e.boss_level, e.day, Number(e.seed) >>> 0);
 		} else if (u === "war") {
 			let { data: e } = await c.from("war_attempts").select("user_id, zone, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			_ = un(g, e.zone, e.day, Number(e.seed) >>> 0);
+			_ = fn(g, e.zone, e.day, Number(e.seed) >>> 0);
 		} else if (u === "pvp") {
 			let { data: e } = await c.from("pvp_battles").select("attacker, defender, seed").eq("id", d).single();
 			if (!e || e.attacker !== s.id) return $({ error: "not_found" }, 400);
 			let { data: t } = await c.from("player_stats").select("team").eq("user_id", e.defender).single();
-			_ = dn(g, t?.team ?? [], Number(e.seed) >>> 0);
+			_ = pn(g, t?.team ?? [], Number(e.seed) >>> 0);
 		} else return $({ error: "bad_kind" }, 400);
-		let v = pn(_, p), { data: y, error: b } = await (u === "boss" ? c.rpc("boss_finish_srv", {
+		let v = hn(_, p), { data: y, error: b } = await (u === "boss" ? c.rpc("boss_finish_srv", {
 			p_user: s.id,
 			p_attempt: d,
 			p_damage: v.damage
