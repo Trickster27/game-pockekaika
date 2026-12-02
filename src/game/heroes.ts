@@ -4,6 +4,7 @@ import type { HeroRarity } from '@/core/types';
 import { MAX_TEAM, type OwnedHero, type SaveData } from '@/save/schema';
 import { addHeroXp, heroXpToNext } from './progression';
 import { busyUids, isBusy } from './busy';
+import { researchValue } from './research';
 
 export const XP_TOME_VALUE = 1500;
 
@@ -253,7 +254,7 @@ export function startAwaken(
   save.materials.soulEssence -= c.essence;
   save.currencies.gold -= c.gold;
   if (c.copyLevel && copyUid) removeHeroes(save, [copyUid]);
-  h.awakenAt = now + c.hours * 3_600_000;
+  h.awakenAt = now + Math.round(c.hours * 3_600_000 * (1 - researchValue(save, 'awakenTime')));
   // Герой в ритуале уходит из отряда, как на тренировке.
   save.team = save.team.filter((u) => u !== uid);
   return { until: h.awakenAt };

@@ -5,6 +5,7 @@ import type { SaveData } from '@/save/schema';
 import { busyUids } from './busy';
 import { campLevel } from './camp';
 import { grantReward, periodKey, type ShopReward } from './shop';
+import { researchMult } from './research';
 
 /**
  * Экспедиции — доска поручений на день (по мотивам «доски наград» AFK-RPG и отправок отрядов в гачах).
@@ -302,7 +303,7 @@ export function expeditionReward(m: ExpeditionMission): ShopReward {
 export function claimExpedition(save: SaveData, id: string, now = Date.now()): ShopReward | null {
   const m = save.expeditions.board.find((x) => x.id === id);
   if (!m || !m.party || m.done || (m.endAt ?? Infinity) > now) return null;
-  const r = expeditionReward(m);
+  const r = scale(expeditionReward(m), researchMult(save, 'expedition'));
   grantReward(save, r, now);
   m.done = true;
   m.party = undefined;

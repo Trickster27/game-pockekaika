@@ -12,6 +12,7 @@ import {
   pendingIdle,
   regenEnergy,
   systemMail,
+  settleResearch,
 } from '@/game';
 import { services } from './services';
 import { useGame } from './store';
@@ -125,6 +126,8 @@ export async function boot(): Promise<void> {
   window.addEventListener('pointerdown', unlock);
 
   manager.update((s) => trackQuest(s, 'login'));
+  // Исследование, закончившееся без игрока, засчитывается при входе.
+  manager.update((s) => settleResearch(s, Date.now()));
   // Письма: приветствие, подарок за возвращение (по времени прошлого визита).
   manager.update((s) => systemMail(s, s.lastSeenAt, Date.now()));
   useGame.setState({ ready: true, save: manager.data, loadSource: source });

@@ -14,6 +14,7 @@ import {
   type RelicDef,
 } from '@/content/relics';
 import type { SaveData } from '@/save/schema';
+import { researchValue } from './research';
 
 const cleared = (save: SaveData, id: string) => (save.campaign.stars[id] ?? 0) > 0;
 
@@ -85,6 +86,8 @@ export function activeRelics(save: SaveData): ActiveRelic[] {
       power: relicPower(relicLevel(save, d.id), resonates(save, facet), full),
     });
   });
+  const boss = researchValue(save, 'bossDmg');
+  if (boss > 0) out.push({ id: 'research:bossDmg', effect: { kind: 'bossDmg', v: boss }, power: 1 });
   for (const [c, n] of Object.entries(cons) as [Constellation, number][]) {
     if (n < 2) continue;
     const k = CONSTELLATIONS[c];
@@ -115,13 +118,20 @@ export function setRelicFacet(save: SaveData, id: string, facet: Facet): true | 
   return true;
 }
 
+/** Цена сияния со скидкой исследования «Огранка». */
+export function relicCost(save: SaveData, level: number) {
+  const c = relicUpgradeCost(level);
+  const k = 1 - researchValue(save, 'relicCost');
+  return { gold: Math.round(c.gold * k), starDust: Math.round(c.starDust * k), awakenSigil: c.awakenSigil };
+}
+
 /** Сияние осколка: золото, звёздная пыль, на высоких ступенях — печати пробуждения. */
 export function upgradeRelic(save: SaveData, id: string): true | RelicError {
   const d = relicDef(id);
   if (!d || !relicOwned(save, d)) return 'locked';
   const lv = relicLevel(save, id);
   if (lv >= RELIC_MAX_LEVEL) return 'max';
-  const c = relicUpgradeCost(lv);
+  const c = relicCost(save, lv);
   if (save.currencies.gold < c.gold) return 'gold';
   if (save.materials.starDust < c.starDust) return 'starDust';
   if (save.materials.awakenSigil < c.awakenSigil) return 'awakenSigil';

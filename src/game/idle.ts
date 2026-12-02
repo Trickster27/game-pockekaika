@@ -3,6 +3,7 @@ import type { SaveData } from '@/save/schema';
 import { addHeroXp, type LevelUp } from './progression';
 import { teamHeroes } from './battleSetup';
 import { campLevel } from './camp';
+import { researchMult } from './research';
 
 /** Лимит накопления idle-наград. */
 export const IDLE_CAP_MS = 12 * 60 * 60 * 1000;
@@ -39,7 +40,14 @@ export function baseIdleRates(save: SaveData): IdleRates {
 export function idleRates(save: SaveData): IdleRates {
   const b = baseIdleRates(save);
   const c = campLevel(save);
-  return { ...b, gold: b.gold * c.goldMult, heroXp: b.heroXp * c.xpMult, xpTome: b.xpTome * c.xpMult };
+  const g = researchMult(save, 'idleGold');
+  const x = researchMult(save, 'idleXp');
+  return {
+    ...b,
+    gold: b.gold * c.goldMult * g,
+    heroXp: b.heroXp * c.xpMult * x,
+    xpTome: b.xpTome * c.xpMult * x,
+  };
 }
 
 export interface IdleReward {

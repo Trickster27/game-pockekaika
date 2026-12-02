@@ -88,7 +88,11 @@
       "raidDone": "Damage: {n}",
       "rift": "Rift Depths",
       "riftOn": "Layer {n} — continue",
-      "riftBest": "Week depth: {n}/12"
+      "riftBest": "Week depth: {n}/12",
+      "research": "Keepers' Archive",
+      "researchOn": "Research: {time}",
+      "researchDone": "Research complete!",
+      "researchIdle": "Archive is free"
     }
   },
   "battle": {
@@ -1951,6 +1955,71 @@
         "a": "Offer 25 ◈ (root sap)",
         "b": "Pray (heal 15%)"
       }
+    }
+  },
+  "research": {
+    "title": "Keepers' Archive",
+    "hint": "Knowledge gathered by Keepers over years by the fire. One research at a time; it runs while you are away. Bonuses are permanent: loot, all battles and progression.",
+    "idle": "The archive is free — pick a research.",
+    "lvl": "lv. {n}",
+    "left": "{time} left",
+    "rush": "Rush for {n} shards",
+    "done": "Research complete: {name}",
+    "started": "Research started",
+    "going": "In progress…",
+    "busy": "Archive is busy",
+    "start": "Research lv. {n}",
+    "max": "Fully researched",
+    "needCamp": "Requires camp lv. {n} (now {cur})",
+    "needPrev": "Research the previous one to lv. 2",
+    "branch": {
+      "economy": "Economy",
+      "war": "Warfare",
+      "lore": "Arcana"
+    },
+    "err": {
+      "busy": "The archive is busy with another research",
+      "max": "Already fully researched",
+      "locked": "Research the previous one first",
+      "camp": "Requires a higher camp level",
+      "gold": "Not enough gold",
+      "mat": "Not enough materials",
+      "shards": "Not enough shards",
+      "none": "Not possible"
+    },
+    "name": {
+      "idleGold": "Camp Treasury",
+      "idleXp": "Teachings",
+      "training": "Drill",
+      "expedition": "Cartography",
+      "energy": "Sleepless Fire",
+      "atk": "Tempered Blades",
+      "hp": "Field Medicine",
+      "def": "Forged Armour",
+      "crit": "Weak Points",
+      "bossDmg": "Giant Hunting",
+      "relicCost": "Shard Cutting",
+      "awakenTime": "Ritual Candles",
+      "essence": "Soul Vessels",
+      "duoGrowth": "Brotherhood",
+      "riftCoins": "Rift Maps"
+    },
+    "desc": {
+      "idleGold": "Gold in camp loot",
+      "idleXp": "XP and tomes in camp loot",
+      "training": "Hero training speed",
+      "expedition": "Expedition rewards",
+      "energy": "Energy regeneration time",
+      "atk": "ATK of all heroes",
+      "hp": "HP of all heroes",
+      "def": "DEF of all heroes",
+      "crit": "Crit rate of all heroes",
+      "bossDmg": "Damage to bosses",
+      "relicCost": "Cost of Shard radiance",
+      "awakenTime": "Awakening ritual time",
+      "essence": "Soul essence from the Sanctum",
+      "duoGrowth": "Extra duo affinity from wins",
+      "riftCoins": "Coins in the Rift Depths"
     }
   }
 }

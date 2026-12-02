@@ -20,6 +20,7 @@ import {
   expeditionsReady,
   raidAttemptsLeft,
   riftReady,
+  researchReady,
   raidWeek,
 } from '@/game';
 import { formatNumber } from '@/i18n';
@@ -145,6 +146,20 @@ export default function CampScreen() {
             </small>
           </span>
           {b?.expeditions && <i className="dot" />}
+        </button>
+        <button type="button" className="camp-act" onClick={() => open('research')}>
+          <span className="camp-act__ico">📜</span>
+          <span>
+            <b>{t('camp.acts.research')}</b>
+            <small>
+              {save.research.active
+                ? save.research.active.endAt <= now
+                  ? t('camp.acts.researchDone')
+                  : t('camp.acts.researchOn', { time: formatDuration(save.research.active.endAt - now) })
+                : t('camp.acts.researchIdle')}
+            </small>
+          </span>
+          {researchReady(save, now) && <i className="dot" />}
         </button>
         <button type="button" className="camp-act" onClick={() => open('rift')}>
           <img src={unitArtUrl('void_herald')} alt="" />

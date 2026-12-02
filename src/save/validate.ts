@@ -13,6 +13,7 @@ import {
   type TeamPreset,
 } from './schema';
 import type { RawSave } from './migrations';
+import { RESEARCH, type ResearchId } from '@/content/research';
 
 const isObj = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -428,6 +429,26 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
+    research: (() => {
+      const r = isObj(raw.research) ? raw.research : {};
+      const a = isObj(r.active) ? r.active : null;
+      return {
+        levels: Object.fromEntries(
+          Object.entries(isObj(r.levels) ? r.levels : {})
+            .filter(([k, v]) => typeof v === 'number' && RESEARCH.some((d) => d.id === k))
+            .map(([k, v]) => [k, Math.round(num(v, 0, 0, 5))]),
+        ),
+        active:
+          a && typeof a.id === 'string' && RESEARCH.some((d) => d.id === a.id)
+            ? {
+                id: a.id as ResearchId,
+                level: Math.round(num(a.level, 1, 1, 5)),
+                startAt: num(a.startAt, 0, 0),
+                endAt: num(a.endAt, 0, 0),
+              }
+            : null,
+      };
+    })(),
     rift: (() => {
       const r = isObj(raw.rift) ? raw.rift : {};
       const run = isObj(r.run) ? r.run : null;

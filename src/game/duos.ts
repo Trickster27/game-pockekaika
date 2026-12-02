@@ -1,6 +1,7 @@
 import { DUOS, DUO_RANKS, activeDuos, duoRank, type DuoDef } from '@/content/duos';
 import type { SaveData } from '@/save/schema';
 import { teamHeroes } from './battleSetup';
+import { researchLevel } from './research';
 
 /** Победы пары вместе и близость (1..5) с прогрессом до следующей. */
 export function duoProgress(save: SaveData, id: string) {
@@ -25,7 +26,10 @@ export function duoOwned(save: SaveData, d: DuoDef): [boolean, boolean] {
 /** Победа в бою: счётчик побед и рост близости пар отряда. */
 export function countWin(save: SaveData) {
   save.stats.battlesWon += 1;
-  for (const d of teamDuos(save)) save.duos[d.id] = (save.duos[d.id] ?? 0) + 1;
+  // Исследование «Узы»: на уровне L каждая (6−L)-я победа даёт близости ещё +1.
+  const L = researchLevel(save, 'duoGrowth');
+  const extra = L > 0 && save.stats.battlesWon % (6 - L) === 0 ? 1 : 0;
+  for (const d of teamDuos(save)) save.duos[d.id] = (save.duos[d.id] ?? 0) + 1 + extra;
 }
 
 export { DUOS };

@@ -7,13 +7,13 @@ import {
   SLOT_CHAPTERS,
   relicDef,
   relicPower,
-  relicUpgradeCost,
   type Constellation,
   type Facet,
   type RelicDef,
   type RelicEffect,
 } from '@/content/relics';
 import {
+  relicCost,
   relicFacet,
   relicLevel,
   relicOwned,
@@ -232,7 +232,7 @@ function RelicSheet({ id, onClose }: { id: string; onClose: () => void }) {
   const full = (cons[d.constellation] ?? 0) >= 3 && save.relics.slots.includes(id);
   const slot = save.relics.slots.indexOf(id);
   const open = relicSlotsOpen(save);
-  const cost = relicUpgradeCost(lv);
+  const cost = relicCost(save, lv);
   const L = (x: { ru: string; en: string }) => (locale === 'en' ? x.en : x.ru);
 
   const facetCard = (f: Facet) => {

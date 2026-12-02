@@ -361,3 +361,11 @@
   top: 4px;
   right: 6px;
 }
+.camp-act .camp-act__ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  font-size: 26px;
+}

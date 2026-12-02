@@ -4,6 +4,7 @@ import type { OwnedHero, SaveData } from '@/save/schema';
 import { addHeroXp, heroXpToNext, type LevelUp } from './progression';
 import { campLevel } from './camp';
 import { isBusy } from './busy';
+import { researchMult } from './research';
 
 /**
  * Тренировочный зал. Герой тренируется выбранное время и получает опыт за золото,
@@ -75,7 +76,8 @@ export interface TrainingPlan {
 /** План тренировки: опыт, цена и итоговый уровень. Если герой упрётся в потолок — платится только до потолка. */
 export function planTraining(save: SaveData, h: OwnedHero, hours: number): TrainingPlan {
   const rate = trainingRate(h.level, campLevel(save).level);
-  const full = rate.total * hours;
+  // Исследование «Тренировки» ускоряет набор опыта (бесплатно, как бонус лагеря).
+  const full = rate.total * researchMult(save, 'training') * hours;
   const cap = xpToCap(h);
   const capped = full >= cap;
   const xp = Math.min(full, cap);

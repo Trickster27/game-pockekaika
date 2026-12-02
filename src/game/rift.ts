@@ -25,6 +25,7 @@ import { LEADER_AURA, enemySpec, heroSpec, teamHeroes } from './battleSetup';
 import { activeRelics } from './relics';
 import { weekOf } from './liveops';
 import { grantReward, type ShopReward } from './shop';
+import { researchMult } from './research';
 
 export type RiftPending =
   | { kind: 'pick'; options: string[] }
@@ -305,7 +306,7 @@ export function finishRiftBattle(
   }
   run.layer = node.layer;
   run.lane = node.lane;
-  const coins = RIFT_COINS[node.kind] ?? 0;
+  const coins = Math.round((RIFT_COINS[node.kind] ?? 0) * researchMult(save, 'riftCoins'));
   run.coins += coins;
   const milestones = afterDepth(save, now);
   if (node.kind === 'heart' || node.layer >= RIFT_LAYERS - 1) {

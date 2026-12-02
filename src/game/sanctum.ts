@@ -6,6 +6,7 @@ import type { OwnedHero, SaveData } from '@/save/schema';
 import { RARITY_START_STARS, XP_TOME_VALUE, addHero, heroTotalXp, removeHeroes } from './heroes';
 import { busyUids } from './busy';
 import { grantReward, periodKey, type ShopReward } from './shop';
+import { researchMult } from './research';
 
 /**
  * Святилище душ — куда девать лишних героев.
@@ -62,7 +63,7 @@ export function releaseHeroes(
     tomes = 0;
   for (const h of list) {
     const v = releaseValue(h);
-    essence += v.essence;
+    essence += Math.round(v.essence * researchMult(save, 'essence'));
     tomes += v.tomes;
   }
   removeHeroes(
@@ -177,7 +178,7 @@ export function forgeHeroes(save: SaveData, uids: string[], now = Date.now()): C
   for (const h of heroes) {
     const v = releaseValue(h);
     tomes += v.tomes;
-    if (!success) essence += Math.round(v.essence * 0.4);
+    if (!success) essence += Math.round(v.essence * 0.4 * researchMult(save, 'essence'));
   }
   removeHeroes(
     save,

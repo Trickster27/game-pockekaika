@@ -1,5 +1,6 @@
 import type { SaveData } from '@/save/schema';
 import { regenEnergy } from './energy';
+import { researchValue } from './research';
 
 /**
  * Прокачка лагеря: 10 уровней. Каждый следующий требует уровень игрока, золото и осколки,
@@ -87,8 +88,9 @@ export function nextCampLevel(save: Pick<SaveData, 'camp'>): CampLevel | null {
 }
 
 /** Мс на единицу энергии с учётом уровня лагеря. */
-export function energyRegenMs(save: Pick<SaveData, 'camp'>): number {
-  return campLevel(save).regenSec * 1000;
+export function energyRegenMs(save: Pick<SaveData, 'camp'> & { research?: SaveData['research'] }): number {
+  // Исследование «Энергия» сокращает время восстановления.
+  return Math.round(campLevel(save).regenSec * 1000 * (1 - researchValue(save, 'energy')));
 }
 
 /** Энергии в сутки при постоянной игре (для подсказки). */

@@ -1,13 +1,14 @@
 import type { ExpeditionState } from '@/game/expeditions';
 import type { RaidState } from '@/game/raid';
 import type { RiftState } from '@/game/rift';
+import type { ResearchState } from '@/game/research';
 /**
  * Формат сохранения. При любом изменении структуры:
  * 1) увеличьте SAVE_VERSION;
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 23;
+export const SAVE_VERSION = 24;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -283,6 +284,8 @@ export interface SaveData {
   relics: { levels: Record<string, number>; facet: Record<string, 'dawn' | 'ash'>; slots: (string | null)[] };
   /** Глубины Разлома: неделя, текущая вылазка, лучшая глубина и награды за глубину. */
   rift: RiftState;
+  /** Архив Хранителей: уровни исследований и идущее исследование. */
+  research: ResearchState;
 }
 
 export interface SanctumState {
@@ -392,6 +395,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     duos: {},
     relics: { levels: {}, facet: {}, slots: [null, null, null] },
     rift: { week: -1, run: null, best: 0, claimed: [] },
+    research: { levels: {}, active: null },
   };
 }
 

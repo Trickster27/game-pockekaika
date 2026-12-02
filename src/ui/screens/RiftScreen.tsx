@@ -194,7 +194,9 @@ function RiftMap({ run, now }: { run: RiftRun; now: number }) {
   const box = useRef<HTMLDivElement>(null);
   // Показать, куда можно идти: прокрутить карту к доступным узлам.
   useEffect(() => {
-    box.current?.querySelector('.rift__node.is-reach, .rift__node.is-here')?.scrollIntoView({ block: 'center' });
+    box.current
+      ?.querySelector('.rift__node.is-reach, .rift__node.is-here')
+      ?.scrollIntoView({ block: 'center' });
   }, [run.layer]);
   return (
     <div className="rift__map" style={{ height: H }} ref={box}>

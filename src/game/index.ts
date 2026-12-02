@@ -35,3 +35,4 @@ export * from './war';
 export * from './duos';
 export * from './relics';
 export * from './rift';
+export * from './research';

@@ -8,6 +8,7 @@ import { gearBonus, heroItems } from './gear';
 import { depthBonus, mergeBonus } from './depth';
 import { busyUids } from './busy';
 import { activeRelics } from './relics';
+import { researchValue } from './research';
 
 /** Боец для движка: уровень, звёзды и бонусы надетого снаряжения. */
 export function heroSpec(h: OwnedHero, save?: SaveData): UnitSpec {
@@ -23,6 +24,19 @@ export function heroSpec(h: OwnedHero, save?: SaveData): UnitSpec {
     const b = mergeBonus(gearBonus(heroItems(save, h.uid)), depthBonus(save, h));
     spec.bonus = b.flat;
     spec.bonusPct = b.pct;
+    // Архив Хранителей: ратные исследования — всем героям.
+    if (save.research) {
+      const pct = {
+        atk: researchValue(save, 'atk'),
+        hp: researchValue(save, 'hp'),
+        def: researchValue(save, 'def'),
+      };
+      spec.bonusPct = { ...spec.bonusPct };
+      for (const [k, v] of Object.entries(pct) as ['atk' | 'hp' | 'def', number][])
+        if (v) spec.bonusPct[k] = (spec.bonusPct[k] ?? 0) + v;
+      const crit = researchValue(save, 'crit');
+      if (crit) spec.bonus = { ...spec.bonus, critRate: (spec.bonus?.critRate ?? 0) + crit };
+    }
   }
   if (h.skillLv?.some((x) => x > 1)) spec.skillLv = [...h.skillLv];
   if (h.skin) spec.skin = h.skin;
