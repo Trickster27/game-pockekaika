@@ -1540,7 +1540,7 @@
     "champion": "Champion",
     "elite": "Elite",
     "stunned": "Stunned",
-    "wave": "Wave {n}",
+    "wave": "Wave!",
     "resist": "Resisted",
     "immuneStun": "Immune to stun",
     "immuneTm": "Immune to turn meter",
@@ -1557,7 +1557,6 @@
     "rage": "Rage!",
     "rot": "Rot",
     "gear": "Wind-up!",
-    "wave": "Wave!",
     "flame": "Ablaze",
     "mirage": "Mirage!",
     "hunger": "Devoured",
@@ -1955,7 +1954,8 @@
       "unreachable": "You cannot get there",
       "pending": "Finish the current step first",
       "coins": "Not enough Rift coins",
-      "none": "Not possible"
+      "none": "Not possible",
+      "circle": "This circle is still locked"
     },
     "ev": {
       "spring": {
@@ -1994,7 +1994,13 @@
         "a": "Offer 25 ◈ (root sap)",
         "b": "Pray (heal 15%)"
       }
-    }
+    },
+    "circleTitle": "Rift Circle",
+    "circleHint": "The deeper the circle, the stronger the foes and the richer the rewards. Defeating the Heart unlocks the next circle for good.",
+    "circleInfo": "Circle {n}: foes from lv. {lv}, depth rewards {k}.",
+    "circleShort": "Circle {n}",
+    "firstClear": "For the first victory over this circle’s Heart",
+    "unlocked": "Circle {n} unlocked!"
   },
   "research": {
     "title": "Keepers' Archive",

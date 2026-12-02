@@ -8,8 +8,9 @@ import {
   RIFT_MILESTONES,
   RIFT_SHOP,
   echoDef,
+  RIFT_MAX_CIRCLE,
+  riftCircle,
   riftEnemyLevel,
-  riftTeamRank,
   riftEventAt,
   riftLaw,
   riftMap,
@@ -45,6 +46,8 @@ export interface RiftRun {
   hp: Record<string, number>;
   echoes: string[];
   coins: number;
+  /** Круг вылазки (сила врагов и награды). */
+  circle: number;
   pending: RiftPending | null;
   /** Вылазка окончена (поражение или Сердце Разлома). */
   over?: 'lost' | 'won';
@@ -56,15 +59,30 @@ export interface RiftState {
   /** Лучшая глубина недели и полученные награды за глубину. */
   best: number;
   claimed: number[];
+  /** Круг, за который на этой неделе уже выдана награда каждой глубины (0 — не выдана). */
+  paid: number[];
+  /** Открытый круг (навсегда) и наибольший пройденный (Сердце побеждено). */
+  circle: number;
+  cleared: number;
 }
 
 export function newRiftState(): RiftState {
-  return { week: -1, run: null, best: 0, claimed: [] };
+  return { week: -1, run: null, best: 0, claimed: [], paid: [0, 0, 0], circle: 1, cleared: 0 };
 }
 
 export function riftRoll(save: SaveData, now: number): RiftState {
   const w = weekOf(now);
-  if (save.rift.week !== w) save.rift = { week: w, run: null, best: 0, claimed: [] };
+  if (save.rift.week !== w)
+    save.rift = {
+      week: w,
+      run: null,
+      best: 0,
+      claimed: [],
+      paid: [0, 0, 0],
+      // Открытые и пройденные круги — навсегда, неделя их не сбрасывает.
+      circle: save.rift.circle ?? 1,
+      cleared: save.rift.cleared ?? 0,
+    };
   return save.rift;
 }
 
@@ -89,14 +107,16 @@ export function riftAlive(save: SaveData, run: RiftRun): string[] {
   return run.team.filter((uid) => (run.hp[uid] ?? 0) > 0 && save.heroes.some((h) => h.uid === uid));
 }
 
-export type RiftError = 'noTeam' | 'active' | 'unreachable' | 'pending' | 'coins' | 'none';
+export type RiftError = 'noTeam' | 'active' | 'unreachable' | 'pending' | 'coins' | 'none' | 'circle';
 
 /** Начать вылазку текущим отрядом. */
-export function startRiftRun(save: SaveData, now: number): true | RiftError {
+export function startRiftRun(save: SaveData, now: number, circle?: number): true | RiftError {
   const st = riftRoll(save, now);
   if (st.run && !st.run.over) return 'active';
   const team = teamHeroes(save).map((h) => h.uid);
   if (!team.length) return 'noTeam';
+  const c = Math.floor(circle ?? st.circle);
+  if (c < 1 || c > Math.min(st.circle, RIFT_MAX_CIRCLE)) return 'circle';
   st.run = {
     seed: hashSeed(`${save.saveId}:${now}`),
     layer: -1,
@@ -105,6 +125,7 @@ export function startRiftRun(save: SaveData, now: number): true | RiftError {
     hp: Object.fromEntries(team.map((u) => [u, 1])),
     echoes: [],
     coins: 0,
+    circle: c,
     pending: null,
   };
   return true;
@@ -181,6 +202,21 @@ export function enterRiftNode(save: SaveData, nodeId: string, now: number): 'bat
   return true;
 }
 
+/** Награда, умноженная на k (с округлением; пустые позиции убираются). */
+export function scaleReward(r: ShopReward, k: number): ShopReward {
+  const m = (v: number) => Math.max(0, Math.round(v * k));
+  const out: ShopReward = {};
+  if (r.gold) out.gold = m(r.gold);
+  if (r.shards) out.shards = m(r.shards);
+  if (r.materials)
+    out.materials = Object.fromEntries(
+      Object.entries(r.materials)
+        .map(([key, v]) => [key, m(v ?? 0)] as const)
+        .filter(([, v]) => v > 0),
+    );
+  return out;
+}
+
 /** Награды за глубину (раз в неделю) — выдаются сразу. Возвращает полученные. */
 function afterDepth(save: SaveData, now: number): ShopReward[] {
   const st = save.rift;
@@ -189,12 +225,18 @@ function afterDepth(save: SaveData, now: number): ShopReward[] {
   const depth = run.layer + 1;
   st.best = Math.max(st.best, depth);
   const got: ShopReward[] = [];
+  const c = run.circle ?? 1;
+  if (!st.paid) st.paid = [0, 0, 0];
   RIFT_MILESTONES.forEach((m, i) => {
-    if (depth >= m.depth && !st.claimed.includes(i)) {
-      st.claimed.push(i);
-      grantReward(save, m.reward, now);
-      got.push(m.reward);
-    }
+    const prev = st.paid[i] ?? 0;
+    if (depth < m.depth || prev >= c) return;
+    // Глубина на более высоком круге в ту же неделю доплачивает разницу, а не всю награду заново.
+    const k = riftCircle(c).mult - (prev ? riftCircle(prev).mult : 0);
+    const r = scaleReward(m.reward, k);
+    st.paid[i] = c;
+    if (!st.claimed.includes(i)) st.claimed.push(i);
+    grantReward(save, r, now);
+    got.push(r);
   });
   return got;
 }
@@ -225,22 +267,20 @@ export function riftBattleSetup(
     ...run.echoes.map((id) => ({ id, effect: echoDef(id)!.effect, power: 1 })),
   ];
   if (allies[0] && relics.length) allies[0].relics = relics;
-  // Сила врагов — по всему отряду вылазки (и павшим тоже: нельзя «облегчить» Разлом, оставив слабых).
-  const all = run.team
-    .map((uid) => save.heroes.find((h) => h.uid === uid))
-    .filter((h): h is NonNullable<typeof h> => !!h);
-  const teamLevel = Math.round(riftTeamRank(all));
-  // Каждый отголосок делает Разлом злее: враги +2 уровня за отголосок.
-  const waves = riftWaves(st.week, node, teamLevel + run.echoes.length * 2);
+  // Сила врагов задана кругом (не подстраивается под отряд); каждый отголосок — +2 уровня врагам.
+  const waves = riftWaves(st.week, node, run.circle ?? 1, run.echoes.length * 2);
   return { allies, waves: waves.map((w) => w.map(enemySpec)), seed, mech: riftLaw(st.week) };
 }
 
 /** Враги узла — из прислужников и боссов всех глав. */
-export function riftWaves(week: number, node: RiftNode, teamLevel: number): StageEnemy[][] {
+export function riftWaves(week: number, node: RiftNode, circle: number, extraLevels = 0): StageEnemy[][] {
   const rng = new Rng(hashSeed(`rift-w:${week}:${node.id}`));
+  const cc = riftCircle(circle);
+  // Враги — из глав, доступных кругу: на первых кругах мобы ранних земель, дальше — Книг III–IV.
+  const pool = CHAPTERS.filter((c) => c.id <= cc.chapters);
   const minions = [
     ...new Set(
-      CHAPTERS.flatMap((c) =>
+      pool.flatMap((c) =>
         c.stages.flatMap((s) =>
           s.waves
             .flat()
@@ -252,12 +292,10 @@ export function riftWaves(week: number, node: RiftNode, teamLevel: number): Stag
   ].sort();
   const bosses = [
     ...new Set(
-      CHAPTERS.map((c) => c.stages[c.stages.length - 1]!.waves.flat().find((e) => e.boss)?.id).filter(
-        Boolean,
-      ),
+      pool.map((c) => c.stages[c.stages.length - 1]!.waves.flat().find((e) => e.boss)?.id).filter(Boolean),
     ),
   ] as string[];
-  const lv = riftEnemyLevel(teamLevel, node.layer, node.kind);
+  const lv = riftEnemyLevel(circle, node.layer, node.kind) + extraLevels;
   const wave = (n: number, tier: StageEnemy['tier']): StageEnemy[] =>
     Array.from({ length: n }, () => ({ id: rng.pick(minions), level: lv, tier }));
   switch (node.kind) {
@@ -275,7 +313,7 @@ export function riftWaves(week: number, node: RiftNode, teamLevel: number): Stag
             boss: true,
             ccImmune: true,
             // Ярость: босс глубин с каждым ходом сильнее — затяжная оборона не спасает.
-            enrage: node.kind === 'heart' ? 0.08 : 0.06,
+            enrage: node.kind === 'heart' ? cc.enrage + 0.02 : cc.enrage,
           },
           { id: rng.pick(minions), level: lv, tier: 'champion' },
         ],
@@ -295,6 +333,9 @@ export interface RiftOutcome {
   coins: number;
   milestones: ShopReward[];
   over?: 'lost' | 'won';
+  /** Первая победа на круге: награда и открытый круг. */
+  first?: ShopReward;
+  unlocked?: number;
 }
 
 /** Итог боя узла. */
@@ -324,7 +365,16 @@ export function finishRiftBattle(
   if (node.kind === 'heart' || node.layer >= RIFT_LAYERS - 1) {
     run.over = 'won';
     run.pending = null;
-    return { win, coins, milestones, over: 'won' };
+    // Первая победа над Сердцем круга: разовая награда и следующий круг.
+    const c = run.circle ?? 1;
+    let first: ShopReward | undefined;
+    if (c > (st.cleared ?? 0)) {
+      st.cleared = c;
+      first = riftCircle(c).first;
+      grantReward(save, first, now);
+      st.circle = Math.min(RIFT_MAX_CIRCLE, Math.max(st.circle ?? 1, c + 1));
+    }
+    return { win, coins, milestones, over: 'won', ...(first ? { first, unlocked: st.circle } : {}) };
   }
   run.pending = {
     kind: 'pick',

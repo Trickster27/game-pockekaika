@@ -131,6 +131,103 @@ describe('Глубины Разлома: вылазка', () => {
     delete old.rift;
     const m = migrate(old);
     expect(m.version).toBe(SAVE_VERSION);
-    expect(m.rift).toEqual({ week: -1, run: null, best: 0, claimed: [] });
+    expect(m.rift).toEqual({
+      week: -1,
+      run: null,
+      best: 0,
+      claimed: [],
+      paid: [0, 0, 0],
+      circle: 1,
+      cleared: 0,
+    });
+  });
+
+  it('сейв v28: награды недели, уже полученные, считаются выданными за I круг', () => {
+    const old = createNewSave(NOW) as unknown as Record<string, unknown>;
+    old.version = 27;
+    old.rift = {
+      week: 5,
+      run: { seed: 1, layer: 3, lane: 1, team: [], hp: {}, echoes: [], coins: 0, pending: null },
+      best: 8,
+      claimed: [0, 1],
+    };
+    const m = migrate(old);
+    expect(m.rift.paid).toEqual([1, 1, 0]);
+    expect(m.rift.circle).toBe(1);
+    expect(m.rift.run?.circle).toBe(1);
+  });
+});
+
+describe('Круги Разлома', () => {
+  const winHeart = (s: ReturnType<typeof createNewSave>, circle: number) => {
+    expect(startRiftRun(s, NOW, circle)).toBe(true);
+    const run = s.rift.run!;
+    // Проходим все ярусы до Сердца (бой Сердца — победа).
+    run.layer = RIFT_LAYERS - 2;
+    const heart = riftNodes(NOW).find((n) => n.kind === 'heart')!;
+    run.lane = riftNodes(NOW).find((n) => n.next.includes(heart.id))!.lane;
+    return finishRiftBattle(
+      s,
+      heart.id,
+      { winner: 'ally', stars: 3, alliesHp: [1, 1, 1, 1, 1] } as never,
+      NOW,
+    );
+  };
+
+  it('сила врагов задана кругом, а не отрядом: слабый и сильный отряд видят одних и тех же врагов', () => {
+    const weak = createNewSave(NOW);
+    const strong = createNewSave(NOW);
+    for (const h of strong.heroes) Object.assign(h, { level: 60, stars: 6, awaken: 3 });
+    for (const s of [weak, strong]) startRiftRun(s, NOW, 1);
+    const id = riftNodes(NOW).find((n) => n.layer === 0)!.id;
+    const lv = (s: typeof weak) =>
+      riftBattleSetup(s, id, NOW, 1)!
+        .waves.flat()
+        .map((e) => e.level);
+    expect(lv(strong)).toEqual(lv(weak));
+  });
+
+  it('закрытый круг не начать; победа над Сердцем открывает следующий и даёт разовую награду', () => {
+    const s = createNewSave(NOW);
+    expect(startRiftRun(s, NOW, 2)).toBe('circle');
+    const shards = s.currencies.shards;
+    const o = winHeart(s, 1);
+    expect(o.first).toBeTruthy();
+    expect(o.unlocked).toBe(2);
+    expect(s.rift.circle).toBe(2);
+    expect(s.rift.cleared).toBe(1);
+    expect(s.currencies.shards).toBeGreaterThan(shards);
+    // Повторная победа на том же круге — без разовой награды.
+    s.rift.run = null;
+    expect(winHeart(s, 1).first).toBeUndefined();
+  });
+
+  it('глубина на круге выше в ту же неделю доплачивает разницу, а не всю награду заново', () => {
+    const s = createNewSave(NOW);
+    s.rift.circle = 3;
+    const g0 = s.currencies.gold;
+    winHeart(s, 1);
+    const g1 = s.currencies.gold;
+    expect(s.rift.paid).toEqual([1, 1, 1]);
+    s.rift.run = null;
+    winHeart(s, 3);
+    const g2 = s.currencies.gold;
+    expect(s.rift.paid).toEqual([3, 3, 3]);
+    // Золото за глубину 4: I круг ×1, затем доплата до ×1,8 — итого ×1,8.
+    expect(g2 - g0).toBe(Math.round(60_000 * 1.8) - 60_000 + 60_000 + (g1 - g0 - 60_000));
+    s.rift.run = null;
+    const before = s.currencies.gold;
+    winHeart(s, 2);
+    expect(s.currencies.gold).toBe(before);
+  });
+
+  it('новая неделя сбрасывает награды, но не открытые круги', () => {
+    const s = createNewSave(NOW);
+    winHeart(s, 1);
+    s.rift.run = null;
+    const later = NOW + 8 * 86_400_000;
+    expect(startRiftRun(s, later, 2)).toBe(true);
+    expect(s.rift.circle).toBe(2);
+    expect(s.rift.paid).toEqual([0, 0, 0]);
   });
 });

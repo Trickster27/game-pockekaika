@@ -4,9 +4,11 @@ import {
   CAMP_HEAL,
   CAMP_REVIVE,
   RIFT_LAYERS,
+  RIFT_MAX_CIRCLE,
   RIFT_MILESTONES,
   RIFT_SHOP,
   echoDef,
+  riftCircle,
   riftLaw,
   type RiftNode,
 } from '@/content/rift';
@@ -20,6 +22,7 @@ import {
   riftRoll,
   riftShopBuy,
   riftShopLeave,
+  scaleReward,
   startRiftRun,
   teamHeroes,
   type RiftRun,
@@ -59,6 +62,10 @@ export default function RiftScreen() {
   const st = riftRoll(save, now);
   const run = st.run;
   const law = riftLaw(st.week);
+  // Выбранный круг: по умолчанию — самый высокий открытый; во время вылазки — её круг.
+  const [pickCircle, setPickCircle] = useState(st.circle ?? 1);
+  const circle = run ? (run.circle ?? 1) : Math.min(pickCircle, st.circle ?? 1);
+  const cc = riftCircle(circle);
   const resetIn = (Math.floor((Math.floor(now / 86_400_000) + 3) / 7) + 1) * WEEK - 3 * 86_400_000 - now;
 
   const act = (fn: (s: SaveData) => unknown) => {
@@ -79,21 +86,31 @@ export default function RiftScreen() {
       </div>
       <MechCard id={law} compact />
       <div className="rift__miles">
-        {RIFT_MILESTONES.map((m, i) => (
-          <div key={m.depth} className={`rift__mile${st.claimed.includes(i) ? ' is-done' : ''}`}>
-            <b>
-              {st.claimed.includes(i) ? '✓ ' : ''}
-              {t('rift.depth', { n: m.depth })}
-            </b>
-            <RewardChips r={m.reward} />
-          </div>
-        ))}
+        {RIFT_MILESTONES.map((m, i) => {
+          // Награда за глубину на выбранном круге; если на этой неделе уже взята на круге ниже — доплата разницы.
+          const paid = st.paid?.[i] ?? 0;
+          const done = paid >= circle;
+          const k = cc.mult - (paid ? riftCircle(paid).mult : 0);
+          return (
+            <div key={m.depth} className={`rift__mile${done ? ' is-done' : ''}`}>
+              <b>
+                {done ? '✓ ' : ''}
+                {t('rift.depth', { n: m.depth })}
+              </b>
+              <RewardChips r={done ? scaleReward(m.reward, cc.mult) : scaleReward(m.reward, k)} />
+            </div>
+          );
+        })}
       </div>
 
       {!run ? (
         <Start
+          circle={circle}
+          maxCircle={st.circle ?? 1}
+          cleared={st.cleared ?? 0}
+          onCircle={setPickCircle}
           onStart={() => {
-            const r = act((s) => startRiftRun(s, Date.now()));
+            const r = act((s) => startRiftRun(s, Date.now(), circle));
             if (r !== true) showToast(t(`rift.err.${r as string}`));
             else platform().haptics.impact('medium');
           }}
@@ -118,12 +135,58 @@ export default function RiftScreen() {
   );
 }
 
-function Start({ onStart }: { onStart: () => void }) {
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+function Start({
+  onStart,
+  circle,
+  maxCircle,
+  cleared,
+  onCircle,
+}: {
+  onStart: () => void;
+  circle: number;
+  maxCircle: number;
+  cleared: number;
+  onCircle: (n: number) => void;
+}) {
   const t = useT();
   const save = useGame((s) => s.save)!;
   const team = teamHeroes(save);
+  const cc = riftCircle(circle);
   return (
     <section className="card rift__start">
+      <b>{t('rift.circleTitle')}</b>
+      <p>{t('rift.circleHint')}</p>
+      <div className="rift__circles" role="tablist">
+        {Array.from({ length: RIFT_MAX_CIRCLE }, (_, i) => i + 1).map((n) => (
+          <button
+            key={n}
+            type="button"
+            role="tab"
+            aria-selected={n === circle}
+            disabled={n > maxCircle}
+            className={n <= cleared ? 'is-cleared' : ''}
+            onClick={() => onCircle(n)}
+          >
+            {ROMAN[n - 1]}
+            {n > maxCircle ? <small>🔒</small> : n <= cleared ? <small>✓</small> : null}
+          </button>
+        ))}
+      </div>
+      <p className="rift__circle-info">
+        {t('rift.circleInfo', {
+          n: ROMAN[circle - 1]!,
+          lv: cc.base,
+          k: `×${cc.mult.toLocaleString(undefined, { maximumFractionDigits: 1 })}`,
+        })}
+      </p>
+      {circle > cleared && (
+        <div className="rift__first">
+          <small>{t('rift.firstClear')}</small>
+          <RewardChips r={cc.first} />
+        </div>
+      )}
       <b>{t('rift.startTitle')}</b>
       <p>{t('rift.startText')}</p>
       <div className="rift__team">
@@ -160,7 +223,9 @@ function RunBar({ run, save }: { run: RiftRun; save: SaveData }) {
         })}
       </div>
       <div className="rift__echoes">
-        <span className="rift__coins">◈ {run.coins}</span>
+        <span className="rift__coins">
+          {t('rift.circleShort', { n: ROMAN[(run.circle ?? 1) - 1]! })} · ◈ {run.coins}
+        </span>
         {run.echoes.map((id) => {
           const e = echoDef(id);
           if (!e) return null;

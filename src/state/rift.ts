@@ -42,6 +42,12 @@ export function goRiftNode(nodeId: string): boolean {
       if (o.over === 'lost') lines.push({ icon: 'star', label: tr('rift.lost'), value: '' });
       if (o.over === 'won') lines.push({ icon: 'level', label: tr('rift.won'), value: '✦' });
       for (const m of o.milestones) lines.push(...rewardLines(m));
+      if (o.first) {
+        lines.push({ icon: 'level', label: tr('rift.firstClear'), value: '✦' });
+        lines.push(...rewardLines(o.first));
+      }
+      if (o.unlocked && o.first)
+        lines.push({ icon: 'level', label: tr('rift.unlocked', { n: o.unlocked }), value: '🔓' });
       return lines;
     },
   });

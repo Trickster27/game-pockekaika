@@ -277,3 +277,56 @@
 .rift__deadpick img {
   filter: grayscale(0.7);
 }
+
+.rift__circles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 8px;
+}
+.rift__circles button {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: #1b1526;
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  gap: 2px;
+}
+.rift__circles button small {
+  font-family: var(--body);
+  font-size: 10px;
+  color: var(--muted);
+}
+.rift__circles button.is-cleared small {
+  color: var(--green);
+}
+.rift__circles button[aria-selected='true'] {
+  border-color: #c79cff;
+  background: color-mix(in srgb, #c79cff 22%, #1b1526);
+}
+.rift__circles button:disabled {
+  opacity: 0.45;
+}
+.rift__circle-info {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.rift__first {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px dashed var(--gold);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+}
+.rift__first small {
+  color: var(--gold);
+  font-weight: 600;
+}

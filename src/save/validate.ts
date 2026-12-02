@@ -1,3 +1,4 @@
+import { RIFT_MAX_CIRCLE } from '@/content/rift';
 import type { ExpNeed, ExpeditionMission, ExpeditionState } from '@/game/expeditions';
 import type { ShopReward } from '@/game/shop';
 import {
@@ -486,6 +487,11 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         week: Math.floor(num(r.week, -1, -1)),
         best: Math.floor(num(r.best, 0, 0, 12)),
         claimed: Array.isArray(r.claimed) ? r.claimed.filter((x): x is number => typeof x === 'number') : [],
+        paid: [0, 1, 2].map((i) =>
+          Math.floor(num(Array.isArray(r.paid) ? r.paid[i] : 0, 0, 0, RIFT_MAX_CIRCLE)),
+        ),
+        circle: Math.floor(num(r.circle, 1, 1, RIFT_MAX_CIRCLE)),
+        cleared: Math.floor(num(r.cleared, 0, 0, RIFT_MAX_CIRCLE)),
         run:
           run && Array.isArray(run.team)
             ? {
@@ -502,6 +508,7 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
                   ? run.echoes.filter((x): x is string => typeof x === 'string')
                   : [],
                 coins: Math.floor(num(run.coins, 0, 0)),
+                circle: Math.floor(num(run.circle, 1, 1, RIFT_MAX_CIRCLE)),
                 pending: isObj(run.pending) ? (run.pending as never) : null,
                 ...(run.over === 'lost' || run.over === 'won' ? { over: run.over } : {}),
               }

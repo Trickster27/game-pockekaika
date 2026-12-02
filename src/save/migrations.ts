@@ -188,6 +188,17 @@ export const MIGRATIONS: Record<number, Migration> = {
   },
   // v27: очки дружбы и лавка дружбы.
   27: (s) => ({ ...s, version: 27, friendPoints: 0, friendShop: {} }),
+  // v28: Круги Разлома. Всё уже полученное на этой неделе считается выданным за I круг; идущая вылазка — I круг.
+  28: (s) => {
+    const r = (s.rift ?? {}) as Record<string, unknown>;
+    const claimed = Array.isArray(r.claimed) ? (r.claimed as number[]) : [];
+    const run = r.run && typeof r.run === 'object' ? { ...(r.run as object), circle: 1 } : null;
+    return {
+      ...s,
+      version: 28,
+      rift: { ...r, run, paid: [0, 1, 2].map((i) => (claimed.includes(i) ? 1 : 0)), circle: 1, cleared: 0 },
+    };
+  },
 };
 
 export class SaveVersionError extends Error {}

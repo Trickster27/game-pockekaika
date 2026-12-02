@@ -9,7 +9,7 @@ import type { TaleState } from '@/game/tales';
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 27;
+export const SAVE_VERSION = 28;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -402,7 +402,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     stats: { battlesWon: 0, battlesLost: 0 },
     duos: {},
     relics: { levels: {}, facet: {}, slots: [null, null, null] },
-    rift: { week: -1, run: null, best: 0, claimed: [] },
+    rift: { week: -1, run: null, best: 0, claimed: [], paid: [0, 0, 0], circle: 1, cleared: 0 },
     research: { levels: {}, active: null },
     tale: { week: -1, cleared: [], tokens: 0, bought: {} },
     seenFeatures: [],

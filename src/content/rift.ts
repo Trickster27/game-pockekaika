@@ -273,10 +273,116 @@ export function riftEventAt(week: number, nodeId: string): RiftEventId {
   return rng.pick(RIFT_EVENTS);
 }
 
-/** Сила врагов на ярусе: от уровня отряда, +1,4 уровня за ярус. */
-/** Подобрано симуляцией: неделя игры — глубина 5–7, месяц — 8–12, три месяца — до конца. */
-export const RIFT_SCALE = { perLayer: 5, elite: 8, guardian: 16, heart: 30 };
-export function riftEnemyLevel(teamLevel: number, layer: number, kind: RiftNodeKind): number {
+/**
+ * Круги Разлома (по мотивам сложностей Лабиринта AFK Arena и «Жара» Hades): сила врагов не подстраивается
+ * под отряд, а задана кругом. Победа над Сердцем открывает следующий круг навсегда; награды растут с кругом.
+ * base — уровень врагов первого яруса; chapters — из скольких глав берутся враги; enrage — ярость боссов.
+ * Подобрано симуляцией вылазки с переносом здоровья: I — первые дни, IV — месяц, VIII — три месяца,
+ * X — только полностью раскачанный отряд.
+ */
+export interface RiftCircle {
+  n: number;
+  base: number;
+  /** Прирост уровня за ярус (по умолчанию RIFT_SCALE.perLayer). */
+  step?: number;
+  chapters: number;
+  enrage: number;
+  /** Множитель недельных наград за глубину. */
+  mult: number;
+  /** Разовая награда за первую победу над Сердцем этого круга. */
+  first: ShopRewardLike;
+}
+export const RIFT_CIRCLES: RiftCircle[] = [
+  {
+    n: 1,
+    base: 3,
+    step: 2,
+    chapters: 2,
+    enrage: 0.04,
+    mult: 1,
+    first: { shards: 150, materials: { soulEssence: 100 } },
+  },
+  {
+    n: 2,
+    base: 40,
+    chapters: 4,
+    enrage: 0.045,
+    mult: 1.4,
+    first: { shards: 250, materials: { ancientScroll: 2, awakenStone: 10 } },
+  },
+  {
+    n: 3,
+    base: 95,
+    chapters: 6,
+    enrage: 0.05,
+    mult: 1.8,
+    first: { shards: 350, materials: { goldScroll: 1, awakenStone: 15 } },
+  },
+  {
+    n: 4,
+    base: 150,
+    chapters: 8,
+    enrage: 0.055,
+    mult: 2.2,
+    first: { shards: 450, materials: { goldScroll: 1, awakenSigil: 4 } },
+  },
+  {
+    n: 5,
+    base: 185,
+    chapters: 10,
+    enrage: 0.06,
+    mult: 2.6,
+    first: { shards: 600, materials: { goldScroll: 2, awakenSigil: 6 } },
+  },
+  {
+    n: 6,
+    base: 215,
+    chapters: 12,
+    enrage: 0.065,
+    mult: 3,
+    first: { shards: 750, materials: { goldScroll: 2, voidScroll: 1, awakenSigil: 8 } },
+  },
+  {
+    n: 7,
+    base: 262,
+    chapters: 14,
+    enrage: 0.07,
+    mult: 3.5,
+    first: { shards: 900, materials: { goldScroll: 3, voidScroll: 2, awakenSigil: 10 } },
+  },
+  {
+    n: 8,
+    base: 315,
+    chapters: 16,
+    enrage: 0.075,
+    mult: 4,
+    first: { shards: 1100, materials: { goldScroll: 3, voidScroll: 2, awakenSigil: 12 } },
+  },
+  {
+    n: 9,
+    base: 388,
+    chapters: 18,
+    enrage: 0.08,
+    mult: 4.6,
+    first: { shards: 1400, materials: { goldScroll: 4, voidScroll: 3, awakenSigil: 15 } },
+  },
+  {
+    n: 10,
+    base: 458,
+    chapters: 18,
+    enrage: 0.085,
+    mult: 5.2,
+    first: { shards: 2000, materials: { goldScroll: 5, voidScroll: 4, awakenSigil: 20 } },
+  },
+];
+export const RIFT_MAX_CIRCLE = RIFT_CIRCLES.length;
+export function riftCircle(n: number): RiftCircle {
+  return RIFT_CIRCLES[Math.max(1, Math.min(RIFT_MAX_CIRCLE, Math.floor(n))) - 1]!;
+}
+
+/** Сила врагов на ярусе круга: +3 уровня за ярус, у элиты, Стража и Сердца — сверху. */
+export const RIFT_SCALE = { perLayer: 3, elite: 6, guardian: 12, heart: 22 };
+export function riftEnemyLevel(circle: number, layer: number, kind: RiftNodeKind): number {
   const bonus =
     kind === 'elite'
       ? RIFT_SCALE.elite
@@ -285,7 +391,10 @@ export function riftEnemyLevel(teamLevel: number, layer: number, kind: RiftNodeK
         : kind === 'heart'
           ? RIFT_SCALE.heart
           : 0;
-  return Math.max(5, Math.round(teamLevel + 2 + layer * RIFT_SCALE.perLayer + bonus));
+  const c = riftCircle(circle);
+  // На I круге и надбавки ярусов мягче: он открывается ещё в первые дни игры.
+  const k = c.n === 1 ? 0.6 : 1;
+  return Math.max(3, Math.round(c.base + layer * (c.step ?? RIFT_SCALE.perLayer) + bonus * k));
 }
 
 /** «Ранг» отряда для силы врагов Разлома: уровень, звёзды и пробуждение (звёзды дают героям больше, чем уровни). */
