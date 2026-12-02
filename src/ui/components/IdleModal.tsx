@@ -1,4 +1,14 @@
-import { campLevel, claimIdle, idleRates, pendingIdle, trackQuest } from '@/game';
+import {
+  awayNews,
+  awayReport,
+  campLevel,
+  claimAllAway,
+  claimIdle,
+  idleRates,
+  pendingIdle,
+  trackQuest,
+} from '@/game';
+import { heroDef } from '@/content';
 import { formatNumber, useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { platform } from '@/state/services';
@@ -44,6 +54,30 @@ export function IdleModal() {
       t('labels.material.awakenStone'),
     ]);
   const rates = idleRates(save);
+  const rep = awayReport(save, now);
+  const news = awayNews(rep);
+  const names = (list: { heroId: string }[]) => list.map((x) => heroDef(x.heroId).name).join(', ');
+  const claimAll = () => {
+    let got: ReturnType<typeof claimAllAway> | null = null;
+    updateSave((s) => {
+      got = claimAllAway(s, Date.now());
+    });
+    const g = got as ReturnType<typeof claimAllAway> | null;
+    platform().audio.play('reward');
+    platform().haptics.notify('success');
+    showToast(
+      t('away.claimed', {
+        n:
+          (g?.expeditions.length ?? 0) +
+          (g?.training ?? 0) +
+          (g?.awaken ?? 0) +
+          (g?.research ? 1 : 0) +
+          (g?.mail.length ?? 0) +
+          1,
+      }),
+    );
+    setOpen(false);
+  };
   return (
     <div className="overlay" onClick={() => setOpen(false)}>
       <div className="res idle-card" onClick={(e) => e.stopPropagation()}>
@@ -74,14 +108,33 @@ export function IdleModal() {
           {campLevel(save).level > 1 &&
             ` · ${t('idle.campBonus', { n: campLevel(save).level, g: Math.round((campLevel(save).goldMult - 1) * 100), x: Math.round((campLevel(save).xpMult - 1) * 100) })}`}
         </p>
+        {news > 0 && (
+          <div className="away">
+            <b>{t('away.also')}</b>
+            {rep.expeditions.length > 0 && (
+              <span>🧭 {t('away.expeditions', { n: rep.expeditions.length })}</span>
+            )}
+            {rep.training.length > 0 && <span>🏋 {t('away.training', { names: names(rep.training) })}</span>}
+            {rep.awaken.length > 0 && <span>✨ {t('away.awaken', { names: names(rep.awaken) })}</span>}
+            {rep.research && (
+              <span>📜 {t('away.research', { name: t(`research.name.${rep.research}`) })}</span>
+            )}
+            {rep.mail > 0 && <span>✉ {t('away.mail', { n: rep.mail })}</span>}
+          </div>
+        )}
+        {news > 0 && (
+          <button type="button" className="btn btn--gold" onClick={claimAll}>
+            ✦ {t('away.claimAll')}
+          </button>
+        )}
         <button
           data-tut="idle-claim"
           type="button"
-          className="btn btn--gold"
+          className={news > 0 ? 'btn' : 'btn btn--gold'}
           disabled={r.gold <= 0}
           onClick={collect}
         >
-          {r.gold > 0 ? t('idle.collect') : t('idle.nothing')}
+          {r.gold <= 0 ? t('idle.nothing') : news > 0 ? t('away.onlyLoot') : t('idle.collect')}
         </button>
         <button type="button" className="btn" onClick={() => setOpen(false)}>
           {t('idle.close')}

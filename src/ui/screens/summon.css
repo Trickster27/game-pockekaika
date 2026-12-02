@@ -471,3 +471,19 @@
     text-shadow: 0 0 8px rgba(240, 200, 96, 0.6);
   }
 }
+/* «Пока вас не было»: что ещё готово. */
+.idle-card .away {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line-2));
+  background: rgba(240, 200, 96, 0.06);
+  text-align: left;
+  font-size: 12.5px;
+}
+.idle-card .away b {
+  font-size: 13px;
+  color: var(--gold);
+}

@@ -2103,5 +2103,16 @@
       "name": "Reliquary",
       "desc": "You found your first Shard of Dawn! Socket it and it will be with the team in every battle."
     }
+  },
+  "away": {
+    "also": "While you were away, also ready:",
+    "expeditions": "expeditions returned: {n}",
+    "training": "training finished: {names}",
+    "awaken": "awakening ritual complete: {names}",
+    "research": "research complete: “{name}”",
+    "mail": "gifts in the mail: {n}",
+    "claimAll": "Claim all",
+    "claimed": "Rewards claimed: {n}",
+    "onlyLoot": "Camp loot only"
   }
 }
