@@ -536,7 +536,9 @@ export class SupabaseOnlineBackend implements OnlineBackend {
    */
   private async verified<T>(body: Record<string, unknown>): Promise<T | null> {
     try {
-      const { data, error } = await this.sb.functions.invoke('verify-battle', { body });
+      // Адрес функции задаётся при сборке (VITE_VERIFY_FN): в панели Supabase он может отличаться от имени.
+      const fn = (import.meta.env.VITE_VERIFY_FN as string | undefined) || 'verify-battle';
+      const { data, error } = await this.sb.functions.invoke(fn, { body });
       if (!error) return (data as { outcome: T }).outcome;
       if (error instanceof FunctionsHttpError) {
         const res = error.context as Response;
