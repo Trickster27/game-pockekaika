@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import './sheet.css';
 
 /**
  * Подложка шторки. Рисуется в корне приложения (.app), а не внутри прокручиваемого экрана:

@@ -171,6 +171,8 @@ export const MIGRATIONS: Record<number, Migration> = {
   23: (s) => ({ ...s, version: 23, rift: { week: -1, run: null, best: 0, claimed: [] } }),
   // v24: Архив Хранителей — исследования лагеря.
   24: (s) => ({ ...s, version: 24, research: { levels: {}, active: null } }),
+  // v25: Сказание недели.
+  25: (s) => ({ ...s, version: 25, tale: { week: -1, cleared: [], tokens: 0, bought: {} } }),
 };
 
 export class SaveVersionError extends Error {}

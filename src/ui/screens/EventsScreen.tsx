@@ -37,25 +37,27 @@ import { useGame } from '@/state/store';
 import { platform } from '@/state/services';
 import { formatDuration, useNow } from '../hooks';
 import { RewardChips as Reward } from '../components/RewardChips';
+import { TaleTab } from '../components/TaleTab';
 import './screens.css';
 import './codex.css';
 import './events.css';
 
-type Tab = 'event' | 'pass' | 'achievements';
+type Tab = 'tale' | 'event' | 'pass' | 'achievements';
 
 export default function EventsScreen() {
   const t = useT();
-  const [tab, setTab] = useState<Tab>('event');
+  const [tab, setTab] = useState<Tab>('tale');
   return (
     <>
       <h2 className="screen-title">{t('events.title')}</h2>
       <div className="cx-tabs ev-tabs" role="tablist">
-        {(['event', 'pass', 'achievements'] as Tab[]).map((x) => (
+        {(['tale', 'event', 'pass', 'achievements'] as Tab[]).map((x) => (
           <button key={x} type="button" role="tab" aria-selected={tab === x} onClick={() => setTab(x)}>
             {t(`events.tab.${x}`)}
           </button>
         ))}
       </div>
+      {tab === 'tale' && <TaleTab />}
       {tab === 'event' && <EventTab />}
       {tab === 'pass' && <PassTab />}
       {tab === 'achievements' && <AchTab />}

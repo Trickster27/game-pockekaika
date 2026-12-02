@@ -1,0 +1,36 @@
+/* Шторки: подложка и лист. Подключаются компонентом SheetBg — работают на любом экране. */
+.sheet-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 4, 10, 0.7);
+  z-index: 30;
+  display: grid;
+  align-items: end;
+}
+.sheet2 {
+  background: #17121f;
+  border-top: 2px solid var(--gold);
+  border-radius: 18px 18px 0 0;
+  padding: 16px max(14px, var(--safe-r)) calc(var(--safe-b) + 16px) max(14px, var(--safe-l));
+  display: grid;
+  gap: 10px;
+  max-height: min(86%, calc(100dvh - 40px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  grid-auto-rows: max-content;
+  animation: sheet-up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+/* Главная кнопка шторки всегда на виду, даже когда содержимое длиннее экрана. */
+.sheet2 > .btn--gold:last-child,
+.sheet2 > .tr-plan > .btn--gold:last-child {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  box-shadow: 0 -10px 16px 6px #17121f;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}

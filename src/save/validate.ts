@@ -429,6 +429,21 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
+    tale: (() => {
+      const r = isObj(raw.tale) ? raw.tale : {};
+      return {
+        week: Math.floor(num(r.week, -1, -1)),
+        cleared: Array.isArray(r.cleared)
+          ? r.cleared.filter((x): x is number => typeof x === 'number' && x >= 0 && x < 5)
+          : [],
+        tokens: Math.floor(num(r.tokens, 0, 0)),
+        bought: Object.fromEntries(
+          Object.entries(isObj(r.bought) ? r.bought : {})
+            .filter(([, v]) => typeof v === 'number')
+            .map(([k, v]) => [k, Math.floor(num(v, 0, 0))]),
+        ),
+      };
+    })(),
     research: (() => {
       const r = isObj(raw.research) ? raw.research : {};
       const a = isObj(r.active) ? r.active : null;

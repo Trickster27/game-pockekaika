@@ -1277,7 +1277,8 @@
     "tab": {
       "event": "Event",
       "pass": "Pass",
-      "achievements": "Achievements"
+      "achievements": "Achievements",
+      "tale": "Tale"
     },
     "ends": "Event ends in: {time}",
     "points": "Points: {n}",
@@ -1649,12 +1650,18 @@
     "ember": "Ember",
     "from": {
       "pass": "Season premium pass reward (lv. 50)",
-      "trophy": "Reward for 45 achievement trophies"
+      "trophy": "Reward for 45 achievement trophies",
+      "tale": "Reward from the Tale of the Week shop"
     },
     "fromShort": {
       "pass": "pass",
-      "trophy": "trophies"
-    }
+      "trophy": "trophies",
+      "tale": "tale"
+    },
+    "thunder": "Thunder",
+    "infernal": "Infernal",
+    "pearl": "Pearl",
+    "rosequartz": "Rose Quartz"
   },
   "awaken": {
     "badge": "Ritual",
@@ -2020,6 +2027,29 @@
       "essence": "Soul essence from the Sanctum",
       "duoGrowth": "Extra duo affinity from wins",
       "riftCoins": "Coins in the Rift Depths"
+    }
+  },
+  "tale": {
+    "weekly": "Tale of the Week",
+    "ends": "The tale ends in {time}",
+    "opensDay": "opens on day {n} of the week",
+    "needPrev": "clear the previous act first",
+    "replay": "replay: +{n} tokens for {e} energy",
+    "first": "first clear: +{n} tokens",
+    "shop": "Tale Shop",
+    "tokensShort": "tokens",
+    "tokens": "Tale tokens",
+    "skin": "“{name}” look for all heroes",
+    "bought": "Received!",
+    "fight": "Fight",
+    "err": {
+      "day": "This act has not opened yet",
+      "prev": "Clear the previous act first",
+      "energy": "Not enough energy",
+      "noTeam": "No heroes in the team",
+      "tokens": "Not enough tale tokens",
+      "limit": "Limit reached",
+      "none": "Not possible"
     }
   }
 }

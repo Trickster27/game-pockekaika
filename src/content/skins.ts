@@ -10,14 +10,14 @@ export type SkinOp =
   | { op: 'brightness'; v: number };
 
 export interface SkinDef {
-  id: 'dusk' | 'gilded' | 'astral' | 'ember';
+  id: 'dusk' | 'gilded' | 'astral' | 'ember' | 'thunder' | 'infernal' | 'pearl' | 'rosequartz';
   /** Нужно звёзд у героя, чтобы открыть облик (у обликов-наград — 0). */
   stars: number;
   /**
    * Облик-награда: открывается сразу для всех героев — премиум-линия пропуска сезона
    * или рубеж трофеев достижений. В сейве — запись «*:id».
    */
-  reward?: 'pass' | 'trophy';
+  reward?: 'pass' | 'trophy' | 'tale';
   /** Цепочка фильтров: из неё строится и CSS-фильтр интерфейса, и матрица Pixi в бою — выглядят одинаково. */
   ops: SkinOp[];
 }
@@ -65,6 +65,51 @@ export const SKINS: SkinDef[] = [
       { op: 'hue', v: -28 },
       { op: 'saturate', v: 2.4 },
       { op: 'brightness', v: 0.92 },
+    ],
+  },
+  // Облики Сказаний недели (лавка сказания).
+  {
+    id: 'thunder',
+    stars: 0,
+    reward: 'tale',
+    ops: [
+      { op: 'sepia', v: 0.45 },
+      { op: 'hue', v: 175 },
+      { op: 'saturate', v: 1.9 },
+      { op: 'brightness', v: 1.08 },
+    ],
+  },
+  {
+    id: 'infernal',
+    stars: 0,
+    reward: 'tale',
+    ops: [
+      { op: 'sepia', v: 0.8 },
+      { op: 'hue', v: -40 },
+      { op: 'saturate', v: 3 },
+      { op: 'brightness', v: 0.85 },
+    ],
+  },
+  {
+    id: 'pearl',
+    stars: 0,
+    reward: 'tale',
+    ops: [
+      { op: 'sepia', v: 0.3 },
+      { op: 'hue', v: 150 },
+      { op: 'saturate', v: 0.8 },
+      { op: 'brightness', v: 1.18 },
+    ],
+  },
+  {
+    id: 'rosequartz',
+    stars: 0,
+    reward: 'tale',
+    ops: [
+      { op: 'sepia', v: 0.5 },
+      { op: 'hue', v: 290 },
+      { op: 'saturate', v: 1.6 },
+      { op: 'brightness', v: 1.1 },
     ],
   },
 ];

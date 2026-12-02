@@ -2,13 +2,14 @@ import type { ExpeditionState } from '@/game/expeditions';
 import type { RaidState } from '@/game/raid';
 import type { RiftState } from '@/game/rift';
 import type { ResearchState } from '@/game/research';
+import type { TaleState } from '@/game/tales';
 /**
  * Формат сохранения. При любом изменении структуры:
  * 1) увеличьте SAVE_VERSION;
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 24;
+export const SAVE_VERSION = 25;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -286,6 +287,8 @@ export interface SaveData {
   rift: RiftState;
   /** Архив Хранителей: уровни исследований и идущее исследование. */
   research: ResearchState;
+  /** Сказание недели: пройденные акты, знаки и покупки в лавке сказания. */
+  tale: TaleState;
 }
 
 export interface SanctumState {
@@ -396,6 +399,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     relics: { levels: {}, facet: {}, slots: [null, null, null] },
     rift: { week: -1, run: null, best: 0, claimed: [] },
     research: { levels: {}, active: null },
+    tale: { week: -1, cleared: [], tokens: 0, bought: {} },
   };
 }
 
