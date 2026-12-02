@@ -38,7 +38,9 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 Вход обязателен (экран `AuthGate`): в демо сначала зарегистрироваться (`#acc-email`, `#acc-pass`, `#acc-nick`).
 Скрипты правят сейв прямо в IndexedDB: база `kaelmor`, хранилище `kv`, ключ `save.main` (JSON). После правки —
 `reload`, закрыть оверлеи обучения (`.overlay button`), ходить по `.nav`. Телефон: viewport 390×780.
-Палец эмулировать через CDP `Input.dispatchTouchEvent`.
+Палец эмулировать через CDP `Input.dispatchTouchEvent`. В демо-сборке доступен `window.__game` (zustand-стор):
+`window.__game.getState().go('rift')` — быстрый переход на любой экран; так устроен аудит всех экранов
+(обрезанный текст, вылезание за край) на ru/en.
 
 ### Локальная проверка SQL
 

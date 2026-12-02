@@ -20,7 +20,7 @@
     "gold": "Золото",
     "shards": "Осколки зари",
     "energy": "Энергия",
-    "energyNext": "+1 через {time}"
+    "energyNext": "+1 · {time}"
   },
   "camp": {
     "greeting": "Лагерь Хранителя",

@@ -20,7 +20,7 @@
     "gold": "Gold",
     "shards": "Dawn Shards",
     "energy": "Energy",
-    "energyNext": "+1 in {time}"
+    "energyNext": "+1 · {time}"
   },
   "camp": {
     "greeting": "Warden's Camp",

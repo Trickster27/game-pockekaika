@@ -62,7 +62,9 @@ export const formatCompact = (n: number) => {
   const en = useI18n.getState().locale === 'en';
   return new Intl.NumberFormat(en ? 'en-US' : 'ru-RU', {
     notation: 'compact',
-    maximumFractionDigits: Math.abs(n) < 1_000_000 ? 0 : 2,
+    // «1,28 млн», «12,3 млн», «123 млн» — чем больше число, тем меньше знаков: влезает в шапку.
+    maximumFractionDigits:
+      Math.abs(n) < 1_000_000 ? 0 : Math.abs(n) < 10_000_000 ? 2 : Math.abs(n) < 100_000_000 ? 1 : 0,
   })
     .format(Math.floor(n))
     .replace(/\s/g, '\u2009');

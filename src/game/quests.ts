@@ -37,7 +37,11 @@ export const DAILY_QUESTS: QuestDef[] = [
 ];
 
 /** Задания закрытых разделов не показываются, пока раздел не откроется. */
-const QUEST_FEATURE: Partial<Record<QuestEvent, FeatureId>> = { dungeon: 'dungeons', arena: 'arena', tower: 'tower' };
+const QUEST_FEATURE: Partial<Record<QuestEvent, FeatureId>> = {
+  dungeon: 'dungeons',
+  arena: 'arena',
+  tower: 'tower',
+};
 export function visibleQuests(save: Pick<SaveData, 'player' | 'campaign'>): QuestDef[] {
   return DAILY_QUESTS.filter((q) => {
     const f = QUEST_FEATURE[q.event];
