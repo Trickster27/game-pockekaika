@@ -6,7 +6,8 @@
 
 ## Правила владельца (обязательно)
 
-- **Android-сборку не делать**, пока владелец явно не даст добро. Сборка iOS тоже не трогается.
+- **Android**: владелец дал добро (декабрь 2026) — тестовые APK собирать можно. **Публикацию в Google Play** и релизную
+  подпись — только по отдельному решению владельца. Сборка iOS не трогается.
 - **Настоящие платежи не подключать** без отдельного решения владельца (в магазине стоит заглушка `realMoney`).
 - **Supabase**: никогда не просить и не хранить `service_role` / secret-ключ. В репозитории только публичный
   publishable-ключ и адрес проекта (`.env.production`, закоммичен — из него собирается сайт на GitHub Pages). SQL-миграции владелец запускает сам в SQL Editor — давать ему готовый SQL целиком.
@@ -182,10 +183,25 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 Книга I: пять героинь, глава 6 с шипами, облики → пассивки, аура лидера, ручные ульты в авто, звуки стихий →
 баланс, иконка, заставка, материалы магазина (`store/`) → перетаскивание героев в экране «Команда».
 
+### Сборка Android (Capacitor 8, Java 21, SDK 36)
+
+SDK в контейнере не сохраняется — ставить заново (≈3 мин):
+
+```bash
+mkdir -p /opt/android-sdk/cmdline-tools && cd /opt/android-sdk && curl -sSLo t.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip && unzip -q t.zip -d cmdline-tools && mv cmdline-tools/cmdline-tools cmdline-tools/latest
+yes | cmdline-tools/latest/bin/sdkmanager --sdk_root=/opt/android-sdk --licenses; cmdline-tools/latest/bin/sdkmanager --sdk_root=/opt/android-sdk "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+npm run build && npx cap sync android && echo "sdk.dir=/opt/android-sdk" > android/local.properties
+cd android && ./gradlew assembleDebug   # → app/build/outputs/apk/debug/app-debug.apk
+```
+
+Эмулятора нет (нет KVM): проверка — `apkanalyzer manifest …`, боевая сборка в Playwright, на устройстве — у владельца.
+В манифесте убрано `SCHEDULE_EXACT_ALARM` (Google Play требует обоснования; напоминаниям точность не нужна),
+значок уведомлений — `res/drawable/ic_stat_icon.xml`. Сервис-воркер в приложении отключён (`src/pwa.ts`).
+
 ## Открытые задачи
 
 - Удалить тестовых пользователей Supabase **ТестАhqbi** и **ТестБhqbi** (напомнить владельцу).
-- Android-сборка и публикация в Google Play — ждёт добро владельца. Для магазина уже готовы иконка,
+- Публикация в Google Play — ждёт решения владельца (тестовый APK собран и отдан, декабрь 2026). Для магазина уже готовы иконка,
   баннер 1024×500 и 4 скриншота 1080×1920 в `store/`. Понадобятся политика конфиденциальности и удаление аккаунта.
 - Миграции `supabase/migrations/0001`–`0005` владельцем **уже выполнены**. `0006_rework.sql` (Страж с переносом урона,
   пробуждение/узы в защите арены, потолок силы 400 тыс., война кланов, **обнуление прогресса всех игроков**) владельцем
