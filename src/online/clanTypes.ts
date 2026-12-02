@@ -170,15 +170,21 @@ export interface ClanApi {
   clanCheckin(): Promise<void>;
   clanDonate(kind: DonationId): Promise<void>;
   bossBegin(): Promise<BossAttempt>;
-  bossFinish(attemptId: string, damage: number): Promise<BossOutcome>;
+  bossFinish(attemptId: string, damage: number, proof?: BattleProof): Promise<BossOutcome>;
   claimClanKill(level: number): Promise<void>;
   claimClanWeekly(goal: WeeklyGoalId, step: number): Promise<void>;
   claimClanRank(): Promise<{ rank: number; damage: number; of: number } | null>;
   clanMessages(limit?: number): Promise<ClanMessage[]>;
   warState(): Promise<WarState>;
   warBegin(zone: string): Promise<WarAttempt>;
-  warFinish(attemptId: string, damage: number, win: boolean): Promise<WarOutcome>;
+  warFinish(attemptId: string, damage: number, win: boolean, proof?: BattleProof): Promise<WarOutcome>;
   /** Доход с зон клана за сегодня: золото, монеты клана, материалы. null — уже забран или зон нет. */
   claimWarIncome(): Promise<{ gold: number; coins: number; materials?: Record<string, number> } | null>;
   sendClanMessage(body: string): Promise<ClanMessage>;
+}
+
+/** Ходы боя для проверки на сервере (Edge Function verify-battle). */
+export interface BattleProof {
+  actions?: [number, string | null][];
+  surrendered?: boolean;
 }

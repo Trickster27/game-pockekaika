@@ -1,7 +1,6 @@
 import type { MaterialId } from '@/save/schema';
 import { zoneDef, type RegionId } from '@/content/territory';
-import { garrisonWaves, makeSetup, trackQuest } from '@/game';
-import { REGION_MECH } from '@/content/mechanics';
+import { bossSetup, trackQuest, warSetup } from '@/game';
 import type { WarState } from '@/online/clanTypes';
 import { useI18n } from '@/i18n';
 import { create } from 'zustand';
@@ -19,8 +18,6 @@ import {
   CLAN,
   DONATIONS,
   bossElement,
-  bossSpec,
-  bossHp,
   chestReward,
   chestTier,
   clanLevel,
@@ -33,7 +30,6 @@ import {
   type ClanReward,
   type DonationId,
   type WeeklyGoalId,
-  teamSpecs,
 } from '@/game';
 import type { BattleResult } from '@/core/battle';
 import type { Item } from '@/save/schema';
@@ -41,7 +37,7 @@ import { formatNumber, tr } from '@/i18n';
 import { SETS, SLOT_NAME, type Slot } from '@/content';
 import { platform } from './services';
 import { useGame, type RewardLine } from './store';
-import { errorText, onClanMessage, onlineBackend, useOnline } from './online';
+import { errorText, onClanMessage, onlineBackend, syncNow, useOnline } from './online';
 
 /**
  * Состояние клана на клиенте. Источник правды — сервер (или демо-сервер):
@@ -384,6 +380,8 @@ export async function startClanBoss(): Promise<boolean> {
     g.showToast(tr('campaign.noTeam'));
     return false;
   }
+  // Сервер проверяет бой по облачному сейву — сначала отправить свежий.
+  await syncNow().catch(() => undefined);
   const att: BossAttempt | undefined = await act('boss', () => be().bossBegin(), false);
   if (!att) return false;
   const element = bossElement(att.day);
@@ -392,14 +390,10 @@ export async function startClanBoss(): Promise<boolean> {
     title: tr('clan.bossTitle', { n: att.level }),
     subtitle: tr(`labels.element.${element}`),
     scene: 'cathedral',
-    setup: {
-      allies: teamSpecs(save),
-      // Каждая попытка — против Стража с полным здоровьем: засчитывается весь урон,
-      // а сверх остатка общего Стража он переходит в следующего (на сервере).
-      waves: [[bossSpec(att.level, element, bossHp(att.level))]],
-      seed: att.seed,
-      bossTurns: CLAN.bossTurns,
-    },
+    // Каждая попытка — против Стража с полным здоровьем: засчитывается весь урон,
+    // а сверх остатка общего Стража он переходит в следующего (на сервере).
+    // Сборщик тот же, что у проверки на сервере, — бой можно переиграть по ходам.
+    setup: bossSetup(save, att.level, att.day, att.seed),
     returnTo: 'clan',
     mode: 'boss',
     resultTitle: (r: BattleResult) =>
@@ -414,7 +408,10 @@ export async function startClanBoss(): Promise<boolean> {
       const damage = r.damage ?? 0;
       let out;
       try {
-        out = await be().bossFinish(att.attemptId, damage);
+        out = await be().bossFinish(att.attemptId, damage, {
+          actions: r.actions,
+          surrendered: r.surrendered,
+        });
       } catch (e) {
         if ((e as { code?: string }).code === 'network')
           writePending([...readPending(), { attemptId: att.attemptId, damage, level: att.level }]);
@@ -466,6 +463,7 @@ export async function startWarBattle(zone: string, onDone: () => void): Promise<
     g.showToast(tr('campaign.noTeam'));
     return false;
   }
+  await syncNow().catch(() => undefined);
   const att = await act('war', () => be().warBegin(zone), false);
   if (!att) return false;
   const z = zoneDef(zone)!;
@@ -474,12 +472,15 @@ export async function startWarBattle(zone: string, onDone: () => void): Promise<
     title: tr('war.battleTitle', { name: locale === 'en' ? z.name.en : z.name.ru }),
     subtitle: tr('war.tier', { n: z.tier }),
     scene: WAR_SCENE[z.region],
-    setup: makeSetup(teamSpecs(save), garrisonWaves(zone, att.day), att.seed, REGION_MECH[z.region]),
+    setup: warSetup(save, zone, att.day, att.seed),
     returnTo: 'clan',
     finish: async (r: BattleResult) => {
       const damage = r.damage ?? 0;
       try {
-        const out = await be().warFinish(att.attemptId, damage, r.winner === 'ally');
+        const out = await be().warFinish(att.attemptId, damage, r.winner === 'ally', {
+          actions: r.actions,
+          surrendered: r.surrendered,
+        });
         useGame.getState().updateSave((s) => trackQuest(s, 'clan'));
         onDone();
         return [

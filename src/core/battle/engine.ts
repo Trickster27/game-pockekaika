@@ -520,11 +520,15 @@ export class Battle {
     return list;
   }
 
+  /** Ходы союзников по порядку (навык, цель) — для проверки боя на сервере. */
+  readonly allyActions: [number, string | null][] = [];
+
   /** Выполнить ход. Возвращает события этого хода. */
   act(uid: string, skillIndex: number, targetUid?: string): BattleEvent[] {
     const from = this.log.length;
     const u = this.unit(uid);
     if (!u || !u.alive || this.result) throw new Error('act: этот боец не может ходить');
+    if (u.side === 'ally') this.allyActions.push([skillIndex, targetUid ?? null]);
     const skill = u.skills[skillIndex];
     if (!skill) throw new Error('act: нет такого навыка');
     if (!this.isReady(u, skillIndex)) throw new Error('act: навык на перезарядке');
@@ -1173,6 +1177,7 @@ export class Battle {
       damageBy: { ...this.damageBy },
       bossTurns: this.bossTurns,
       alliesHp: this.allies.map((a) => (a.alive ? a.hp / Math.max(1, a.stats.hp) : 0)),
+      actions: this.allyActions.map((x) => [...x] as [number, string | null]),
       report: this.report(),
       ...(surrendered ? { surrendered } : {}),
     };
@@ -1199,4 +1204,45 @@ export function simulate(
   const battle = new Battle(setup, db);
   const result = battle.run();
   return { result, log: battle.log, battle };
+}
+
+/**
+ * Переиграть бой по записанным ходам союзников (враги ходят по ИИ — он детерминирован).
+ * Используется сервером для проверки урона и победы. ok=false — ходы не подходят к этому бою.
+ */
+export function replayBattle(
+  setup: BattleSetup,
+  db: ContentDb,
+  actions: readonly (readonly [number, string | null])[],
+  surrendered = false,
+): { ok: boolean; result: BattleResult; reason?: string } {
+  const battle = new Battle(setup, db);
+  let i = 0;
+  for (;;) {
+    const u = battle.nextActor();
+    if (!u) break;
+    if (u.side === 'ally') {
+      const a = actions[i++];
+      if (!a) {
+        // Ходы кончились до конца боя: игрок вышел из боя (бой на время засчитывается).
+        if (surrendered) {
+          battle.surrender();
+          break;
+        }
+        return { ok: false, result: battle.run(), reason: 'short' };
+      }
+      const [skill, target] = a;
+      if (!battle.isReady(u, skill)) return { ok: false, result: battle.run(), reason: 'cooldown' };
+      try {
+        battle.act(u.uid, skill, target ?? undefined);
+      } catch {
+        return { ok: false, result: battle.run(), reason: 'act' };
+      }
+    } else {
+      const a = chooseAction(battle, u);
+      battle.act(u.uid, a.skillIndex, a.targetUid);
+    }
+  }
+  if (i < actions.length) return { ok: false, result: battle.result!, reason: 'long' };
+  return { ok: true, result: battle.result! };
 }

@@ -165,6 +165,8 @@ export interface BattleResult {
   bossTurns?: number;
   /** Доля здоровья союзников в конце боя (по порядку в setup.allies; 0 — пал). */
   alliesHp?: number[];
+  /** Ходы союзников (навык, цель) — по ним сервер переигрывает бой. */
+  actions?: [number, string | null][];
   /** Игрок сам вышел из боя. */
   surrendered?: boolean;
   /** Статистика по каждому бойцу (союзники и все враги всех волн). */

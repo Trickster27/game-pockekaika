@@ -19,6 +19,7 @@ import {
   isStageUnlocked,
   makeSetup,
   ownedRelics,
+  pvpSetup,
   relicSlotsOpen,
   stageMech,
   spendEnergy,
@@ -33,7 +34,7 @@ import { INVENTORY_LIMIT, energyRegenMs } from '@/game';
 import { mergeRewardLines } from './rewards';
 import { storyAfterStage, storyBeforeStage } from './story';
 import { PVP } from '@/online';
-import { errorText, onlineBackend } from './online';
+import { errorText, onlineBackend, syncNow } from './online';
 import { useGame, type RewardLine } from './store';
 import {
   trackQuest,
@@ -394,6 +395,7 @@ export async function startPvp(defenderId: string, onDone?: () => void): Promise
   }
   let battle;
   try {
+    await syncNow().catch(() => undefined);
     battle = await be.pvpBegin(defenderId);
   } catch (e) {
     g.showToast(errorText(e));
@@ -404,16 +406,15 @@ export async function startPvp(defenderId: string, onDone?: () => void): Promise
     title: opp.profile.nickname,
     subtitle: tr('pvp.title'),
     scene: (['mist', 'cathedral', 'forge', 'dusk'] as const)[opp.rating % 4]!,
-    setup: {
-      allies: teamSpecs(save),
-      waves: [opp.team.map((u) => ({ ...u, kind: 'hero' as const }))],
-      seed: battle.seed,
-    },
+    setup: pvpSetup(save, opp.team, battle.seed),
     returnTo: 'arena',
     finish: async (result) => {
       const won = result.winner === 'ally';
       try {
-        const out = await be.pvpFinish(battle.battleId, won);
+        const out = await be.pvpFinish(battle.battleId, won, {
+          actions: result.actions,
+          surrendered: result.surrendered,
+        });
         const r = won ? PVP.winReward : PVP.loseReward;
         useGame.getState().updateSave((s) => {
           s.currencies.gold += r.gold;

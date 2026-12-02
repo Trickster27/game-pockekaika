@@ -37,3 +37,4 @@ export * from './relics';
 export * from './rift';
 export * from './research';
 export * from './tales';
+export * from './verify';

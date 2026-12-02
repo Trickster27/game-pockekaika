@@ -1,9 +1,10 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { FunctionsHttpError, createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { DonationId, JoinMode, ClanRole, WeeklyGoalId } from '@/game/clan';
 import type {
   WarAttempt,
   WarClanInfo,
   WarOutcome,
+  BattleProof,
   WarState,
   BossAttempt,
   BossOutcome,
@@ -528,14 +529,38 @@ export class SupabaseOnlineBackend implements OnlineBackend {
       day: j.day,
     };
   }
-  async bossFinish(attemptId: string, damage: number): Promise<BossOutcome> {
-    const j = await this.rpc<{
-      damage: number;
-      level: number;
-      killed: boolean;
-      boss_level: number;
-      boss_hp: number;
-    }>('boss_finish', { p_attempt: Number(attemptId), p_damage: Math.max(0, Math.floor(damage)) });
+  /**
+   * Итог боя через проверку на сервере (Edge Function verify-battle переигрывает бой по ходам).
+   * null — функция не развёрнута или недоступна: тогда итог отправляется прямым вызовом, как раньше.
+   */
+  private async verified<T>(body: Record<string, unknown>): Promise<T | null> {
+    try {
+      const { data, error } = await this.sb.functions.invoke('verify-battle', { body });
+      if (!error) return (data as { outcome: T }).outcome;
+      if (error instanceof FunctionsHttpError) {
+        const res = error.context as Response;
+        if (res.status === 404) return null;
+        const j = (await res.json().catch(() => null)) as { error?: string } | null;
+        fail({ message: j?.error ?? 'server' });
+      }
+      return null;
+    } catch (e) {
+      if (e instanceof OnlineError) throw e;
+      return null;
+    }
+  }
+
+  async bossFinish(attemptId: string, damage: number, proof?: BattleProof): Promise<BossOutcome> {
+    type J = { damage: number; level: number; killed: boolean; boss_level: number; boss_hp: number };
+    const v = proof
+      ? await this.verified<J>({ kind: 'boss', id: Number(attemptId), damage, won: false, ...proof })
+      : null;
+    const j =
+      v ??
+      (await this.rpc<J>('boss_finish', {
+        p_attempt: Number(attemptId),
+        p_damage: Math.max(0, Math.floor(damage)),
+      }));
     return {
       damage: Number(j.damage),
       level: j.level,
@@ -570,12 +595,18 @@ export class SupabaseOnlineBackend implements OnlineBackend {
     });
     return { attemptId: String(j.attempt_id), seed: Number(j.seed) >>> 0, zone: j.zone, day: j.day };
   }
-  async warFinish(attemptId: string, damage: number, win: boolean): Promise<WarOutcome> {
-    const j = await this.rpc<{ points: number; kind: 'atk' | 'def' }>('war_finish', {
-      p_attempt: Number(attemptId),
-      p_damage: Math.max(0, Math.floor(damage)),
-      p_win: win,
-    });
+  async warFinish(attemptId: string, damage: number, win: boolean, proof?: BattleProof): Promise<WarOutcome> {
+    type J = { points: number; kind: 'atk' | 'def' };
+    const v = proof
+      ? await this.verified<J>({ kind: 'war', id: Number(attemptId), damage, won: win, ...proof })
+      : null;
+    const j =
+      v ??
+      (await this.rpc<J>('war_finish', {
+        p_attempt: Number(attemptId),
+        p_damage: Math.max(0, Math.floor(damage)),
+        p_win: win,
+      }));
     return { points: Number(j.points), kind: j.kind };
   }
   async claimWarIncome() {
@@ -698,8 +729,17 @@ export class SupabaseOnlineBackend implements OnlineBackend {
     }>('pvp_begin', { p_defender: defenderId });
     return { battleId: String(j.battle_id), seed: Number(j.seed) >>> 0, defender: this.toOpp(j.defender) };
   }
-  async pvpFinish(battleId: string, attackerWon: boolean): Promise<PvpOutcome> {
-    return this.rpc<PvpOutcome>('pvp_finish', { p_battle: Number(battleId), p_won: attackerWon });
+  async pvpFinish(battleId: string, attackerWon: boolean, proof?: BattleProof): Promise<PvpOutcome> {
+    const v = proof
+      ? await this.verified<PvpOutcome>({
+          kind: 'pvp',
+          id: Number(battleId),
+          damage: 0,
+          won: attackerWon,
+          ...proof,
+        })
+      : null;
+    return v ?? this.rpc<PvpOutcome>('pvp_finish', { p_battle: Number(battleId), p_won: attackerWon });
   }
   async playerCard(userId: string): Promise<PlayerCard> {
     const j = await this.rpc<{

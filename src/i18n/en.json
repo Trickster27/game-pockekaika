@@ -664,7 +664,8 @@
       "no_gold": "Not enough gold",
       "expired": "The attempt expired: more than 30 minutes passed",
       "no_attacks": "No attacks left today",
-      "self": "You can't attack yourself"
+      "self": "You can't attack yourself",
+      "verify_required": "Please update the game: reload the page"
     },
     "justNow": "just now",
     "statsErr": "Leaderboards and arena: couldn't send your data ({err}). Other players can't see you yet.",

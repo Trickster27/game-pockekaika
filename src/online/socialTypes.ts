@@ -98,7 +98,11 @@ export interface SocialApi {
   pvpState(): Promise<PvpState>;
   pvpRefresh(): Promise<PvpState>;
   pvpBegin(defenderId: string): Promise<PvpBattle>;
-  pvpFinish(battleId: string, attackerWon: boolean): Promise<PvpOutcome>;
+  pvpFinish(
+    battleId: string,
+    attackerWon: boolean,
+    proof?: import('./clanTypes').BattleProof,
+  ): Promise<PvpOutcome>;
   playerCard(userId: string): Promise<PlayerCard>;
 }
 
