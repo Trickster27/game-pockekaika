@@ -22,7 +22,7 @@ describe('герой друга в помощь', () => {
 
   it('демо-сервер: 3 раза в день, по разу от друга, другу — очки дружбы', () => {
     const sim = new SocialSim(emptySocialDB(), {
-      profile: (id) => ({
+      profile: (id: string) => ({
         id,
         nickname: id,
         friendCode: '',
