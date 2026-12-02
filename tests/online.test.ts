@@ -101,3 +101,17 @@ describe('демо-сервер', () => {
     );
   });
 });
+
+describe('пароль', () => {
+  it('сменить пароль: старый больше не подходит, новый — да; слабый и тот же — ошибка', async () => {
+    const b = new DemoOnlineBackend(mem(), { botDelayMs: 0 });
+    await b.signUp('pass@test.io', 'secret1', 'Пароль');
+    await expect(b.changePassword('123')).rejects.toMatchObject({ code: 'weak_password' });
+    await expect(b.changePassword('secret1')).rejects.toMatchObject({ code: 'same_password' });
+    await b.changePassword('secret2');
+    await b.signOut();
+    await expect(b.signIn('pass@test.io', 'secret1')).rejects.toBeInstanceOf(OnlineError);
+    await b.signIn('pass@test.io', 'secret2');
+    expect(await b.currentUserId()).toBeTruthy();
+  });
+});

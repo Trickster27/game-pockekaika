@@ -42,6 +42,8 @@ interface OnlineState {
   chatWith: string | null;
   chat: Message[];
   conflict: { remote: CloudSave; local: SaveSummary; cloud: SaveSummary } | null;
+  /** Игрок пришёл по ссылке «сменить пароль» из письма — показать окно нового пароля. */
+  recovery: boolean;
 }
 
 export const useOnline = create<OnlineState>(() => ({
@@ -58,6 +60,7 @@ export const useOnline = create<OnlineState>(() => ({
   chatWith: null,
   chat: [],
   conflict: null,
+  recovery: false,
 }));
 
 let backend: OnlineBackend | null = null;
@@ -114,6 +117,7 @@ export async function initOnline() {
     return;
   }
   set({ kind: backend.kind, ready: true });
+  backend.onPasswordRecovery(() => set({ recovery: true }));
   const uid = await backend.currentUserId().catch(() => null);
   if (uid) await afterLogin(uid);
   platform().lifecycle.onPause(() => void syncNow());
@@ -192,6 +196,16 @@ export async function signIn(email: string, password: string) {
 
 export async function resetPassword(email: string) {
   await backend!.resetPassword(email);
+}
+
+/** Новый пароль (из аккаунта или после ссылки из письма). */
+export async function changePassword(password: string) {
+  await backend!.changePassword(password);
+  set({ recovery: false });
+}
+
+export function dismissRecovery() {
+  set({ recovery: false });
 }
 
 export async function signOut() {

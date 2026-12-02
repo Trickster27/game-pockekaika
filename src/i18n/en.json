@@ -673,7 +673,10 @@
       "no_attacks": "No attacks left today",
       "self": "You can't attack yourself",
       "verify_required": "Please update the game: reload the page",
-      "helper_limit": "No more friend help today"
+      "helper_limit": "No more friend help today",
+      "same_password": "The new password is the same as the old one",
+      "weak_password": "Password is too weak: at least 6 characters",
+      "reauth": "For security, sign in again and repeat the password change"
     },
     "justNow": "just now",
     "statsErr": "Leaderboards and arena: couldn't send your data ({err}). Other players can't see you yet.",
@@ -683,7 +686,16 @@
     "forgot": "Forgot password?",
     "resetSent": "A password reset link was sent to your email",
     "needNet": "Signing in needs an internet connection",
-    "gateLoading": "Connecting…"
+    "gateLoading": "Connecting…",
+    "passTitle": "Change password",
+    "newPass": "New password",
+    "newPass2": "Repeat password",
+    "passMismatch": "Passwords do not match",
+    "passChanged": "Password changed",
+    "passSave": "Save password",
+    "recoveryTitle": "New password",
+    "recoveryText": "You came from the email link. Choose a new password — sign in with it from now on.",
+    "later": "Later"
   },
   "forge": {
     "title": "Clan Forge",

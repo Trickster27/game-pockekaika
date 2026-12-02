@@ -333,6 +333,19 @@ export class DemoOnlineBackend implements OnlineBackend {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) throw new OnlineError('invalid', 'Почта не подходит');
   }
 
+  async changePassword(password: string) {
+    if (password.length < 6) throw new OnlineError('weak_password');
+    const db = this.load();
+    const a = db.accounts.find((x) => x.id === db.session);
+    if (!a) throw new OnlineError('auth');
+    if (a.pass === hash(password)) throw new OnlineError('same_password');
+    a.pass = hash(password);
+    this.save(db);
+  }
+
+  /** В демо писем нет — восстановления по ссылке тоже. */
+  onPasswordRecovery() {}
+
   /** В демо обнуления не было. */
   async claimResetGift() {
     return null;

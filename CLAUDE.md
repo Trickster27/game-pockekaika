@@ -22,7 +22,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 380 тестов, ~4 с
+npx vitest run         # 381 тест, ~4 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -140,6 +140,9 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
   3 раза в день, по разу от друга; другу +10 очков дружбы. Очки и лавка — `FriendPoints` на экране друзей (`game/friends.ts`).
 - **Новости клана в чате** (0009): штурм/оборона зоны (`warAtk/warDef`), захват/потеря/удержание (`zoneTaken/zoneLost/zoneHeld`),
   мощный удар по Стражу (`bossHit`, ≥20% здоровья). Текст — `systemText` в `state/clan.ts` (зоны по названию, числа коротко).
+- **Пароль**: «Забыли пароль?» на экране входа шлёт письмо (`resetPassword`, ссылка ведёт на `VITE_SITE_URL` — из приложения
+  на телефоне свой адрес не открыть); по ссылке приходит событие `PASSWORD_RECOVERY` → окно `RecoveryModal`; смена пароля в аккаунте —
+  `PasswordForm` (`changePassword` → `auth.updateUser`). Письма Supabase без своего SMTP уходят только участникам проекта.
 - **Онлайн**: `src/online/supabase.ts` (настоящий), `demo.ts` + `*Sim.ts` (демо). Статистику для арены и
   рейтингов сервер собирает из облачного сейва триггером `saves_to_stats` (миграция 0005).
 - **Арт**: генерируется Python-скриптами `tools/art/` (`kit.py` — система риггинга, модули фракций/мобов).

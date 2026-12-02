@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { AuthGate } from './components/AuthGate';
+import { RecoveryModal } from './components/PasswordForm';
 import { FeatureUnlock } from './components/FeatureUnlock';
 import { useOnline } from '@/state/online';
 import { refreshClan } from '@/state/clan';
@@ -208,6 +209,7 @@ export function App() {
       {full ? <div /> : <BottomNav />}
       {!full && <IdleModal />}
       <ConflictModal />
+      <RecoveryModal />
       <SummaryModal />
       <Tutorial />
       <StoryGate />

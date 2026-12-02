@@ -8,6 +8,7 @@ import { formatDuration, useNow } from '../hooks';
 import './screens.css';
 import './heroes.css';
 import './online.css';
+import { PasswordForm } from '../components/PasswordForm';
 
 export default function AccountScreen() {
   const t = useT();
@@ -103,6 +104,10 @@ export default function AccountScreen() {
               {err && <p className="err">{err}</p>}
             </section>
           )}
+          <section className="card form">
+            <b>{t('online.passTitle')}</b>
+            <PasswordForm />
+          </section>
           <section className="card form">
             <b>{t('online.sync')}</b>
             <span className="screen-sub" style={{ margin: 0 }}>

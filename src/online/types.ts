@@ -66,7 +66,10 @@ export type OnlineErrorCode =
   | 'no_attacks'
   | 'self'
   | 'verify_required'
-  | 'helper_limit';
+  | 'helper_limit'
+  | 'same_password'
+  | 'weak_password'
+  | 'reauth';
 
 /** Коды, которые сервер присылает текстом исключения. */
 export const SERVER_ERROR_CODES: readonly OnlineErrorCode[] = [
@@ -89,6 +92,9 @@ export const SERVER_ERROR_CODES: readonly OnlineErrorCode[] = [
   'self',
   'verify_required',
   'helper_limit',
+  'same_password',
+  'weak_password',
+  'reauth',
 ];
 
 export class OnlineError extends Error {
@@ -109,6 +115,10 @@ export interface OnlineBackend extends ClanApi, SocialApi {
   signOut(): Promise<void>;
   /** Письмо со ссылкой для смены пароля. */
   resetPassword(email: string): Promise<void>;
+  /** Новый пароль для вошедшего игрока (и после перехода по ссылке из письма). */
+  changePassword(password: string): Promise<void>;
+  /** Игрок пришёл по ссылке восстановления пароля: нужно предложить задать новый. */
+  onPasswordRecovery(cb: () => void): void;
   /**
    * Подарок за обнуление прогресса: сервер отдаёт id обнуления один раз (потом null).
    * Пока подарок не забран, сервер не принимает сейв и статистику — старый прогресс не вернётся.

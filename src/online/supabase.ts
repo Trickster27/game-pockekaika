@@ -153,13 +153,49 @@ const toClanMsg = (m: ClanMsgJson): ClanMessage => ({
   at: Date.parse(m.created_at),
 });
 
+/**
+ * Ссылка из письма «сменить пароль» приводит в игру с меткой type=recovery в адресе. Запоминаем её до того,
+ * как клиент Supabase заберёт токен из адреса и почистит его.
+ */
+const RECOVERY_IN_URL =
+  typeof location !== 'undefined' && /type=recovery/.test(location.hash + location.search);
+/** Куда вести ссылку из письма: сайт игры (в приложении на телефоне свой адрес https://localhost не откроется). */
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) || '';
+
 /** Бэкенд на Supabase: Auth (почта+пароль), Postgres с RLS (supabase/migrations), Realtime для чата. */
 export class SupabaseOnlineBackend implements OnlineBackend {
   readonly kind = 'supabase' as const;
   private sb: SupabaseClient;
 
+  private recovery = RECOVERY_IN_URL;
+  private recoveryCb: (() => void) | null = null;
+
   constructor(url: string, anonKey: string) {
     this.sb = createClient(url, anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+    this.sb.auth.onAuthStateChange((event) => {
+      if (event !== 'PASSWORD_RECOVERY') return;
+      this.recovery = true;
+      this.recoveryCb?.();
+    });
+  }
+
+  onPasswordRecovery(cb: () => void) {
+    this.recoveryCb = cb;
+    if (this.recovery) cb();
+  }
+
+  async changePassword(password: string) {
+    if (password.length < 6) throw new OnlineError('weak_password');
+    const { error } = await this.sb.auth.updateUser({ password });
+    if (!error) {
+      this.recovery = false;
+      return;
+    }
+    const m = error.message.toLowerCase();
+    if (m.includes('different from the old')) throw new OnlineError('same_password');
+    if (m.includes('reauthentication') || m.includes('recent')) throw new OnlineError('reauth');
+    if (m.includes('weak') || m.includes('at least')) throw new OnlineError('weak_password', error.message);
+    throw new OnlineError('invalid', error.message);
   }
 
   private async uid(): Promise<string> {
@@ -225,8 +261,10 @@ export class SupabaseOnlineBackend implements OnlineBackend {
   }
 
   async resetPassword(email: string) {
+    const here = location.origin + location.pathname;
     const { error } = await this.sb.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: location.origin + location.pathname,
+      // На сайте — тот же адрес, в приложении (https://localhost) — сайт игры.
+      redirectTo: SITE_URL && !/^https?:\/\/localhost/.test(location.origin) ? here : SITE_URL || here,
     });
     if (error) throw new OnlineError('invalid', error.message);
   }
