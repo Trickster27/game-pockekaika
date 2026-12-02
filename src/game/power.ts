@@ -6,12 +6,24 @@ import type { OwnedHero, SaveData } from '@/save/schema';
 import { teamHeroes } from './battleSetup';
 import { applyGear, gearBonus, heroItems } from './gear';
 import { depthBonus, mergeBonus } from './depth';
+import { researchValue } from './research';
 
 /** Характеристики героя; если передан сейв — вместе со снаряжением. */
 export function heroStats(h: OwnedHero, save?: SaveData) {
   const d = heroDef(h.heroId);
   const s = statsAt(baseStats(d.role, d.rarity, d.mod), h.level, h.stars, h.awaken, h.bond ?? 0);
-  return save ? applyGear(s, mergeBonus(gearBonus(heroItems(save, h.uid)), depthBonus(save, h))) : s;
+  if (!save) return s;
+  const g = applyGear(s, mergeBonus(gearBonus(heroItems(save, h.uid)), depthBonus(save, h)));
+  // Ратные исследования Архива входят в силу (как и в бою — через heroSpec).
+  if (!save.research) return g;
+  const k = (id: 'atk' | 'hp' | 'def') => 1 + researchValue(save, id);
+  return {
+    ...g,
+    atk: Math.round(g.atk * k('atk')),
+    hp: Math.round(g.hp * k('hp')),
+    def: Math.round(g.def * k('def')),
+    critRate: g.critRate + researchValue(save, 'crit'),
+  };
 }
 
 export function heroPower(h: OwnedHero, save?: SaveData): number {

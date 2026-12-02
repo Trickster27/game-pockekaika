@@ -8268,8 +8268,8 @@ var fe = {
 	storm: .06,
 	blast: .06,
 	riftPhase: .25,
-	glassNormal: .7,
-	glassCrit: 1.3,
+	glassNormal: .85,
+	glassCrit: 1.35,
 	split: .3,
 	rootsRaise: .5
 }, pe = [

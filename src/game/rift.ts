@@ -9,6 +9,7 @@ import {
   RIFT_SHOP,
   echoDef,
   riftEnemyLevel,
+  riftTeamRank,
   riftEventAt,
   riftLaw,
   riftMap,
@@ -224,8 +225,13 @@ export function riftBattleSetup(
     ...run.echoes.map((id) => ({ id, effect: echoDef(id)!.effect, power: 1 })),
   ];
   if (allies[0] && relics.length) allies[0].relics = relics;
-  const teamLevel = Math.round(heroes.reduce((a, h) => a + h.level, 0) / Math.max(1, heroes.length));
-  const waves = riftWaves(st.week, node, teamLevel);
+  // Сила врагов — по всему отряду вылазки (и павшим тоже: нельзя «облегчить» Разлом, оставив слабых).
+  const all = run.team
+    .map((uid) => save.heroes.find((h) => h.uid === uid))
+    .filter((h): h is NonNullable<typeof h> => !!h);
+  const teamLevel = Math.round(riftTeamRank(all));
+  // Каждый отголосок делает Разлом злее: враги +2 уровня за отголосок.
+  const waves = riftWaves(st.week, node, teamLevel + run.echoes.length * 2);
   return { allies, waves: waves.map((w) => w.map(enemySpec)), seed, mech: riftLaw(st.week) };
 }
 
@@ -268,13 +274,19 @@ export function riftWaves(week: number, node: RiftNode, teamLevel: number): Stag
             level: lv + 2,
             boss: true,
             ccImmune: true,
-            ...(node.kind === 'heart' ? { enrage: 0.04 } : {}),
+            // Ярость: босс глубин с каждым ходом сильнее — затяжная оборона не спасает.
+            enrage: node.kind === 'heart' ? 0.08 : 0.06,
           },
           { id: rng.pick(minions), level: lv, tier: 'champion' },
         ],
       ];
-    default:
-      return [wave(3, 'normal'), wave(node.layer >= 3 ? 4 : 3, node.layer >= 6 ? 'elite' : 'normal')];
+    default: {
+      // Глубже — сильнее состав: с 4-го яруса элита, с 8-го во второй волне чемпион.
+      const t1: StageEnemy['tier'] = node.layer >= 3 ? 'elite' : 'normal';
+      const w2 = wave(node.layer >= 3 ? 4 : 3, node.layer >= 6 ? 'elite' : 'normal');
+      if (node.layer >= 7) w2[0] = { ...w2[0]!, tier: 'champion' };
+      return [wave(3, t1), w2];
+    }
   }
 }
 

@@ -8,6 +8,7 @@ import {
   taleWeek,
   type TaleDef,
 } from '@/content/tales';
+import { riftTeamRank } from '@/content/rift';
 import type { BattleResult, BattleSetup } from '@/core/battle';
 import type { SaveData } from '@/save/schema';
 import { makeSetup, teamHeroes, teamSpecs } from './battleSetup';
@@ -57,7 +58,7 @@ export function taleBegin(save: SaveData, act: number, now: number, seed: number
     if (save.currencies.energy < TALE_REPLAY_ENERGY) return 'energy';
     save.currencies.energy -= TALE_REPLAY_ENERGY;
   }
-  const lvl = Math.round(team.reduce((a, h) => a + h.level, 0) / team.length);
+  const lvl = Math.round(riftTeamRank(team));
   return makeSetup(teamSpecs(save), taleWaves(tale, act, lvl), seed, tale.law);
 }
 

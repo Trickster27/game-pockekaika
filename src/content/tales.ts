@@ -421,10 +421,15 @@ export const TALE_SHOP: TaleShopItem[] = [
   { id: 'gold', price: 40, limit: 10, reward: { gold: 30_000 } },
 ];
 
+/** Подобрано симуляцией: месячный отряд проходит всё, недельный — первые акты, босс для него испытание. */
+export const TALE_SCALE = { base: 0, perAct: 6, boss: 10, enrage: 0.07 };
+
 /** Враги акта: от уровня отряда, к боссу — сильнее. */
 export function taleWaves(tale: TaleDef, act: number, teamLevel: number): StageEnemy[][] {
   const rng = new Rng(hashSeed(`tale:${tale.id}:${act}`));
-  const lv = Math.max(8, Math.round(teamLevel - 2 + act * 2));
+  // teamLevel — ранг отряда (уровень + звёзды + пробуждение, см. riftTeamRank): сказание по силам любому,
+  // первые акты — разминка, босс — испытание (подобрано симуляцией).
+  const lv = Math.max(8, Math.round(teamLevel + TALE_SCALE.base + act * TALE_SCALE.perAct));
   const pick = () => rng.pick(tale.minions);
   const wave = (k: number, tier: StageEnemy['tier']): StageEnemy[] =>
     Array.from({ length: k }, () => ({ id: pick(), level: lv, tier }));
@@ -433,7 +438,7 @@ export function taleWaves(tale: TaleDef, act: number, teamLevel: number): StageE
       wave(3, 'elite'),
       [
         { id: pick(), level: lv, tier: 'champion' },
-        { id: tale.boss, level: lv + 3, boss: true, ccImmune: true },
+        { id: tale.boss, level: lv + TALE_SCALE.boss, boss: true, ccImmune: true, enrage: TALE_SCALE.enrage },
         { id: pick(), level: lv, tier: 'champion' },
       ],
     ];

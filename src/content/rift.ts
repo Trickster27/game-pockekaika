@@ -46,49 +46,49 @@ export const ECHOES: EchoDef[] = [
     rarity: 'common',
     icon: '⚔',
     name: { ru: 'Искра ярости', en: 'Spark of Fury' },
-    effect: { kind: 'stat', stat: 'atk', v: 0.08 },
+    effect: { kind: 'stat', stat: 'atk', v: 0.06 },
   },
   {
     id: 'e_bark',
     rarity: 'common',
     icon: '🛡',
     name: { ru: 'Кора терпения', en: 'Bark of Patience' },
-    effect: { kind: 'stat', stat: 'def', v: 0.1 },
+    effect: { kind: 'stat', stat: 'def', v: 0.08 },
   },
   {
     id: 'e_sap',
     rarity: 'common',
     icon: '❤',
     name: { ru: 'Сок корней', en: 'Root Sap' },
-    effect: { kind: 'stat', stat: 'hp', v: 0.1 },
+    effect: { kind: 'stat', stat: 'hp', v: 0.08 },
   },
   {
     id: 'e_wind',
     rarity: 'common',
     icon: '💨',
     name: { ru: 'Попутный ветер', en: 'Tailwind' },
-    effect: { kind: 'startTm', v: 0.12 },
+    effect: { kind: 'startTm', v: 0.1 },
   },
   {
     id: 'e_veil',
     rarity: 'common',
     icon: '🌫',
     name: { ru: 'Обрывок вуали', en: 'Veil Scrap' },
-    effect: { kind: 'startShield', v: 0.08 },
+    effect: { kind: 'startShield', v: 0.06 },
   },
   {
     id: 'e_eye',
     rarity: 'common',
     icon: '👁',
     name: { ru: 'Зоркий глаз', en: 'Keen Eye' },
-    effect: { kind: 'stat', stat: 'critRate', v: 0.06 },
+    effect: { kind: 'stat', stat: 'critRate', v: 0.05 },
   },
   {
     id: 'e_thorn',
     rarity: 'common',
     icon: '🌵',
     name: { ru: 'Колючая броня', en: 'Thorny Mail' },
-    effect: { kind: 'thorns', v: 0.08 },
+    effect: { kind: 'thorns', v: 0.06 },
   },
   {
     id: 'e_dew',
@@ -103,56 +103,56 @@ export const ECHOES: EchoDef[] = [
     rarity: 'rare',
     icon: '🩸',
     name: { ru: 'Голод Разлома', en: 'Rift Hunger' },
-    effect: { kind: 'lifesteal', v: 0.1 },
+    effect: { kind: 'lifesteal', v: 0.07 },
   },
   {
     id: 'r_coup',
     rarity: 'rare',
     icon: '🗡',
     name: { ru: 'Удар милосердия', en: 'Coup de Grâce' },
-    effect: { kind: 'execute', v: 0.3 },
+    effect: { kind: 'execute', v: 0.2 },
   },
   {
     id: 'r_feast',
     rarity: 'rare',
     icon: '🍖',
     name: { ru: 'Пир победителя', en: "Victor's Feast" },
-    effect: { kind: 'killHeal', v: 0.06 },
+    effect: { kind: 'killHeal', v: 0.04 },
   },
   {
     id: 'r_cinder',
     rarity: 'rare',
     icon: '🔥',
     name: { ru: 'Тлеющий клинок', en: 'Cinder Blade' },
-    effect: { kind: 'critBurn', v: 0.5 },
+    effect: { kind: 'critBurn', v: 0.35 },
   },
   {
     id: 'r_giant',
     rarity: 'rare',
     icon: '👑',
     name: { ru: 'Сокрушитель гигантов', en: 'Giant Slayer' },
-    effect: { kind: 'bossDmg', v: 0.2 },
+    effect: { kind: 'bossDmg', v: 0.12 },
   },
   {
     id: 'r_gale',
     rarity: 'rare',
     icon: '🌪',
     name: { ru: 'Шквал', en: 'Gale' },
-    effect: { kind: 'stat', stat: 'spd', v: 10 },
+    effect: { kind: 'stat', stat: 'spd', v: 6 },
   },
   {
     id: 'r_edge',
     rarity: 'rare',
     icon: '✴',
     name: { ru: 'Острая грань', en: 'Keen Edge' },
-    effect: { kind: 'stat', stat: 'critDmg', v: 0.25 },
+    effect: { kind: 'stat', stat: 'critDmg', v: 0.18 },
   },
   {
     id: 'r_might',
     rarity: 'rare',
     icon: '💪',
     name: { ru: 'Сила глубин', en: 'Might of the Deep' },
-    effect: { kind: 'stat', stat: 'atk', v: 0.15 },
+    effect: { kind: 'stat', stat: 'atk', v: 0.1 },
   },
   // эпические
   {
@@ -160,35 +160,35 @@ export const ECHOES: EchoDef[] = [
     rarity: 'epic',
     icon: '🕊',
     name: { ru: 'Перо феникса', en: 'Phoenix Feather' },
-    effect: { kind: 'guardian', v: 0.5 },
+    effect: { kind: 'guardian', v: 0.35 },
   },
   {
     id: 'x_bulwark',
     rarity: 'epic',
     icon: '🏰',
     name: { ru: 'Бастион', en: 'Bulwark' },
-    effect: { kind: 'startShield', v: 0.22 },
+    effect: { kind: 'startShield', v: 0.15 },
   },
   {
     id: 'x_rush',
     rarity: 'epic',
     icon: '⚡',
     name: { ru: 'Первый удар', en: 'First Strike' },
-    effect: { kind: 'startTm', v: 0.35 },
+    effect: { kind: 'startTm', v: 0.25 },
   },
   {
     id: 'x_wrath',
     rarity: 'epic',
     icon: '☄',
     name: { ru: 'Гнев Солнца', en: 'Wrath of the Sun' },
-    effect: { kind: 'stat', stat: 'atk', v: 0.28 },
+    effect: { kind: 'stat', stat: 'atk', v: 0.18 },
   },
   {
     id: 'x_vamp',
     rarity: 'epic',
     icon: '🦇',
     name: { ru: 'Кровавая луна', en: 'Blood Moon' },
-    effect: { kind: 'lifesteal', v: 0.2 },
+    effect: { kind: 'lifesteal', v: 0.12 },
   },
 ];
 
@@ -274,7 +274,24 @@ export function riftEventAt(week: number, nodeId: string): RiftEventId {
 }
 
 /** Сила врагов на ярусе: от уровня отряда, +1,4 уровня за ярус. */
+/** Подобрано симуляцией: неделя игры — глубина 5–7, месяц — 8–12, три месяца — до конца. */
+export const RIFT_SCALE = { perLayer: 5, elite: 8, guardian: 16, heart: 30 };
 export function riftEnemyLevel(teamLevel: number, layer: number, kind: RiftNodeKind): number {
-  const bonus = kind === 'elite' ? 3 : kind === 'guardian' ? 5 : kind === 'heart' ? 8 : 0;
-  return Math.max(5, Math.round(teamLevel - 3 + layer * 1.4 + bonus));
+  const bonus =
+    kind === 'elite'
+      ? RIFT_SCALE.elite
+      : kind === 'guardian'
+        ? RIFT_SCALE.guardian
+        : kind === 'heart'
+          ? RIFT_SCALE.heart
+          : 0;
+  return Math.max(5, Math.round(teamLevel + 2 + layer * RIFT_SCALE.perLayer + bonus));
+}
+
+/** «Ранг» отряда для силы врагов Разлома: уровень, звёзды и пробуждение (звёзды дают героям больше, чем уровни). */
+export function riftTeamRank(heroes: { level: number; stars: number; awaken?: number }[]): number {
+  if (!heroes.length) return 1;
+  const avg = (f: (h: { level: number; stars: number; awaken?: number }) => number) =>
+    heroes.reduce((a, h) => a + f(h), 0) / heroes.length;
+  return avg((h) => h.level) + (avg((h) => h.stars) - 3) * 8 + avg((h) => h.awaken ?? 0) * 6;
 }

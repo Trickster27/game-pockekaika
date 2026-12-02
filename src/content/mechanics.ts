@@ -103,8 +103,8 @@ export const MECHS: MechDef[] = [
     icon: '💎',
     name: { ru: 'Стеклянные панцири', en: 'Glass Shells' },
     desc: {
-      ru: 'Обычные удары по врагам слабее на 30%, критические — сильнее на 30%.',
-      en: 'Normal hits deal 30% less to enemies, critical hits 30% more.',
+      ru: 'Обычные удары по врагам слабее на 15%, критические — сильнее на 35%.',
+      en: 'Normal hits deal 15% less to enemies, critical hits 35% more.',
     },
     phase: {
       ru: 'Панцирь босса трескается: защита ниже, атака выше.',
@@ -164,8 +164,8 @@ export const MECH = {
   storm: 0.06,
   blast: 0.06,
   riftPhase: 0.25,
-  glassNormal: 0.7,
-  glassCrit: 1.3,
+  glassNormal: 0.85,
+  glassCrit: 1.35,
   split: 0.3,
   rootsRaise: 0.5,
 } as const;
