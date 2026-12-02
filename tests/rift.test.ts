@@ -151,7 +151,9 @@ describe('Глубины Разлома: вылазка', () => {
       best: 8,
       claimed: [0, 1],
     };
-    const m = migrate(old);
+    const m = migrate(old) as unknown as {
+      rift: { paid: number[]; circle: number; run: { circle: number } | null };
+    };
     expect(m.rift.paid).toEqual([1, 1, 0]);
     expect(m.rift.circle).toBe(1);
     expect(m.rift.run?.circle).toBe(1);
