@@ -137,6 +137,62 @@
 .stage-panel h3 {
   font-size: 19px;
 }
+.stage-panel__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.stage-panel__head > span {
+  display: grid;
+  min-width: 0;
+}
+.stage-panel__head h3 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stage-panel__head i {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+.stage-panel__head i.ok {
+  color: var(--green);
+}
+.stage-panel__head i.low {
+  color: #ff7a6a;
+}
+.stage-panel__chev {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  color: var(--gold);
+  font-size: 13px;
+}
+.stage-panel--mini {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 8px 10px 8px 12px;
+}
+.stage-panel--mini h3 {
+  font-size: 16px;
+}
+.stage-panel--mini > .btn {
+  min-height: 40px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
 .stage-panel small {
   color: var(--gold);
   font-size: 11px;

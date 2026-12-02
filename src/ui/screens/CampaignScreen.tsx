@@ -20,7 +20,7 @@ import {
   teamPower,
 } from '@/game';
 import { RewardChips } from '../components/RewardChips';
-import { formatNumber, useI18n, useT } from '@/i18n';
+import { formatCompact, formatNumber, useI18n, useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { canSweepStage, startCampaignStage, sweepCampaignStage } from '@/state/actions';
 import { SweepButtons } from '../components/SummaryModal';
@@ -63,6 +63,12 @@ export default function CampaignScreen() {
   const cur = currentStage(save);
   const [chapter, setChapter] = useState(cur.chapter);
   const [selId, setSelId] = useState<string>(cur.id);
+  // Панель этапа свёрнута в полоску; раскрывается нажатием на этап на карте.
+  const [panelOpen, setPanelOpen] = useState(false);
+  const pick = (id: string) => {
+    setPanelOpen((o) => (id === selId ? !o : true));
+    setSelId(id);
+  };
   const [chron, setChron] = useState(false);
   const ch = CHAPTERS[chapter - 1]!;
   const color = CHAPTER_COLOR[chapter - 1]!;
@@ -89,6 +95,7 @@ export default function CampaignScreen() {
       [...first].reverse().find((s) => isStageUnlocked(save, s.id)) ??
       first[0]!;
     setSelId(target.id);
+    setPanelOpen(false);
   };
 
   return (
@@ -129,7 +136,7 @@ export default function CampaignScreen() {
             color={color}
             selected={s.id === selId}
             current={s.id === cur.id}
-            onPick={() => setSelId(s.id)}
+            onPick={() => pick(s.id)}
           />
         ))}
       </div>
@@ -158,7 +165,7 @@ export default function CampaignScreen() {
                         color={b.path === 'dawn' ? '#f0c860' : '#ff6a4a'}
                         selected={s.id === selId}
                         current={false}
-                        onPick={() => setSelId(s.id)}
+                        onPick={() => pick(s.id)}
                       />
                     ))}
                   </div>
@@ -176,7 +183,15 @@ export default function CampaignScreen() {
           })}
         </section>
       )}
-      {sel && <StagePanel stage={sel} teamPow={tp} />}
+      {sel && (
+        <StagePanel
+          key={sel.id}
+          stage={sel}
+          teamPow={tp}
+          open={panelOpen}
+          onToggle={() => setPanelOpen((o) => !o)}
+        />
+      )}
     </>
   );
 }
@@ -313,7 +328,17 @@ function StageNode(props: {
   );
 }
 
-function StagePanel({ stage, teamPow }: { stage: StageDef; teamPow: number }) {
+function StagePanel({
+  stage,
+  teamPow,
+  open,
+  onToggle,
+}: {
+  stage: StageDef;
+  teamPow: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const t = useT();
   const save = useGame((s) => s.save)!;
   const go = useGame((s) => s.go);
@@ -327,15 +352,47 @@ function StagePanel({ stage, teamPow }: { stage: StageDef; teamPow: number }) {
       for (const e of w) if (!m.has(e.id)) m.set(e.id, { id: e.id, level: e.level, boss: !!e.boss });
     return [...m.values()];
   }, [stage]);
-  return (
-    <section className="stage-panel">
-      <div>
+  const fight = () => {
+    if (!unlocked) return showToast(t('campaign.stageLocked'));
+    platform().haptics.impact('medium');
+    startCampaignStage(stage.id);
+  };
+  const head = (
+    <button
+      type="button"
+      className="stage-panel__head"
+      aria-expanded={open}
+      aria-label={open ? t('campaign.collapse') : t('campaign.expand')}
+      onClick={onToggle}
+    >
+      <span>
         <small>
           {stage.id} · {t('campaign.wave', { n: stage.waves.length })}
           {stage.boss ? ` · ${t('campaign.boss')}` : ''}
         </small>
         <h3>{stage.name}</h3>
-      </div>
+      </span>
+      <i
+        className={teamPow >= need ? 'ok' : 'low'}
+        title={t('campaign.needPower', { n: formatNumber(need) })}
+      >
+        ⚔ {formatCompact(need)}
+      </i>
+      <b className="stage-panel__chev">{open ? '▾' : '▴'}</b>
+    </button>
+  );
+  if (!open)
+    return (
+      <section className="stage-panel stage-panel--mini">
+        {head}
+        <button type="button" className="btn btn--gold" disabled={!unlocked} onClick={fight}>
+          <IconEnergy /> {stage.energy}
+        </button>
+      </section>
+    );
+  return (
+    <section className="stage-panel">
+      {head}
       <div className="foes">
         {foes.map((f) => {
           const d = enemyDef(f.id);
@@ -377,16 +434,7 @@ function StagePanel({ stage, teamPow }: { stage: StageDef; teamPow: number }) {
         <button type="button" className="btn" onClick={() => go('team')}>
           {t('campaign.team')}
         </button>
-        <button
-          type="button"
-          className="btn btn--gold"
-          disabled={!unlocked}
-          onClick={() => {
-            if (!unlocked) return showToast(t('campaign.stageLocked'));
-            platform().haptics.impact('medium');
-            startCampaignStage(stage.id);
-          }}
-        >
+        <button type="button" className="btn btn--gold" disabled={!unlocked} onClick={fight}>
           {t('campaign.fight')} · <IconEnergy /> {stage.energy}
         </button>
       </div>

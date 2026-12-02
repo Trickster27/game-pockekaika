@@ -164,6 +164,8 @@
     "firstClear": "First clear",
     "power": "Team power",
     "fight": "Fight",
+    "expand": "Stage details",
+    "collapse": "Collapse",
     "energy": "⚡ {n}",
     "team": "Team",
     "boss": "Boss",
