@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 326 тестов, ~3 с
+npx vitest run         # 331 тест, ~3 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -48,7 +48,7 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 
 ## Важные места в коде
 
-- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 22` (v22: `relics` — реликварий; v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
+- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 23` (v23: `rift` — Глубины Разлома; v22: `relics` — реликварий; v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
   нормализация в `validate.ts`, тест на миграцию. v18: `OwnedHero.awaken` (0–3, вместо флага `awakened`),
   `awakenAt` (идёт ритуал), `bond` (узы 0–5), `locked`; `sanctum`; материалы `soulEssence`, `awakenSigil`.
   Импорта/экспорта сейва в настройках больше нет — прогресс только в аккаунте.
@@ -73,6 +73,9 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 - **Осколки Зари** (`content/relics.ts`, `game/relics.ts`, экран `RelicsScreen`): 12 реликвий отряда, грани Заря/Пепел
   (резонанс с Путём ×1,4), сияние 1–5, созвездия, 3 гнезда по главам 1/3/5. Осколок «открыт» по условию (босс главы,
   тропа, этаж башни) — отдельной выдачи нет. В бой попадают через лидера: `teamSpecs` → `UnitSpec.relics` → `initRelics`.
+- **Глубины Разлома** (`content/rift.ts`, `game/rift.ts`, `state/rift.ts`, экран `RiftScreen`): недельный маршрут 12 ярусов
+  (`riftMap(week)`), здоровье между боями (`BattleResult.alliesHp`), отголоски — те же `RelicEffect`, что у осколков,
+  закон недели (`riftLaw`), события/привал/лавка через `run.pending`, награды за глубину 4/8/12 раз в неделю.
 - **Автоподбор снаряжения**: стиль героя выводится из навыков (`heroStyle` в `gearPlus.ts`), веса — `STYLE_WEIGHTS`.
 - **Облик сетов**: узор и эмблема сета — `src/ui/components/SetArt.tsx`.
 - **Состав в бой**: всегда `teamSpecs(save)` из `src/game/battleSetup.ts` — он добавляет ауру лидера

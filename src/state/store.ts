@@ -31,6 +31,7 @@ export type ScreenId =
   | 'fusion'
   | 'sanctum'
   | 'relics'
+  | 'rift'
   | 'events'
   | 'chat'
   | 'settings'

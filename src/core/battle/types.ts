@@ -163,6 +163,8 @@ export interface BattleResult {
   damageBy?: Record<string, number>;
   /** Сколько ходов сделал босс (для боя на время). */
   bossTurns?: number;
+  /** Доля здоровья союзников в конце боя (по порядку в setup.allies; 0 — пал). */
+  alliesHp?: number[];
   /** Игрок сам вышел из боя. */
   surrendered?: boolean;
   /** Статистика по каждому бойцу (союзники и все враги всех волн). */

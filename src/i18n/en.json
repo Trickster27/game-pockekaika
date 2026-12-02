@@ -85,7 +85,10 @@
       "expBusy": "All parties away",
       "raid": "Raid",
       "raidLeft": "Attempts: {n}",
-      "raidDone": "Damage: {n}"
+      "raidDone": "Damage: {n}",
+      "rift": "Rift Depths",
+      "riftOn": "Layer {n} — continue",
+      "riftBest": "Week depth: {n}/12"
     }
   },
   "battle": {
@@ -1844,5 +1847,110 @@
     "teamOpen": "Open",
     "found": "Shard of Dawn found",
     "slotOpened": "Reliquary socket unlocked"
+  },
+  "rift": {
+    "title": "Rift Depths",
+    "hint": "A weekly descent into the Rift. The team goes all the way: health does not recover between fights, the fallen stay fallen. Choose your path at forks, collect echoes and reach the Heart of the Rift.",
+    "resetIn": "New route in {time}",
+    "best": "Best depth: {n}/{max}",
+    "depth": "Depth {n}",
+    "startTitle": "Expedition team",
+    "startText": "Your current team from the Team screen goes into the Rift. The weekly route is the same for everyone; you can start over.",
+    "start": "Start the descent",
+    "noEchoes": "No echoes yet",
+    "abandon": "Abandon the run",
+    "abandonAsk": "Abandon the run? Echoes and coins will be lost; your best depth is kept.",
+    "close": "Close",
+    "wonTitle": "The Heart of the Rift has fallen",
+    "wonText": "The team cleared all {n} layers. The Rift will be quiet until next week.",
+    "lostTitle": "The team has fallen",
+    "lostText": "You reached layer {n}. Best depth and rewards are kept — you can start over.",
+    "pickTitle": "Echo",
+    "pickHint": "Pick one: it lasts until the end of the run.",
+    "skipPick": "Decline (+15 ◈)",
+    "campText": "A quiet spot by the rift. Bind everyone’s wounds or raise one of the fallen.",
+    "campHeal": "Heal everyone by {n}%",
+    "campRevive": "Raise the fallen ({n}% HP)",
+    "leave": "Leave",
+    "coins": "Rift coins",
+    "lost": "The run is over",
+    "won": "The Heart of the Rift has fallen!",
+    "layerN": "Layer {n}",
+    "gotEcho": "Echo: {name}",
+    "kind": {
+      "battle": "Battle",
+      "elite": "Elite",
+      "event": "Event",
+      "camp": "Camp",
+      "shop": "Shop",
+      "treasure": "Treasury",
+      "guardian": "Depth Guardian",
+      "heart": "Heart of the Rift"
+    },
+    "rarity": {
+      "common": "common",
+      "rare": "rare",
+      "epic": "epic"
+    },
+    "shop": {
+      "heal": "Heal all 30%",
+      "revive": "Raise the fallen (40%)",
+      "echo": "Random echo",
+      "rareEcho": "Rare echo"
+    },
+    "note": {
+      "healed": "Wounds have closed",
+      "left": "You walked past",
+      "revived": "The fallen rejoins the team",
+      "coins": "+30 ◈",
+      "trap": "A trap! The team is hurt",
+      "": ""
+    },
+    "err": {
+      "noTeam": "No heroes in the team",
+      "active": "A run is already underway",
+      "unreachable": "You cannot get there",
+      "pending": "Finish the current step first",
+      "coins": "Not enough Rift coins",
+      "none": "Not possible"
+    },
+    "ev": {
+      "spring": {
+        "title": "Starry Spring",
+        "text": "Water flows from a crack, reflecting stars long gone from the sky.",
+        "a": "Drink (heal 30%)",
+        "b": "Fill a flask (common echo)"
+      },
+      "merchant": {
+        "title": "Shadow Merchant",
+        "text": "A faceless being lays out other people’s memories on a stone. “Thirty coins and one is yours.”",
+        "a": "Buy (30 ◈, rare echo)",
+        "b": "Walk past"
+      },
+      "fallen": {
+        "title": "Fallen Keeper",
+        "text": "A Keeper from a past expedition sits by the wall. Still breathing — or is it his shield still glowing?",
+        "a": "Help (raise the fallen or +30 ◈)",
+        "b": "Take his shield (echo)"
+      },
+      "voice": {
+        "title": "Voice from the Rift",
+        "text": "“Light or flame?” asks the voice. It speaks with the voice of the Sun.",
+        "a": "Light (heal and dew)",
+        "b": "Flame (−15% HP, epic echo)"
+      },
+      "chest": {
+        "title": "Mist Chest",
+        "text": "The chest is wrapped in fog. Something glimmers inside — or someone is waiting.",
+        "a": "Open (60% rare echo)",
+        "b": "Leave it"
+      },
+      "altar": {
+        "title": "Eclipse Altar",
+        "text": "A black altar asks for an offering. In return it promises the strength of the roots.",
+        "a": "Offer 25 ◈ (root sap)",
+        "b": "Pray (heal 15%)"
+      }
+    }
   }
 }

@@ -45,6 +45,7 @@ const LeadersScreen = lazy(() => import('./screens/LeadersScreen'));
 const FusionScreen = lazy(() => import('./screens/FusionScreen'));
 const SanctumScreen = lazy(() => import('./screens/SanctumScreen'));
 const RelicsScreen = lazy(() => import('./screens/RelicsScreen'));
+const RiftScreen = lazy(() => import('./screens/RiftScreen'));
 const EventsScreen = lazy(() => import('./screens/EventsScreen'));
 const ChatScreen = lazy(() => import('./screens/ChatScreen'));
 const PlaceholderScreen = lazy(() => import('./screens/PlaceholderScreen'));
@@ -124,6 +125,8 @@ function Screen() {
       return <SanctumScreen />;
     case 'relics':
       return <RelicsScreen />;
+    case 'rift':
+      return <RiftScreen />;
     case 'leaders':
       return <LeadersScreen />;
     case 'training':

@@ -428,6 +428,35 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
+    rift: (() => {
+      const r = isObj(raw.rift) ? raw.rift : {};
+      const run = isObj(r.run) ? r.run : null;
+      return {
+        week: Math.floor(num(r.week, -1, -1)),
+        best: Math.floor(num(r.best, 0, 0, 12)),
+        claimed: Array.isArray(r.claimed) ? r.claimed.filter((x): x is number => typeof x === 'number') : [],
+        run:
+          run && Array.isArray(run.team)
+            ? {
+                seed: Math.floor(num(run.seed, 1)),
+                layer: Math.floor(num(run.layer, -1, -1, 11)),
+                lane: typeof run.lane === 'number' ? run.lane : null,
+                team: run.team.filter((x): x is string => typeof x === 'string').slice(0, 5),
+                hp: Object.fromEntries(
+                  Object.entries(isObj(run.hp) ? run.hp : {})
+                    .filter(([, v]) => typeof v === 'number')
+                    .map(([k, v]) => [k, num(v, 0, 0, 1)]),
+                ),
+                echoes: Array.isArray(run.echoes)
+                  ? run.echoes.filter((x): x is string => typeof x === 'string')
+                  : [],
+                coins: Math.floor(num(run.coins, 0, 0)),
+                pending: isObj(run.pending) ? (run.pending as never) : null,
+                ...(run.over === 'lost' || run.over === 'won' ? { over: run.over } : {}),
+              }
+            : null,
+      };
+    })(),
     relics: (() => {
       const r = isObj(raw.relics) ? raw.relics : {};
       const nums = Object.fromEntries(

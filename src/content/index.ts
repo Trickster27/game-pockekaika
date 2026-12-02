@@ -16,6 +16,7 @@ export * from './passives';
 export * from './duos';
 export * from './mechanics';
 export * from './relics';
+export * from './rift';
 
 // Пассивы героев: прикрепляем к описаниям, чтобы движок видел их через db.hero().
 for (const h of HEROES) {

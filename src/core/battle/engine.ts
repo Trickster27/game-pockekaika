@@ -1172,6 +1172,7 @@ export class Battle {
       damage: this.damage,
       damageBy: { ...this.damageBy },
       bossTurns: this.bossTurns,
+      alliesHp: this.allies.map((a) => (a.alive ? a.hp / Math.max(1, a.stats.hp) : 0)),
       report: this.report(),
       ...(surrendered ? { surrendered } : {}),
     };

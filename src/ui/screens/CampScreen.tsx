@@ -19,6 +19,7 @@ import {
   expeditionParties,
   expeditionsReady,
   raidAttemptsLeft,
+  riftReady,
   raidWeek,
 } from '@/game';
 import { formatNumber } from '@/i18n';
@@ -144,6 +145,18 @@ export default function CampScreen() {
             </small>
           </span>
           {b?.expeditions && <i className="dot" />}
+        </button>
+        <button type="button" className="camp-act" onClick={() => open('rift')}>
+          <img src={unitArtUrl('void_herald')} alt="" />
+          <span>
+            <b>{t('camp.acts.rift')}</b>
+            <small>
+              {save.rift.run && !save.rift.run.over
+                ? t('camp.acts.riftOn', { n: save.rift.run.layer + 1 })
+                : t('camp.acts.riftBest', { n: save.rift.best })}
+            </small>
+          </span>
+          {riftReady(save, now) && <i className="dot" />}
         </button>
         <button type="button" className="camp-act" onClick={() => open('raid')}>
           <img src={unitArtUrl('star_devourer')} alt="" />
