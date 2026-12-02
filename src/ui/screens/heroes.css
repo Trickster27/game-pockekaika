@@ -1099,3 +1099,43 @@
   font-size: 12.5px;
   color: var(--gold);
 }
+
+.hd__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 auto;
+}
+.hd__nav .btn {
+  min-height: 34px;
+  min-width: 38px;
+  padding: 0 8px;
+  font-size: 18px;
+}
+.hd__nav span {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hd {
+  touch-action: pan-y;
+  animation: hd-in 0.18s ease-out;
+}
+@keyframes hd-in {
+  from {
+    opacity: 0.4;
+  }
+}
+
+.gear-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.gear-actions .btn {
+  min-height: 38px;
+  font-size: 13px;
+  white-space: nowrap;
+}

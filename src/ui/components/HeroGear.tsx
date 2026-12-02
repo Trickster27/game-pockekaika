@@ -10,7 +10,7 @@ import {
   type GearStat,
   type Slot,
 } from '@/content/gear';
-import { autoEquip, equip, heroItems, heroStyle, mainValue, setCounts } from '@/game';
+import { autoEquip, equip, heroItems, unequip, heroStyle, mainValue, setCounts } from '@/game';
 import { useT } from '@/i18n';
 import { useGame } from '@/state/store';
 import { platform } from '@/state/services';
@@ -39,13 +39,12 @@ export function HeroGear({ hero }: { hero: OwnedHero }) {
     : [];
   return (
     <section className="card">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <h3 style={{ fontSize: 16 }}>{t('heroes.gear')}</h3>
+      <h3 style={{ fontSize: 16, marginBottom: 8 }}>{t('heroes.gear')}</h3>
+      <div className="gear-actions">
         <button
           type="button"
-          className="btn"
+          className="btn btn--gold"
           title={t('gear.autoHint')}
-          style={{ marginLeft: 'auto', minHeight: 34, fontSize: 12 }}
           onClick={() => {
             let n = 0;
             updateSave((s) => {
@@ -56,6 +55,21 @@ export function HeroGear({ hero }: { hero: OwnedHero }) {
           }}
         >
           ✦ {t('gear.auto')}
+        </button>
+        <button
+          type="button"
+          className="btn"
+          disabled={items.length === 0}
+          onClick={() => {
+            const n = items.length;
+            updateSave((s) => {
+              for (const it of heroItems(s, hero.uid)) unequip(s, it.uid);
+            });
+            useGame.getState().showToast(n ? t('gear.unequipDone', { n }) : t('gear.unequipNone'));
+            platform().haptics.impact('light');
+          }}
+        >
+          ✕ {t('gear.unequipAll')}
         </button>
       </div>
       <p className="gear-style">

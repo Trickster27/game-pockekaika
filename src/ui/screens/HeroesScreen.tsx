@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type TouchEvent } from 'react';
 import { HEROES, heroDef } from '@/content';
 import { maxLevel, STAT_KEYS, HERO_RARITY_ORDER, ELEMENTS, FACTIONS, ROLES } from '@/core';
 import { maxStarsOf } from '@/core/stats';
@@ -79,7 +79,23 @@ export default function HeroesScreen() {
   }, [save.heroes, faction, element, rarity, role, sort, collection]);
 
   const opened = openUid ? save.heroes.find((h) => h.uid === openUid) : null;
-  if (opened) return <HeroDetail hero={opened} onBack={() => setOpenUid(null)} />;
+  if (opened) {
+    // Листание героев свайпом — в том же порядке и с теми же фильтрами, что в списке.
+    const order = list.owned.some((h) => h.uid === opened.uid) ? list.owned : save.heroes;
+    const at = order.findIndex((h) => h.uid === opened.uid);
+    const step = (d: number) => {
+      if (order.length < 2) return;
+      setOpenUid(order[(at + d + order.length) % order.length]!.uid);
+    };
+    return (
+      <HeroDetail
+        key={opened.uid}
+        hero={opened}
+        onBack={() => setOpenUid(null)}
+        nav={order.length > 1 ? { at, total: order.length, step } : undefined}
+      />
+    );
+  }
 
   const distinct = new Set(save.heroes.map((h) => h.heroId)).size;
 
@@ -187,7 +203,43 @@ export default function HeroesScreen() {
 
 const PCT = new Set(['critRate', 'critDmg']);
 
-function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
+interface HeroNav {
+  at: number;
+  total: number;
+  step: (d: number) => void;
+}
+
+/** Горизонтальный свайп по карточке героя: влево — следующий, вправо — предыдущий. */
+function useSwipe(nav: HeroNav | undefined) {
+  const start = useRef<{ x: number; y: number; t: number } | null>(null);
+  if (!nav) return {};
+  return {
+    onTouchStart: (e: TouchEvent) => {
+      const el = e.target as HTMLElement;
+      // Не мешать прокрутке лент, ползункам и шторкам (портал шторки всплывает через React).
+      if (e.touches.length !== 1 || el.closest('.sheet-bg, .sheet2, input, .chips, .seg, [data-noswipe]')) {
+        start.current = null;
+        return;
+      }
+      const p0 = e.touches[0]!;
+      start.current = { x: p0.clientX, y: p0.clientY, t: e.timeStamp };
+    },
+    onTouchEnd: (e: TouchEvent) => {
+      const s0 = start.current;
+      start.current = null;
+      if (!s0) return;
+      const p1 = e.changedTouches[0];
+      if (!p1) return;
+      const dx = p1.clientX - s0.x;
+      const dy = p1.clientY - s0.y;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || e.timeStamp - s0.t > 700) return;
+      platform().haptics.impact('light');
+      nav.step(dx < 0 ? 1 : -1);
+    },
+  };
+}
+
+function HeroDetail({ hero, onBack, nav }: { hero: OwnedHero; onBack: () => void; nav?: HeroNav }) {
   const t = useT();
   const save = useGame((s) => s.save)!;
   const updateSave = useGame((s) => s.updateSave);
@@ -201,6 +253,7 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
   const cap = capOf(hero);
   const inTeam = save.team.includes(hero.uid);
   const p = platform();
+  const swipe = useSwipe(nav);
 
   const run = (fn: (s: typeof save) => unknown, ok?: string) => {
     let res: unknown;
@@ -219,11 +272,24 @@ function HeroDetail({ hero, onBack }: { hero: OwnedHero; onBack: () => void }) {
   };
 
   return (
-    <div className="hd">
-      <div style={{ display: 'flex', gap: 8 }}>
+    <div className="hd" {...swipe}>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
         <button type="button" className="btn" style={{ justifySelf: 'start' }} onClick={onBack}>
           ← {t('heroes.back')}
         </button>
+        {nav && (
+          <div className="hd__nav">
+            <button type="button" className="btn" aria-label="‹" onClick={() => nav.step(-1)}>
+              ‹
+            </button>
+            <span>
+              {nav.at + 1}/{nav.total}
+            </span>
+            <button type="button" className="btn" aria-label="›" onClick={() => nav.step(1)}>
+              ›
+            </button>
+          </div>
+        )}
         <button
           type="button"
           className="btn"
