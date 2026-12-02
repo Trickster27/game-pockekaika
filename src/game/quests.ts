@@ -1,6 +1,7 @@
 import type { SaveData } from '@/save/schema';
 import { grantReward, periodKey, type ShopReward } from './shop';
 import { addPassXp, trackEvent, trackPassMission } from './liveops';
+import { featureOpen, type FeatureId } from './features';
 
 export type QuestEvent =
   | 'login'
@@ -34,6 +35,15 @@ export const DAILY_QUESTS: QuestDef[] = [
   { id: 'summon', name: 'Призвать героя', event: 'summon', goal: 1, points: 10 },
   { id: 'upgrade', name: 'Улучшить снаряжение', event: 'upgrade', goal: 1, points: 10 },
 ];
+
+/** Задания закрытых разделов не показываются, пока раздел не откроется. */
+const QUEST_FEATURE: Partial<Record<QuestEvent, FeatureId>> = { dungeon: 'dungeons', arena: 'arena', tower: 'tower' };
+export function visibleQuests(save: Pick<SaveData, 'player' | 'campaign'>): QuestDef[] {
+  return DAILY_QUESTS.filter((q) => {
+    const f = QUEST_FEATURE[q.event];
+    return !f || featureOpen(save, f);
+  });
+}
 
 export const QUEST_CHESTS: { points: number; reward: ShopReward }[] = [
   { points: 30, reward: { gold: 5000, materials: { xpTome: 3 } } },

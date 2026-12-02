@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  DAILY_QUESTS,
+  visibleQuests,
   QUEST_CHESTS,
   LOGIN_CYCLE,
   canClaimLogin,
@@ -117,7 +117,7 @@ export default function QuestsScreen() {
             </div>
           </div>
           <div className="qlist">
-            {DAILY_QUESTS.map((q) => {
+            {visibleQuests(save).map((q) => {
               const pr = questProgress(save, q.id, now);
               const claimed = save.quests.day && save.quests.claimed.includes(q.id);
               return (

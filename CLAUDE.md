@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 344 теста, ~3 с
+npx vitest run         # 348 тестов, ~3 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -48,7 +48,7 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
 
 ## Важные места в коде
 
-- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 25` (v25: `tale` — Сказание недели; v24: `research` — Архив Хранителей; v23: `rift` — Глубины Разлома; v22: `relics` — реликварий; v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
+- **Сейв**: `src/save/schema.ts`, `SAVE_VERSION = 26` (v26: `seenFeatures` — открытие разделов; v25: `tale` — Сказание недели; v24: `research` — Архив Хранителей; v23: `rift` — Глубины Разлома; v22: `relics` — реликварий; v21: `duos` — победы пар вместе; v20: `pass.week/wprog/wdone/bonus` — недельные задания пропуска; v19: `story.flags/path/picks` — выборы в сюжете). Новое поле → поднять версию, шаг в `migrations.ts`,
   нормализация в `validate.ts`, тест на миграцию. v18: `OwnedHero.awaken` (0–3, вместо флага `awakened`),
   `awakenAt` (идёт ритуал), `bond` (узы 0–5), `locked`; `sanctum`; материалы `soulEssence`, `awakenSigil`.
   Импорта/экспорта сейва в настройках больше нет — прогресс только в аккаунте.
@@ -118,6 +118,10 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
   Исходник функции — `tools/edge/verify-battle.ts`, сборка — `node tools/edge/build.mjs` → `supabase/functions/verify-battle/index.ts`.
   **После любых правок боя/контента функцию пересобрать и заново развернуть**, иначе честные бои будут резаться до
   «авто-бой ×1,3». Выключатель — `game_config.verify_battles`. Подозрительные сейвы — `save_flags`, `_suspect()`.
+- **Постепенное открытие разделов** (`game/features.ts`): уровень игрока открывает тренировку (3), подземелья (4),
+  экспедиции (6), башню (8), арену (10), Архив (12), кланы (14), Святилище (16), рейд (20), Разлом (24); Реликварий —
+  босс 1-й главы. `go()` в store не пускает в закрытый раздел; карточка «Открыто новое» — `FeatureUnlock`;
+  задания закрытых разделов скрыты (`visibleQuests`). В Playwright-скриптах поднимать `player.level`.
 - **Онлайн**: `src/online/supabase.ts` (настоящий), `demo.ts` + `*Sim.ts` (демо). Статистику для арены и
   рейтингов сервер собирает из облачного сейва триггером `saves_to_stats` (миграция 0005).
 - **Арт**: генерируется Python-скриптами `tools/art/` (`kit.py` — система риггинга, модули фракций/мобов).

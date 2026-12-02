@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { AuthGate } from './components/AuthGate';
+import { FeatureUnlock } from './components/FeatureUnlock';
 import { useOnline } from '@/state/online';
 import { refreshClan } from '@/state/clan';
 import { SummaryModal } from './components/SummaryModal';
@@ -210,6 +211,7 @@ export function App() {
       <SummaryModal />
       <Tutorial />
       <StoryGate />
+      <FeatureUnlock />
       {toast && (
         <div className="toast" role="status">
           {toast}

@@ -2052,5 +2052,56 @@
       "limit": "Limit reached",
       "none": "Not possible"
     }
+  },
+  "feature": {
+    "locked": "Unlocks at player level {n}",
+    "lockedRelics": "Unlocks after defeating the chapter 1 boss",
+    "new": "New unlocked!",
+    "go": "Open",
+    "later": "Later",
+    "training": {
+      "name": "Training Hall",
+      "desc": "Leave a hero training for gold — they gain XP while you do other things."
+    },
+    "dungeons": {
+      "name": "Dungeons",
+      "desc": "This is where gear comes from. Each dungeon has its own sets and its own boss."
+    },
+    "expeditions": {
+      "name": "Expeditions",
+      "desc": "Send idle heroes out for rewards for a few hours."
+    },
+    "tower": {
+      "name": "Tower of Trials",
+      "desc": "Floor after floor, stronger foes. Tower milestones grant Shards of Dawn."
+    },
+    "arena": {
+      "name": "Arena",
+      "desc": "Fight other players’ defense teams for rating and season rewards."
+    },
+    "research": {
+      "name": "Keepers' Archive",
+      "desc": "Research with permanent bonuses: loot, team power, progression."
+    },
+    "clan": {
+      "name": "Clans",
+      "desc": "Join a clan: the Rift Warden, the war for the world map and the clan shop."
+    },
+    "sanctum": {
+      "name": "Soul Sanctum",
+      "desc": "Release spare heroes into essence and reforge them in the crucible."
+    },
+    "raid": {
+      "name": "Raid",
+      "desc": "A weekly boss with its own mutation: weekly damage brings rewards."
+    },
+    "rift": {
+      "name": "Rift Depths",
+      "desc": "A weekly descent with forks and echoes: the team goes all the way."
+    },
+    "relics": {
+      "name": "Reliquary",
+      "desc": "You found your first Shard of Dawn! Socket it and it will be with the team in every battle."
+    }
   }
 }

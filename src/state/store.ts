@@ -4,6 +4,8 @@ import type { SaveData, LoadSource } from '@/save';
 import type { BattleResult, BattleSetup } from '@/core/battle';
 import type { SceneKey } from '@/render/pixi/battle/background';
 import { saves } from './services';
+import { featureForScreen, featureOpen } from '@/game/features';
+import { tr } from '@/i18n';
 
 export type ScreenId =
   | 'camp'
@@ -110,7 +112,7 @@ export interface RepeatState {
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
-export const useGame = create<GameState>((set) => ({
+export const useGame = create<GameState>((set, get) => ({
   ready: false,
   save: null,
   loadSource: null,
@@ -121,7 +123,16 @@ export const useGame = create<GameState>((set) => ({
   toast: null,
   idleOpen: false,
   setIdleOpen: (v) => set({ idleOpen: v }),
-  go: (screen) => set({ screen, repeat: null }),
+  go: (screen) => {
+    // Закрытый раздел (постепенное открытие): подсказать, когда откроется.
+    const sv = get().save;
+    const f = featureForScreen(screen);
+    if (sv && f && !featureOpen(sv, f.id)) {
+      get().showToast(f.id === 'relics' ? tr('feature.lockedRelics') : tr('feature.locked', { n: f.level }));
+      return;
+    }
+    set({ screen, repeat: null });
+  },
   openPlaceholder: (titleKey, stage) => set({ screen: 'placeholder', placeholder: { titleKey, stage } }),
   startBattle: (req) => set((s) => ({ battle: req, battleKey: s.battleKey + 1, screen: 'battle' })),
   summary: null,

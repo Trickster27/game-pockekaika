@@ -20,6 +20,7 @@ import {
   expeditionsReady,
   raidAttemptsLeft,
   riftReady,
+  screenOpen,
   researchReady,
   raidWeek,
 } from '@/game';
@@ -133,7 +134,11 @@ export default function CampScreen() {
       </button>
 
       <div className="camp-acts">
-        <button type="button" className="camp-act" onClick={() => open('expeditions')}>
+        <button
+          type="button"
+          className={`camp-act${screenOpen(save, 'expeditions') ? '' : ' is-locked'}`}
+          onClick={() => open('expeditions')}
+        >
           <img src={expIcon} alt="" />
           <span>
             <b>{t('camp.acts.exp')}</b>
@@ -147,7 +152,11 @@ export default function CampScreen() {
           </span>
           {b?.expeditions && <i className="dot" />}
         </button>
-        <button type="button" className="camp-act" onClick={() => open('research')}>
+        <button
+          type="button"
+          className={`camp-act${screenOpen(save, 'research') ? '' : ' is-locked'}`}
+          onClick={() => open('research')}
+        >
           <span className="camp-act__ico">📜</span>
           <span>
             <b>{t('camp.acts.research')}</b>
@@ -161,7 +170,11 @@ export default function CampScreen() {
           </span>
           {researchReady(save, now) && <i className="dot" />}
         </button>
-        <button type="button" className="camp-act" onClick={() => open('rift')}>
+        <button
+          type="button"
+          className={`camp-act${screenOpen(save, 'rift') ? '' : ' is-locked'}`}
+          onClick={() => open('rift')}
+        >
           <img src={unitArtUrl('void_herald')} alt="" />
           <span>
             <b>{t('camp.acts.rift')}</b>
@@ -173,7 +186,11 @@ export default function CampScreen() {
           </span>
           {riftReady(save, now) && <i className="dot" />}
         </button>
-        <button type="button" className="camp-act" onClick={() => open('raid')}>
+        <button
+          type="button"
+          className={`camp-act${screenOpen(save, 'raid') ? '' : ' is-locked'}`}
+          onClick={() => open('raid')}
+        >
           <img src={unitArtUrl('star_devourer')} alt="" />
           <span>
             <b>{t('camp.acts.raid')}</b>
@@ -224,14 +241,17 @@ export default function CampScreen() {
           <button
             key={b.id}
             type="button"
-            className="campmap__b"
+            className={`campmap__b${screenOpen(save, b.screen) ? '' : ' is-locked'}`}
             data-b={b.id}
             style={pct(b.box)}
             onClick={() => open(b.screen)}
             aria-label={t(`camp.locations.${b.id}.title`)}
           >
             {badge[b.id] && <i className="dot" />}
-            <span className="plq">{t(`camp.locations.${b.id}.title`)}</span>
+            <span className="plq">
+              {!screenOpen(save, b.screen) && '🔒 '}
+              {t(`camp.locations.${b.id}.title`)}
+            </span>
           </button>
         ))}
       </div>

@@ -1,4 +1,5 @@
 import { SAVE_VERSION, starterHeroes, defaultPresets, newSummonState, newArena } from './schema';
+import { FEATURES } from '@/game/features';
 
 /** Сырые данные сейва неизвестной версии. */
 export type RawSave = Record<string, unknown> & { version?: unknown };
@@ -173,6 +174,18 @@ export const MIGRATIONS: Record<number, Migration> = {
   24: (s) => ({ ...s, version: 24, research: { levels: {}, active: null } }),
   // v25: Сказание недели.
   25: (s) => ({ ...s, version: 25, tale: { week: -1, cleared: [], tokens: 0, bought: {} } }),
+  // v26: постепенное открытие разделов. У давних игроков уже открытое считается показанным (без лишних карточек).
+  26: (s) => {
+    const lvl = Number((s.player as { level?: number } | undefined)?.level ?? 1);
+    const stars = ((s.campaign as { stars?: Record<string, number> } | undefined)?.stars ?? {}) as Record<
+      string,
+      number
+    >;
+    const seen = FEATURES.filter((f) => (f.id === 'relics' ? (stars['1-10'] ?? 0) > 0 : lvl >= f.level)).map(
+      (f) => f.id,
+    );
+    return { ...s, version: 26, seenFeatures: seen };
+  },
 };
 
 export class SaveVersionError extends Error {}

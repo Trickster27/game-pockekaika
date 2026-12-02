@@ -114,3 +114,13 @@
   background: var(--red, #e0503a);
   border: 2px solid var(--lead, #0a0710);
 }
+
+/* Закрытые разделы (постепенное открытие). */
+.campmap__b.is-locked .plq {
+  border-color: #6a5a7a;
+  color: #a89cb8;
+}
+.camp-act.is-locked {
+  opacity: 0.5;
+  filter: grayscale(0.7);
+}

@@ -9,7 +9,7 @@ import type { TaleState } from '@/game/tales';
  * 2) добавьте шаг в migrations.ts, который переводит версию N-1 в N;
  * 3) добавьте тест на этот шаг.
  */
-export const SAVE_VERSION = 25;
+export const SAVE_VERSION = 26;
 
 export type BattleSpeed = 1 | 2 | 3;
 export type Locale = 'ru' | 'en' | 'uk';
@@ -289,6 +289,8 @@ export interface SaveData {
   research: ResearchState;
   /** Сказание недели: пройденные акты, знаки и покупки в лавке сказания. */
   tale: TaleState;
+  /** Разделы, о чьём открытии уже рассказали (карточка «Открыто новое»). */
+  seenFeatures: string[];
 }
 
 export interface SanctumState {
@@ -400,6 +402,7 @@ export function createNewSave(now: number = Date.now()): SaveData {
     rift: { week: -1, run: null, best: 0, claimed: [] },
     research: { levels: {}, active: null },
     tale: { week: -1, cleared: [], tokens: 0, bought: {} },
+    seenFeatures: [],
   };
 }
 

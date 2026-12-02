@@ -429,6 +429,9 @@ export function normalizeSave(raw: RawSave, now: number = Date.now()): SaveData 
         .map(([k, v]) => [k, Math.round(num(v, 0, 0, 30))]),
     ),
     seq: Math.max(Math.round(num(raw.seq, base.seq, 1)), (heroes?.length ?? 0) + 1),
+    seenFeatures: Array.isArray(raw.seenFeatures)
+      ? raw.seenFeatures.filter((x): x is string => typeof x === 'string').slice(0, 50)
+      : [],
     tale: (() => {
       const r = isObj(raw.tale) ? raw.tale : {};
       return {
