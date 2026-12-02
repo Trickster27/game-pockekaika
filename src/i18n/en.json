@@ -1087,13 +1087,19 @@
       "mvp": "Top damage",
       "crit": "Biggest crit",
       "healer": "Best healer",
-      "tank": "Took the most"
+      "tank": "Took the most",
+      "duo": "Best duo"
     },
     "none": {
       "dealt": "No damage dealt",
       "healed": "Nobody healed in this battle",
-      "taken": "Nobody took damage"
-    }
+      "taken": "Nobody took damage",
+      "shielded": "No shields this battle"
+    },
+    "shielded": "Shields",
+    "sum": "Ultimates: {u} · duo follow-ups: {d}",
+    "ults": "ultimates: {n}",
+    "duos": "duo follow-ups: {n}"
   },
   "campUp": {
     "title": "Camp · level {n}",

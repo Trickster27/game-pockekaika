@@ -340,6 +340,7 @@ export class Battle {
         targets: [...touched],
         fx: d.def.fx,
       });
+      this.stat(partner).duos += 1;
       const prev = this.curSkill;
       this.curSkill = -1;
       for (const e of scaled)
@@ -552,6 +553,7 @@ export class Battle {
         this.applyEffect(u, x, eff);
       }
     }
+    if (skillIndex > 0 && skillIndex === u.skills.length - 1) this.stat(u).ults += 1;
     // Ульта героя из пары — напарник отвечает совместным приёмом.
     if (skillIndex > 0 && skillIndex === u.skills.length - 1 && u.kind === 'hero' && !this.result)
       this.duoFollowUp(u, target);
@@ -924,6 +926,8 @@ export class Battle {
       maxCrit: 0,
       kills: 0,
       debuffs: 0,
+      ults: 0,
+      duos: 0,
       alive: true,
     });
   }

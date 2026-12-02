@@ -80,3 +80,20 @@ describe('парные связки', () => {
     expect(activeDuos(['ardan', 'selesta', 'mirna'])).toHaveLength(1);
   });
 });
+
+describe('разбор боя: ульты и приёмы связок', () => {
+  it('считает ульты героя и совместные приёмы напарника', () => {
+    const b = new Battle(
+      { allies: [h('ardan'), h('selesta')], waves: [[foe, foe]], seed: 4, factionBonus: false },
+      db,
+    );
+    const ardan = b.allies[0]!;
+    const ult = ardan.skills.length - 1;
+    ardan.cooldowns[ult] = 0;
+    b.act(ardan.uid, ult, b.enemies[0]?.uid);
+    b.surrender();
+    const rep = b.result!.report!;
+    expect(rep.find((r) => r.uid === 'a0')?.ults).toBe(1);
+    expect(rep.find((r) => r.uid === 'a1')?.duos).toBe(1);
+  });
+});

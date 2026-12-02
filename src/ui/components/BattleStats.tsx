@@ -5,7 +5,7 @@ import { unitStillUrl } from '@/assets/art';
 import { ELEMENT_COLOR } from '../colors';
 import './battlestats.css';
 
-type Metric = 'dealt' | 'healed' | 'taken';
+type Metric = 'dealt' | 'healed' | 'shielded' | 'taken';
 
 /**
  * Статистика боя: кто сколько нанёс, вылечил и принял на себя,
@@ -27,11 +27,15 @@ export function BattleStats({ report }: { report: UnitReport[] }) {
   const healer = top('healed');
   const tank = top('taken');
   const crit = top('maxCrit');
+  const duo = top('duos');
+  const ults = allies.reduce((a, r) => a + (r.ults ?? 0), 0);
+  const duos = allies.reduce((a, r) => a + (r.duos ?? 0), 0);
   const titles: { key: string; who: UnitReport | null; value: number }[] = [
     { key: 'mvp', who: mvp, value: mvp?.dealt ?? 0 },
     { key: 'crit', who: crit, value: crit?.maxCrit ?? 0 },
     { key: 'healer', who: healer, value: healer?.healed ?? 0 },
     { key: 'tank', who: tank, value: tank?.taken ?? 0 },
+    { key: 'duo', who: duo, value: duo?.duos ?? 0 },
   ].filter((x) => x.who && x.value > 0);
 
   return (
@@ -50,8 +54,9 @@ export function BattleStats({ report }: { report: UnitReport[] }) {
           ))}
         </div>
       )}
+      {!foes && (ults > 0 || duos > 0) && <p className="bst-sum">{t('stats.sum', { u: ults, d: duos })}</p>}
       <div className="bst-tabs">
-        {(['dealt', 'healed', 'taken'] as Metric[]).map((m) => (
+        {(['dealt', 'healed', 'shielded', 'taken'] as Metric[]).map((m) => (
           <button key={m} type="button" aria-pressed={metric === m} onClick={() => setMetric(m)}>
             {t(`stats.${m}`)}
           </button>
@@ -81,6 +86,8 @@ export function BattleStats({ report }: { report: UnitReport[] }) {
                 {r.kills > 0 && <span>{t('stats.kills', { n: r.kills })}</span>}
                 {r.shielded > 0 && <span>{t('stats.shield', { n: formatNumber(r.shielded) })}</span>}
                 {r.debuffs > 0 && <span>{t('stats.debuffs', { n: r.debuffs })}</span>}
+                {(r.ults ?? 0) > 0 && <span>{t('stats.ults', { n: r.ults })}</span>}
+                {(r.duos ?? 0) > 0 && <span>⚭ {t('stats.duos', { n: r.duos })}</span>}
                 {!r.alive && <span>{t('stats.fallen')}</span>}
               </small>
             </div>

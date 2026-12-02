@@ -158,3 +158,10 @@
   color: var(--muted);
   text-align: center;
 }
+
+.bst-sum {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}

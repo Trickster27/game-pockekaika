@@ -5774,7 +5774,7 @@ var m = [
 		]
 	}
 ];
-function ee(e, t, n) {
+function h(e, t, n) {
 	let r = `${t}-${n}`, i = new f(p(`stage:${r}`)), a = (t - 1) * 10 + n, o = Math.round(e.baseLevel + (n - 1) * (t === 1 ? 1.25 : 1.4)), s = n === 10, c = n <= 3 ? 2 : 3, l = [];
 	for (let r = 0; r < c; r++) {
 		let a = r === c - 1;
@@ -5826,20 +5826,20 @@ function ee(e, t, n) {
 		}
 	};
 }
-var h = m.map((e, t) => ({
+var g = m.map((e, t) => ({
 	id: t + 1,
 	name: e.name,
 	desc: e.desc,
 	scene: e.scene,
-	stages: Array.from({ length: 10 }, (n, r) => ee(e, t + 1, r + 1))
+	stages: Array.from({ length: 10 }, (n, r) => h(e, t + 1, r + 1))
 }));
-h.flatMap((e) => e.stages);
-var g = [];
-function _(e) {
-	for (let t of e) g.some((e) => e.id === t.id) || g.push(t);
+g.flatMap((e) => e.stages);
+var _ = [];
+function v(e) {
+	for (let t of e) _.some((e) => e.id === t.id) || _.push(t);
 }
 // src/content/branches.ts
-var v = [
+var y = [
 	{
 		id: "b7d",
 		chapter: 7,
@@ -6110,8 +6110,8 @@ var v = [
 		} }
 	}
 ];
-function y(e) {
-	let t = h[e.chapter - 1], n = t.stages.at(-1), r = n.waves.flat().find((e) => e.boss), i = [...new Set(t.stages.flatMap((e) => e.waves.flat()).filter((e) => !e.boss).map((e) => e.id))], a = new f(p(`branch:${e.id}`)), o = e.stageNames.map((t, o) => {
+function b(e) {
+	let t = g[e.chapter - 1], n = t.stages.at(-1), r = n.waves.flat().find((e) => e.boss), i = [...new Set(t.stages.flatMap((e) => e.waves.flat()).filter((e) => !e.boss).map((e) => e.id))], a = new f(p(`branch:${e.id}`)), o = e.stageNames.map((t, o) => {
 		let s = r.level + 2 + o * 2, c = [];
 		for (let t = 0; t < 3; t++) t === 2 && o === 2 ? c.push([
 			{
@@ -6180,10 +6180,10 @@ function y(e) {
 		stages: o
 	};
 }
-var b = v.map(y);
-_(b.flatMap((e) => e.stages));
+var x = y.map(b);
+v(x.flatMap((e) => e.stages));
 // src/content/scrolls.ts
-var x = (e) => !e.pool, S = (e) => e.rarity !== "common", te = [
+var S = (e) => !e.pool, C = (e) => e.rarity !== "common", ee = [
 	{
 		id: "basic",
 		material: "scroll",
@@ -6196,7 +6196,7 @@ var x = (e) => !e.pool, S = (e) => e.rarity !== "common", te = [
 			epic: .07,
 			legendary: .005
 		},
-		pool: x,
+		pool: S,
 		pity: {
 			rarity: "legendary",
 			at: 200
@@ -6221,7 +6221,7 @@ var x = (e) => !e.pool, S = (e) => e.rarity !== "common", te = [
 			epic: .08,
 			legendary: .005
 		},
-		pool: (e) => x(e) && S(e),
+		pool: (e) => S(e) && C(e),
 		pity: {
 			rarity: "legendary",
 			at: 180
@@ -6246,7 +6246,7 @@ var x = (e) => !e.pool, S = (e) => e.rarity !== "common", te = [
 			epic: .1,
 			legendary: .015
 		},
-		pool: (e, t) => x(e) && S(e) && e.faction === t,
+		pool: (e, t) => S(e) && C(e) && e.faction === t,
 		pity: {
 			rarity: "legendary",
 			at: 100
@@ -6272,7 +6272,7 @@ var x = (e) => !e.pool, S = (e) => e.rarity !== "common", te = [
 			epic: .11,
 			legendary: .015
 		},
-		pool: (e) => x(e) && S(e) && (e.element === "light" || e.element === "dark") || e.pool === "void",
+		pool: (e) => S(e) && C(e) && (e.element === "light" || e.element === "dark") || e.pool === "void",
 		pity: {
 			rarity: "legendary",
 			at: 90
@@ -6297,7 +6297,7 @@ var x = (e) => !e.pool, S = (e) => e.rarity !== "common", te = [
 			legendary: .15,
 			mythic: .015
 		},
-		pool: (e) => x(e) && (e.rarity === "epic" || e.rarity === "legendary") || e.pool === "gold",
+		pool: (e) => S(e) && (e.rarity === "epic" || e.rarity === "legendary") || e.pool === "gold",
 		pity: {
 			rarity: "mythic",
 			at: 50
@@ -6312,25 +6312,25 @@ var x = (e) => !e.pool, S = (e) => e.rarity !== "common", te = [
 		}
 	}
 ];
-function C(e) {
-	return te.find((t) => t.id === e);
+function w(e) {
+	return ee.find((t) => t.id === e);
 }
 // src/content/storyKit.ts
-var w = (e, t, n) => ({
+var T = (e, t, n) => ({
 	who: e,
 	ru: t,
 	en: n
-}), T = (e, t, n, r) => ({
+}), E = (e, t, n, r) => ({
 	who: t,
 	ru: n,
 	en: r,
 	if: e
-}), ne = (e, t, n, r) => ({
+}), te = (e, t, n, r) => ({
 	who: t,
 	ru: n,
 	en: r,
 	ifNot: e
-}), re = [
+}), ne = [
 	{
 		id: "c1-intro",
 		chapter: 1,
@@ -6342,11 +6342,11 @@ var w = (e, t, n) => ({
 			en: "Prologue. The One the Light Does Not Burn"
 		},
 		lines: [
-			w("narrator", "Сто лет назад Солнце раскололось. Осколки упали на землю, а из трещины в небе пришла Мгла.", "A hundred years ago the Sun shattered. Its shards fell to the earth, and through the crack in the sky came the Mist."),
-			w("narrator", "Люди живут у костров, зажжённых от осколков зари. Всё, что остаётся во тьме, Мгла съедает без следа.", "People live around fires lit from dawn shards. Whatever is left in the dark, the Mist devours without a trace."),
-			w("selesta", "Ты держишь осколок голыми руками — и он не жжёт тебя. Я слепа, но слышу: твоя кожа поёт, как струна.", "You hold a shard with bare hands — and it does not burn you. I am blind, but I hear it: your skin sings like a string."),
-			w("rikht", "Хранитель? Настоящий? Тогда мы наконец можем дать сдачи! Я понесу ваш щит. Или мешок. Что угодно!", "A Warden? A real one? Then we can finally hit back! I’ll carry your shield. Or your bag. Anything!"),
-			w("selesta", "Мгла стала смелее: раньше обходила костры, теперь гасит их. Что-то её зовёт. Пройди за Врата Мглы — и узнай, что.", "The Mist grew bold: it used to avoid the fires, now it puts them out. Something is calling it. Go past the Mist Gates — and find out what.")
+			T("narrator", "Сто лет назад Солнце раскололось. Осколки упали на землю, а из трещины в небе пришла Мгла.", "A hundred years ago the Sun shattered. Its shards fell to the earth, and through the crack in the sky came the Mist."),
+			T("narrator", "Люди живут у костров, зажжённых от осколков зари. Всё, что остаётся во тьме, Мгла съедает без следа.", "People live around fires lit from dawn shards. Whatever is left in the dark, the Mist devours without a trace."),
+			T("selesta", "Ты держишь осколок голыми руками — и он не жжёт тебя. Я слепа, но слышу: твоя кожа поёт, как струна.", "You hold a shard with bare hands — and it does not burn you. I am blind, but I hear it: your skin sings like a string."),
+			T("rikht", "Хранитель? Настоящий? Тогда мы наконец можем дать сдачи! Я понесу ваш щит. Или мешок. Что угодно!", "A Warden? A real one? Then we can finally hit back! I’ll carry your shield. Or your bag. Anything!"),
+			T("selesta", "Мгла стала смелее: раньше обходила костры, теперь гасит их. Что-то её зовёт. Пройди за Врата Мглы — и узнай, что.", "The Mist grew bold: it used to avoid the fires, now it puts them out. Something is calling it. Go past the Mist Gates — and find out what.")
 		]
 	},
 	{
@@ -6360,9 +6360,9 @@ var w = (e, t, n) => ({
 			en: "The Hamlet’s Last Fire"
 		},
 		lines: [
-			w("narrator", "На сгоревшем хуторе дымится единственный костёр. Вокруг — двадцать человек, старики и дети. Огонь едва тлеет.", "At the burned hamlet a single fire still smokes. Around it — twenty people, the old and the young. The flame barely glows."),
-			w("rikht", "Их осколок треснул. К утру костёр погаснет, и Мгла придёт за ними. У нас ведь есть свой осколок, Хранитель…", "Their shard has cracked. By dawn the fire will die and the Mist will come for them. We have our own shard, Warden…"),
-			w("selesta", "Без осколка дальше нам будет тяжело. С ним — им. Решай, Хранитель. Я пойду за тобой при любом ответе.", "Without the shard the road ahead will be hard for us. Without it — for them. Decide, Warden. I will follow you either way.")
+			T("narrator", "На сгоревшем хуторе дымится единственный костёр. Вокруг — двадцать человек, старики и дети. Огонь едва тлеет.", "At the burned hamlet a single fire still smokes. Around it — twenty people, the old and the young. The flame barely glows."),
+			T("rikht", "Их осколок треснул. К утру костёр погаснет, и Мгла придёт за ними. У нас ведь есть свой осколок, Хранитель…", "Their shard has cracked. By dawn the fire will die and the Mist will come for them. We have our own shard, Warden…"),
+			T("selesta", "Без осколка дальше нам будет тяжело. С ним — им. Решай, Хранитель. Я пойду за тобой при любом ответе.", "Without the shard the road ahead will be hard for us. Without it — for them. Decide, Warden. I will follow you either way.")
 		],
 		choice: {
 			prompt: {
@@ -6376,7 +6376,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c1.fire",
 				reward: { materials: { xpTome: 3 } },
-				reply: [w("narrator", "Огонь вспыхивает до самого неба. Старуха в платке молча вкладывает в твою ладонь три потрёпанные книги — всё, что у неё было.", "The fire flares up to the sky. An old woman in a shawl silently puts three worn books into your palm — all she had."), w("rikht", "Я запомню это. Правда запомню. Мой отец тоже отдал бы.", "I’ll remember this. I really will. My father would have given it too.")]
+				reply: [T("narrator", "Огонь вспыхивает до самого неба. Старуха в платке молча вкладывает в твою ладонь три потрёпанные книги — всё, что у неё было.", "The fire flares up to the sky. An old woman in a shawl silently puts three worn books into your palm — all she had."), T("rikht", "Я запомню это. Правда запомню. Мой отец тоже отдал бы.", "I’ll remember this. I really will. My father would have given it too.")]
 			}, {
 				id: "keep",
 				ru: "Оставить осколок: впереди он спасёт больше",
@@ -6384,7 +6384,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c1.keep",
 				reward: { gold: 3e3 },
-				reply: [w("narrator", "Хуторяне отводят глаза. Староста протягивает мешочек серебра: «Возьмите. Нам оно уже не понадобится».", "The villagers look away. The elder holds out a pouch of silver: “Take it. We won’t need it anymore.”"), w("selesta", "Это тоже выбор, Хранитель. Тяжёлый. Неси его — не роняй.", "That is a choice too, Warden. A heavy one. Carry it — don’t drop it.")]
+				reply: [T("narrator", "Хуторяне отводят глаза. Староста протягивает мешочек серебра: «Возьмите. Нам оно уже не понадобится».", "The villagers look away. The elder holds out a pouch of silver: “Take it. We won’t need it anymore.”"), T("selesta", "Это тоже выбор, Хранитель. Тяжёлый. Неси его — не роняй.", "That is a choice too, Warden. A heavy one. Carry it — don’t drop it.")]
 			}]
 		}
 	},
@@ -6399,10 +6399,10 @@ var w = (e, t, n) => ({
 			en: "The Colossus’s Heart"
 		},
 		lines: [
-			w("narrator", "В сердце пустошей Мгла сгустилась в великана из камня и тумана. В его груди горит свет.", "In the heart of the wastes the Mist has thickened into a giant of stone and fog. Light burns in its chest."),
-			w("rikht", "Это… осколок? У Мглы внутри осколок зари?!", "Is that… a shard? A dawn shard inside the Mist?!"),
-			w("selesta", "Мгла гасит свет, а не носит его. Если только она не собирает осколки… для кого-то.", "The Mist puts out light, it doesn’t carry it. Unless it is gathering shards… for someone."),
-			w("colossus", "СВЕТ… К СВЕТУ… СОБРАТЬ… ВЕРНУТЬ… ГЛАЗУ…", "LIGHT… TO THE LIGHT… GATHER… RETURN… TO THE EYE…")
+			T("narrator", "В сердце пустошей Мгла сгустилась в великана из камня и тумана. В его груди горит свет.", "In the heart of the wastes the Mist has thickened into a giant of stone and fog. Light burns in its chest."),
+			T("rikht", "Это… осколок? У Мглы внутри осколок зари?!", "Is that… a shard? A dawn shard inside the Mist?!"),
+			T("selesta", "Мгла гасит свет, а не носит его. Если только она не собирает осколки… для кого-то.", "The Mist puts out light, it doesn’t carry it. Unless it is gathering shards… for someone."),
+			T("colossus", "СВЕТ… К СВЕТУ… СОБРАТЬ… ВЕРНУТЬ… ГЛАЗУ…", "LIGHT… TO THE LIGHT… GATHER… RETURN… TO THE EYE…")
 		]
 	},
 	{
@@ -6416,11 +6416,11 @@ var w = (e, t, n) => ({
 			en: "The Voice in the Shard"
 		},
 		lines: [
-			w("narrator", "Колосс рассыпается. Осколок из его груди тёплый, как ладонь ребёнка, — и из него звучит тонкий голос.", "The Colossus crumbles. The shard from its chest is warm as a child’s palm — and a thin voice sounds from it."),
-			w("narrator", "«Мне холодно. Мгла взяла меня вместе со светом. Я не хочу быть камнем…»", "“I’m cold. The Mist took me together with the light. I don’t want to be stone…”"),
-			w("selesta", "Мгла не только гасит огни. Она забирает души вместе с осколками. Если отпустить девочку — осколок померкнет.", "The Mist doesn’t only put out fires. It takes souls together with the shards. If we free the girl — the shard will dim."),
-			T("c1.keep", "rikht", "Мы уже один раз выбрали осколок, а не людей…", "We already chose a shard over people once…"),
-			T("c1.fire", "rikht", "Хутор мы спасли. Спасём и её?", "We saved the hamlet. Will we save her too?")
+			T("narrator", "Колосс рассыпается. Осколок из его груди тёплый, как ладонь ребёнка, — и из него звучит тонкий голос.", "The Colossus crumbles. The shard from its chest is warm as a child’s palm — and a thin voice sounds from it."),
+			T("narrator", "«Мне холодно. Мгла взяла меня вместе со светом. Я не хочу быть камнем…»", "“I’m cold. The Mist took me together with the light. I don’t want to be stone…”"),
+			T("selesta", "Мгла не только гасит огни. Она забирает души вместе с осколками. Если отпустить девочку — осколок померкнет.", "The Mist doesn’t only put out fires. It takes souls together with the shards. If we free the girl — the shard will dim."),
+			E("c1.keep", "rikht", "Мы уже один раз выбрали осколок, а не людей…", "We already chose a shard over people once…"),
+			E("c1.fire", "rikht", "Хутор мы спасли. Спасём и её?", "We saved the hamlet. Will we save her too?")
 		],
 		choice: {
 			prompt: {
@@ -6434,7 +6434,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c1.free",
 				branch: "b1d",
-				reply: [w("narrator", "Свет срывается с осколка и уходит в туман — показывая дорогу к деревне, откуда девочку забрала Мгла.", "The light slips from the shard into the fog — showing the way to the village the Mist took the girl from."), w("selesta", "Она ведёт нас. Там, где Мгла брала души, остались и другие. Тропа памяти, Хранитель.", "She is leading us. Where the Mist took souls, others remain. The Path of Memory, Warden.")]
+				reply: [T("narrator", "Свет срывается с осколка и уходит в туман — показывая дорогу к деревне, откуда девочку забрала Мгла.", "The light slips from the shard into the fog — showing the way to the village the Mist took the girl from."), T("selesta", "Она ведёт нас. Там, где Мгла брала души, остались и другие. Тропа памяти, Хранитель.", "She is leading us. Where the Mist took souls, others remain. The Path of Memory, Warden.")]
 			}, {
 				id: "take",
 				ru: "Оставить осколок целым — его сила нужнее",
@@ -6442,7 +6442,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c1.take",
 				branch: "b1e",
-				reply: [w("narrator", "Осколок вспыхивает и умолкает. В его глубине — карта: Мгла свозит осколки в кристальные копи на востоке.", "The shard flares and falls silent. Deep inside — a map: the Mist hauls shards to the crystal mines in the east."), w("rikht", "Целая копь осколков… Мы могли бы зажечь сотню костров. Или… понять, кто их копит.", "A whole mine of shards… We could light a hundred fires. Or… find out who is hoarding them.")]
+				reply: [T("narrator", "Осколок вспыхивает и умолкает. В его глубине — карта: Мгла свозит осколки в кристальные копи на востоке.", "The shard flares and falls silent. Deep inside — a map: the Mist hauls shards to the crystal mines in the east."), T("rikht", "Целая копь осколков… Мы могли бы зажечь сотню костров. Или… понять, кто их копит.", "A whole mine of shards… We could light a hundred fires. Or… find out who is hoarding them.")]
 			}]
 		}
 	},
@@ -6456,7 +6456,7 @@ var w = (e, t, n) => ({
 			ru: "Тропа памяти",
 			en: "The Path of Memory"
 		},
-		lines: [w("narrator", "Туман на тропе шепчет голосами. Здесь Мгла держит тех, кого забрала, — и не отдаёт без боя.", "The fog on the path whispers in voices. Here the Mist holds those it took — and won’t give them up without a fight."), w("selesta", "Каждый призрак здесь кого-то ждёт. Освободи их — и они уйдут к своим кострам.", "Every ghost here is waiting for someone. Free them — and they’ll go back to their fires.")]
+		lines: [T("narrator", "Туман на тропе шепчет голосами. Здесь Мгла держит тех, кого забрала, — и не отдаёт без боя.", "The fog on the path whispers in voices. Here the Mist holds those it took — and won’t give them up without a fight."), T("selesta", "Каждый призрак здесь кого-то ждёт. Освободи их — и они уйдут к своим кострам.", "Every ghost here is waiting for someone. Free them — and they’ll go back to their fires.")]
 	},
 	{
 		id: "b1d-end",
@@ -6468,7 +6468,7 @@ var w = (e, t, n) => ({
 			ru: "Деревня, которая вспомнила",
 			en: "The Village That Remembered"
 		},
-		lines: [w("narrator", "Призраки уходят в рассвет. В брошенной деревне вновь горит огонь — и жители приносят Хранителю то, что сберегли.", "The ghosts walk into the dawn. In the abandoned village a fire burns again — and the villagers bring the Warden what they kept safe."), w("selesta", "Мгла не всесильна. Она боится памяти. Запомни это, Хранитель.", "The Mist is not almighty. It fears memory. Remember that, Warden.")]
+		lines: [T("narrator", "Призраки уходят в рассвет. В брошенной деревне вновь горит огонь — и жители приносят Хранителю то, что сберегли.", "The ghosts walk into the dawn. In the abandoned village a fire burns again — and the villagers bring the Warden what they kept safe."), T("selesta", "Мгла не всесильна. Она боится памяти. Запомни это, Хранитель.", "The Mist is not almighty. It fears memory. Remember that, Warden.")]
 	},
 	{
 		id: "b1e-intro",
@@ -6480,7 +6480,7 @@ var w = (e, t, n) => ({
 			ru: "Кристальные копи",
 			en: "The Crystal Mines"
 		},
-		lines: [w("narrator", "В копях стучат кирки: мертвецы Мглы выбивают из скалы осколки и складывают их в повозки без возниц.", "Picks clatter in the mines: the Mist’s dead hew shards from the rock and stack them on driverless carts."), w("rikht", "Куда они их везут? Повозки уходят на запад… к озеру с затонувшим собором.", "Where are they taking them? The carts head west… to the lake with the sunken cathedral.")]
+		lines: [T("narrator", "В копях стучат кирки: мертвецы Мглы выбивают из скалы осколки и складывают их в повозки без возниц.", "Picks clatter in the mines: the Mist’s dead hew shards from the rock and stack them on driverless carts."), T("rikht", "Куда они их везут? Повозки уходят на запад… к озеру с затонувшим собором.", "Where are they taking them? The carts head west… to the lake with the sunken cathedral.")]
 	},
 	{
 		id: "b1e-end",
@@ -6492,7 +6492,7 @@ var w = (e, t, n) => ({
 			ru: "Добыча Хранителя",
 			en: "The Warden’s Haul"
 		},
-		lines: [w("narrator", "Копи пусты. Осколки, свезённые Мглой, теперь принадлежат Хранителю — и кто-то по ту сторону тумана это почувствовал.", "The mines are empty. The shards the Mist hauled now belong to the Warden — and someone beyond the fog felt it."), w("selesta", "Сила — это тоже долг. Не забудь, у кого ты её взял.", "Power is a debt too. Don’t forget whom you took it from.")]
+		lines: [T("narrator", "Копи пусты. Осколки, свезённые Мглой, теперь принадлежат Хранителю — и кто-то по ту сторону тумана это почувствовал.", "The mines are empty. The shards the Mist hauled now belong to the Warden — and someone beyond the fog felt it."), T("selesta", "Сила — это тоже долг. Не забудь, у кого ты её взял.", "Power is a debt too. Don’t forget whom you took it from.")]
 	},
 	{
 		id: "c2-intro",
@@ -6505,11 +6505,11 @@ var w = (e, t, n) => ({
 			en: "The Song of the Drowned"
 		},
 		lines: [
-			w("narrator", "Собор стоит на дне холодного озера. Сквозь окно-розу падает зелёный свет, в нефах медленно плавают угри.", "The cathedral rests at the bottom of a cold lake. Green light falls through the rose window; eels drift through the naves."),
-			T("c1.fire", "rikht", "Знаете, тот хутор… я видел их дым с холма. Костёр горит. Держится.", "You know, that hamlet… I saw their smoke from the hill. The fire is burning. Holding on."),
-			T("c1.keep", "rikht", "Я видел с холма место, где был хутор. Дыма нет.", "From the hill I saw where the hamlet was. There’s no smoke."),
-			w("veila", "Не бойтесь воды, живые. Бойтесь тишины. Здесь каждый утопленник ещё помнит своё имя — я пою им, чтобы не забыли.", "Don’t fear the water, living ones. Fear the silence. Every drowned soul here still remembers its name — I sing to them so they don’t forget."),
-			w("veila", "Настоятельнице Ирме тоже пою. Мы утонули вместе — добровольно. Держали свет под водой, чтобы небо его не увидело.", "I sing to Abbess Irma too. We drowned together — willingly. We held the light underwater so the sky wouldn’t see it.")
+			T("narrator", "Собор стоит на дне холодного озера. Сквозь окно-розу падает зелёный свет, в нефах медленно плавают угри.", "The cathedral rests at the bottom of a cold lake. Green light falls through the rose window; eels drift through the naves."),
+			E("c1.fire", "rikht", "Знаете, тот хутор… я видел их дым с холма. Костёр горит. Держится.", "You know, that hamlet… I saw their smoke from the hill. The fire is burning. Holding on."),
+			E("c1.keep", "rikht", "Я видел с холма место, где был хутор. Дыма нет.", "From the hill I saw where the hamlet was. There’s no smoke."),
+			T("veila", "Не бойтесь воды, живые. Бойтесь тишины. Здесь каждый утопленник ещё помнит своё имя — я пою им, чтобы не забыли.", "Don’t fear the water, living ones. Fear the silence. Every drowned soul here still remembers its name — I sing to them so they don’t forget."),
+			T("veila", "Настоятельнице Ирме тоже пою. Мы утонули вместе — добровольно. Держали свет под водой, чтобы небо его не увидело.", "I sing to Abbess Irma too. We drowned together — willingly. We held the light underwater so the sky wouldn’t see it.")
 		]
 	},
 	{
@@ -6522,7 +6522,7 @@ var w = (e, t, n) => ({
 			ru: "Хор без голоса",
 			en: "The Voiceless Choir"
 		},
-		lines: [w("narrator", "В хоре собора стоят утопленники в истлевших рясах. Они не нападают — смотрят на свет в руке Хранителя.", "In the cathedral choir stand the drowned in rotted robes. They don’t attack — they stare at the light in the Warden’s hand."), w("veila", "Они чуют осколок. Могут уснуть навсегда — если им спеть. Могут пойти за тобой — если им приказать.", "They sense the shard. They can sleep forever — if sung to. They can follow you — if commanded.")],
+		lines: [T("narrator", "В хоре собора стоят утопленники в истлевших рясах. Они не нападают — смотрят на свет в руке Хранителя.", "In the cathedral choir stand the drowned in rotted robes. They don’t attack — they stare at the light in the Warden’s hand."), T("veila", "Они чуют осколок. Могут уснуть навсегда — если им спеть. Могут пойти за тобой — если им приказать.", "They sense the shard. They can sleep forever — if sung to. They can follow you — if commanded.")],
 		choice: {
 			prompt: {
 				ru: "Как поступить с хором?",
@@ -6535,7 +6535,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c2.lull",
 				reward: { materials: { starDust: 15 } },
-				reply: [w("veila", "Спите. Вы держали свет сто лет. Теперь его держим мы.", "Sleep. You held the light for a hundred years. Now we hold it."), w("narrator", "Утопленники ложатся на дно, как листья. Вода вокруг светлеет.", "The drowned settle on the bottom like leaves. The water around grows clearer.")]
+				reply: [T("veila", "Спите. Вы держали свет сто лет. Теперь его держим мы.", "Sleep. You held the light for a hundred years. Now we hold it."), T("narrator", "Утопленники ложатся на дно, как листья. Вода вокруг светлеет.", "The drowned settle on the bottom like leaves. The water around grows clearer.")]
 			}, {
 				id: "command",
 				ru: "Приказать им сражаться за тебя",
@@ -6543,7 +6543,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c2.command",
 				reward: { gold: 6e3 },
-				reply: [w("narrator", "Хор поворачивается к нефу — туда, откуда идут слуги Мглы. Глаза утопленников загораются твоим светом.", "The choir turns to the nave — where the Mist’s servants come from. The eyes of the drowned light up with your light."), w("veila", "Они пойдут. Но спать им уже не придётся… никогда.", "They will go. But they won’t get to sleep… ever.")]
+				reply: [T("narrator", "Хор поворачивается к нефу — туда, откуда идут слуги Мглы. Глаза утопленников загораются твоим светом.", "The choir turns to the nave — where the Mist’s servants come from. The eyes of the drowned light up with your light."), T("veila", "Они пойдут. Но спать им уже не придётся… никогда.", "They will go. But they won’t get to sleep… ever.")]
 			}]
 		}
 	},
@@ -6558,10 +6558,10 @@ var w = (e, t, n) => ({
 			en: "The Drowned Abbess"
 		},
 		lines: [
-			w("abbess", "Кто несёт свет в мою обитель? Погасите. ПОГАСИТЕ. Он увидит.", "Who brings light into my abbey? Put it out. PUT IT OUT. He will see."),
-			w("selesta", "Матушка Ирма, это я. Селеста. Ты учила меня читать молитвы на ощупь — помнишь?", "Mother Irma, it’s me. Selesta. You taught me to read prayers by touch — remember?"),
-			w("abbess", "Я помню только глаз. Огромный глаз за краем неба. Уходите, дети. Или станьте водой.", "I remember only the eye. A huge eye beyond the edge of the sky. Leave, children. Or become water."),
-			T("c2.command", "veila", "Она чувствует, что ты сделал с хором. Она злится.", "She feels what you did to the choir. She is angry.")
+			T("abbess", "Кто несёт свет в мою обитель? Погасите. ПОГАСИТЕ. Он увидит.", "Who brings light into my abbey? Put it out. PUT IT OUT. He will see."),
+			T("selesta", "Матушка Ирма, это я. Селеста. Ты учила меня читать молитвы на ощупь — помнишь?", "Mother Irma, it’s me. Selesta. You taught me to read prayers by touch — remember?"),
+			T("abbess", "Я помню только глаз. Огромный глаз за краем неба. Уходите, дети. Или станьте водой.", "I remember only the eye. A huge eye beyond the edge of the sky. Leave, children. Or become water."),
+			E("c2.command", "veila", "Она чувствует, что ты сделал с хором. Она злится.", "She feels what you did to the choir. She is angry.")
 		]
 	},
 	{
@@ -6575,10 +6575,10 @@ var w = (e, t, n) => ({
 			en: "The Sun Did Not Shatter"
 		},
 		lines: [
-			w("abbess", "Селеста… девочка моя. Ты выросла. И ослепла — как я велела тебе в ту ночь.", "Selesta… my girl. You’ve grown. And gone blind — as I told you to that night."),
-			w("abbess", "Солнце не раскололось само. Мы разбили его. Целое Солнце видно из пустоты за небом — там живёт Пожиратель звёзд.", "The Sun did not shatter by itself. We broke it. A whole Sun can be seen from the void beyond the sky — where the Star Devourer lives."),
-			w("abbess", "Мгла — его щупальца. Она собирает осколки. Кто-то хочет собрать Солнце обратно… Ищите Горнило. Демоны куют ключ.", "The Mist is his tentacles. It gathers the shards. Someone wants to put the Sun back together… Seek the Forge. The demons are forging a key."),
-			w("narrator", "Вода отпускает её. Ирма может уйти в покой — или, если вытащить её на поверхность, жить снова. Её огромный осколок светится в ладонях.", "The water lets her go. Irma can pass into rest — or, if pulled to the surface, live again. Her great shard glows in her hands.")
+			T("abbess", "Селеста… девочка моя. Ты выросла. И ослепла — как я велела тебе в ту ночь.", "Selesta… my girl. You’ve grown. And gone blind — as I told you to that night."),
+			T("abbess", "Солнце не раскололось само. Мы разбили его. Целое Солнце видно из пустоты за небом — там живёт Пожиратель звёзд.", "The Sun did not shatter by itself. We broke it. A whole Sun can be seen from the void beyond the sky — where the Star Devourer lives."),
+			T("abbess", "Мгла — его щупальца. Она собирает осколки. Кто-то хочет собрать Солнце обратно… Ищите Горнило. Демоны куют ключ.", "The Mist is his tentacles. It gathers the shards. Someone wants to put the Sun back together… Seek the Forge. The demons are forging a key."),
+			T("narrator", "Вода отпускает её. Ирма может уйти в покой — или, если вытащить её на поверхность, жить снова. Её огромный осколок светится в ладонях.", "The water lets her go. Irma can pass into rest — or, if pulled to the surface, live again. Her great shard glows in her hands.")
 		],
 		choice: {
 			prompt: {
@@ -6592,7 +6592,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c2.save",
 				branch: "b2d",
-				reply: [w("selesta", "Держись, матушка. Нам нужен твой свет — не под водой, а рядом.", "Hold on, Mother. We need your light — not underwater, but beside us."), w("veila", "Путь наверх стерегут её же страхи. Пройди сквозь них — и она откроет глаза под небом.", "Her own fears guard the way up. Get through them — and she will open her eyes under the sky.")]
+				reply: [T("selesta", "Держись, матушка. Нам нужен твой свет — не под водой, а рядом.", "Hold on, Mother. We need your light — not underwater, but beside us."), T("veila", "Путь наверх стерегут её же страхи. Пройди сквозь них — и она откроет глаза под небом.", "Her own fears guard the way up. Get through them — and she will open her eyes under the sky.")]
 			}, {
 				id: "shard",
 				ru: "Отпустить её в покой и забрать её осколок",
@@ -6600,7 +6600,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c2.shard",
 				branch: "b2e",
-				reply: [w("abbess", "Бери. Только не дай ему засиять целиком… обещай…", "Take it. Just don’t let it shine whole… promise…"), w("narrator", "Ирма растворяется в воде, как соль. В глубине собора открывается сокровищница, которую она стерегла сто лет.", "Irma dissolves in the water like salt. Deep in the cathedral a vault opens — the one she guarded for a hundred years.")]
+				reply: [T("abbess", "Бери. Только не дай ему засиять целиком… обещай…", "Take it. Just don’t let it shine whole… promise…"), T("narrator", "Ирма растворяется в воде, как соль. В глубине собора открывается сокровищница, которую она стерегла сто лет.", "Irma dissolves in the water like salt. Deep in the cathedral a vault opens — the one she guarded for a hundred years.")]
 			}]
 		}
 	},
@@ -6614,7 +6614,7 @@ var w = (e, t, n) => ({
 			ru: "Путь фонаря",
 			en: "The Lantern’s Way"
 		},
-		lines: [w("narrator", "Фонарь Ирмы поднимается к поверхности, и вода вокруг сгущается тенями её страхов.", "Irma’s lantern rises toward the surface, and the water around it thickens with the shadows of her fears."), w("veila", "Это не враги. Это её сто лет одиночества. Не жалей их — они не настоящие.", "These aren’t enemies. They are her hundred years of loneliness. Don’t pity them — they aren’t real.")]
+		lines: [T("narrator", "Фонарь Ирмы поднимается к поверхности, и вода вокруг сгущается тенями её страхов.", "Irma’s lantern rises toward the surface, and the water around it thickens with the shadows of her fears."), T("veila", "Это не враги. Это её сто лет одиночества. Не жалей их — они не настоящие.", "These aren’t enemies. They are her hundred years of loneliness. Don’t pity them — they aren’t real.")]
 	},
 	{
 		id: "b2d-end",
@@ -6626,7 +6626,7 @@ var w = (e, t, n) => ({
 			ru: "Ирма видит небо",
 			en: "Irma Sees the Sky"
 		},
-		lines: [w("irma", "Небо… серое. Я думала, оно навсегда будет зелёным, как вода. Спасибо, Хранитель.", "The sky… grey. I thought it would be green forever, like water. Thank you, Warden."), w("irma", "Я сто лет прятала свет. Теперь научусь им лечить. Возьми меня с собой.", "For a hundred years I hid the light. Now I’ll learn to heal with it. Take me with you.")]
+		lines: [T("irma", "Небо… серое. Я думала, оно навсегда будет зелёным, как вода. Спасибо, Хранитель.", "The sky… grey. I thought it would be green forever, like water. Thank you, Warden."), T("irma", "Я сто лет прятала свет. Теперь научусь им лечить. Возьми меня с собой.", "For a hundred years I hid the light. Now I’ll learn to heal with it. Take me with you.")]
 	},
 	{
 		id: "b2e-intro",
@@ -6638,7 +6638,7 @@ var w = (e, t, n) => ({
 			ru: "Глубинная сокровищница",
 			en: "The Deep Vault"
 		},
-		lines: [w("narrator", "Сокровищница собора уходит под дно озера. Её стерегут угри размером с лодку.", "The cathedral vault goes beneath the lakebed. Eels the size of boats guard it."), w("rikht", "Тут золото всего ордена, да? Ну… им оно уже правда не понадобится.", "This is the whole order’s gold, right? Well… they really won’t need it anymore.")]
+		lines: [T("narrator", "Сокровищница собора уходит под дно озера. Её стерегут угри размером с лодку.", "The cathedral vault goes beneath the lakebed. Eels the size of boats guard it."), T("rikht", "Тут золото всего ордена, да? Ну… им оно уже правда не понадобится.", "This is the whole order’s gold, right? Well… they really won’t need it anymore.")]
 	},
 	{
 		id: "b2e-end",
@@ -6650,7 +6650,7 @@ var w = (e, t, n) => ({
 			ru: "Сокровище утонувших",
 			en: "Treasure of the Drowned"
 		},
-		lines: [w("narrator", "В сундуках — золото ордена и запечатанный свиток с солнечной печатью. Вода над ними больше не светится.", "In the chests — the order’s gold and a sealed scroll with a solar seal. The water above them no longer glows.")]
+		lines: [T("narrator", "В сундуках — золото ордена и запечатанный свиток с солнечной печатью. Вода над ними больше не светится.", "In the chests — the order’s gold and a sealed scroll with a solar seal. The water above them no longer glows.")]
 	},
 	{
 		id: "c3-intro",
@@ -6663,10 +6663,10 @@ var w = (e, t, n) => ({
 			en: "The Prince Who Walked Away"
 		},
 		lines: [
-			w("narrator", "Горнило Бездны дышит жаром. По земле текут лавовые реки, и в каждой кузне стучат молоты.", "The Abyssal Forge breathes heat. Rivers of lava flow across the ground, and hammers pound in every smithy."),
-			T("c2.save", "irma", "Жар здесь как в проповеди о конце света. Держитесь ближе ко мне — я умею лечить ожоги.", "The heat here is like a sermon about the end of the world. Stay close — I know how to heal burns."),
-			w("kharras", "Да, я демон. Да, это мой дом. Мой отец, Владыка Углей Ашкар, год не выходит из главной кузни. Куёт что-то из осколков.", "Yes, I’m a demon. Yes, this is my home. My father, Ashkar the Ember Lord, hasn’t left the great forge in a year. He’s forging something from shards."),
-			w("torvald", "Сто лет назад я выковал первую печать против Мглы. Если демоны тронули мою работу — хочу видеть своими глазами.", "A hundred years ago I forged the first seal against the Mist. If the demons touched my work — I want to see it with my own eyes.")
+			T("narrator", "Горнило Бездны дышит жаром. По земле текут лавовые реки, и в каждой кузне стучат молоты.", "The Abyssal Forge breathes heat. Rivers of lava flow across the ground, and hammers pound in every smithy."),
+			E("c2.save", "irma", "Жар здесь как в проповеди о конце света. Держитесь ближе ко мне — я умею лечить ожоги.", "The heat here is like a sermon about the end of the world. Stay close — I know how to heal burns."),
+			T("kharras", "Да, я демон. Да, это мой дом. Мой отец, Владыка Углей Ашкар, год не выходит из главной кузни. Куёт что-то из осколков.", "Yes, I’m a demon. Yes, this is my home. My father, Ashkar the Ember Lord, hasn’t left the great forge in a year. He’s forging something from shards."),
+			T("torvald", "Сто лет назад я выковал первую печать против Мглы. Если демоны тронули мою работу — хочу видеть своими глазами.", "A hundred years ago I forged the first seal against the Mist. If the demons touched my work — I want to see it with my own eyes.")
 		]
 	},
 	{
@@ -6679,7 +6679,7 @@ var w = (e, t, n) => ({
 			ru: "Кузнецы в цепях",
 			en: "Smiths in Chains"
 		},
-		lines: [w("narrator", "У раскалённых наковален работают кузнецы-бесы, прикованные за ноги. Надсмотрщик сбежал при виде Хранителя.", "Chained imp smiths toil at red-hot anvils. Their overseer fled at the sight of the Warden."), w("kharras", "Отец заставил их ковать без сна. Они сделают всё, что скажешь. Всё.", "Father made them forge without sleep. They’ll do whatever you say. Anything.")],
+		lines: [T("narrator", "У раскалённых наковален работают кузнецы-бесы, прикованные за ноги. Надсмотрщик сбежал при виде Хранителя.", "Chained imp smiths toil at red-hot anvils. Their overseer fled at the sight of the Warden."), T("kharras", "Отец заставил их ковать без сна. Они сделают всё, что скажешь. Всё.", "Father made them forge without sleep. They’ll do whatever you say. Anything.")],
 		choice: {
 			prompt: {
 				ru: "Кузнецы ждут твоего слова",
@@ -6692,7 +6692,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c3.free",
 				reward: { materials: { ore: 80 } },
-				reply: [w("narrator", "Бесы разбегаются, но один возвращается и ставит у ног Хранителя короб с рудой: «Это — за свободу».", "The imps scatter, but one comes back and sets a crate of ore at the Warden’s feet: “This — for freedom.”")]
+				reply: [T("narrator", "Бесы разбегаются, но один возвращается и ставит у ног Хранителя короб с рудой: «Это — за свободу».", "The imps scatter, but one comes back and sets a crate of ore at the Warden’s feet: “This — for freedom.”")]
 			}, {
 				id: "forge",
 				ru: "Пусть куют оружие для твоих героев",
@@ -6700,7 +6700,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c3.forge",
 				reward: { gold: 9e3 },
-				reply: [w("kharras", "Как отец. Только цепи держишь теперь ты.", "Just like father. Only now you hold the chains."), w("narrator", "К вечеру кузнецы приносят мешок золота с продажи клинков. Молоты не умолкают.", "By evening the smiths bring a sack of gold from selling the blades. The hammers never stop.")]
+				reply: [T("kharras", "Как отец. Только цепи держишь теперь ты.", "Just like father. Only now you hold the chains."), T("narrator", "К вечеру кузнецы приносят мешок золота с продажи клинков. Молоты не умолкают.", "By evening the smiths bring a sack of gold from selling the blades. The hammers never stop.")]
 			}]
 		}
 	},
@@ -6715,10 +6715,10 @@ var w = (e, t, n) => ({
 			en: "The Lord in Chains"
 		},
 		lines: [
-			w("torvald", "Клянусь горном… Это моя руна. Только вывернутая — она не запирает, а отпирает.", "By the forge… That is my rune. Only turned inside out — it doesn’t lock, it unlocks."),
-			w("emberlord", "Он приходит каждую ночь, сын. Огромный. Тёплый. Обещает: соберите Солнце — и Мгла уйдёт навсегда.", "He comes every night, son. Huge. Warm. He promises: put the Sun back together — and the Mist will be gone forever."),
-			w("kharras", "Отец, это ложь! Ты прикован к наковальне собственными цепями!", "Father, it’s a lie! You’re chained to the anvil with your own chains!"),
-			T("c3.forge", "emberlord", "Ты сам держишь моих кузнецов на цепи, гость. Чем ты лучше?", "You keep my smiths in chains yourself, guest. How are you any better?")
+			T("torvald", "Клянусь горном… Это моя руна. Только вывернутая — она не запирает, а отпирает.", "By the forge… That is my rune. Only turned inside out — it doesn’t lock, it unlocks."),
+			T("emberlord", "Он приходит каждую ночь, сын. Огромный. Тёплый. Обещает: соберите Солнце — и Мгла уйдёт навсегда.", "He comes every night, son. Huge. Warm. He promises: put the Sun back together — and the Mist will be gone forever."),
+			T("kharras", "Отец, это ложь! Ты прикован к наковальне собственными цепями!", "Father, it’s a lie! You’re chained to the anvil with your own chains!"),
+			E("c3.forge", "emberlord", "Ты сам держишь моих кузнецов на цепи, гость. Чем ты лучше?", "You keep my smiths in chains yourself, guest. How are you any better?")
 		]
 	},
 	{
@@ -6732,9 +6732,9 @@ var w = (e, t, n) => ({
 			en: "The Key Was Taken North"
 		},
 		lines: [
-			w("narrator", "Цепи лопаются. Ашкар падает на колени, и впервые за год в его глазах — не пламя, а усталость.", "The chains snap. Ashkar falls to his knees, and for the first time in a year his eyes hold not flame, but weariness."),
-			w("emberlord", "Корону из семи осколков забрали неделю назад. Люди в небесных доспехах, с молниями. Увезли на север, за край света.", "The crown of seven shards was taken a week ago. People in sky armor, with lightning. Taken north, beyond the edge of the world."),
-			w("kharras", "Отец… Хранитель, его разум ещё в огне. Его можно вытащить — или забрать его молот и узнать всё про корону самим.", "Father… Warden, his mind is still on fire. He can be pulled out — or we can take his hammer and learn about the crown ourselves.")
+			T("narrator", "Цепи лопаются. Ашкар падает на колени, и впервые за год в его глазах — не пламя, а усталость.", "The chains snap. Ashkar falls to his knees, and for the first time in a year his eyes hold not flame, but weariness."),
+			T("emberlord", "Корону из семи осколков забрали неделю назад. Люди в небесных доспехах, с молниями. Увезли на север, за край света.", "The crown of seven shards was taken a week ago. People in sky armor, with lightning. Taken north, beyond the edge of the world."),
+			T("kharras", "Отец… Хранитель, его разум ещё в огне. Его можно вытащить — или забрать его молот и узнать всё про корону самим.", "Father… Warden, his mind is still on fire. He can be pulled out — or we can take his hammer and learn about the crown ourselves.")
 		],
 		choice: {
 			prompt: {
@@ -6748,7 +6748,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c3.heal",
 				branch: "b3d",
-				reply: [w("kharras", "Ты… правда? Тогда я пойду с тобой хоть в Пустоту.", "You… really? Then I’ll follow you into the Void itself."), w("torvald", "Его разум держит моя вывернутая руна. Надо разбить её по всему Горнилу. Знаю, где.", "My twisted rune holds his mind. We must break it all across the Forge. I know where.")]
+				reply: [T("kharras", "Ты… правда? Тогда я пойду с тобой хоть в Пустоту.", "You… really? Then I’ll follow you into the Void itself."), T("torvald", "Его разум держит моя вывернутая руна. Надо разбить её по всему Горнилу. Знаю, где.", "My twisted rune holds his mind. We must break it all across the Forge. I know where.")]
 			}, {
 				id: "hammer",
 				ru: "Забрать молот и чертежи короны",
@@ -6756,7 +6756,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c3.hammer",
 				branch: "b3e",
-				reply: [w("emberlord", "Бери. Молот всё равно не слушается сломанных рук.", "Take it. The hammer won’t obey broken hands anyway."), w("kharras", "…Ладно. Чертежи хранятся в кладовой Горнила. Её стерегут големы.", "…Fine. The blueprints are kept in the Forge vault. Golems guard it.")]
+				reply: [T("emberlord", "Бери. Молот всё равно не слушается сломанных рук.", "Take it. The hammer won’t obey broken hands anyway."), T("kharras", "…Ладно. Чертежи хранятся в кладовой Горнила. Её стерегут големы.", "…Fine. The blueprints are kept in the Forge vault. Golems guard it.")]
 			}]
 		}
 	},
@@ -6770,7 +6770,7 @@ var w = (e, t, n) => ({
 			ru: "Разбитые руны",
 			en: "Broken Runes"
 		},
-		lines: [w("torvald", "Три кузни, три руны. Разобьём их — и огонь отпустит Ашкара.", "Three smithies, three runes. Break them — and the fire will let Ashkar go.")]
+		lines: [T("torvald", "Три кузни, три руны. Разобьём их — и огонь отпустит Ашкара.", "Three smithies, three runes. Break them — and the fire will let Ashkar go.")]
 	},
 	{
 		id: "b3d-end",
@@ -6782,7 +6782,7 @@ var w = (e, t, n) => ({
 			ru: "Отец и сын",
 			en: "Father and Son"
 		},
-		lines: [w("ashkar", "Кхаррас. Ты вырос, пока я ковал чужую волю. Прости.", "Kharras. You grew up while I was forging someone else’s will. Forgive me."), w("ashkar", "Хранитель, мой молот теперь служит тебе. Я буду стоять впереди — так я привык.", "Warden, my hammer serves you now. I’ll stand in front — I’m used to it.")]
+		lines: [T("ashkar", "Кхаррас. Ты вырос, пока я ковал чужую волю. Прости.", "Kharras. You grew up while I was forging someone else’s will. Forgive me."), T("ashkar", "Хранитель, мой молот теперь служит тебе. Я буду стоять впереди — так я привык.", "Warden, my hammer serves you now. I’ll stand in front — I’m used to it.")]
 	},
 	{
 		id: "b3e-intro",
@@ -6794,7 +6794,7 @@ var w = (e, t, n) => ({
 			ru: "Кладовая Горнила",
 			en: "The Forge Vault"
 		},
-		lines: [w("narrator", "В кладовой хранятся слитки, печати и чертежи. Големы просыпаются от шагов.", "The vault holds ingots, seals and blueprints. The golems wake at the sound of footsteps.")]
+		lines: [T("narrator", "В кладовой хранятся слитки, печати и чертежи. Големы просыпаются от шагов.", "The vault holds ingots, seals and blueprints. The golems wake at the sound of footsteps.")]
 	},
 	{
 		id: "b3e-end",
@@ -6806,9 +6806,9 @@ var w = (e, t, n) => ({
 			ru: "Чертежи короны",
 			en: "The Crown’s Blueprints"
 		},
-		lines: [w("torvald", "Семь гнёзд под семь осколков. Тот, кто наденет корону на целое Солнце, зажжёт его на весь мир.", "Seven sockets for seven shards. Whoever puts the crown on a whole Sun will light it for the whole world."), w("kharras", "А мы теперь знаем, как она устроена. И как её сломать.", "And now we know how it’s built. And how to break it.")]
+		lines: [T("torvald", "Семь гнёзд под семь осколков. Тот, кто наденет корону на целое Солнце, зажжёт его на весь мир.", "Seven sockets for seven shards. Whoever puts the crown on a whole Sun will light it for the whole world."), T("kharras", "А мы теперь знаем, как она устроена. И как её сломать.", "And now we know how it’s built. And how to break it.")]
 	}
-], ie = [
+], re = [
 	{
 		id: "c4-intro",
 		chapter: 4,
@@ -6820,11 +6820,11 @@ var w = (e, t, n) => ({
 			en: "The Edge Where Morning Never Comes"
 		},
 		lines: [
-			w("narrator", "На краю мира солнце висит чёрным диском в огненном кольце. Затмение длится сто лет.", "At the edge of the world the sun hangs as a black disc in a ring of fire. The eclipse has lasted a hundred years."),
-			T("c3.heal", "ashkar", "Я ковал для Короны осколки отсюда. Простите, люди Сумрака.", "I forged the Crown from shards taken here. Forgive me, people of the Dusk."),
-			T("c3.hammer", "kharras", "Молот отца тянет на север. Он помнит, куда ушла корона.", "Father’s hammer pulls north. It remembers where the crown went."),
-			w("morok", "Добро пожаловать в Сумрачный предел! Утро здесь не наступает сто лет. И знаете — никто не жалуется.", "Welcome to the Dusk Reach! Morning hasn’t come here in a hundred years. And you know — nobody complains."),
-			w("aurel", "Не слушайте шута. Я храню последний полдень мира в этой лампе. Чтобы помнить, от чего мы отказались.", "Don’t listen to the jester. I keep the world’s last noon in this lamp. To remember what we gave up.")
+			T("narrator", "На краю мира солнце висит чёрным диском в огненном кольце. Затмение длится сто лет.", "At the edge of the world the sun hangs as a black disc in a ring of fire. The eclipse has lasted a hundred years."),
+			E("c3.heal", "ashkar", "Я ковал для Короны осколки отсюда. Простите, люди Сумрака.", "I forged the Crown from shards taken here. Forgive me, people of the Dusk."),
+			E("c3.hammer", "kharras", "Молот отца тянет на север. Он помнит, куда ушла корона.", "Father’s hammer pulls north. It remembers where the crown went."),
+			T("morok", "Добро пожаловать в Сумрачный предел! Утро здесь не наступает сто лет. И знаете — никто не жалуется.", "Welcome to the Dusk Reach! Morning hasn’t come here in a hundred years. And you know — nobody complains."),
+			T("aurel", "Не слушайте шута. Я храню последний полдень мира в этой лампе. Чтобы помнить, от чего мы отказались.", "Don’t listen to the jester. I keep the world’s last noon in this lamp. To remember what we gave up.")
 		]
 	},
 	{
@@ -6837,7 +6837,7 @@ var w = (e, t, n) => ({
 			ru: "Лампа полудня",
 			en: "The Noon Lamp"
 		},
-		lines: [w("aurel", "Впереди — Ночные волки Королевы. В темноте они непобедимы. Я могу зажечь лампу — но Королева увидит свет.", "Ahead are the Queen’s Night Wolves. In darkness they’re invincible. I can light the lamp — but the Queen will see it."), w("nocta", "Или пройдём тенью, как стража. Волки нас не учуют — но и мы их не увидим.", "Or we go as shadows, like the guard. The wolves won’t smell us — but we won’t see them either.")],
+		lines: [T("aurel", "Впереди — Ночные волки Королевы. В темноте они непобедимы. Я могу зажечь лампу — но Королева увидит свет.", "Ahead are the Queen’s Night Wolves. In darkness they’re invincible. I can light the lamp — but the Queen will see it."), T("nocta", "Или пройдём тенью, как стража. Волки нас не учуют — но и мы их не увидим.", "Or we go as shadows, like the guard. The wolves won’t smell us — but we won’t see them either.")],
 		choice: {
 			prompt: {
 				ru: "Как пройти волков?",
@@ -6850,7 +6850,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c4.lamp",
 				reward: { materials: { skillBook: 1 } },
-				reply: [w("narrator", "Полдень заливает ущелье. Волки воют и разбегаются, а у стены находится забытая книга стражи.", "Noon floods the gorge. The wolves howl and scatter, and by the wall lies a forgotten guard’s book."), w("aurel", "Она увидела. Пусть видит — нам нечего прятать.", "She saw. Let her — we have nothing to hide.")]
+				reply: [T("narrator", "Полдень заливает ущелье. Волки воют и разбегаются, а у стены находится забытая книга стражи.", "Noon floods the gorge. The wolves howl and scatter, and by the wall lies a forgotten guard’s book."), T("aurel", "Она увидела. Пусть видит — нам нечего прятать.", "She saw. Let her — we have nothing to hide.")]
 			}, {
 				id: "shade",
 				ru: "Пройти тенью",
@@ -6858,7 +6858,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c4.shade",
 				reward: { materials: { awakenStone: 2 } },
-				reply: [w("nocta", "Тише. Вот так. Тень — лучший доспех.", "Quiet. Like that. Shadow is the best armor."), w("narrator", "В логове волков, пока они спят, лежат камни пробуждения — дары Королевы своей страже.", "In the wolves’ lair, while they sleep, lie awakening stones — the Queen’s gifts to her guard.")]
+				reply: [T("nocta", "Тише. Вот так. Тень — лучший доспех.", "Quiet. Like that. Shadow is the best armor."), T("narrator", "В логове волков, пока они спят, лежат камни пробуждения — дары Королевы своей страже.", "In the wolves’ lair, while they sleep, lie awakening stones — the Queen’s gifts to her guard.")]
 			}]
 		}
 	},
@@ -6873,10 +6873,10 @@ var w = (e, t, n) => ({
 			en: "She Who Broke the Sun"
 		},
 		lines: [
-			w("eclipse_queen", "Ещё один огонёк у моего трона. Ты несёшь свет, Хранитель, и не понимаешь, что ведёшь Его к нам.", "Another little flame at my throne. You carry light, Warden, and don’t understand that you lead Him to us."),
-			w("selesta", "Это ты разбила Солнце сто лет назад.", "It was you who broke the Sun a hundred years ago."),
-			w("eclipse_queen", "Я его дочь, Никсара. Я любила его больше всех — и ударила первой, когда увидела, кто смотрит из пустоты.", "I am his daughter, Nyxara. I loved him most of all — and struck first when I saw who watches from the void."),
-			T("c4.lamp", "eclipse_queen", "И ты зажёг полдень в моём ущелье. Глупец. Храбрый глупец.", "And you lit noon in my gorge. Fool. Brave fool.")
+			T("eclipse_queen", "Ещё один огонёк у моего трона. Ты несёшь свет, Хранитель, и не понимаешь, что ведёшь Его к нам.", "Another little flame at my throne. You carry light, Warden, and don’t understand that you lead Him to us."),
+			T("selesta", "Это ты разбила Солнце сто лет назад.", "It was you who broke the Sun a hundred years ago."),
+			T("eclipse_queen", "Я его дочь, Никсара. Я любила его больше всех — и ударила первой, когда увидела, кто смотрит из пустоты.", "I am his daughter, Nyxara. I loved him most of all — and struck first when I saw who watches from the void."),
+			E("c4.lamp", "eclipse_queen", "И ты зажёг полдень в моём ущелье. Глупец. Храбрый глупец.", "And you lit noon in my gorge. Fool. Brave fool.")
 		]
 	},
 	{
@@ -6890,9 +6890,9 @@ var w = (e, t, n) => ({
 			en: "The Shadow Will Not Hold"
 		},
 		lines: [
-			w("eclipse_queen", "Ты сильнее, чем я думала. Король Бурь собирает Солнце в небесной цитадели. Он хочет спасти вас — и погубит.", "You’re stronger than I thought. The Storm King is gathering the Sun in his sky citadel. He wants to save you — and will doom you."),
-			w("eclipse_queen", "Я сто лет держала тень одна. Больше не могу. Мою тень можно разделить — или забрать как оружие.", "I held the shadow alone for a hundred years. I can’t anymore. My shadow can be shared — or taken as a weapon."),
-			w("nocta", "Если её тень уйдёт с ней, Сумрак увидит утро. Если с тобой — у тебя будет сила, которой нет ни у кого.", "If her shadow goes with her, the Dusk will see morning. If with you — you’ll have a power no one else has.")
+			T("eclipse_queen", "Ты сильнее, чем я думала. Король Бурь собирает Солнце в небесной цитадели. Он хочет спасти вас — и погубит.", "You’re stronger than I thought. The Storm King is gathering the Sun in his sky citadel. He wants to save you — and will doom you."),
+			T("eclipse_queen", "Я сто лет держала тень одна. Больше не могу. Мою тень можно разделить — или забрать как оружие.", "I held the shadow alone for a hundred years. I can’t anymore. My shadow can be shared — or taken as a weapon."),
+			T("nocta", "Если её тень уйдёт с ней, Сумрак увидит утро. Если с тобой — у тебя будет сила, которой нет ни у кого.", "If her shadow goes with her, the Dusk will see morning. If with you — you’ll have a power no one else has.")
 		],
 		choice: {
 			prompt: {
@@ -6906,7 +6906,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c4.share",
 				branch: "b4d",
-				reply: [w("eclipse_queen", "Разделить? Никто не предлагал мне этого сто лет. Ведите. Но мою тень стерегут мои же стражи.", "Share? No one has offered me that in a hundred years. Lead on. But my own guards watch over my shadow.")]
+				reply: [T("eclipse_queen", "Разделить? Никто не предлагал мне этого сто лет. Ведите. Но мою тень стерегут мои же стражи.", "Share? No one has offered me that in a hundred years. Lead on. But my own guards watch over my shadow.")]
 			}, {
 				id: "take",
 				ru: "Забрать тень как оружие",
@@ -6914,7 +6914,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c4.take",
 				branch: "b4e",
-				reply: [w("eclipse_queen", "Бери. И помни: тень всегда тянется к тому, кто её отбросил.", "Take it. And remember: a shadow always reaches for the one who cast it."), w("narrator", "Никсара тает, как дым. Над пределом сереет край неба — впервые за сто лет.", "Nyxara melts like smoke. Over the Reach the edge of the sky turns grey — for the first time in a hundred years.")]
+				reply: [T("eclipse_queen", "Бери. И помни: тень всегда тянется к тому, кто её отбросил.", "Take it. And remember: a shadow always reaches for the one who cast it."), T("narrator", "Никсара тает, как дым. Над пределом сереет край неба — впервые за сто лет.", "Nyxara melts like smoke. Over the Reach the edge of the sky turns grey — for the first time in a hundred years.")]
 			}]
 		}
 	},
@@ -6928,7 +6928,7 @@ var w = (e, t, n) => ({
 			ru: "Стража тени",
 			en: "The Shadow Guard"
 		},
-		lines: [w("nocta", "Это моя бывшая стража. Они верны Королеве — и не поверят, что она уходит сама. Придётся доказать.", "This is my former guard. They’re loyal to the Queen — and won’t believe she’s leaving willingly. We’ll have to prove it.")]
+		lines: [T("nocta", "Это моя бывшая стража. Они верны Королеве — и не поверят, что она уходит сама. Придётся доказать.", "This is my former guard. They’re loyal to the Queen — and won’t believe she’s leaving willingly. We’ll have to prove it.")]
 	},
 	{
 		id: "b4d-end",
@@ -6940,7 +6940,7 @@ var w = (e, t, n) => ({
 			ru: "Утро над Сумраком",
 			en: "Morning Over the Dusk"
 		},
-		lines: [w("narrator", "Над Сумрачным пределом встаёт бледное, неуверенное утро. Люди выходят из домов и щурятся.", "A pale, uncertain morning rises over the Dusk Reach. People step out of their houses, squinting."), w("nyxara", "Я разбила одно Солнце. Помогу не дать собрать другое. Моя тень — твоя тень, Хранитель.", "I broke one Sun. I’ll help stop another from being made. My shadow is your shadow, Warden.")]
+		lines: [T("narrator", "Над Сумрачным пределом встаёт бледное, неуверенное утро. Люди выходят из домов и щурятся.", "A pale, uncertain morning rises over the Dusk Reach. People step out of their houses, squinting."), T("nyxara", "Я разбила одно Солнце. Помогу не дать собрать другое. Моя тень — твоя тень, Хранитель.", "I broke one Sun. I’ll help stop another from being made. My shadow is your shadow, Warden.")]
 	},
 	{
 		id: "b4e-intro",
@@ -6952,7 +6952,7 @@ var w = (e, t, n) => ({
 			ru: "Тень, отброшенная назад",
 			en: "The Shadow Cast Back"
 		},
-		lines: [w("narrator", "Взятая тень рвётся назад, к трону. На пути — всё, что Королева держала во тьме сто лет.", "The taken shadow strains back toward the throne. On its way — everything the Queen kept in darkness for a hundred years.")]
+		lines: [T("narrator", "Взятая тень рвётся назад, к трону. На пути — всё, что Королева держала во тьме сто лет.", "The taken shadow strains back toward the throne. On its way — everything the Queen kept in darkness for a hundred years.")]
 	},
 	{
 		id: "b4e-end",
@@ -6964,7 +6964,7 @@ var w = (e, t, n) => ({
 			ru: "Сила тени",
 			en: "The Power of Shadow"
 		},
-		lines: [w("aurel", "Ты держишь тень мира в кулаке. Надеюсь, ты помнишь, зачем она тебе.", "You hold the world’s shadow in your fist. I hope you remember why you need it.")]
+		lines: [T("aurel", "Ты держишь тень мира в кулаке. Надеюсь, ты помнишь, зачем она тебе.", "You hold the world’s shadow in your fist. I hope you remember why you need it.")]
 	},
 	{
 		id: "c5-intro",
@@ -6977,10 +6977,10 @@ var w = (e, t, n) => ({
 			en: "The Song of the Gathered Sun"
 		},
 		lines: [
-			w("narrator", "Цитадель Короля Бурь парит над облаками. По облачным мостам ходят часовые, в каждом шпиле гудят молнии.", "The Storm King’s citadel floats above the clouds. Sentinels walk the cloud bridges; lightning hums in every spire."),
-			w("selesta", "Я слышу Солнце. Оно поёт, как колокол, у которого почти не осталось трещин.", "I hear the Sun. It sings like a bell with almost no cracks left."),
-			T("c4.share", "nyxara", "Варкан был моим лучшим учеником. Он поклялся вернуть свет любой ценой. Я сама научила его клятвам.", "Varkan was my best student. He swore to bring back the light at any cost. I taught him oaths myself."),
-			w("solarion", "Когда-то я носил последний луч в короне. Пусть Король Бурь посмотрит мне в глаза.", "Once I wore the last ray in my crown. Let the Storm King look me in the eye.")
+			T("narrator", "Цитадель Короля Бурь парит над облаками. По облачным мостам ходят часовые, в каждом шпиле гудят молнии.", "The Storm King’s citadel floats above the clouds. Sentinels walk the cloud bridges; lightning hums in every spire."),
+			T("selesta", "Я слышу Солнце. Оно поёт, как колокол, у которого почти не осталось трещин.", "I hear the Sun. It sings like a bell with almost no cracks left."),
+			E("c4.share", "nyxara", "Варкан был моим лучшим учеником. Он поклялся вернуть свет любой ценой. Я сама научила его клятвам.", "Varkan was my best student. He swore to bring back the light at any cost. I taught him oaths myself."),
+			T("solarion", "Когда-то я носил последний луч в короне. Пусть Король Бурь посмотрит мне в глаза.", "Once I wore the last ray in my crown. Let the Storm King look me in the eye.")
 		]
 	},
 	{
@@ -6993,7 +6993,7 @@ var w = (e, t, n) => ({
 			ru: "Узники облаков",
 			en: "Prisoners of the Clouds"
 		},
-		lines: [w("narrator", "В клетках из молний висят пленники — смотрители костров, которые отказались отдать свои осколки.", "In cages of lightning hang prisoners — fire-keepers who refused to give up their shards."), w("valeria", "Если разбить клетки, тревога поднимет всю цитадель. Если идти тихо — дойдём до Короля, но они останутся.", "If we break the cages, the alarm will rouse the whole citadel. If we go quietly — we’ll reach the King, but they’ll stay.")],
+		lines: [T("narrator", "В клетках из молний висят пленники — смотрители костров, которые отказались отдать свои осколки.", "In cages of lightning hang prisoners — fire-keepers who refused to give up their shards."), T("valeria", "Если разбить клетки, тревога поднимет всю цитадель. Если идти тихо — дойдём до Короля, но они останутся.", "If we break the cages, the alarm will rouse the whole citadel. If we go quietly — we’ll reach the King, but they’ll stay.")],
 		choice: {
 			prompt: {
 				ru: "Пленники",
@@ -7006,7 +7006,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c5.free",
 				reward: { materials: { soulEssence: 60 } },
-				reply: [w("narrator", "Тревога воет над облаками. Освобождённые смотрители отдают Хранителю всё, что сберегли в плену.", "The alarm howls over the clouds. The freed keepers give the Warden everything they saved in captivity.")]
+				reply: [T("narrator", "Тревога воет над облаками. Освобождённые смотрители отдают Хранителю всё, что сберегли в плену.", "The alarm howls over the clouds. The freed keepers give the Warden everything they saved in captivity.")]
 			}, {
 				id: "quiet",
 				ru: "Идти тихо — к Королю",
@@ -7014,7 +7014,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c5.quiet",
 				reward: { gold: 15e3 },
-				reply: [w("valeria", "Мы вернёмся за ними. Обязательно вернёмся.", "We’ll come back for them. We will.")]
+				reply: [T("valeria", "Мы вернёмся за ними. Обязательно вернёмся.", "We’ll come back for them. We will.")]
 			}]
 		}
 	},
@@ -7029,10 +7029,10 @@ var w = (e, t, n) => ({
 			en: "The Storm King"
 		},
 		lines: [
-			w("storm_king", "Сто лет мы живём в темноте из страха перед тем, чего никто не видел!", "For a hundred years we’ve lived in darkness out of fear of something no one has seen!"),
-			w("selesta", "Я видела. Я ослепла, потому что видела.", "I saw it. I went blind because I saw."),
-			w("storm_king", "Тогда пусть приходит! Лучше умереть при свете, чем гнить во тьме!", "Then let it come! Better to die in the light than rot in the dark!"),
-			T("c5.free", "storm_king", "Ты освободил моих пленников. Они бы отдали осколки… ради всех.", "You freed my prisoners. They would have given their shards… for everyone.")
+			T("storm_king", "Сто лет мы живём в темноте из страха перед тем, чего никто не видел!", "For a hundred years we’ve lived in darkness out of fear of something no one has seen!"),
+			T("selesta", "Я видела. Я ослепла, потому что видела.", "I saw it. I went blind because I saw."),
+			T("storm_king", "Тогда пусть приходит! Лучше умереть при свете, чем гнить во тьме!", "Then let it come! Better to die in the light than rot in the dark!"),
+			E("c5.free", "storm_king", "Ты освободил моих пленников. Они бы отдали осколки… ради всех.", "You freed my prisoners. They would have given their shards… for everyone.")
 		]
 	},
 	{
@@ -7046,10 +7046,10 @@ var w = (e, t, n) => ({
 			en: "Two Moons"
 		},
 		lines: [
-			w("narrator", "Король Бурь падает, и корона из семи осколков катится по мраморному полу. На мгновение она вспыхивает, как полдень.", "The Storm King falls, and the crown of seven shards rolls across the marble floor. For an instant it flares like noon."),
-			w("star_devourer", "…ВИЖУ…", "…I SEE…"),
-			w("narrator", "В ту ночь над Каэлмором впервые взошли две луны. Одна из них моргнула.", "That night two moons rose over Kaelmor for the first time. One of them blinked."),
-			w("storm_king", "Я хотел света. Простите. Моя жизнь — ваша. Или моя корона. Выбирай, Хранитель.", "I wanted light. Forgive me. My life is yours. Or my crown. Choose, Warden.")
+			T("narrator", "Король Бурь падает, и корона из семи осколков катится по мраморному полу. На мгновение она вспыхивает, как полдень.", "The Storm King falls, and the crown of seven shards rolls across the marble floor. For an instant it flares like noon."),
+			T("star_devourer", "…ВИЖУ…", "…I SEE…"),
+			T("narrator", "В ту ночь над Каэлмором впервые взошли две луны. Одна из них моргнула.", "That night two moons rose over Kaelmor for the first time. One of them blinked."),
+			T("storm_king", "Я хотел света. Простите. Моя жизнь — ваша. Или моя корона. Выбирай, Хранитель.", "I wanted light. Forgive me. My life is yours. Or my crown. Choose, Warden.")
 		],
 		choice: {
 			prompt: {
@@ -7063,7 +7063,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c5.spare",
 				branch: "b5d",
-				reply: [w("storm_king", "Тогда мои молнии будут бить за тебя. Но сначала — мои же часовые. Они не простят предательства.", "Then my lightning will strike for you. But first — my own sentinels. They won’t forgive betrayal.")]
+				reply: [T("storm_king", "Тогда мои молнии будут бить за тебя. Но сначала — мои же часовые. Они не простят предательства.", "Then my lightning will strike for you. But first — my own sentinels. They won’t forgive betrayal.")]
 			}, {
 				id: "crown",
 				ru: "Забрать корону из семи осколков",
@@ -7071,7 +7071,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c5.crown",
 				branch: "b5e",
-				reply: [w("narrator", "Корона холодна, как лёд. Король Бурь исчезает в облаках, а сокровищница цитадели открывается перед новым владельцем.", "The crown is cold as ice. The Storm King vanishes into the clouds, and the citadel’s vault opens before its new owner."), w("selesta", "Ни за что не надевай её. Слышишь? Ни за что.", "Never put it on. Do you hear me? Never.")]
+				reply: [T("narrator", "Корона холодна, как лёд. Король Бурь исчезает в облаках, а сокровищница цитадели открывается перед новым владельцем.", "The crown is cold as ice. The Storm King vanishes into the clouds, and the citadel’s vault opens before its new owner."), T("selesta", "Ни за что не надевай её. Слышишь? Ни за что.", "Never put it on. Do you hear me? Never.")]
 			}]
 		}
 	},
@@ -7085,7 +7085,7 @@ var w = (e, t, n) => ({
 			ru: "Часовые облаков",
 			en: "Sentinels of the Clouds"
 		},
-		lines: [w("storm_king", "Они клялись мне. Теперь клятва велит им убить меня. Прорвёмся.", "They swore to me. Now the oath tells them to kill me. We’ll break through.")]
+		lines: [T("storm_king", "Они клялись мне. Теперь клятва велит им убить меня. Прорвёмся.", "They swore to me. Now the oath tells them to kill me. We’ll break through.")]
 	},
 	{
 		id: "b5d-end",
@@ -7097,7 +7097,7 @@ var w = (e, t, n) => ({
 			ru: "Король без короны",
 			en: "A King Without a Crown"
 		},
-		lines: [w("varkan", "Корона мне больше не нужна. Нужна молния — и тот, ради кого её метать. Веди, Хранитель.", "I don’t need the crown anymore. I need lightning — and someone to throw it for. Lead on, Warden.")]
+		lines: [T("varkan", "Корона мне больше не нужна. Нужна молния — и тот, ради кого её метать. Веди, Хранитель.", "I don’t need the crown anymore. I need lightning — and someone to throw it for. Lead on, Warden.")]
 	},
 	{
 		id: "b5e-intro",
@@ -7109,7 +7109,7 @@ var w = (e, t, n) => ({
 			ru: "Сокровищница бурь",
 			en: "The Storm Vault"
 		},
-		lines: [w("narrator", "Сокровищница цитадели заряжена молниями. Её стражи не знают, что у короны новый хозяин.", "The citadel vault crackles with lightning. Its guardians don’t know the crown has a new master.")]
+		lines: [T("narrator", "Сокровищница цитадели заряжена молниями. Её стражи не знают, что у короны новый хозяин.", "The citadel vault crackles with lightning. Its guardians don’t know the crown has a new master.")]
 	},
 	{
 		id: "b5e-end",
@@ -7121,7 +7121,7 @@ var w = (e, t, n) => ({
 			ru: "Корона в мешке",
 			en: "A Crown in a Sack"
 		},
-		lines: [w("rikht", "Самая опасная вещь в мире у нас в мешке. Я теперь не усну.", "The most dangerous thing in the world is in our sack. I’ll never sleep again.")]
+		lines: [T("rikht", "Самая опасная вещь в мире у нас в мешке. Я теперь не усну.", "The most dangerous thing in the world is in our sack. I’ll never sleep again.")]
 	},
 	{
 		id: "c6-intro",
@@ -7134,10 +7134,10 @@ var w = (e, t, n) => ({
 			en: "Inside the Crack"
 		},
 		lines: [
-			w("narrator", "За троном Короля Бурь небо разорвано, как старая ткань. Внутри — пустота, мёртвые звёзды и шипастые тени.", "Behind the Storm King’s throne the sky is torn like old cloth. Inside — void, dead stars and spiked shadows."),
-			w("selesta", "Здесь всё отражает удар. Твари Разлома сотканы из чужой боли — будь осторожен.", "Everything here reflects a blow. The Rift’s creatures are woven from others’ pain — be careful."),
-			T("c5.spare", "varkan", "Я открыл эту трещину. Мне её и закрывать.", "I opened this crack. It’s mine to close."),
-			T("c5.crown", "kharras", "Корона в мешке гудит. Ей здесь нравится. Мне — нет.", "The crown in the sack hums. It likes it here. I don’t.")
+			T("narrator", "За троном Короля Бурь небо разорвано, как старая ткань. Внутри — пустота, мёртвые звёзды и шипастые тени.", "Behind the Storm King’s throne the sky is torn like old cloth. Inside — void, dead stars and spiked shadows."),
+			T("selesta", "Здесь всё отражает удар. Твари Разлома сотканы из чужой боли — будь осторожен.", "Everything here reflects a blow. The Rift’s creatures are woven from others’ pain — be careful."),
+			E("c5.spare", "varkan", "Я открыл эту трещину. Мне её и закрывать.", "I opened this crack. It’s mine to close."),
+			E("c5.crown", "kharras", "Корона в мешке гудит. Ей здесь нравится. Мне — нет.", "The crown in the sack hums. It likes it here. I don’t.")
 		]
 	},
 	{
@@ -7150,7 +7150,7 @@ var w = (e, t, n) => ({
 			ru: "Звезда, которая умирает",
 			en: "A Dying Star"
 		},
-		lines: [w("narrator", "В пустоте горит последняя живая звезда Разлома. Её свет режет тварей, как нож, — но гаснет.", "In the void burns the Rift’s last living star. Its light cuts the creatures like a knife — but it is fading."), w("selesta", "Её можно отпустить — она вспыхнет и выжжет тварей впереди. Или забрать в осколок. Она будет жить в нём… как пленница.", "We can let it go — it will flare and burn the creatures ahead. Or take it into a shard. It will live inside… as a prisoner.")],
+		lines: [T("narrator", "В пустоте горит последняя живая звезда Разлома. Её свет режет тварей, как нож, — но гаснет.", "In the void burns the Rift’s last living star. Its light cuts the creatures like a knife — but it is fading."), T("selesta", "Её можно отпустить — она вспыхнет и выжжет тварей впереди. Или забрать в осколок. Она будет жить в нём… как пленница.", "We can let it go — it will flare and burn the creatures ahead. Or take it into a shard. It will live inside… as a prisoner.")],
 		choice: {
 			prompt: {
 				ru: "Последняя звезда",
@@ -7163,7 +7163,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c6.release",
 				reward: { materials: { starDust: 40 } },
-				reply: [w("narrator", "Звезда вспыхивает и осыпает путь звёздной пылью. Твари впереди — пепел.", "The star flares and showers the path with stardust. The creatures ahead are ash.")]
+				reply: [T("narrator", "Звезда вспыхивает и осыпает путь звёздной пылью. Твари впереди — пепел.", "The star flares and showers the path with stardust. The creatures ahead are ash.")]
 			}, {
 				id: "bind",
 				ru: "Заключить звезду в осколок",
@@ -7171,7 +7171,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c6.bind",
 				reward: { materials: { awakenSigil: 1 } },
-				reply: [w("narrator", "Осколок тяжелеет и тихо звенит. Печать пробуждения проступает на его гранях.", "The shard grows heavy and rings softly. An awakening sigil appears on its facets.")]
+				reply: [T("narrator", "Осколок тяжелеет и тихо звенит. Печать пробуждения проступает на его гранях.", "The shard grows heavy and rings softly. An awakening sigil appears on its facets.")]
 			}]
 		}
 	},
@@ -7186,9 +7186,9 @@ var w = (e, t, n) => ({
 			en: "The Devourer’s Herald"
 		},
 		lines: [
-			w("void_herald", "Маленький огонёк. Ты пришёл закрыть дверь, которую сам же открыл. Господин благодарит тебя за маяк.", "Little flame. You came to close the door you opened yourself. The Master thanks you for the beacon."),
-			w("selesta", "Мы не впустим его. Мы сто лет учились прятаться. Научимся и закрывать двери.", "We won’t let him in. We spent a hundred years learning to hide. We’ll learn to close doors too."),
-			w("void_herald", "Каждый твой удар — мой удар. Бей, Хранитель. Бей сильнее.", "Every blow of yours is mine. Strike, Warden. Strike harder.")
+			T("void_herald", "Маленький огонёк. Ты пришёл закрыть дверь, которую сам же открыл. Господин благодарит тебя за маяк.", "Little flame. You came to close the door you opened yourself. The Master thanks you for the beacon."),
+			T("selesta", "Мы не впустим его. Мы сто лет учились прятаться. Научимся и закрывать двери.", "We won’t let him in. We spent a hundred years learning to hide. We’ll learn to close doors too."),
+			T("void_herald", "Каждый твой удар — мой удар. Бей, Хранитель. Бей сильнее.", "Every blow of yours is mine. Strike, Warden. Strike harder.")
 		]
 	},
 	{
@@ -7202,11 +7202,11 @@ var w = (e, t, n) => ({
 			en: "A Light Hidden Together"
 		},
 		lines: [
-			w("narrator", "Глашатай рассыпается звёздной пылью, и края трещины медленно сходятся.", "The Herald crumbles into stardust, and the edges of the crack slowly close."),
-			w("selesta", "Трещина закроется не до конца. Пожиратель знает, где мы. Но теперь можно решить, что он увидит.", "The crack won’t close completely. The Devourer knows where we are. But now we can decide what he will see."),
-			T("c5.crown", "kharras", "Корона. Мы можем повесить её в Разломе, как ложный маяк. Пусть Пожиратель летит не к нам, а в ловушку.", "The crown. We can hang it in the Rift like a false beacon. Let the Devourer fly not to us, but into a trap."),
-			T("c4.share", "nyxara", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind."),
-			ne("c4.share", "selesta", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind.")
+			T("narrator", "Глашатай рассыпается звёздной пылью, и края трещины медленно сходятся.", "The Herald crumbles into stardust, and the edges of the crack slowly close."),
+			T("selesta", "Трещина закроется не до конца. Пожиратель знает, где мы. Но теперь можно решить, что он увидит.", "The crack won’t close completely. The Devourer knows where we are. But now we can decide what he will see."),
+			E("c5.crown", "kharras", "Корона. Мы можем повесить её в Разломе, как ложный маяк. Пусть Пожиратель летит не к нам, а в ловушку.", "The crown. We can hang it in the Rift like a false beacon. Let the Devourer fly not to us, but into a trap."),
+			E("c4.share", "nyxara", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind."),
+			te("c4.share", "selesta", "Или спрятать свет вместе — все костры Каэлмора, как один. Тогда он будет искать нас вслепую.", "Or hide the light together — all of Kaelmor’s fires as one. Then he will search for us blind.")
 		],
 		choice: {
 			prompt: {
@@ -7220,7 +7220,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c6.hide",
 				branch: "b6d",
-				reply: [w("selesta", "Каждый костёр — немного тише. Вместе — темнота, в которой мы видим друг друга.", "Every fire a little quieter. Together — a darkness in which we can see each other.")]
+				reply: [T("selesta", "Каждый костёр — немного тише. Вместе — темнота, в которой мы видим друг друга.", "Every fire a little quieter. Together — a darkness in which we can see each other.")]
 			}, {
 				id: "lure",
 				ru: "Зажечь в Разломе ложный маяк-ловушку",
@@ -7228,7 +7228,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c6.lure",
 				branch: "b6e",
-				reply: [w("kharras", "Ловушка для бога. Мне нравится. Только бы не попасться самим.", "A trap for a god. I like it. As long as we don’t get caught in it ourselves.")]
+				reply: [T("kharras", "Ловушка для бога. Мне нравится. Только бы не попасться самим.", "A trap for a god. I like it. As long as we don’t get caught in it ourselves.")]
 			}]
 		}
 	},
@@ -7242,7 +7242,7 @@ var w = (e, t, n) => ({
 			ru: "Тропа Хранителей",
 			en: "The Wardens’ Path"
 		},
-		lines: [w("narrator", "Чтобы приглушить костры, нужно пройти к сердцу Разлома — туда, где сходятся все лучи.", "To dim the fires, one must reach the heart of the Rift — where all the rays converge.")]
+		lines: [T("narrator", "Чтобы приглушить костры, нужно пройти к сердцу Разлома — туда, где сходятся все лучи.", "To dim the fires, one must reach the heart of the Rift — where all the rays converge.")]
 	},
 	{
 		id: "b6d-end",
@@ -7254,7 +7254,7 @@ var w = (e, t, n) => ({
 			ru: "Тихий свет",
 			en: "Quiet Light"
 		},
-		lines: [w("narrator", "По всему Каэлмору костры горят ровно и тихо. С неба их не видно — но люди видят друг друга.", "All across Kaelmor the fires burn steady and quiet. They can’t be seen from the sky — but people can see each other."), w("narrator", "Конец первой книги «Осколков зари». Пожиратель будет возвращаться каждую неделю — его встретят вместе.", "The end of the first book of “Dawn Shards”. The Devourer will return every week — and will be met together.")]
+		lines: [T("narrator", "По всему Каэлмору костры горят ровно и тихо. С неба их не видно — но люди видят друг друга.", "All across Kaelmor the fires burn steady and quiet. They can’t be seen from the sky — but people can see each other."), T("narrator", "Конец первой книги «Осколков зари». Пожиратель будет возвращаться каждую неделю — его встретят вместе.", "The end of the first book of “Dawn Shards”. The Devourer will return every week — and will be met together.")]
 	},
 	{
 		id: "b6e-intro",
@@ -7266,7 +7266,7 @@ var w = (e, t, n) => ({
 			ru: "Ложный маяк",
 			en: "The False Beacon"
 		},
-		lines: [w("narrator", "Корону надо поднять на вершину Разлома. Твари пустоты уже чувствуют её свет — и сходятся отовсюду.", "The crown must be raised to the top of the Rift. Void creatures already sense its light — and converge from everywhere.")]
+		lines: [T("narrator", "Корону надо поднять на вершину Разлома. Твари пустоты уже чувствуют её свет — и сходятся отовсюду.", "The crown must be raised to the top of the Rift. Void creatures already sense its light — and converge from everywhere.")]
 	},
 	{
 		id: "b6e-end",
@@ -7278,9 +7278,9 @@ var w = (e, t, n) => ({
 			ru: "Маяк в пустоте",
 			en: "A Beacon in the Void"
 		},
-		lines: [w("narrator", "В Разломе сияет ложное Солнце. Пожиратель повернул к нему — и Каэлмор получил время.", "A false Sun shines in the Rift. The Devourer turned toward it — and Kaelmor gained time."), w("narrator", "Конец первой книги «Осколков зари». Ловушка не удержит бога вечно — но каждую неделю он будет биться о неё.", "The end of the first book of “Dawn Shards”. The trap won’t hold a god forever — but every week he will crash against it.")]
+		lines: [T("narrator", "В Разломе сияет ложное Солнце. Пожиратель повернул к нему — и Каэлмор получил время.", "A false Sun shines in the Rift. The Devourer turned toward it — and Kaelmor gained time."), T("narrator", "Конец первой книги «Осколков зари». Ловушка не удержит бога вечно — но каждую неделю он будет биться о неё.", "The end of the first book of “Dawn Shards”. The trap won’t hold a god forever — but every week he will crash against it.")]
 	}
-], ae = [
+], ie = [
 	{
 		id: "c7-intro",
 		chapter: 7,
@@ -7292,11 +7292,11 @@ var w = (e, t, n) => ({
 			en: "Book II. The Sand That Remembers"
 		},
 		lines: [
-			w("narrator", "Прошёл год. Пожиратель каждую неделю бьётся о небо — и с каждым разом трещит чуть громче.", "A year has passed. Every week the Devourer crashes against the sky — and each time it cracks a little louder."),
-			T("c6.hide", "selesta", "Костры горят тихо, как мы договорились. Но с юга пришла весть: там песок светится по ночам.", "The fires burn quietly, as we agreed. But word came from the south: the sand glows there at night."),
-			T("c6.lure", "kharras", "Ложный маяк ещё держит его взгляд. Но с юга несёт жаром — будто кто-то зажёг второй.", "The false beacon still holds his gaze. But heat blows from the south — as if someone lit a second one."),
-			w("sahra", "Я Сахра, дочь дюн. Мои караваны видели, как звездоеды пьют свет из стекла. А за ними идёт что-то большое — Солнцеед.", "I am Sahra, daughter of the dunes. My caravans saw star eaters drinking light from the glass. And behind them walks something huge — the Sun Eater."),
-			w("kaelen", "Звёзды над пустыней сдвинулись. Пожиратель ищет ядро Солнца — то, что не раскололось. Оно где-то под нами.", "The stars over the desert have shifted. The Devourer seeks the Sun’s core — the part that never shattered. It is somewhere beneath us.")
+			T("narrator", "Прошёл год. Пожиратель каждую неделю бьётся о небо — и с каждым разом трещит чуть громче.", "A year has passed. Every week the Devourer crashes against the sky — and each time it cracks a little louder."),
+			E("c6.hide", "selesta", "Костры горят тихо, как мы договорились. Но с юга пришла весть: там песок светится по ночам.", "The fires burn quietly, as we agreed. But word came from the south: the sand glows there at night."),
+			E("c6.lure", "kharras", "Ложный маяк ещё держит его взгляд. Но с юга несёт жаром — будто кто-то зажёг второй.", "The false beacon still holds his gaze. But heat blows from the south — as if someone lit a second one."),
+			T("sahra", "Я Сахра, дочь дюн. Мои караваны видели, как звездоеды пьют свет из стекла. А за ними идёт что-то большое — Солнцеед.", "I am Sahra, daughter of the dunes. My caravans saw star eaters drinking light from the glass. And behind them walks something huge — the Sun Eater."),
+			T("kaelen", "Звёзды над пустыней сдвинулись. Пожиратель ищет ядро Солнца — то, что не раскололось. Оно где-то под нами.", "The stars over the desert have shifted. The Devourer seeks the Sun’s core — the part that never shattered. It is somewhere beneath us.")
 		]
 	},
 	{
@@ -7309,7 +7309,7 @@ var w = (e, t, n) => ({
 			ru: "Оазис миражей",
 			en: "The Mirage Oasis"
 		},
-		lines: [w("narrator", "В оазисе — последний колодец пустыни. Караван Сахры просит воды, но у колодца стоят беженцы-кочевники.", "In the oasis is the desert’s last well. Sahra’s caravan begs for water, but nomad refugees stand at the well."), w("sahra", "Воды хватит одним. Мои люди несут осколки для твоих костров. Их — только себя.", "There is water for one group only. My people carry shards for your fires. Theirs carry only themselves.")],
+		lines: [T("narrator", "В оазисе — последний колодец пустыни. Караван Сахры просит воды, но у колодца стоят беженцы-кочевники.", "In the oasis is the desert’s last well. Sahra’s caravan begs for water, but nomad refugees stand at the well."), T("sahra", "Воды хватит одним. Мои люди несут осколки для твоих костров. Их — только себя.", "There is water for one group only. My people carry shards for your fires. Theirs carry only themselves.")],
 		choice: {
 			prompt: {
 				ru: "Кому отдать воду?",
@@ -7322,7 +7322,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c7.nomads",
 				reward: { materials: { soulEssence: 80 } },
-				reply: [w("sahra", "Мои люди дойдут и с пересохшими губами. Ты выбрал тех, кому труднее. Я запомню.", "My people will make it even with parched lips. You chose those who had it harder. I will remember.")]
+				reply: [T("sahra", "Мои люди дойдут и с пересохшими губами. Ты выбрал тех, кому труднее. Я запомню.", "My people will make it even with parched lips. You chose those who had it harder. I will remember.")]
 			}, {
 				id: "caravan",
 				ru: "Каравану: осколки важнее",
@@ -7330,7 +7330,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c7.caravan",
 				reward: { gold: 25e3 },
-				reply: [w("narrator", "Кочевники уходят в пески. Караван, напоенный, щедро платит Хранителю.", "The nomads walk off into the sands. The caravan, refreshed, pays the Warden generously.")]
+				reply: [T("narrator", "Кочевники уходят в пески. Караван, напоенный, щедро платит Хранителю.", "The nomads walk off into the sands. The caravan, refreshed, pays the Warden generously.")]
 			}]
 		}
 	},
@@ -7344,7 +7344,7 @@ var w = (e, t, n) => ({
 			ru: "Солнцеед",
 			en: "The Sun Eater"
 		},
-		lines: [w("sun_eater", "СВЕТ… СЛАДКИЙ… ХОЗЯИН ОБЕЩАЛ ВЕСЬ…", "LIGHT… SWEET… MASTER PROMISED ALL OF IT…"), w("kaelen", "Он проглотил сотни осколков. Внутри него — карта к ядру. Вскроем его — найдём дорогу.", "He has swallowed hundreds of shards. Inside him is a map to the core. Open him up — and we’ll find the way.")]
+		lines: [T("sun_eater", "СВЕТ… СЛАДКИЙ… ХОЗЯИН ОБЕЩАЛ ВЕСЬ…", "LIGHT… SWEET… MASTER PROMISED ALL OF IT…"), T("kaelen", "Он проглотил сотни осколков. Внутри него — карта к ядру. Вскроем его — найдём дорогу.", "He has swallowed hundreds of shards. Inside him is a map to the core. Open him up — and we’ll find the way.")]
 	},
 	{
 		id: "c7-outro",
@@ -7356,7 +7356,7 @@ var w = (e, t, n) => ({
 			ru: "Проглоченный свет",
 			en: "Swallowed Light"
 		},
-		lines: [w("narrator", "Солнцеед рушится, и из его пасти льётся свет сотен осколков. Песок вокруг плавится в зеркало.", "The Sun Eater collapses, and the light of hundreds of shards pours from its maw. The sand around melts into a mirror."), w("sahra", "Эти осколки можно раздать кострам пустыни — люди переживут зиму. Или сплавить в ключ: он откроет дорогу к ядру быстрее.", "These shards can be given to the desert fires — people will survive the winter. Or fused into a key: it will open the way to the core faster.")],
+		lines: [T("narrator", "Солнцеед рушится, и из его пасти льётся свет сотен осколков. Песок вокруг плавится в зеркало.", "The Sun Eater collapses, and the light of hundreds of shards pours from its maw. The sand around melts into a mirror."), T("sahra", "Эти осколки можно раздать кострам пустыни — люди переживут зиму. Или сплавить в ключ: он откроет дорогу к ядру быстрее.", "These shards can be given to the desert fires — people will survive the winter. Or fused into a key: it will open the way to the core faster.")],
 		choice: {
 			prompt: {
 				ru: "Свет Солнцееда",
@@ -7369,7 +7369,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c7.share",
 				branch: "b7d",
-				reply: [w("sahra", "Тогда разнесём его по караванным тропам. Звездоеды учуют — придётся отбиваться.", "Then we carry it along the caravan trails. The star eaters will smell it — we’ll have to fight them off.")]
+				reply: [T("sahra", "Тогда разнесём его по караванным тропам. Звездоеды учуют — придётся отбиваться.", "Then we carry it along the caravan trails. The star eaters will smell it — we’ll have to fight them off.")]
 			}, {
 				id: "key",
 				ru: "Сплавить свет в ключ к ядру",
@@ -7377,7 +7377,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c7.key",
 				branch: "b7e",
-				reply: [w("kaelen", "Ключ откроет врата корней. Но плавить его придётся в храме дюн — его стерегут жрецы.", "The key will open the gates of the roots. But it must be forged in the dune temple — the priests guard it.")]
+				reply: [T("kaelen", "Ключ откроет врата корней. Но плавить его придётся в храме дюн — его стерегут жрецы.", "The key will open the gates of the roots. But it must be forged in the dune temple — the priests guard it.")]
 			}]
 		}
 	},
@@ -7391,7 +7391,7 @@ var w = (e, t, n) => ({
 			ru: "Караванные тропы",
 			en: "The Caravan Trails"
 		},
-		lines: [w("sahra", "Каждый костёр на тропе — дом для двадцати семей. Звездоеды уже кружат.", "Every fire on the trail is home for twenty families. The star eaters are already circling.")]
+		lines: [T("sahra", "Каждый костёр на тропе — дом для двадцати семей. Звездоеды уже кружат.", "Every fire on the trail is home for twenty families. The star eaters are already circling.")]
 	},
 	{
 		id: "b7d-end",
@@ -7403,7 +7403,7 @@ var w = (e, t, n) => ({
 			ru: "Пустыня зажигает огни",
 			en: "The Desert Lights Its Fires"
 		},
-		lines: [w("narrator", "Вдоль караванных троп загораются костры. Кочевники приносят Хранителю дары — и обещают стоять, когда придёт время.", "Fires light up along the caravan trails. The nomads bring the Warden gifts — and promise to stand when the time comes.")]
+		lines: [T("narrator", "Вдоль караванных троп загораются костры. Кочевники приносят Хранителю дары — и обещают стоять, когда придёт время.", "Fires light up along the caravan trails. The nomads bring the Warden gifts — and promise to stand when the time comes.")]
 	},
 	{
 		id: "b7e-intro",
@@ -7415,7 +7415,7 @@ var w = (e, t, n) => ({
 			ru: "Храм дюн",
 			en: "The Dune Temple"
 		},
-		lines: [w("kaelen", "Жрецы поклоняются Солнцееду. Ключ из его света они сочтут кощунством.", "The priests worship the Sun Eater. A key made from its light they will call sacrilege.")]
+		lines: [T("kaelen", "Жрецы поклоняются Солнцееду. Ключ из его света они сочтут кощунством.", "The priests worship the Sun Eater. A key made from its light they will call sacrilege.")]
 	},
 	{
 		id: "b7e-end",
@@ -7427,7 +7427,7 @@ var w = (e, t, n) => ({
 			ru: "Ключ из солнца",
 			en: "A Key of Sun"
 		},
-		lines: [w("narrator", "Ключ горит в руке Хранителя, как маленькое солнце. Песок под ногами дрожит — корни мира почуяли его.", "The key burns in the Warden’s hand like a small sun. The sand underfoot trembles — the roots of the world have sensed it.")]
+		lines: [T("narrator", "Ключ горит в руке Хранителя, как маленькое солнце. Песок под ногами дрожит — корни мира почуяли его.", "The key burns in the Warden’s hand like a small sun. The sand underfoot trembles — the roots of the world have sensed it.")]
 	},
 	{
 		id: "c8-intro",
@@ -7440,11 +7440,11 @@ var w = (e, t, n) => ({
 			en: "The Heart That Never Shattered"
 		},
 		lines: [
-			w("narrator", "Под Каэлмором растут корни толщиной с башню. Они держат землю — и светятся изнутри.", "Beneath Kaelmor grow roots as thick as towers. They hold up the earth — and glow from within."),
-			w("selesta", "Я слышу ядро. Оно поёт тише, чем осколки, но глубже. Это сердце Солнца — его не смогли разбить.", "I hear the core. It sings quieter than the shards, but deeper. It is the Sun’s heart — they couldn’t break it."),
-			T("c7.key", "kaelen", "Ключ открыл нам путь. Но и Пожиратель шёл по его свету следом.", "The key opened the way for us. But the Devourer followed its light behind us."),
-			T("c7.share", "sahra", "Мы шли долго, зато за нами не тянется свет. Пожиратель пришёл сюда сам — значит, он знал дорогу давно.", "It was a long road, but no light trails behind us. The Devourer came here on his own — so he knew the way all along."),
-			T("c4.share", "nyxara", "Здесь я впервые увидела его глаз. Здесь всё и закончится.", "Here I first saw his eye. Here it will all end.")
+			T("narrator", "Под Каэлмором растут корни толщиной с башню. Они держат землю — и светятся изнутри.", "Beneath Kaelmor grow roots as thick as towers. They hold up the earth — and glow from within."),
+			T("selesta", "Я слышу ядро. Оно поёт тише, чем осколки, но глубже. Это сердце Солнца — его не смогли разбить.", "I hear the core. It sings quieter than the shards, but deeper. It is the Sun’s heart — they couldn’t break it."),
+			E("c7.key", "kaelen", "Ключ открыл нам путь. Но и Пожиратель шёл по его свету следом.", "The key opened the way for us. But the Devourer followed its light behind us."),
+			E("c7.share", "sahra", "Мы шли долго, зато за нами не тянется свет. Пожиратель пришёл сюда сам — значит, он знал дорогу давно.", "It was a long road, but no light trails behind us. The Devourer came here on his own — so he knew the way all along."),
+			E("c4.share", "nyxara", "Здесь я впервые увидела его глаз. Здесь всё и закончится.", "Here I first saw his eye. Here it will all end.")
 		]
 	},
 	{
@@ -7457,7 +7457,7 @@ var w = (e, t, n) => ({
 			ru: "Колыбель семян",
 			en: "The Seed Cradle"
 		},
-		lines: [w("narrator", "В колыбели корней зреют светящиеся семена — будущие деревья мира. Отродья Пожирателя грызут их одно за другим.", "In the cradle of the roots glowing seeds ripen — the world’s future trees. The Devourer’s spawn gnaw them one by one."), w("kaelen", "Защитим семена — потеряем время, ядро ближе к пасти. Пройдём мимо — успеем раньше.", "If we defend the seeds — we lose time, the core gets closer to his maw. If we pass by — we arrive sooner.")],
+		lines: [T("narrator", "В колыбели корней зреют светящиеся семена — будущие деревья мира. Отродья Пожирателя грызут их одно за другим.", "In the cradle of the roots glowing seeds ripen — the world’s future trees. The Devourer’s spawn gnaw them one by one."), T("kaelen", "Защитим семена — потеряем время, ядро ближе к пасти. Пройдём мимо — успеем раньше.", "If we defend the seeds — we lose time, the core gets closer to his maw. If we pass by — we arrive sooner.")],
 		choice: {
 			prompt: {
 				ru: "Семена мира",
@@ -7470,7 +7470,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c8.seeds",
 				reward: { materials: { awakenStone: 6 } },
-				reply: [w("narrator", "Отродья отступают. Одно семя раскрывается прямо в ладони Хранителя и оставляет камень пробуждения.", "The spawn retreat. One seed opens right in the Warden’s palm and leaves behind an awakening stone.")]
+				reply: [T("narrator", "Отродья отступают. Одно семя раскрывается прямо в ладони Хранителя и оставляет камень пробуждения.", "The spawn retreat. One seed opens right in the Warden’s palm and leaves behind an awakening stone.")]
 			}, {
 				id: "haste",
 				ru: "Спешить к ядру",
@@ -7478,7 +7478,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c8.haste",
 				reward: { materials: { awakenSigil: 2 } },
-				reply: [w("narrator", "Позади хрустят семена. Впереди, на корне, светится печать пробуждения — подарок спешащим.", "Seeds crunch behind. Ahead, on a root, an awakening sigil glows — a gift for those in a hurry.")]
+				reply: [T("narrator", "Позади хрустят семена. Впереди, на корне, светится печать пробуждения — подарок спешащим.", "Seeds crunch behind. Ahead, on a root, an awakening sigil glows — a gift for those in a hurry.")]
 			}]
 		}
 	},
@@ -7493,9 +7493,9 @@ var w = (e, t, n) => ({
 			en: "Avatar of the Devourer"
 		},
 		lines: [
-			w("devourer_avatar", "НАКОНЕЦ. СЕРДЦЕ. СТО ЛЕТ Я СТУЧАЛ В ВАШЕ НЕБО — А ДВЕРЬ БЫЛА ВНИЗУ.", "AT LAST. THE HEART. FOR A HUNDRED YEARS I KNOCKED ON YOUR SKY — AND THE DOOR WAS BELOW."),
-			w("selesta", "Это не он сам — только его рука, просунутая в наш мир. Отруби её, Хранитель.", "This isn’t him himself — only his hand, thrust into our world. Cut it off, Warden."),
-			T("c1.free", "selesta", "Помнишь девочку из первого осколка? Её свет тоже здесь. Все отпущенные души — здесь, с нами.", "Remember the girl from the first shard? Her light is here too. All the freed souls are here, with us.")
+			T("devourer_avatar", "НАКОНЕЦ. СЕРДЦЕ. СТО ЛЕТ Я СТУЧАЛ В ВАШЕ НЕБО — А ДВЕРЬ БЫЛА ВНИЗУ.", "AT LAST. THE HEART. FOR A HUNDRED YEARS I KNOCKED ON YOUR SKY — AND THE DOOR WAS BELOW."),
+			T("selesta", "Это не он сам — только его рука, просунутая в наш мир. Отруби её, Хранитель.", "This isn’t him himself — only his hand, thrust into our world. Cut it off, Warden."),
+			E("c1.free", "selesta", "Помнишь девочку из первого осколка? Её свет тоже здесь. Все отпущенные души — здесь, с нами.", "Remember the girl from the first shard? Her light is here too. All the freed souls are here, with us.")
 		]
 	},
 	{
@@ -7509,9 +7509,9 @@ var w = (e, t, n) => ({
 			en: "The Heart in Your Hands"
 		},
 		lines: [
-			w("narrator", "Аватар распадается, и корни мира вздыхают. Ядро Солнца лежит перед Хранителем — тёплое, живое, огромное.", "The Avatar falls apart, and the roots of the world sigh. The Sun’s core lies before the Warden — warm, alive, enormous."),
-			w("selesta", "С ним можно запечатать трещину навсегда — ядро станет печатью, и Солнце уже никогда не соберётся. Или взять его силу и ударить по самому Пожирателю.", "With it the crack can be sealed forever — the core will become a seal, and the Sun will never be whole again. Or take its power and strike at the Devourer himself."),
-			T("c5.crown", "kharras", "Корона из семи осколков всё ещё у нас. С ядром она станет оружием против бога.", "The crown of seven shards is still ours. With the core it will become a weapon against a god.")
+			T("narrator", "Аватар распадается, и корни мира вздыхают. Ядро Солнца лежит перед Хранителем — тёплое, живое, огромное.", "The Avatar falls apart, and the roots of the world sigh. The Sun’s core lies before the Warden — warm, alive, enormous."),
+			T("selesta", "С ним можно запечатать трещину навсегда — ядро станет печатью, и Солнце уже никогда не соберётся. Или взять его силу и ударить по самому Пожирателю.", "With it the crack can be sealed forever — the core will become a seal, and the Sun will never be whole again. Or take its power and strike at the Devourer himself."),
+			E("c5.crown", "kharras", "Корона из семи осколков всё ещё у нас. С ядром она станет оружием против бога.", "The crown of seven shards is still ours. With the core it will become a weapon against a god.")
 		],
 		choice: {
 			prompt: {
@@ -7525,7 +7525,7 @@ var w = (e, t, n) => ({
 				path: 1,
 				flag: "c8.seal",
 				branch: "b8d",
-				reply: [w("selesta", "Мы никогда не увидим целого Солнца. Но увидим утро. Каждое утро.", "We will never see a whole Sun. But we will see the morning. Every morning.")]
+				reply: [T("selesta", "Мы никогда не увидим целого Солнца. Но увидим утро. Каждое утро.", "We will never see a whole Sun. But we will see the morning. Every morning.")]
 			}, {
 				id: "strike",
 				ru: "Взять силу ядра и ударить по Пожирателю",
@@ -7533,7 +7533,7 @@ var w = (e, t, n) => ({
 				path: -1,
 				flag: "c8.strike",
 				branch: "b8e",
-				reply: [w("kharras", "Наконец-то. Не прятаться — бить. Веди нас за край неба, Хранитель.", "At last. Not hiding — striking. Lead us beyond the edge of the sky, Warden.")]
+				reply: [T("kharras", "Наконец-то. Не прятаться — бить. Веди нас за край неба, Хранитель.", "At last. Not hiding — striking. Lead us beyond the edge of the sky, Warden.")]
 			}]
 		}
 	},
@@ -7547,7 +7547,7 @@ var w = (e, t, n) => ({
 			ru: "Печать корней",
 			en: "The Seal of Roots"
 		},
-		lines: [w("narrator", "Ядро надо донести до самой трещины в небе — снизу вверх, сквозь весь мир. Отродья не дадут сделать это тихо.", "The core must be carried to the very crack in the sky — from below to above, through the whole world. The spawn won’t let it happen quietly.")]
+		lines: [T("narrator", "Ядро надо донести до самой трещины в небе — снизу вверх, сквозь весь мир. Отродья не дадут сделать это тихо.", "The core must be carried to the very crack in the sky — from below to above, through the whole world. The spawn won’t let it happen quietly.")]
 	},
 	{
 		id: "b8d-end",
@@ -7560,10 +7560,10 @@ var w = (e, t, n) => ({
 			en: "Ending. Morning"
 		},
 		lines: [
-			w("narrator", "Трещина в небе затягивается светом ядра. Над Каэлмором встаёт утро — без целого Солнца, но настоящее.", "The crack in the sky closes with the core’s light. Morning rises over Kaelmor — without a whole Sun, but real."),
-			T("c1.fire", "rikht", "Тот хутор… Знаете, они до сих пор рассказывают про Хранителя, который отдал им свой свет.", "That hamlet… You know, they still tell stories about the Warden who gave them his light."),
-			w("selesta", "Я вижу его. Утро. Немного. Но вижу.", "I see it. The morning. A little. But I see it."),
-			w("narrator", "Конец «Осколков зари». Путь Зари завершён — но Стражи Разлома ещё бродят по миру, и Хранителю есть кого защищать.", "The end of “Dawn Shards”. The Path of Dawn is complete — but the Rift Wardens still roam the world, and the Warden still has people to protect.")
+			T("narrator", "Трещина в небе затягивается светом ядра. Над Каэлмором встаёт утро — без целого Солнца, но настоящее.", "The crack in the sky closes with the core’s light. Morning rises over Kaelmor — without a whole Sun, but real."),
+			E("c1.fire", "rikht", "Тот хутор… Знаете, они до сих пор рассказывают про Хранителя, который отдал им свой свет.", "That hamlet… You know, they still tell stories about the Warden who gave them his light."),
+			T("selesta", "Я вижу его. Утро. Немного. Но вижу.", "I see it. The morning. A little. But I see it."),
+			T("narrator", "Конец «Осколков зари». Путь Зари завершён — но Стражи Разлома ещё бродят по миру, и Хранителю есть кого защищать.", "The end of “Dawn Shards”. The Path of Dawn is complete — but the Rift Wardens still roam the world, and the Warden still has people to protect.")
 		]
 	},
 	{
@@ -7576,7 +7576,7 @@ var w = (e, t, n) => ({
 			ru: "За край неба",
 			en: "Beyond the Edge of the Sky"
 		},
-		lines: [w("narrator", "С силой ядра в руках Хранитель поднимается по корням прямо в трещину — туда, где ждёт сам Пожиратель.", "With the core’s power in hand, the Warden climbs the roots straight into the crack — where the Devourer himself waits.")]
+		lines: [T("narrator", "С силой ядра в руках Хранитель поднимается по корням прямо в трещину — туда, где ждёт сам Пожиратель.", "With the core’s power in hand, the Warden climbs the roots straight into the crack — where the Devourer himself waits.")]
 	},
 	{
 		id: "b8e-end",
@@ -7589,20 +7589,20 @@ var w = (e, t, n) => ({
 			en: "Ending. A God’s Wound"
 		},
 		lines: [
-			w("narrator", "Удар ядра пробивает Пожирателя насквозь. Он отползает в пустоту — раненый, впервые за вечность.", "The core’s strike pierces the Devourer through. He crawls back into the void — wounded, for the first time in eternity."),
-			ne("c4.share", "selesta", "Он вернётся, когда залечит рану. Но теперь он знает: здесь его ждут с оружием.", "He will return once his wound heals. But now he knows: here he is awaited with weapons."),
-			T("c4.share", "nyxara", "Отец, если ты видишь… мы больше не прячемся.", "Father, if you can see… we hide no longer."),
-			w("narrator", "Конец «Осколков зари». Путь Пепла завершён — сила ядра теперь в руках Хранителя, и Каэлмор готовится к войне с небом.", "The end of “Dawn Shards”. The Path of Ember is complete — the core’s power is now in the Warden’s hands, and Kaelmor prepares for war with the sky.")
+			T("narrator", "Удар ядра пробивает Пожирателя насквозь. Он отползает в пустоту — раненый, впервые за вечность.", "The core’s strike pierces the Devourer through. He crawls back into the void — wounded, for the first time in eternity."),
+			te("c4.share", "selesta", "Он вернётся, когда залечит рану. Но теперь он знает: здесь его ждут с оружием.", "He will return once his wound heals. But now he knows: here he is awaited with weapons."),
+			E("c4.share", "nyxara", "Отец, если ты видишь… мы больше не прячемся.", "Father, if you can see… we hide no longer."),
+			T("narrator", "Конец «Осколков зари». Путь Пепла завершён — сила ядра теперь в руках Хранителя, и Каэлмор готовится к войне с небом.", "The end of “Dawn Shards”. The Path of Ember is complete — the core’s power is now in the Warden’s hands, and Kaelmor prepares for war with the sky.")
 		]
 	}
 ];
 [
+	...ne,
 	...re,
-	...ie,
-	...ae
+	...ie
 ];
 // src/content/duos.ts
-var oe = [
+var ae = [
 	{
 		id: "last_dawn",
 		heroes: ["ardan", "selesta"],
@@ -8226,30 +8226,30 @@ var oe = [
 		}],
 		fx: "guard"
 	}
-], se = [
+], oe = [
 	0,
 	10,
 	30,
 	70,
 	150
 ];
-se.length;
-function ce(e) {
+oe.length;
+function se(e) {
 	let t = 1;
-	for (let n = 1; n < se.length; n++) e >= se[n] && (t = n + 1);
+	for (let n = 1; n < oe.length; n++) e >= oe[n] && (t = n + 1);
 	return t;
 }
-function le(e) {
+function ce(e) {
 	return 1 + .25 * (Math.max(1, e) - 1);
 }
-function ue(e) {
+function le(e) {
 	return 1 + .15 * (Math.max(1, e) - 1);
 }
-function de(e) {
-	return oe.filter((t) => t.heroes.includes(e));
+function ue(e) {
+	return ae.filter((t) => t.heroes.includes(e));
 }
 // src/content/mechanics.ts
-var fe = {
+var de = {
 	mist: "veil",
 	lake: "drowned",
 	forge: "molten",
@@ -8257,7 +8257,7 @@ var fe = {
 	sky: "storm",
 	glass: "glass",
 	roots: "roots"
-}, E = {
+}, D = {
 	veil: .15,
 	veilPhase: .25,
 	rise: .35,
@@ -8272,7 +8272,7 @@ var fe = {
 	glassCrit: 1.35,
 	split: .3,
 	rootsRaise: .5
-}, pe = [
+}, fe = [
 	{
 		id: "colossus",
 		name: {
@@ -8582,11 +8582,11 @@ var fe = {
 			floor: 100
 		}
 	}
-], me = [
+], pe = [
 	1,
 	3,
 	5
-], he = 1.4, ge = {
+], me = 1.4, he = {
 	crown: {
 		name: {
 			ru: "Корона",
@@ -8624,14 +8624,14 @@ var fe = {
 		icon: "💧"
 	}
 };
-function _e(e, t, n = !1) {
-	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? he : 1) * (n ? 1.2 : 1);
+function ge(e, t, n = !1) {
+	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? me : 1) * (n ? 1.2 : 1);
 }
-function ve(e) {
-	return pe.find((t) => t.id === e);
+function _e(e) {
+	return fe.find((t) => t.id === e);
 }
 // src/content/research.ts
-var D = [
+var O = [
 	{
 		id: "idleGold",
 		branch: "economy",
@@ -8753,11 +8753,11 @@ var D = [
 		mat: "starDust"
 	}
 ];
-function ye(e) {
-	return D.find((t) => t.id === e);
+function ve(e) {
+	return O.find((t) => t.id === e);
 }
 // src/content/tales.ts
-var be = {
+var ye = {
 	hp: {
 		base: [
 			220,
@@ -8857,7 +8857,7 @@ var be = {
 		],
 		perLevel: .22
 	}
-}, xe = {
+}, be = {
 	hp: [90, 160],
 	atk: [8, 14],
 	def: [7, 12],
@@ -8869,7 +8869,7 @@ var be = {
 	critDmg: [.03, .06],
 	acc: [6, 12],
 	res: [6, 12]
-}, Se = [
+}, xe = [
 	{
 		id: "fury",
 		name: "Ярость",
@@ -8957,7 +8957,7 @@ var be = {
 			critRate: .05
 		}
 	}
-], Ce = {
+], Se = {
 	hp: {
 		key: "hp",
 		pct: !1
@@ -9002,12 +9002,12 @@ var be = {
 		key: "res",
 		pct: !1
 	}
-}, we = {
+}, Ce = {
 	common: 0,
 	rare: 1,
 	epic: 2,
 	legendary: 3
-}, Te = [
+}, we = [
 	{
 		id: "crypt",
 		name: "Склеп снаряжения",
@@ -9102,14 +9102,14 @@ var be = {
 			}
 		}
 	}
-], Ee = [
+], Te = [
 	"mist",
 	"lake",
 	"forge",
 	"dusk",
 	"glass",
 	"sky"
-], De = {
+], Ee = {
 	mist: [
 		["Врата Мглы", "Mist Gates"],
 		["Плачущие камни", "Weeping Stones"],
@@ -9160,7 +9160,7 @@ var be = {
 		["Гнилая чаща", "Rotten Thicket"],
 		["Стражи сердца", "Heart Wardens"]
 	]
-}, Oe = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, ke = [
+}, De = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, Oe = [
 	[1, 0],
 	[1, -1],
 	[0, -1],
@@ -9168,23 +9168,23 @@ var be = {
 	[-1, 1],
 	[0, 1]
 ];
-function Ae(e, t) {
+function ke(e, t) {
 	return {
 		x: Math.sqrt(3) * (e + t / 2),
 		y: 1.5 * t
 	};
 }
-function je() {
+function Ae() {
 	let e = [];
-	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) Oe(t, n) <= 3 && e.push({
+	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) De(t, n) <= 3 && e.push({
 		q: t,
 		r: n
 	});
 	let t = {}, n = e.map(({ q: e, r: t }) => {
-		let n = Oe(e, t), { x: r, y: i } = Ae(e, t), a = "roots";
+		let n = De(e, t), { x: r, y: i } = ke(e, t), a = "roots";
 		if (n >= 2) {
 			let e = (Math.atan2(i, r) + Math.PI * 2 + Math.PI / 6 + .01) % (Math.PI * 2);
-			a = Ee[Math.floor(e / (Math.PI / 3)) % 6];
+			a = Te[Math.floor(e / (Math.PI / 3)) % 6];
 		}
 		return {
 			q: e,
@@ -9194,7 +9194,7 @@ function je() {
 			ang: Math.atan2(i, r)
 		};
 	}).sort((e, t) => e.tier - t.tier || e.ang - t.ang).map((e) => {
-		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : De[e.region][(n - 1) % De[e.region].length] ?? ["", ""];
+		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : Ee[e.region][(n - 1) % Ee[e.region].length] ?? ["", ""];
 		return {
 			id: e.tier === 4 ? "heart" : `${e.region}-${n}`,
 			region: e.region,
@@ -9208,12 +9208,12 @@ function je() {
 			}
 		};
 	});
-	for (let e of n) e.near = ke.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
+	for (let e of n) e.near = Oe.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
 	return n;
 }
-var Me = je();
-function Ne(e) {
-	return Me.find((t) => t.id === e);
+var je = Ae();
+function Me(e) {
+	return je.find((t) => t.id === e);
 }
 // src/content/index.ts
 for (let e of t) {
@@ -9227,18 +9227,18 @@ for (let e of t) {
 		allies: t.allies
 	});
 }
-var Pe = new Map(t.map((e) => [e.id, e])), Fe = new Map([...n, ...s].map((e) => [e.id, e])), Ie = new Map([...r, ...a].map((e) => [e.id, e])), Le = {
-	hero: (e) => Pe.get(e),
-	enemy: (e) => Fe.get(e),
-	skill: (e) => Ie.get(e)
+var Ne = new Map(t.map((e) => [e.id, e])), Pe = new Map([...n, ...s].map((e) => [e.id, e])), Fe = new Map([...r, ...a].map((e) => [e.id, e])), Ie = {
+	hero: (e) => Ne.get(e),
+	enemy: (e) => Pe.get(e),
+	skill: (e) => Fe.get(e)
 };
-function Re(e) {
-	let t = Pe.get(e);
+function Le(e) {
+	let t = Ne.get(e);
 	if (!t) throw Error(`Нет героя ${e}`);
 	return t;
 }
 // src/core/elements.ts
-var ze = {
+var Re = {
 	fire: ["thorn"],
 	thorn: ["stone"],
 	stone: ["tide"],
@@ -9246,10 +9246,10 @@ var ze = {
 	light: ["dark"],
 	dark: ["light"]
 };
-function O(e, t) {
-	return ze[e].includes(t) ? "strong" : ze[t].includes(e) ? "weak" : "neutral";
+function k(e, t) {
+	return Re[e].includes(t) ? "strong" : Re[t].includes(e) ? "weak" : "neutral";
 }
-var k = {
+var A = {
 	damage: {
 		strong: 1.3,
 		weak: .8,
@@ -9265,7 +9265,7 @@ var k = {
 		weak: -.05,
 		neutral: 0
 	}
-}, A = {
+}, j = {
 	order: {
 		3: { def: .15 },
 		4: {
@@ -9321,44 +9321,44 @@ var k = {
 			res: 35
 		}
 	}
-}, Be = [
+}, ze = [
 	"hp",
 	"atk",
 	"def"
 ];
-function Ve(e) {
+function Be(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) n && t.set(n, (t.get(n) ?? 0) + 1);
 	return t;
 }
-function He(e, t) {
-	return t >= 5 ? A[e][5] : t >= 4 ? A[e][4] : t >= 3 ? A[e][3] : null;
+function Ve(e, t) {
+	return t >= 5 ? j[e][5] : t >= 4 ? j[e][4] : t >= 3 ? j[e][3] : null;
 }
-function j(e, t) {
+function M(e, t) {
 	if (!t) return e;
 	let n = { ...e };
-	for (let [e, r] of Object.entries(t)) n[e] = Be.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
+	for (let [e, r] of Object.entries(t)) n[e] = ze.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
 	return n;
 }
-function Ue(e) {
+function He(e) {
 	let t = Math.max(0, e);
 	return t / (t + 600);
 }
-function We(e, t) {
-	let n = M(e.critRate + k.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - M(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * k.damage[e.affinity] * i * (1 - Ue(a)) * o;
+function Ue(e, t) {
+	let n = N(e.critRate + A.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - N(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * A.damage[e.affinity] * i * (1 - He(a)) * o;
 	return {
 		amount: Math.max(1, Math.round(s)),
 		crit: r
 	};
 }
-function Ge(e, t, n, r) {
-	return M(e + (t - n) / 400 + k.debuff[r], .05, 1);
+function We(e, t, n, r) {
+	return N(e + (t - n) / 400 + A.debuff[r], .05, 1);
 }
-function M(e, t, n) {
+function N(e, t, n) {
 	return Math.min(n, Math.max(t, e));
 }
 // src/core/stats.ts
-var Ke = {
+var Ge = {
 	attacker: {
 		hp: 1100,
 		atk: 125,
@@ -9399,7 +9399,7 @@ var Ke = {
 		acc: 15,
 		res: 20
 	}
-}, qe = {
+}, Ke = {
 	common: {
 		core: .85,
 		spd: 0,
@@ -9425,11 +9425,11 @@ var Ke = {
 		spd: 12,
 		accRes: 40
 	}
-}, Je = {
+}, qe = {
 	core: 1,
 	spd: 0,
 	accRes: 0
-}, Ye = [
+}, Je = [
 	{
 		k: 1,
 		spd: 0
@@ -9447,8 +9447,8 @@ var Ke = {
 		spd: 14
 	}
 ];
-function Xe(e, t, n = {}) {
-	let r = Ke[e], i = t ? qe[t] : Je, a = (e) => Math.round(r[e] * i.core * (1 + (n[e] ?? 0)));
+function Ye(e, t, n = {}) {
+	let r = Ge[e], i = t ? Ke[t] : qe, a = (e) => Math.round(r[e] * i.core * (1 + (n[e] ?? 0)));
 	return {
 		hp: a("hp"),
 		atk: a("atk"),
@@ -9460,8 +9460,8 @@ function Xe(e, t, n = {}) {
 		res: r.res + i.accRes + (n.res ?? 0)
 	};
 }
-function Ze(e, t, n = 1, r = 0, i = 0) {
-	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = Ye[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
+function Xe(e, t, n = 1, r = 0, i = 0) {
+	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = Je[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
 	return {
 		hp: Math.round(e.hp * l),
 		atk: Math.round(e.atk * l),
@@ -9474,14 +9474,14 @@ function Ze(e, t, n = 1, r = 0, i = 0) {
 	};
 }
 // src/core/content.ts
-var Qe = [
+var Ze = [
 	"atkUp",
 	"defUp",
 	"haste",
 	"taunt",
 	"regen",
 	"ward"
-], N = [
+], P = [
 	"stun",
 	"poison",
 	"defDown",
@@ -9490,7 +9490,7 @@ var Qe = [
 	"burn",
 	"mark",
 	"silence"
-], P = {
+], F = {
 	atkUp: .25,
 	atkDown: .25,
 	defUp: .5,
@@ -9503,23 +9503,23 @@ var Qe = [
 	burnHeal: .5,
 	mark: .25,
 	regen: .07
-}, $e = (e) => e.effects.some((e) => e.kind === "heal"), et = (e) => e.effects.some((e) => e.kind === "damage"), tt = (e) => e.effects.some((e) => e.kind === "revive"), F = (e) => e.hp / e.stats.hp;
-function nt(e, t) {
+}, Qe = (e) => e.effects.some((e) => e.kind === "heal"), $e = (e) => e.effects.some((e) => e.kind === "damage"), et = (e) => e.effects.some((e) => e.kind === "revive"), I = (e) => e.hp / e.stats.hp;
+function tt(e, t) {
 	let n = e.aliveOf(t.side), r = e.units.some((e) => e.side === t.side && !e.alive && !e.revived && !e.pooled), i = t.skills.map((e, t) => ({
 		s: e,
 		i: t
 	})).sort((e, t) => t.s.cooldown - e.s.cooldown || t.i - e.i);
 	for (let { s: a, i: o } of i) if (e.isReady(t, o)) {
-		if (tt(a) && !et(a)) {
+		if (et(a) && !$e(a)) {
 			if (r) return { skillIndex: o };
-			if (!$e(a)) continue;
+			if (!Qe(a)) continue;
 		}
-		if ($e(a) && !et(a)) {
-			let e = n.filter((e) => F(e) < .6);
+		if (Qe(a) && !$e(a)) {
+			let e = n.filter((e) => I(e) < .6);
 			if (!e.length) continue;
 			return a.target === "ally" ? {
 				skillIndex: o,
-				targetUid: e.reduce((e, t) => F(e) <= F(t) ? e : t).uid
+				targetUid: e.reduce((e, t) => I(e) <= I(t) ? e : t).uid
 			} : { skillIndex: o };
 		}
 		return a.target === "ally" ? {
@@ -9527,29 +9527,29 @@ function nt(e, t) {
 			targetUid: (n.find((e) => e.role === "attacker" && e !== t) ?? t).uid
 		} : a.target === "none" ? { skillIndex: o } : {
 			skillIndex: o,
-			targetUid: rt(e, t, a)?.uid
+			targetUid: nt(e, t, a)?.uid
 		};
 	}
 	return {
 		skillIndex: 0,
-		targetUid: rt(e, t, t.skills[0])?.uid
+		targetUid: nt(e, t, t.skills[0])?.uid
 	};
 }
-function rt(e, t, n) {
+function nt(e, t, n) {
 	let r = e.validTargets(t, n);
 	if (!r.length) return;
 	let i = (e) => {
-		let n = 1 - F(e), r = O(t.element, e.element);
+		let n = 1 - I(e), r = k(t.element, e.element);
 		return r === "strong" && (n += .35), r === "weak" && (n -= .35), e.hp < t.stats.atk * 1.5 && (n += 1), e.role === "healer" && (n += .15), n;
 	};
 	return r.reduce((e, t) => i(t) > i(e) ? t : e);
 }
 // src/core/battle/engine.ts
-var I = 1e3, it = 300, at = 1.2, ot = .5, L = {
+var L = 1e3, rt = 300, it = 1.2, at = .5, R = {
 	hp: 3.2,
 	atk: 1.15,
 	def: 1.2
-}, st = {
+}, ot = {
 	normal: {
 		hp: 1,
 		atk: 1,
@@ -9572,19 +9572,19 @@ var I = 1e3, it = 300, at = 1.2, ot = .5, L = {
 		acc: 20
 	}
 };
-function ct(e, t, n, r, i) {
+function st(e, t, n, r, i) {
 	let a = e.kind === "hero" ? r.hero(e.defId) : r.enemy(e.defId);
 	if (!a) throw Error(`Нет описания бойца: ${e.kind}/${e.defId}`);
-	let o = "rarity" in a ? a.rarity : null, s = e.kind === "hero" ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, c = Ze(Xe(a.role, o, a.mod), e.level, e.stars ?? 1, s, e.bond ?? 0), l = e.boss ?? ("boss" in a && a.boss === !0);
+	let o = "rarity" in a ? a.rarity : null, s = e.kind === "hero" ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, c = Xe(Ye(a.role, o, a.mod), e.level, e.stars ?? 1, s, e.bond ?? 0), l = e.boss ?? ("boss" in a && a.boss === !0);
 	l && (c = {
 		...c,
-		hp: Math.round(c.hp * L.hp),
-		atk: Math.round(c.atk * L.atk),
-		def: Math.round(c.def * L.def)
+		hp: Math.round(c.hp * R.hp),
+		atk: Math.round(c.atk * R.atk),
+		def: Math.round(c.def * R.def)
 	});
 	let u = e.tier ?? "normal";
 	if (u !== "normal") {
-		let e = st[u];
+		let e = ot[u];
 		c = {
 			...c,
 			hp: Math.round(c.hp * e.hp),
@@ -9605,9 +9605,9 @@ function ct(e, t, n, r, i) {
 	let d = a.skills.map((t, n) => {
 		let i = r.skill(t);
 		if (!i) throw Error(`Нет навыка ${t} у ${a.id}`);
-		let o = dt(i, e.skillLv?.[n] ?? 1);
-		return s >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? lt(o, a.role) : o;
-	}), f = "passive" in a && a.passive ? s >= 3 ? ut(a.passive) : a.passive : void 0;
+		let o = ut(i, e.skillLv?.[n] ?? 1);
+		return s >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? ct(o, a.role) : o;
+	}), f = "passive" in a && a.passive ? s >= 3 ? lt(a.passive) : a.passive : void 0;
 	return e.hpMax && (c = {
 		...c,
 		hp: Math.round(e.hpMax)
@@ -9643,7 +9643,7 @@ function ct(e, t, n, r, i) {
 		enrageStacks: 0
 	};
 }
-function lt(e, t) {
+function ct(e, t) {
 	let n = e.effects.map((e) => e.kind === "damage" ? {
 		...e,
 		mult: e.mult * 1.3,
@@ -9671,7 +9671,7 @@ function lt(e, t) {
 		awakened: !0
 	};
 }
-function ut(e) {
+function lt(e) {
 	return {
 		...e,
 		...e.value == null ? {} : { value: e.kind === "thorns" ? Math.min(.6, e.value * 1.5) : e.value * 1.5 },
@@ -9679,7 +9679,7 @@ function ut(e) {
 		...e.turns == null ? {} : { turns: e.turns + 1 }
 	};
 }
-function dt(e, t) {
+function ut(e, t) {
 	let n = Math.max(1, Math.min(4, Math.floor(t)));
 	if (n === 1) return e;
 	let r = 1 + .1 * (n - 1);
@@ -9695,11 +9695,11 @@ function dt(e, t) {
 		} : e)
 	};
 }
-function R(e) {
+function z(e) {
 	let t = (t) => e.statuses.some((e) => e.id === t), n = { ...e.stats };
-	return t("atkUp") && (n.atk *= 1 + P.atkUp), t("atkDown") && (n.atk *= 1 - P.atkDown), t("defUp") && (n.def *= 1 + P.defUp), t("defDown") && (n.def *= 1 - P.defDown), t("haste") && (n.spd *= 1 + P.haste), t("slow") && (n.spd *= 1 - P.slow), n;
+	return t("atkUp") && (n.atk *= 1 + F.atkUp), t("atkDown") && (n.atk *= 1 - F.atkDown), t("defUp") && (n.def *= 1 + F.defUp), t("defDown") && (n.def *= 1 - F.defDown), t("haste") && (n.spd *= 1 + F.haste), t("slow") && (n.spd *= 1 - F.slow), n;
 }
-var ft = class {
+var dt = class {
 	constructor(e, t) {
 		this.setup = e, this.db = t, this.log = [], this.units = [], this.wave = 0, this.turn = 0, this.result = null, this.uidSeq = 0, this.damage = 0, this.damageBy = {}, this.bossTurns = 0, this.stats = /* @__PURE__ */ new Map(), this.pendingPassives = [], this.curSkill = -1, this.duos = [], this.fromPassive = !1, this.allyActions = [], this.relic = {
 			bossDmg: 0,
@@ -9708,14 +9708,14 @@ var ft = class {
 			critBurn: 0,
 			execute: 0,
 			lifesteal: 0
-		}, this.guardianUsed = !1, this.rng = new f(e.seed), this.maxTurns = e.maxTurns ?? it;
-		let n = e.allies.map((e, n) => ct(e, "ally", n, t, `a${n}`));
+		}, this.guardianUsed = !1, this.rng = new f(e.seed), this.maxTurns = e.maxTurns ?? rt;
+		let n = e.allies.map((e, n) => st(e, "ally", n, t, `a${n}`));
 		if (e.factionBonus !== !1) {
-			let t = Ve(n.map((e) => e.faction));
+			let t = Be(n.map((e) => e.faction));
 			for (let r of n) {
 				if (!r.faction) continue;
-				let n = He(r.faction, t.get(r.faction) ?? 0);
-				n && (r.stats = j(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
+				let n = Ve(r.faction, t.get(r.faction) ?? 0);
+				n && (r.stats = M(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
 			}
 		}
 		this.units = n, e.duos !== !1 && this.initDuos(n, e.allies);
@@ -9744,7 +9744,7 @@ var ft = class {
 	spawnWave(e) {
 		let t = this.setup.waves[e] ?? [];
 		this.units = this.units.filter((e) => e.side === "ally");
-		let n = t.map((t, n) => ct(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
+		let n = t.map((t, n) => st(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
 		this.units.push(...n);
 		for (let e of n) this.track(e);
 		this.wave = e, this.setup.duos !== !1 && n.some((e) => e.kind === "hero") && (this.duos = this.duos.filter((e) => e.a.side === "ally"), this.initDuos(n, t)), e > 0 && this.emit({
@@ -9754,10 +9754,10 @@ var ft = class {
 		}), e > 0 && this.initPassives(n), e > 0 ? this.initMech(n) : this.pendingPassives = n;
 	}
 	initDuos(e, t) {
-		for (let n of oe) {
+		for (let n of ae) {
 			let r = e.find((e) => e.kind === "hero" && e.defId === n.heroes[0]), i = e.find((e) => e.kind === "hero" && e.defId === n.heroes[1]);
 			if (!r || !i || r.side !== i.side) continue;
-			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * le(a);
+			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * ce(a);
 			for (let e of [r, i]) {
 				let t = e.hp / Math.max(1, e.stats.hp);
 				e.stats = n.stat === "spd" ? {
@@ -9766,7 +9766,7 @@ var ft = class {
 				} : n.stat === "critRate" ? {
 					...e.stats,
 					critRate: e.stats.critRate + o
-				} : j(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
+				} : M(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
 			}
 			this.duos.push({
 				def: n,
@@ -9792,7 +9792,7 @@ var ft = class {
 			let r = n.a === e ? n.b : n.a;
 			if (!r.alive || this.turn < n.readyAt || r.statuses.some((e) => e.id === "stun")) continue;
 			n.readyAt = this.turn + 3;
-			let i = ue(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
+			let i = le(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
 				...e,
 				mult: e.mult * i
 			} : e.kind === "heal" || e.kind === "shield" || e.kind === "revive" ? {
@@ -9808,7 +9808,7 @@ var ft = class {
 				from: e.uid,
 				targets: [...c],
 				fx: n.def.fx
-			});
+			}), this.stat(r).duos += 1;
 			let l = this.curSkill;
 			this.curSkill = -1;
 			for (let e of s) for (let t of this.resolveScope(r, e.to ?? "target", o)) (t.alive || e.kind === "heal" || e.kind === "revive") && this.applyEffect(r, t, e);
@@ -9820,7 +9820,7 @@ var ft = class {
 		this.pendingPassives = [];
 		for (let e of t) {
 			let t = e.passive;
-			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(I, e.tm + (t.value ?? 0) * I)), t.kind === "startStatus" && t.status)) {
+			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(L, e.tm + (t.value ?? 0) * L)), t.kind === "startStatus" && t.status)) {
 				let n = t.allies ? this.aliveOf(e.side) : [e];
 				for (let r of n) this.applyStatus(e, r, t.status, t.turns ?? 2, 1);
 			}
@@ -9830,7 +9830,7 @@ var ft = class {
 		let n = e.passive;
 		if (!n) return 1;
 		let r = n.value ?? 0;
-		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => N.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
+		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => P.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
 	}
 	guardOf(e) {
 		let t = 0;
@@ -9841,11 +9841,11 @@ var ft = class {
 		for (; !this.result;) {
 			let e = this.units.filter((e) => e.alive), t = null, n = Infinity;
 			for (let r of e) {
-				let e = Math.max(1, R(r).spd), i = Math.max(0, (I - r.tm) / e);
+				let e = Math.max(1, z(r).spd), i = Math.max(0, (L - r.tm) / e);
 				(i < n - 1e-9 || Math.abs(i - n) <= 1e-9 && t && this.tieBreak(r, t)) && (n = i, t = r);
 			}
 			if (!t) return null;
-			for (let t of e) t.tm += Math.max(1, R(t).spd) * n;
+			for (let t of e) t.tm += Math.max(1, z(t).spd) * n;
 			if (t.tm = 0, this.turn += 1, this.turn > this.maxTurns) return this.finish("draw"), null;
 			this.emit({
 				t: "turn",
@@ -9879,7 +9879,7 @@ var ft = class {
 			}
 			if (t.alive && t.statuses.some((e) => e.id === "regen")) {
 				let e = t.hp;
-				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * P.regen)), t.hp > e && this.emit({
+				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * F.regen)), t.hp > e && this.emit({
 					t: "heal",
 					uid: t.uid,
 					amount: t.hp - e,
@@ -9896,19 +9896,19 @@ var ft = class {
 		return null;
 	}
 	tieBreak(e, t) {
-		let n = R(e).spd, r = R(t).spd;
+		let n = z(e).spd, r = z(t).spd;
 		return n === r ? e.side === t.side ? e.slot < t.slot : e.side === "ally" : n > r;
 	}
 	previewOrder(e) {
 		let t = this.units.filter((e) => e.alive).map((e) => ({
 			u: e,
 			tm: e.tm,
-			spd: Math.max(1, R(e).spd)
+			spd: Math.max(1, z(e).spd)
 		})), n = [];
 		for (; n.length < e && t.length;) {
 			let e = t[0], r = Infinity;
 			for (let n of t) {
-				let t = Math.max(0, (I - n.tm) / n.spd);
+				let t = Math.max(0, (L - n.tm) / n.spd);
 				(t < r - 1e-9 || Math.abs(t - r) <= 1e-9 && this.tieBreak(n.u, e.u)) && (r = t, e = n);
 			}
 			for (let e of t) e.tm += e.spd * r;
@@ -9921,7 +9921,7 @@ var ft = class {
 	}
 	healAmount(e, t) {
 		let n = e.statuses.some((e) => e.id === "burn");
-		return Math.round(t * (n ? 1 - P.burnHeal : 1));
+		return Math.round(t * (n ? 1 - F.burnHeal : 1));
 	}
 	validTargets(e, t) {
 		if (t.target === "none") return [];
@@ -9955,7 +9955,7 @@ var ft = class {
 			fx: a.fx
 		}), this.curSkill = t;
 		for (let e of a.effects) for (let t of c(e.to ?? "target")) (t.alive || e.kind === "heal" || e.kind === "revive") && this.applyEffect(i, t, e);
-		return t > 0 && t === i.skills.length - 1 && i.kind === "hero" && !this.result && this.duoFollowUp(i, o), i.cooldowns[t] = a.cooldown, this.endTurn(i), this.checkEnd(), this.afterTurn(i), this.log.slice(r);
+		return t > 0 && t === i.skills.length - 1 && (this.stat(i).ults += 1), t > 0 && t === i.skills.length - 1 && i.kind === "hero" && !this.result && this.duoFollowUp(i, o), i.cooldowns[t] = a.cooldown, this.endTurn(i), this.checkEnd(), this.afterTurn(i), this.log.slice(r);
 	}
 	resolveScope(e, t, n) {
 		let r = this.aliveOf(e.side === "ally" ? "enemy" : "ally"), i = this.aliveOf(e.side);
@@ -9980,20 +9980,20 @@ var ft = class {
 	applyEffect(e, t, n) {
 		switch (n.kind) {
 			case "damage": {
-				let r = n.hits ?? 1, i = R(e), a = R(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
-				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + P.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
-					let e = Math.min(4, t.statuses.filter((e) => N.includes(e.id)).length);
+				let r = n.hits ?? 1, i = z(e), a = z(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
+				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + F.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
+					let e = Math.min(4, t.statuses.filter((e) => P.includes(e.id)).length);
 					c *= 1 + n.perDebuff * e;
 				}
 				let l = 0;
 				for (let o = 0; o < r && t.alive; o++) {
-					let o = We({
+					let o = Ue({
 						power: s,
 						multiplier: n.mult / r * c,
 						def: a.def,
 						critRate: i.critRate,
 						critDmg: i.critDmg,
-						affinity: O(e.element, t.element),
+						affinity: k(e.element, t.element),
 						defIgnore: n.defIgnore
 					}, this.rng);
 					l += this.dealDamage(e, t, o.amount, o.crit);
@@ -10055,7 +10055,7 @@ var ft = class {
 				this.applyStatus(e, t, n.status, n.turns, n.chance ?? 1);
 				return;
 			case "turnMeter": {
-				let r = t.tm, i = n.amount * I;
+				let r = t.tm, i = n.amount * L;
 				if (i < 0 && t.side !== e.side && t.ccImmune) {
 					this.emit({
 						t: "immune",
@@ -10065,10 +10065,10 @@ var ft = class {
 					return;
 				}
 				if (i < 0 && t.side !== e.side) {
-					let n = Ge(1, R(e).acc, R(t).res, O(e.element, t.element));
+					let n = We(1, z(e).acc, z(t).res, k(e.element, t.element));
 					this.rng.chance(n) || (i = 0);
 				}
-				t.tm = Math.max(0, Math.min(I, t.tm + i)), this.emit({
+				t.tm = Math.max(0, Math.min(L, t.tm + i)), this.emit({
 					t: "tm",
 					uid: t.uid,
 					delta: t.tm - r,
@@ -10077,8 +10077,8 @@ var ft = class {
 				return;
 			}
 			case "cleanse": {
-				let e = t.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !N.includes(e.id)), e.length && this.emit({
+				let e = t.statuses.filter((e) => P.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !P.includes(e.id)), e.length && this.emit({
 					t: "cleanse",
 					uid: t.uid,
 					removed: e
@@ -10087,8 +10087,8 @@ var ft = class {
 			}
 			case "dispel": {
 				if (!t.alive) return;
-				let e = t.statuses.filter((e) => Qe.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !Qe.includes(e.id));
+				let e = t.statuses.filter((e) => Ze.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !Ze.includes(e.id));
 				let n = t.shield > 0;
 				t.shield = 0, t.shieldTurns = 0, (e.length || n) && this.emit({
 					t: "dispel",
@@ -10117,7 +10117,7 @@ var ft = class {
 			});
 			return;
 		}
-		let a = N.includes(n);
+		let a = P.includes(n);
 		if (a && t.side !== e.side && t.statuses.some((e) => e.id === "ward")) {
 			this.emit({
 				t: "status",
@@ -10129,7 +10129,7 @@ var ft = class {
 			return;
 		}
 		if (a && t.side !== e.side) {
-			let a = Ge(i, R(e).acc, R(t).res, O(e.element, t.element));
+			let a = We(i, z(e).acc, z(t).res, k(e.element, t.element));
 			if (!this.rng.chance(a)) {
 				this.emit({
 					t: "status",
@@ -10144,13 +10144,13 @@ var ft = class {
 		let o = e.uid === t.uid;
 		if (n === "poison") {
 			let i = t.statuses.filter((e) => e.id === "poison");
-			if (i.length >= P.poisonStacks) {
+			if (i.length >= F.poisonStacks) {
 				let e = i.reduce((e, t) => e.turns <= t.turns ? e : t);
 				e.turns = Math.max(e.turns, r);
 			} else t.statuses.push({
 				id: n,
 				turns: r,
-				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * P.poison, e.stats.atk * at) : t.stats.hp * P.poison) * (this.fromPassive ? ot : 1))),
+				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * F.poison, e.stats.atk * it) : t.stats.hp * F.poison) * (this.fromPassive ? at : 1))),
 				source: e.uid,
 				fresh: o
 			});
@@ -10164,7 +10164,7 @@ var ft = class {
 				slow: "haste"
 			}[n];
 			i && (t.statuses = t.statuses.filter((e) => e.id !== i));
-			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * P.burn)) : 0;
+			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * F.burn)) : 0;
 			a ? (a.turns = Math.max(a.turns, r), a.fresh = a.fresh || o, s > a.value && (a.value = s, a.source = e.uid)) : t.statuses.push({
 				id: n,
 				turns: r,
@@ -10183,10 +10183,10 @@ var ft = class {
 	}
 	dealDamage(e, t, n, r, i = !1, a = !1) {
 		let o = this.setup.mech;
-		if (o === "glass" && !i && !a && t.side === "enemy" && e.side === "ally" && (n = Math.max(1, Math.round(n * (r ? E.glassCrit : E.glassNormal)))), o === "roots" && !i && !a && t.side === "enemy" && e.side === "ally") {
+		if (o === "glass" && !i && !a && t.side === "enemy" && e.side === "ally" && (n = Math.max(1, Math.round(n * (r ? D.glassCrit : D.glassNormal)))), o === "roots" && !i && !a && t.side === "enemy" && e.side === "ally") {
 			let r = this.aliveOf("enemy").filter((e) => e !== t);
 			if (r.length) {
-				let t = Math.floor(n * E.split / r.length);
+				let t = Math.floor(n * D.split / r.length);
 				if (t > 0) {
 					n -= t * r.length;
 					for (let n of r) this.dealDamage(e, n, t, !1, !1, !0);
@@ -10207,10 +10207,10 @@ var ft = class {
 			amount: n,
 			absorbed: c,
 			crit: r,
-			affinity: O(e.element, t.element),
+			affinity: k(e.element, t.element),
 			hp: t.hp,
 			...i ? { reflect: !0 } : {}
-		}), t.hp <= 0 && o === "drowned" && t.side === "enemy" && !t.boss && !t.rose && (t.rose = !0, t.hp = Math.max(1, Math.round(t.stats.hp * E.rise)), t.statuses = [], this.emit({
+		}), t.hp <= 0 && o === "drowned" && t.side === "enemy" && !t.boss && !t.rose && (t.rose = !0, t.hp = Math.max(1, Math.round(t.stats.hp * D.rise)), t.statuses = [], this.emit({
 			t: "mech",
 			mech: o,
 			uid: t.uid,
@@ -10235,7 +10235,7 @@ var ft = class {
 			amount: t.shield
 		}), this.applyStatus(t, t, "atkUp", 2, 1)), !t.alive && e.alive && e.side !== t.side && e.passive?.kind === "killRush") {
 			let t = e.tm;
-			e.tm = Math.min(I, e.tm + (e.passive.value ?? 0) * I), this.emit({
+			e.tm = Math.min(L, e.tm + (e.passive.value ?? 0) * L), this.emit({
 				t: "tm",
 				uid: e.uid,
 				delta: e.tm - t,
@@ -10263,6 +10263,8 @@ var ft = class {
 			maxCrit: 0,
 			kills: 0,
 			debuffs: 0,
+			ults: 0,
+			duos: 0,
 			alive: !0
 		});
 	}
@@ -10286,14 +10288,14 @@ var ft = class {
 	afterTurn(e) {
 		if (this.setup.mech === "storm" && e.side === "enemy" && !this.result) {
 			let t = this.aliveOf("ally");
-			if (t.length && this.rng.chance(E.stormChance)) {
+			if (t.length && this.rng.chance(D.stormChance)) {
 				let n = this.rng.pick(t);
 				this.emit({
 					t: "mech",
 					mech: "storm",
 					uid: n.uid,
 					what: "storm"
-				}), this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * E.storm)), !1, !1, !0), this.checkEnd();
+				}), this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * D.storm)), !1, !1, !0), this.checkEnd();
 			}
 		}
 		if (e.side !== "enemy" || !e.boss) return;
@@ -10326,7 +10328,7 @@ var ft = class {
 						} : e.stat === "critRate" || e.stat === "critDmg" ? {
 							...n.stats,
 							[e.stat]: n.stats[e.stat] + r
-						} : j(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
+						} : M(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
 					}
 					break;
 				case "startShield":
@@ -10337,7 +10339,7 @@ var ft = class {
 					});
 					break;
 				case "startTm":
-					for (let e of t) e.tm = Math.min(I, e.tm + r * I);
+					for (let e of t) e.tm = Math.min(L, e.tm + r * L);
 					break;
 				case "startRegen":
 					for (let r of t) this.applyStatus(r, r, "regen", Math.round(e.v + (n.power - 1) * 2), 1);
@@ -10351,7 +10353,7 @@ var ft = class {
 	}
 	initMech(e) {
 		let t = this.setup.mech;
-		if (t) for (let n of e) n.alive && n.side === "enemy" && (t === "veil" && (n.shield = Math.max(n.shield, Math.round(n.stats.hp * E.veil * (n.boss ? .7 : 1))), n.shieldTurns = 99, this.emit({
+		if (t) for (let n of e) n.alive && n.side === "enemy" && (t === "veil" && (n.shield = Math.max(n.shield, Math.round(n.stats.hp * D.veil * (n.boss ? .7 : 1))), n.shieldTurns = 99, this.emit({
 			t: "mech",
 			mech: t,
 			uid: n.uid,
@@ -10360,7 +10362,7 @@ var ft = class {
 			t: "shield",
 			uid: n.uid,
 			amount: n.shield
-		})), t === "molten" && !n.boss && (n.thorns = Math.max(n.thorns, E.thorns)), t === "dusk" && this.applyStatus(n, n, "regen", 99, 1));
+		})), t === "molten" && !n.boss && (n.thorns = Math.max(n.thorns, D.thorns)), t === "dusk" && this.applyStatus(n, n, "regen", 99, 1));
 	}
 	bossPhase(e) {
 		let t = this.setup.mech;
@@ -10381,27 +10383,27 @@ var ft = class {
 		switch (t) {
 			case "veil":
 			case "rift":
-				e.shield = Math.max(e.shield, Math.round(e.stats.hp * (t === "veil" ? E.veilPhase : E.riftPhase))), e.shieldTurns = 99, this.emit({
+				e.shield = Math.max(e.shield, Math.round(e.stats.hp * (t === "veil" ? D.veilPhase : D.riftPhase))), e.shieldTurns = 99, this.emit({
 					t: "shield",
 					uid: e.uid,
 					amount: e.shield
 				});
 				return;
-			case "drowned": return r(E.raise);
-			case "roots": return r(E.rootsRaise);
+			case "drowned": return r(D.raise);
+			case "roots": return r(D.rootsRaise);
 			case "molten":
 				this.applyStatus(e, e, "atkUp", 3, 1);
 				for (let t of n) this.applyStatus(e, t, "burn", 2, .8);
 				return;
 			case "dusk": {
-				let t = e.statuses.filter((e) => N.includes(e.id)).map((e) => e.id);
-				e.statuses = e.statuses.filter((e) => !N.includes(e.id)), t.length && this.emit({
+				let t = e.statuses.filter((e) => P.includes(e.id)).map((e) => e.id);
+				e.statuses = e.statuses.filter((e) => !P.includes(e.id)), t.length && this.emit({
 					t: "cleanse",
 					uid: e.uid,
 					removed: t
 				});
 				let n = e.hp;
-				e.hp = Math.min(e.stats.hp, e.hp + Math.round(e.stats.hp * E.duskPhaseHeal)), this.emit({
+				e.hp = Math.min(e.stats.hp, e.hp + Math.round(e.stats.hp * D.duskPhaseHeal)), this.emit({
 					t: "heal",
 					uid: e.uid,
 					amount: e.hp - n,
@@ -10411,7 +10413,7 @@ var ft = class {
 			}
 			case "storm":
 				this.applyStatus(e, e, "haste", 3, 1);
-				for (let t of n) this.dealDamage(e, t, Math.max(1, Math.round(t.stats.hp * E.storm)), !1, !1, !0);
+				for (let t of n) this.dealDamage(e, t, Math.max(1, Math.round(t.stats.hp * D.storm)), !1, !1, !0);
 				return;
 			case "glass":
 				e.stats = {
@@ -10439,7 +10441,7 @@ var ft = class {
 					uid: e.uid,
 					what: "blast"
 				});
-				for (let n of t) this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * E.blast)), !1, !1, !0);
+				for (let n of t) this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * D.blast)), !1, !1, !0);
 			}
 		}
 	}
@@ -10491,22 +10493,22 @@ var ft = class {
 		for (;;) {
 			let e = this.nextActor();
 			if (!e) break;
-			let t = nt(this, e);
+			let t = tt(this, e);
 			this.act(e.uid, t.skillIndex, t.targetUid);
 		}
 		return this.result;
 	}
 };
-function pt(e, t) {
-	let n = new ft(e, t);
+function ft(e, t) {
+	let n = new dt(e, t);
 	return {
 		result: n.run(),
 		log: n.log,
 		battle: n
 	};
 }
-function mt(e, t, n, r = !1) {
-	let i = new ft(e, t), a = 0;
+function pt(e, t, n, r = !1) {
+	let i = new dt(e, t), a = 0;
 	for (;;) {
 		let e = i.nextActor();
 		if (!e) break;
@@ -10539,7 +10541,7 @@ function mt(e, t, n, r = !1) {
 				};
 			}
 		} else {
-			let t = nt(i, e);
+			let t = tt(i, e);
 			i.act(e.uid, t.skillIndex, t.targetUid);
 		}
 	}
@@ -10552,40 +10554,40 @@ function mt(e, t, n, r = !1) {
 		result: i.result
 	};
 }
-Object.keys(xe);
-function ht(e) {
-	let t = be[e.main];
-	return t ? (t.base[we[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
+Object.keys(be);
+function mt(e) {
+	let t = ye[e.main];
+	return t ? (t.base[Ce[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
 }
-function gt(e, t) {
+function ht(e, t) {
 	return e.items.filter((e) => e.heroUid === t);
 }
-function _t(e) {
+function gt(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.set, (t.get(n.set) ?? 0) + 1);
 	return t;
 }
-function z(e, t, n) {
-	let r = Ce[t];
+function B(e, t, n) {
+	let r = Se[t];
 	if (r.pct) {
 		let t = r.key;
 		e.pct[t] = (e.pct[t] ?? 0) + n;
 	} else e.flat[r.key] = (e.flat[r.key] ?? 0) + n;
 }
-function vt(e) {
+function _t(e) {
 	let t = {
 		flat: {},
 		pct: {}
 	};
 	for (let n of e) {
-		z(t, n.main, ht(n));
-		for (let e of n.subs) z(t, e.stat, e.value);
+		B(t, n.main, mt(n));
+		for (let e of n.subs) B(t, e.stat, e.value);
 	}
-	for (let [n, r] of _t(e)) {
-		let e = Se.find((e) => e.id === n);
+	for (let [n, r] of gt(e)) {
+		let e = xe.find((e) => e.id === n);
 		if (e) {
-			if (r >= 2) for (let [n, r] of Object.entries(e.two)) z(t, n, r);
-			if (r >= 4) for (let [n, r] of Object.entries(e.four)) z(t, n, r);
+			if (r >= 2) for (let [n, r] of Object.entries(e.two)) B(t, n, r);
+			if (r >= 4) for (let [n, r] of Object.entries(e.four)) B(t, n, r);
 		}
 	}
 	for (let e of [
@@ -10598,7 +10600,7 @@ function vt(e) {
 	]) t.flat[e] !== void 0 && (t.flat[e] = Math.round(t.flat[e]));
 	return t;
 }
-var yt = [
+var vt = [
 	"xpTome",
 	"starDust",
 	"awakenStone",
@@ -10612,7 +10614,7 @@ var yt = [
 	"soulEssence",
 	"awakenSigil"
 ];
-function bt() {
+function yt() {
 	return {
 		heat: {},
 		bought: {},
@@ -10620,15 +10622,15 @@ function bt() {
 		forged: 0
 	};
 }
-var B = [
+var V = [
 	"rikht",
 	"ivy",
 	"grav",
 	"chirk",
 	"dorn"
 ];
-function xt(e) {
-	return B.map((t, n) => ({
+function bt(e) {
+	return V.map((t, n) => ({
 		uid: `h${n + 1}`,
 		heroId: t,
 		level: 1,
@@ -10638,7 +10640,7 @@ function xt(e) {
 		obtainedAt: e
 	}));
 }
-var V = {
+var H = {
 	sound: !0,
 	volume: .7,
 	music: !0,
@@ -10650,17 +10652,17 @@ var V = {
 	notifications: !0,
 	locale: "ru"
 };
-function St() {
+function xt() {
 	let e = globalThis.crypto;
 	return e?.randomUUID ? e.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (e) => {
 		let t = Math.random() * 16 | 0;
 		return (e === "x" ? t : t & 3 | 8).toString(16);
 	});
 }
-function Ct(e = Date.now()) {
+function St(e = Date.now()) {
 	return {
-		version: 25,
-		saveId: St(),
+		version: 26,
+		saveId: xt(),
 		createdAt: e,
 		updatedAt: e,
 		lastSeenAt: e,
@@ -10675,11 +10677,11 @@ function Ct(e = Date.now()) {
 			energy: 60,
 			energyUpdatedAt: e
 		},
-		settings: { ...V },
-		heroes: xt(e),
-		team: B.map((e, t) => `h${t + 1}`),
+		settings: { ...H },
+		heroes: bt(e),
+		team: V.map((e, t) => `h${t + 1}`),
 		campaign: { stars: {} },
-		seq: B.length + 1,
+		seq: V.length + 1,
 		materials: {
 			xpTome: 5,
 			starDust: 0,
@@ -10694,7 +10696,7 @@ function Ct(e = Date.now()) {
 			soulEssence: 0,
 			awakenSigil: 0
 		},
-		sanctum: bt(),
+		sanctum: yt(),
 		clan: {
 			coins: 0,
 			bought: {}
@@ -10755,15 +10757,15 @@ function Ct(e = Date.now()) {
 			used: 0,
 			extra: 0
 		},
-		presets: wt(),
+		presets: Ct(),
 		idle: { lastClaimAt: e },
-		summon: Tt(e),
+		summon: wt(e),
 		shop: { bought: {} },
 		items: [],
 		gearRng: (e ^ 1374496523) >>> 0,
 		dungeons: {},
 		tower: { floor: 0 },
-		arena: Et(),
+		arena: Tt(),
 		quests: {
 			day: "",
 			progress: {},
@@ -10803,10 +10805,11 @@ function Ct(e = Date.now()) {
 			cleared: [],
 			tokens: 0,
 			bought: {}
-		}
+		},
+		seenFeatures: []
 	};
 }
-function wt() {
+function Ct() {
 	return [
 		{
 			name: "Состав 1",
@@ -10822,7 +10825,7 @@ function wt() {
 		}
 	];
 }
-function Tt(e) {
+function wt(e) {
 	return {
 		rng: (e ^ 2654435769) >>> 0,
 		sinceLegendary: 0,
@@ -10832,7 +10835,7 @@ function Tt(e) {
 		epicPity: {}
 	};
 }
-function Et() {
+function Tt() {
 	return {
 		rating: 1e3,
 		wins: 0,
@@ -10844,7 +10847,7 @@ function Et() {
 	};
 }
 // src/game/busy.ts
-function Dt(e) {
+function Et(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.heroes ?? []) n.awakenAt && t.add(n.uid);
 	for (let n of e.training?.slots ?? []) t.add(n.heroUid);
@@ -10852,15 +10855,15 @@ function Dt(e) {
 	return t;
 }
 // src/game/research.ts
-function Ot(e, t) {
+function Dt(e, t) {
 	return Math.max(0, Math.min(5, e.research?.levels[t] ?? 0));
 }
-function H(e, t) {
-	let n = ye(t);
-	return n ? Ot(e, t) * n.per : 0;
+function U(e, t) {
+	let n = ve(t);
+	return n ? Dt(e, t) * n.per : 0;
 }
 // src/game/depth.ts
-var kt = [
+var Ot = [
 	{
 		id: "m1",
 		branch: "might",
@@ -10936,7 +10939,7 @@ var kt = [
 		tier: 4,
 		flat: { spd: 5 }
 	}
-], At = [
+], kt = [
 	{
 		need: 3,
 		pct: .03
@@ -10950,28 +10953,28 @@ var kt = [
 		pct: .1
 	}
 ];
-function jt(e, n) {
+function At(e, n) {
 	let r = t.filter((e) => e.faction === n && !e.pool), i = new Set(e.heroes.map((e) => e.heroId)), a = r.filter((e) => i.has(e.id)).length, o = 0;
-	for (let e of At) a >= e.need && (o = e.pct);
+	for (let e of kt) a >= e.need && (o = e.pct);
 	return {
 		have: a,
 		total: r.length,
 		pct: o
 	};
 }
-function Mt(e, t) {
+function jt(e, t) {
 	let n = {
 		flat: {},
 		pct: {}
 	};
 	for (let e of t.talents ?? []) {
-		let t = kt.find((t) => t.id === e);
+		let t = Ot.find((t) => t.id === e);
 		if (t) {
 			for (let [e, r] of Object.entries(t.pct ?? {})) n.pct[e] = (n.pct[e] ?? 0) + r;
 			for (let [e, r] of Object.entries(t.flat ?? {})) n.flat[e] = (n.flat[e] ?? 0) + r;
 		}
 	}
-	let r = jt(e, Re(t.heroId).faction).pct;
+	let r = At(e, Le(t.heroId).faction).pct;
 	if (r > 0) for (let e of [
 		"hp",
 		"atk",
@@ -10979,7 +10982,7 @@ function Mt(e, t) {
 	]) n.pct[e] = (n.pct[e] ?? 0) + r;
 	return n;
 }
-function Nt(e, t) {
+function Mt(e, t) {
 	let n = {
 		flat: { ...e.flat },
 		pct: { ...e.pct }
@@ -10989,25 +10992,25 @@ function Nt(e, t) {
 	return n;
 }
 // src/game/relics.ts
-var U = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+var Nt = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
 function Pt(e) {
-	return h.filter((t) => t.stages.every((t) => U(e, t.id))).length;
+	return g.filter((t) => t.stages.every((t) => Nt(e, t.id))).length;
 }
 function Ft(e, t) {
 	let n = t.source;
 	if (n.kind === "chapter") {
-		let t = h.find((e) => e.id === n.chapter), r = t?.stages[t.stages.length - 1];
-		return !!r && U(e, r.id);
+		let t = g.find((e) => e.id === n.chapter), r = t?.stages[t.stages.length - 1];
+		return !!r && Nt(e, r.id);
 	}
 	if (n.kind === "branch") {
 		let t = n.path === "dawn" ? "dawn" : "ember";
-		return b.some((n) => n.path === t && n.stages.every((t) => U(e, t.id)));
+		return x.some((n) => n.path === t && n.stages.every((t) => Nt(e, t.id)));
 	}
 	return e.tower.floor >= n.floor;
 }
 function It(e) {
 	let t = Pt(e);
-	return me.filter((e) => t >= e).length;
+	return pe.filter((e) => t >= e).length;
 }
 function Lt(e, t) {
 	return Math.max(1, Math.min(5, e.relics.levels[t] ?? 1));
@@ -11021,7 +11024,7 @@ function zt(e, t) {
 function Bt(e) {
 	let t = {};
 	for (let n of e.relics.slots) {
-		let e = n ? ve(n) : void 0;
+		let e = n ? _e(n) : void 0;
 		e && (t[e.constellation] = (t[e.constellation] ?? 0) + 1);
 	}
 	return t;
@@ -11029,16 +11032,16 @@ function Bt(e) {
 function Vt(e) {
 	let t = It(e), n = Bt(e), r = [];
 	e.relics.slots.slice(0, t).forEach((t) => {
-		let i = t ? ve(t) : void 0;
+		let i = t ? _e(t) : void 0;
 		if (!i || !Ft(e, i)) return;
 		let a = Rt(e, i.id), o = (n[i.constellation] ?? 0) >= 3;
 		r.push({
 			id: i.id,
 			effect: i[a],
-			power: _e(Lt(e, i.id), zt(e, a), o)
+			power: ge(Lt(e, i.id), zt(e, a), o)
 		});
 	});
-	let i = H(e, "bossDmg");
+	let i = U(e, "bossDmg");
 	i > 0 && r.push({
 		id: "research:bossDmg",
 		effect: {
@@ -11049,7 +11052,7 @@ function Vt(e) {
 	});
 	for (let [e, t] of Object.entries(n)) {
 		if (t < 2) continue;
-		let n = ge[e];
+		let n = he[e];
 		r.push({
 			id: `const:${e}`,
 			effect: {
@@ -11072,16 +11075,16 @@ function Ht(e, t) {
 		awaken: e.awaken
 	};
 	if (e.bond && (n.bond = e.bond), t) {
-		let r = Nt(vt(gt(t, e.uid)), Mt(t, e));
+		let r = Mt(_t(ht(t, e.uid)), jt(t, e));
 		if (n.bonus = r.flat, n.bonusPct = r.pct, t.research) {
 			let e = {
-				atk: H(t, "atk"),
-				hp: H(t, "hp"),
-				def: H(t, "def")
+				atk: U(t, "atk"),
+				hp: U(t, "hp"),
+				def: U(t, "def")
 			};
 			n.bonusPct = { ...n.bonusPct };
 			for (let [t, r] of Object.entries(e)) r && (n.bonusPct[t] = (n.bonusPct[t] ?? 0) + r);
-			let r = H(t, "crit");
+			let r = U(t, "crit");
 			r && (n.bonus = {
 				...n.bonus,
 				critRate: (n.bonus?.critRate ?? 0) + r
@@ -11090,13 +11093,13 @@ function Ht(e, t) {
 	}
 	if (e.skillLv?.some((e) => e > 1) && (n.skillLv = [...e.skillLv]), e.skin && (n.skin = e.skin), t) {
 		let r = {};
-		for (let n of de(e.heroId)) t.duos?.[n.id] && (r[n.id] = ce(t.duos[n.id]));
+		for (let n of ue(e.heroId)) t.duos?.[n.id] && (r[n.id] = se(t.duos[n.id]));
 		Object.keys(r).length && (n.duo = r);
 	}
 	return n;
 }
 function Ut(e) {
-	let t = Dt(e);
+	let t = Et(e);
 	return e.team.filter((e) => !t.has(e)).map((t) => e.heroes.find((e) => e.uid === t)).filter((e) => !!e);
 }
 function Wt(e) {
@@ -11140,14 +11143,14 @@ var Kt = {
 function qt(e) {
 	let t = Ut(e)[0];
 	if (!t) return null;
-	let n = Re(t.heroId), r = Kt[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
+	let n = Le(t.heroId), r = Kt[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
 	return {
 		heroId: n.id,
 		stat: r.stat,
 		pct: Math.round(r.pct * i * 1e3) / 1e3
 	};
 }
-function W(e) {
+function Jt(e) {
 	let t = qt(e), n = e.relics ? Vt(e) : [];
 	return Ut(e).map((r, i) => {
 		let a = Ht(r, e);
@@ -11158,7 +11161,7 @@ function W(e) {
 	});
 }
 // src/game/liveops.ts
-var Jt = h.reduce((e, t) => e + t.stages.length * 3, 0), Yt = "astral";
+var Yt = g.reduce((e, t) => e + t.stages.length * 3, 0), Xt = "astral";
 Array.from({ length: 50 }, (e, t) => {
 	let n = t + 1;
 	return {
@@ -11202,10 +11205,10 @@ Array.from({ length: 50 }, (e, t) => {
 			materials: { ore: 20 }
 		},
 		...n % 10 == 0 ? { big: !0 } : {},
-		...n === 50 ? { skin: Yt } : {}
+		...n === 50 ? { skin: Xt } : {}
 	};
 });
-var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, K = (e) => (t) => ({ shards: e * (t + 1) }), q = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), Zt = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, G = (e) => (t) => ({ shards: e * (t + 1) }), K = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), Qt = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
 [
 	{
 		id: "wins",
@@ -11217,7 +11220,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			1e3,
 			3e3
 		],
-		reward: K(30),
+		reward: G(30),
 		value: (e) => e.stats.battlesWon
 	},
 	{
@@ -11231,7 +11234,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			100,
 			150
 		],
-		reward: q({
+		reward: K({
 			skillBook: 1,
 			awakenStone: 1
 		}),
@@ -11246,7 +11249,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			20,
 			30
 		],
-		reward: q({
+		reward: K({
 			ore: 40,
 			soulEssence: 20
 		}),
@@ -11259,9 +11262,9 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			15,
 			40,
 			70,
-			Te.length * 30
+			we.length * 30
 		],
-		reward: K(60),
+		reward: G(60),
 		value: (e) => Object.values(e.dungeons).reduce((e, t) => e + t, 0)
 	},
 	{
@@ -11273,7 +11276,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			100,
 			300
 		],
-		reward: K(40),
+		reward: G(40),
 		value: (e) => e.arena.wins
 	},
 	{
@@ -11316,7 +11319,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			5e6,
 			2e7
 		],
-		reward: K(70),
+		reward: G(70),
 		value: (e) => e.stats.raidBest ?? 0
 	},
 	{
@@ -11342,8 +11345,8 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			40,
 			50
 		],
-		reward: K(50),
-		value: (e) => G(e, () => !0)
+		reward: G(50),
+		value: (e) => W(e, () => !0)
 	},
 	{
 		id: "legendary",
@@ -11354,8 +11357,8 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			6,
 			10
 		],
-		reward: K(100),
-		value: (e) => G(e, (e) => Xt(e) === "legendary")
+		reward: G(100),
+		value: (e) => W(e, (e) => Zt(e) === "legendary")
 	},
 	{
 		id: "mythic",
@@ -11366,14 +11369,14 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			4
 		],
 		reward: (e) => ({ shards: 200 * (e + 1) }),
-		value: (e) => G(e, (e) => Xt(e) === "mythic")
+		value: (e) => W(e, (e) => Zt(e) === "mythic")
 	},
 	{
 		id: "fusion",
 		cat: "heroes",
 		steps: [1, 2],
 		reward: () => ({ materials: { voidScroll: 1 } }),
-		value: (e) => G(e, (e) => t.find((t) => t.id === e)?.pool === "fusion")
+		value: (e) => W(e, (e) => t.find((t) => t.id === e)?.pool === "fusion")
 	},
 	{
 		id: "sixstar",
@@ -11396,7 +11399,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			10,
 			20
 		],
-		reward: q({ xpTome: 10 }),
+		reward: K({ xpTome: 10 }),
 		value: (e) => e.heroes.filter((e) => e.level >= 60).length
 	},
 	{
@@ -11430,7 +11433,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			3,
 			8
 		],
-		reward: q({ soulEssence: 120 }),
+		reward: K({ soulEssence: 120 }),
 		value: (e) => e.heroes.filter((e) => (e.bond ?? 0) >= 5).length
 	},
 	{
@@ -11453,7 +11456,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			5,
 			15
 		],
-		reward: K(60),
+		reward: G(60),
 		value: (e) => e.skins.filter((e) => !e.startsWith("*:")).length
 	},
 	{
@@ -11467,7 +11470,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			8
 		],
 		reward: (e) => ({ shards: 100 * (e + 1) }),
-		value: (e) => h.filter((t) => t.stages.every((t) => Zt(e, t.id))).length
+		value: (e) => g.filter((t) => t.stages.every((t) => Qt(e, t.id))).length
 	},
 	{
 		id: "stars",
@@ -11477,10 +11480,10 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			80,
 			140,
 			200,
-			Jt
+			Yt
 		],
-		reward: K(40),
-		value: (e) => h.reduce((t, n) => t + n.stages.reduce((t, n) => t + (e.campaign.stars[n.id] ?? 0), 0), 0)
+		reward: G(40),
+		value: (e) => g.reduce((t, n) => t + n.stages.reduce((t, n) => t + (e.campaign.stars[n.id] ?? 0), 0), 0)
 	},
 	{
 		id: "choices",
@@ -11490,7 +11493,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			8,
 			16
 		],
-		reward: K(50),
+		reward: G(50),
 		value: (e) => Object.keys(e.story.picks).length
 	},
 	{
@@ -11510,10 +11513,10 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			1,
 			4,
 			8,
-			b.length
+			x.length
 		],
 		reward: (e) => ({ shards: 120 * (e + 1) }),
-		value: (e) => b.filter((t) => t.stages.every((t) => Zt(e, t.id))).length
+		value: (e) => x.filter((t) => t.stages.every((t) => Qt(e, t.id))).length
 	},
 	{
 		id: "storyHeroes",
@@ -11524,7 +11527,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			4
 		],
 		reward: (e) => ({ materials: { awakenStone: 4 * (e + 1) } }),
-		value: (e) => G(e, (e) => t.find((t) => t.id === e)?.pool === "story")
+		value: (e) => W(e, (e) => t.find((t) => t.id === e)?.pool === "story")
 	},
 	{
 		id: "gear",
@@ -11535,7 +11538,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			15,
 			30
 		],
-		reward: q({ ore: 50 }),
+		reward: K({ ore: 50 }),
 		value: (e) => e.items.filter((e) => e.level >= 15).length
 	},
 	{
@@ -11547,7 +11550,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			18,
 			36
 		],
-		reward: K(40),
+		reward: G(40),
 		value: (e) => e.items.filter((e) => e.rarity === "legendary").length
 	},
 	{
@@ -11558,7 +11561,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			3,
 			5
 		],
-		reward: q({
+		reward: K({
 			ore: 80,
 			starDust: 10
 		}),
@@ -11576,7 +11579,7 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			50,
 			200
 		],
-		reward: q({ soulEssence: 60 }),
+		reward: K({ soulEssence: 60 }),
 		value: (e) => e.sanctum.released
 	},
 	{
@@ -11637,12 +11640,12 @@ var Xt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			90,
 			180
 		],
-		reward: K(60),
+		reward: G(60),
 		value: (e) => e.login.claimed
 	}
-].reduce((e, t) => e + t.steps.length, 0), C("basic").rates, C("basic").pity.at, C("basic").floor.every, C("basic").soft.from;
+].reduce((e, t) => e + t.steps.length, 0), w("basic").rates, w("basic").pity.at, w("basic").floor.every, w("basic").soft.from;
 // src/game/clan.ts
-var Qt = {
+var $t = {
 	createCost: 25e3,
 	createMinLevel: 5,
 	nameMin: 3,
@@ -11670,29 +11673,29 @@ var Qt = {
 	},
 	maxCarry: 3
 };
-function $t(e) {
+function en(e) {
 	return i[(e % 6 + 6) % 6];
 }
-function en(e) {
+function tn(e) {
 	return Math.round(3e5 * 1.25 ** Math.max(0, e - 1));
 }
-function tn(e) {
+function nn(e) {
 	return Math.min(100, 4 + 5 * e);
 }
-function nn(e, t, n) {
+function rn(e, t, n) {
 	return {
 		defId: c(t),
 		kind: "enemy",
-		level: tn(e),
+		level: nn(e),
 		boss: !0,
-		hpMax: en(e),
+		hpMax: tn(e),
 		hpNow: Math.max(1, n),
 		ccImmune: !0,
-		enrage: Qt.enrage
+		enrage: $t.enrage
 	};
 }
 // src/game/war.ts
-var rn = {
+var an = {
 	attacksPerDay: 2,
 	winBonus: .25,
 	garrison: {
@@ -11730,7 +11733,7 @@ var rn = {
 		}
 	},
 	maxIncomeZones: 10
-}, an = {
+}, on = {
 	mist: [
 		"wraith",
 		"hound",
@@ -11781,8 +11784,8 @@ var rn = {
 		"devourer_avatar"
 	]
 };
-function on(e, t) {
-	let n = Ne(e), r = new f(p(`war:${e}:${t}`)), i = an[n.region], a = i.slice(0, 4), o = rn.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
+function sn(e, t) {
+	let n = Me(e), r = new f(p(`war:${e}:${t}`)), i = on[n.region], a = i.slice(0, 4), o = an.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
 		id: r.pick(a),
 		level: o,
 		tier: i === 0 && n.tier >= 2 ? "champion" : i < 1 + n.tier + e ? "elite" : "normal"
@@ -11807,21 +11810,21 @@ function on(e, t) {
 	return [s(0), c];
 }
 // src/game/verify.ts
-function sn(e, t, n, r) {
+function cn(e, t, n, r) {
 	return {
-		allies: W(e),
-		waves: [[nn(t, $t(n), en(t))]],
+		allies: Jt(e),
+		waves: [[rn(t, en(n), tn(t))]],
 		seed: r,
-		bossTurns: Qt.bossTurns
+		bossTurns: $t.bossTurns
 	};
 }
-function cn(e, t, n, r) {
-	let i = Ne(t);
-	return Gt(W(e), on(t, n), r, fe[i.region]);
+function ln(e, t, n, r) {
+	let i = Me(t);
+	return Gt(Jt(e), sn(t, n), r, de[i.region]);
 }
-function ln(e, t, n) {
+function un(e, t, n) {
 	return {
-		allies: W(e),
+		allies: Jt(e),
 		waves: [t.map((e) => ({
 			...e,
 			kind: "hero"
@@ -11829,9 +11832,9 @@ function ln(e, t, n) {
 		seed: n
 	};
 }
-var un = 1.3;
-function dn(e, t) {
-	let n = mt(e, Le, t.actions ?? [], !!t.surrendered);
+var dn = 1.3;
+function fn(e, t) {
+	let n = pt(e, Ie, t.actions ?? [], !!t.surrendered);
 	if (n.ok) {
 		let e = n.result.damage ?? 0, r = t.damage <= e * 1.03 ? Math.min(t.damage, Math.round(e * 1.03)) : e;
 		return {
@@ -11840,7 +11843,7 @@ function dn(e, t) {
 			won: n.result.winner === "ally"
 		};
 	}
-	let r = pt(e, Le).result, i = Math.round((r.damage ?? 0) * un);
+	let r = ft(e, Ie).result, i = Math.round((r.damage ?? 0) * dn);
 	return {
 		ok: !1,
 		reason: n.reason,
@@ -11848,14 +11851,81 @@ function dn(e, t) {
 		won: t.won && r.winner === "ally"
 	};
 }
-// src/save/migrations.ts
-var fn = {
+// src/game/features.ts
+var pn = [
+	{
+		id: "training",
+		screen: "training",
+		icon: "🏋",
+		level: 3
+	},
+	{
+		id: "dungeons",
+		screen: "dungeons",
+		icon: "🗝",
+		level: 4
+	},
+	{
+		id: "expeditions",
+		screen: "expeditions",
+		icon: "🧭",
+		level: 6
+	},
+	{
+		id: "tower",
+		screen: "tower",
+		icon: "🗼",
+		level: 8
+	},
+	{
+		id: "arena",
+		screen: "arena",
+		icon: "⚔",
+		level: 10
+	},
+	{
+		id: "research",
+		screen: "research",
+		icon: "📜",
+		level: 12
+	},
+	{
+		id: "clan",
+		screen: "clan",
+		icon: "🛡",
+		level: 14
+	},
+	{
+		id: "sanctum",
+		screen: "sanctum",
+		icon: "🔮",
+		level: 16
+	},
+	{
+		id: "raid",
+		screen: "raid",
+		icon: "🐉",
+		level: 20
+	},
+	{
+		id: "rift",
+		screen: "rift",
+		icon: "✴",
+		level: 24
+	},
+	{
+		id: "relics",
+		screen: "relics",
+		icon: "✦",
+		level: 0
+	}
+], mn = {
 	1: (e) => ({
 		...e,
 		version: 1
 	}),
 	2: (e) => {
-		let t = xt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
+		let t = bt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
 		return {
 			...e,
 			version: 2,
@@ -11877,7 +11947,7 @@ var fn = {
 			starDust: 0,
 			awakenStone: 0
 		},
-		presets: wt()
+		presets: Ct()
 	}),
 	4: (e) => {
 		let t = typeof e.updatedAt == "number" ? e.updatedAt : Date.now(), n = {
@@ -11889,7 +11959,7 @@ var fn = {
 			version: 4,
 			materials: n,
 			idle: { lastClaimAt: t },
-			summon: Tt(t),
+			summon: wt(t),
 			shop: { bought: {} }
 		};
 	},
@@ -11904,7 +11974,7 @@ var fn = {
 		...e,
 		version: 6,
 		tower: { floor: 0 },
-		arena: Et(),
+		arena: Tt(),
 		quests: {
 			day: "",
 			progress: {},
@@ -12133,22 +12203,30 @@ var fn = {
 			tokens: 0,
 			bought: {}
 		}
-	})
-}, J = class extends Error {};
-function pn(e) {
+	}),
+	26: (e) => {
+		let t = Number(e.player?.level ?? 1), n = e.campaign?.stars ?? {}, r = pn.filter((e) => e.id === "relics" ? (n["1-10"] ?? 0) > 0 : t >= e.level).map((e) => e.id);
+		return {
+			...e,
+			version: 26,
+			seenFeatures: r
+		};
+	}
+}, q = class extends Error {};
+function hn(e) {
 	let t = e.version;
 	if (t === void 0) return 0;
-	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new J(`Некорректная версия сейва: ${String(t)}`);
+	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new q(`Некорректная версия сейва: ${String(t)}`);
 	return t;
 }
-function mn(e, t = 25, n = fn) {
-	let r = pn(e);
-	if (r > t) throw new J(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
+function gn(e, t = 26, n = mn) {
+	let r = hn(e);
+	if (r > t) throw new q(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
 	let i = e;
 	for (; r < t;) {
 		let e = n[r + 1];
-		if (!e) throw new J(`Нет миграции ${r} → ${r + 1}`);
-		i = e(i), r += 1, pn(i) !== r && (i = {
+		if (!e) throw new q(`Нет миграции ${r} → ${r + 1}`);
+		i = e(i), r += 1, hn(i) !== r && (i = {
 			...i,
 			version: r
 		});
@@ -12156,78 +12234,78 @@ function mn(e, t = 25, n = fn) {
 	return i;
 }
 // src/save/validate.ts
-var Y = (e) => typeof e == "object" && !!e && !Array.isArray(e), X = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, Z = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Q = (e, t) => typeof e == "boolean" ? e : t, hn = class extends Error {}, gn = [
+var J = (e) => typeof e == "object" && !!e && !Array.isArray(e), Y = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, X = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Z = (e, t) => typeof e == "boolean" ? e : t, _n = class extends Error {}, vn = [
 	"common",
 	"rare",
 	"epic",
 	"legendary"
 ];
-function _n(e) {
-	return Y(e) ? Object.fromEntries(Object.entries(e).filter(([, e]) => typeof e == "number" && Number.isFinite(e)).map(([e, t]) => [e, Math.max(0, Math.floor(t))])) : {};
+function Q(e) {
+	return J(e) ? Object.fromEntries(Object.entries(e).filter(([, e]) => typeof e == "number" && Number.isFinite(e)).map(([e, t]) => [e, Math.max(0, Math.floor(t))])) : {};
 }
-function vn(e, t) {
-	let n = Y(e) ? e : {}, r = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "string") : [], i = (Array.isArray(n.board) ? n.board : []).filter((e) => Y(e) && typeof e.id == "string").slice(0, 24).map((e) => {
+function yn(e, t) {
+	let n = J(e) ? e : {}, r = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "string") : [], i = (Array.isArray(n.board) ? n.board : []).filter((e) => J(e) && typeof e.id == "string").slice(0, 24).map((e) => {
 		let n = r(e.party).filter((e) => t.has(e)), i = {
 			id: e.id,
-			tier: Math.round(X(e.tier, 1, 1, 5)),
-			hours: X(e.hours, 1, 0, 48),
-			size: Math.round(X(e.size, 1, 1, 5)),
-			minStars: Math.round(X(e.minStars, 1, 1, 7)),
-			needs: (Array.isArray(e.needs) ? e.needs : []).filter(yn),
-			reward: Y(e.reward) ? e.reward : {}
+			tier: Math.round(Y(e.tier, 1, 1, 5)),
+			hours: Y(e.hours, 1, 0, 48),
+			size: Math.round(Y(e.size, 1, 1, 5)),
+			minStars: Math.round(Y(e.minStars, 1, 1, 7)),
+			needs: (Array.isArray(e.needs) ? e.needs : []).filter(bn),
+			reward: J(e.reward) ? e.reward : {}
 		};
-		return yn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
+		return bn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
 	});
 	return {
 		day: typeof n.day == "string" ? n.day : "",
 		freeUsed: n.freeUsed === !0,
-		paid: Math.floor(X(n.paid, 0, 0, 100)),
-		seq: Math.floor(X(n.seq, 0, 0)),
+		paid: Math.floor(Y(n.paid, 0, 0, 100)),
+		seq: Math.floor(Y(n.seq, 0, 0)),
 		board: i
 	};
 }
-function yn(e) {
-	return Y(e) && [
+function bn(e) {
+	return J(e) && [
 		"faction",
 		"element",
 		"role"
 	].includes(e.kind) && typeof e.value == "string";
 }
-function bn(e) {
-	let t = Y(e) ? e : {};
+function xn(e) {
+	let t = J(e) ? e : {};
 	return {
-		items: (Array.isArray(t.items) ? t.items : []).filter((e) => Y(e) && typeof e.id == "string" && typeof e.title == "string").slice(-60).map((e) => ({
+		items: (Array.isArray(t.items) ? t.items : []).filter((e) => J(e) && typeof e.id == "string" && typeof e.title == "string").slice(-60).map((e) => ({
 			id: e.id,
 			title: e.title,
 			body: typeof e.body == "string" ? e.body : "",
-			...Y(e.params) ? { params: e.params } : {},
-			...Y(e.reward) ? { reward: e.reward } : {},
-			at: X(e.at, 0, 0),
+			...J(e.params) ? { params: e.params } : {},
+			...J(e.reward) ? { reward: e.reward } : {},
+			at: Y(e.at, 0, 0),
 			...e.read === !0 ? { read: !0 } : {},
 			...e.claimed === !0 ? { claimed: !0 } : {}
 		})),
-		seq: Math.floor(X(t.seq, 0, 0)),
+		seq: Math.floor(Y(t.seq, 0, 0)),
 		sent: (Array.isArray(t.sent) ? t.sent : []).filter((e) => typeof e == "string").slice(-200)
 	};
 }
-function xn(e, t) {
+function Sn(e, t) {
 	if (!Array.isArray(e)) return [];
 	let n = [], r = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
 	for (let a of e) {
-		if (!Y(a) || typeof a.uid != "string" || r.has(a.uid) || typeof a.slot != "string" || typeof a.main != "string") continue;
+		if (!J(a) || typeof a.uid != "string" || r.has(a.uid) || typeof a.slot != "string" || typeof a.main != "string") continue;
 		r.add(a.uid);
 		let e = typeof a.heroUid == "string" && t.has(a.heroUid) ? a.heroUid : null;
 		e && i.has(`${e}:${a.slot}`) && (e = null), e && i.add(`${e}:${a.slot}`), n.push({
 			uid: a.uid,
 			slot: a.slot,
-			set: Z(a.set, "fury"),
-			rarity: gn.includes(a.rarity) ? a.rarity : "common",
-			level: Math.round(X(a.level, 0, 0, 15)),
+			set: X(a.set, "fury"),
+			rarity: vn.includes(a.rarity) ? a.rarity : "common",
+			level: Math.round(Y(a.level, 0, 0, 15)),
 			main: a.main,
-			subs: Array.isArray(a.subs) ? a.subs.filter((e) => Y(e) && typeof e.stat == "string").slice(0, 4).map((e) => ({
+			subs: Array.isArray(a.subs) ? a.subs.filter((e) => J(e) && typeof e.stat == "string").slice(0, 4).map((e) => ({
 				stat: e.stat,
-				value: X(e.value, 0, 0),
-				rolls: Math.round(X(e.rolls, 1, 1, 6)),
+				value: Y(e.value, 0, 0),
+				rolls: Math.round(Y(e.rolls, 1, 1, 6)),
 				...e.reforged === !0 ? { reforged: !0 } : {}
 			})) : [],
 			heroUid: e,
@@ -12236,90 +12314,90 @@ function xn(e, t) {
 	}
 	return n;
 }
-function Sn(e, t) {
+function Cn(e, t) {
 	if (!Array.isArray(e)) return null;
 	let n = [], r = /* @__PURE__ */ new Set();
-	for (let i of e) Y(i) && typeof i.uid == "string" && typeof i.heroId == "string" && !r.has(i.uid) && (r.add(i.uid), n.push({
+	for (let i of e) J(i) && typeof i.uid == "string" && typeof i.heroId == "string" && !r.has(i.uid) && (r.add(i.uid), n.push({
 		uid: i.uid,
 		heroId: i.heroId,
-		level: Math.round(X(i.level, 1, 1, 60)),
-		xp: Math.floor(X(i.xp, 0, 0)),
-		stars: Math.round(X(i.stars, 1, 1, 6)),
-		awaken: Math.round(X(i.awaken, 0, 0, 3)),
+		level: Math.round(Y(i.level, 1, 1, 60)),
+		xp: Math.floor(Y(i.xp, 0, 0)),
+		stars: Math.round(Y(i.stars, 1, 1, 6)),
+		awaken: Math.round(Y(i.awaken, 0, 0, 3)),
 		...typeof i.awakenAt == "number" && i.awakenAt > 0 ? { awakenAt: i.awakenAt } : {},
-		...typeof i.bond == "number" && i.bond > 0 ? { bond: Math.round(X(i.bond, 0, 0, 5)) } : {},
+		...typeof i.bond == "number" && i.bond > 0 ? { bond: Math.round(Y(i.bond, 0, 0, 5)) } : {},
 		...i.locked === !0 ? { locked: !0 } : {},
-		obtainedAt: X(i.obtainedAt, t, 0),
-		...Array.isArray(i.skillLv) ? { skillLv: i.skillLv.slice(0, 4).map((e) => Math.round(X(e, 1, 1, 4))) } : {},
+		obtainedAt: Y(i.obtainedAt, t, 0),
+		...Array.isArray(i.skillLv) ? { skillLv: i.skillLv.slice(0, 4).map((e) => Math.round(Y(e, 1, 1, 4))) } : {},
 		...Array.isArray(i.talents) ? { talents: i.talents.filter((e) => typeof e == "string").slice(0, 12) } : {},
 		...typeof i.skin == "string" && i.skin.length < 40 ? { skin: i.skin } : {}
 	}));
 	return n;
 }
-function Cn(e, t = Date.now()) {
-	if (!Y(e)) throw new hn("Сейв должен быть объектом");
-	let n = Ct(t), r = Y(e.player) ? e.player : {}, i = Y(e.currencies) ? e.currencies : {}, a = Y(e.settings) ? e.settings : {}, o = X(a.battleSpeed, V.battleSpeed, 1, 3), s = Sn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = Y(e.campaign) && Y(e.campaign.stars) ? e.campaign.stars : {}, d = {};
+function wn(e, t = Date.now()) {
+	if (!J(e)) throw new _n("Сейв должен быть объектом");
+	let n = St(t), r = J(e.player) ? e.player : {}, i = J(e.currencies) ? e.currencies : {}, a = J(e.settings) ? e.settings : {}, o = Y(a.battleSpeed, H.battleSpeed, 1, 3), s = Cn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = J(e.campaign) && J(e.campaign.stars) ? e.campaign.stars : {}, d = {};
 	for (let [e, t] of Object.entries(u)) typeof t == "number" && t >= 1 && t <= 3 && (d[e] = Math.round(t));
-	let f = Y(e.stats) ? e.stats : {}, p = Y(e.materials) ? e.materials : {}, m = { ...n.materials };
-	for (let e of yt) m[e] = Math.floor(X(p[e], n.materials[e], 0));
-	let ee = Array.isArray(e.presets) ? e.presets.slice(0, 5).map((e, t) => ({
-		name: Z(Y(e) ? e.name : void 0, `Состав ${t + 1}`).slice(0, 20),
-		uids: Y(e) && Array.isArray(e.uids) ? e.uids.filter((e) => typeof e == "string" && c.has(e)).slice(0, 5) : []
-	})) : n.presets, h = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : V.locale, g = Y(e.idle) ? e.idle : {}, _ = Y(e.summon) ? e.summon : {}, v = Y(e.shop) && Y(e.shop.bought) ? e.shop.bought : {}, y = {};
-	for (let [e, t] of Object.entries(v)) Y(t) && typeof t.period == "string" && (y[e] = {
+	let f = J(e.stats) ? e.stats : {}, p = J(e.materials) ? e.materials : {}, m = { ...n.materials };
+	for (let e of vt) m[e] = Math.floor(Y(p[e], n.materials[e], 0));
+	let h = Array.isArray(e.presets) ? e.presets.slice(0, 5).map((e, t) => ({
+		name: X(J(e) ? e.name : void 0, `Состав ${t + 1}`).slice(0, 20),
+		uids: J(e) && Array.isArray(e.uids) ? e.uids.filter((e) => typeof e == "string" && c.has(e)).slice(0, 5) : []
+	})) : n.presets, g = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : H.locale, _ = J(e.idle) ? e.idle : {}, v = J(e.summon) ? e.summon : {}, y = J(e.shop) && J(e.shop.bought) ? e.shop.bought : {}, b = {};
+	for (let [e, t] of Object.entries(y)) J(t) && typeof t.period == "string" && (b[e] = {
 		period: t.period,
-		count: Math.floor(X(t.count, 0, 0))
+		count: Math.floor(Y(t.count, 0, 0))
 	});
 	return {
-		version: X(e.version, n.version),
-		saveId: Z(e.saveId, n.saveId),
-		createdAt: X(e.createdAt, t, 0),
-		updatedAt: X(e.updatedAt, t, 0),
-		lastSeenAt: X(e.lastSeenAt, t, 0),
+		version: Y(e.version, n.version),
+		saveId: X(e.saveId, n.saveId),
+		createdAt: Y(e.createdAt, t, 0),
+		updatedAt: Y(e.updatedAt, t, 0),
+		lastSeenAt: Y(e.lastSeenAt, t, 0),
 		player: {
-			name: Z(r.name, n.player.name).slice(0, 24),
-			level: Math.round(X(r.level, 1, 1, 999)),
-			xp: X(r.xp, 0, 0)
+			name: X(r.name, n.player.name).slice(0, 24),
+			level: Math.round(Y(r.level, 1, 1, 999)),
+			xp: Y(r.xp, 0, 0)
 		},
 		currencies: {
-			gold: Math.floor(X(i.gold, n.currencies.gold, 0)),
-			shards: Math.floor(X(i.shards, n.currencies.shards, 0)),
-			energy: Math.floor(X(i.energy, n.currencies.energy, 0)),
-			energyUpdatedAt: X(i.energyUpdatedAt, t, 0)
+			gold: Math.floor(Y(i.gold, n.currencies.gold, 0)),
+			shards: Math.floor(Y(i.shards, n.currencies.shards, 0)),
+			energy: Math.floor(Y(i.energy, n.currencies.energy, 0)),
+			energyUpdatedAt: Y(i.energyUpdatedAt, t, 0)
 		},
 		heroes: s ?? n.heroes,
 		team: l ?? n.team,
 		campaign: { stars: d },
 		materials: m,
-		presets: ee,
-		idle: { lastClaimAt: Math.min(t, X(g.lastClaimAt, t, 0)) },
+		presets: h,
+		idle: { lastClaimAt: Math.min(t, Y(_.lastClaimAt, t, 0)) },
 		summon: {
-			rng: Math.floor(X(_.rng, n.summon.rng, 0)) >>> 0,
-			sinceLegendary: Math.floor(X(_.sinceLegendary, 0, 0)),
-			sinceEpic: Math.floor(X(_.sinceEpic, 0, 0)),
-			total: Math.floor(X(_.total, 0, 0)),
-			pity: _n(_.pity),
-			epicPity: _n(_.epicPity)
+			rng: Math.floor(Y(v.rng, n.summon.rng, 0)) >>> 0,
+			sinceLegendary: Math.floor(Y(v.sinceLegendary, 0, 0)),
+			sinceEpic: Math.floor(Y(v.sinceEpic, 0, 0)),
+			total: Math.floor(Y(v.total, 0, 0)),
+			pity: Q(v.pity),
+			epicPity: Q(v.epicPity)
 		},
-		shop: { bought: y },
-		items: xn(e.items, c),
-		tower: { floor: Math.floor(X(Y(e.tower) ? e.tower.floor : 0, 0, 0)) },
+		shop: { bought: b },
+		items: Sn(e.items, c),
+		tower: { floor: Math.floor(Y(J(e.tower) ? e.tower.floor : 0, 0, 0)) },
 		arena: (() => {
-			let t = Y(e.arena) ? e.arena : {};
+			let t = J(e.arena) ? e.arena : {};
 			return {
-				rating: Math.round(X(t.rating, 1e3, 0, 5e3)),
-				wins: Math.floor(X(t.wins, 0, 0)),
-				losses: Math.floor(X(t.losses, 0, 0)),
+				rating: Math.round(Y(t.rating, 1e3, 0, 5e3)),
+				wins: Math.floor(Y(t.wins, 0, 0)),
+				losses: Math.floor(Y(t.losses, 0, 0)),
 				day: typeof t.day == "string" ? t.day : "",
-				battlesToday: Math.floor(X(t.battlesToday, 0, 0)),
+				battlesToday: Math.floor(Y(t.battlesToday, 0, 0)),
 				leagueClaimedDay: typeof t.leagueClaimedDay == "string" ? t.leagueClaimedDay : "",
-				refresh: Math.floor(X(t.refresh, 0, 0)),
-				...typeof t.season == "number" ? { season: Math.floor(X(t.season, 0, 0)) } : {},
-				...typeof t.seasonBest == "number" ? { seasonBest: Math.round(X(t.seasonBest, 1e3, 0, 5e3)) } : {}
+				refresh: Math.floor(Y(t.refresh, 0, 0)),
+				...typeof t.season == "number" ? { season: Math.floor(Y(t.season, 0, 0)) } : {},
+				...typeof t.seasonBest == "number" ? { seasonBest: Math.round(Y(t.seasonBest, 1e3, 0, 5e3)) } : {}
 			};
 		})(),
 		quests: (() => {
-			let t = Y(e.quests) ? e.quests : {}, n = Y(t.progress) ? t.progress : {};
+			let t = J(e.quests) ? e.quests : {}, n = J(t.progress) ? t.progress : {};
 			return {
 				day: typeof t.day == "string" ? t.day : "",
 				progress: Object.fromEntries(Object.entries(n).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(t)])),
@@ -12328,157 +12406,158 @@ function Cn(e, t = Date.now()) {
 			};
 		})(),
 		login: (() => {
-			let t = Y(e.login) ? e.login : {};
+			let t = J(e.login) ? e.login : {};
 			return {
 				lastClaimDay: typeof t.lastClaimDay == "string" ? t.lastClaimDay : "",
-				claimed: Math.floor(X(t.claimed, 0, 0))
+				claimed: Math.floor(Y(t.claimed, 0, 0))
 			};
 		})(),
 		clan: (() => {
-			let t = Y(e.clan) ? e.clan : {}, n = Y(t.bought) ? t.bought : {};
+			let t = J(e.clan) ? e.clan : {}, n = J(t.bought) ? t.bought : {};
 			return {
-				coins: Math.floor(X(t.coins, 0, 0)),
-				bought: Object.fromEntries(Object.entries(n).filter(([, e]) => Y(e) && typeof e.period == "string" && typeof e.count == "number").map(([e, t]) => {
+				coins: Math.floor(Y(t.coins, 0, 0)),
+				bought: Object.fromEntries(Object.entries(n).filter(([, e]) => J(e) && typeof e.period == "string" && typeof e.count == "number").map(([e, t]) => {
 					let n = t;
 					return [e, {
 						period: n.period,
-						count: Math.floor(X(n.count, 0, 0))
+						count: Math.floor(Y(n.count, 0, 0))
 					}];
 				}))
 			};
 		})(),
-		training: { slots: (Array.isArray(Y(e.training) ? e.training.slots : null) ? e.training.slots : []).filter((e) => Y(e) && typeof e.heroUid == "string" && c.has(e.heroUid)).slice(0, 5).map((e) => ({
+		training: { slots: (Array.isArray(J(e.training) ? e.training.slots : null) ? e.training.slots : []).filter((e) => J(e) && typeof e.heroUid == "string" && c.has(e.heroUid)).slice(0, 5).map((e) => ({
 			heroUid: e.heroUid,
-			startAt: X(e.startAt, t, 0),
-			endAt: X(e.endAt, t, 0),
-			xpPerHour: Math.floor(X(e.xpPerHour, 0, 0, 1e5)),
-			gold: Math.floor(X(e.gold, 0, 0))
+			startAt: Y(e.startAt, t, 0),
+			endAt: Y(e.endAt, t, 0),
+			xpPerHour: Math.floor(Y(e.xpPerHour, 0, 0, 1e5)),
+			gold: Math.floor(Y(e.gold, 0, 0))
 		})) },
 		events: (() => {
-			let t = Y(e.events) ? e.events : {};
+			let t = J(e.events) ? e.events : {};
 			return {
 				key: typeof t.key == "string" ? t.key : "",
-				points: Math.floor(X(t.points, 0, 0)),
+				points: Math.floor(Y(t.points, 0, 0)),
 				claimed: Array.isArray(t.claimed) ? t.claimed.filter((e) => typeof e == "number") : []
 			};
 		})(),
 		pass: (() => {
-			let t = Y(e.pass) ? e.pass : {}, n = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "number") : [];
+			let t = J(e.pass) ? e.pass : {}, n = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "number") : [];
 			return {
-				season: Math.floor(X(t.season, -1, -1)),
-				xp: Math.floor(X(t.xp, 0, 0)),
+				season: Math.floor(Y(t.season, -1, -1)),
+				xp: Math.floor(Y(t.xp, 0, 0)),
 				premium: t.premium === !0,
 				free: n(t.free),
 				prem: n(t.prem),
 				week: typeof t.week == "string" ? t.week : "",
-				wprog: Object.fromEntries(Object.entries(Y(t.wprog) ? t.wprog : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(X(t, 0, 0))])),
+				wprog: Object.fromEntries(Object.entries(J(t.wprog) ? t.wprog : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(Y(t, 0, 0))])),
 				wdone: Array.isArray(t.wdone) ? t.wdone.filter((e) => typeof e == "string") : [],
-				bonus: Math.floor(X(t.bonus, 0, 0))
+				bonus: Math.floor(Y(t.bonus, 0, 0))
 			};
 		})(),
 		achievements: Array.isArray(e.achievements) ? e.achievements.filter((e) => typeof e == "string") : [],
-		expeditions: vn(e.expeditions, c),
+		expeditions: yn(e.expeditions, c),
 		raid: (() => {
-			let t = Y(e.raid) ? e.raid : {};
+			let t = J(e.raid) ? e.raid : {};
 			return {
 				week: typeof t.week == "string" ? t.week : "",
-				damage: Math.floor(X(t.damage, 0, 0)),
-				best: Math.floor(X(t.best, 0, 0)),
+				damage: Math.floor(Y(t.damage, 0, 0)),
+				best: Math.floor(Y(t.best, 0, 0)),
 				claimed: Array.isArray(t.claimed) ? t.claimed.filter((e) => typeof e == "number") : [],
 				day: typeof t.day == "string" ? t.day : "",
-				used: Math.floor(X(t.used, 0, 0, 10)),
-				extra: Math.floor(X(t.extra, 0, 0, 10)),
-				unlocked: Math.floor(X(t.unlocked, 0, 0, 5)),
-				...typeof t.diff == "number" ? { diff: Math.floor(X(t.diff, 0, 0, 5)) } : {}
+				used: Math.floor(Y(t.used, 0, 0, 10)),
+				extra: Math.floor(Y(t.extra, 0, 0, 10)),
+				unlocked: Math.floor(Y(t.unlocked, 0, 0, 5)),
+				...typeof t.diff == "number" ? { diff: Math.floor(Y(t.diff, 0, 0, 5)) } : {}
 			};
 		})(),
 		story: (() => {
-			let t = Y(e.story) ? e.story : {}, n = (e, t) => (Array.isArray(e) ? e : []).filter((e) => typeof e == "string").slice(0, t), r = {};
-			for (let [e, n] of Object.entries(Y(t.picks) ? t.picks : {})) typeof n == "string" && e.length < 40 && (r[e] = n.slice(0, 40));
+			let t = J(e.story) ? e.story : {}, n = (e, t) => (Array.isArray(e) ? e : []).filter((e) => typeof e == "string").slice(0, t), r = {};
+			for (let [e, n] of Object.entries(J(t.picks) ? t.picks : {})) typeof n == "string" && e.length < 40 && (r[e] = n.slice(0, 40));
 			return {
 				seen: n(t.seen, 300),
 				flags: n(t.flags, 200),
-				path: Math.round(X(t.path, 0, -50, 50)),
+				path: Math.round(Y(t.path, 0, -50, 50)),
 				picks: r
 			};
 		})(),
-		mail: bn(e.mail),
+		mail: xn(e.mail),
 		trial: (() => {
-			let t = Y(e.trial) ? e.trial : {}, n = Y(t.best) ? t.best : {};
+			let t = J(e.trial) ? e.trial : {}, n = J(t.best) ? t.best : {};
 			return {
 				day: typeof t.day == "string" ? t.day : "",
-				used: Math.floor(X(t.used, 0, 0, 20)),
-				best: Object.fromEntries(Object.entries(n).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(X(t, 0, 0, 20))]))
+				used: Math.floor(Y(t.used, 0, 0, 20)),
+				best: Object.fromEntries(Object.entries(n).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(Y(t, 0, 0, 20))]))
 			};
 		})(),
 		skins: (Array.isArray(e.skins) ? e.skins : []).filter((e) => typeof e == "string").slice(0, 200),
 		sanctum: (() => {
-			let t = Y(e.sanctum) ? e.sanctum : {}, n = {};
-			for (let [e, r] of Object.entries(Y(t.bought) ? t.bought : {})) Y(r) && typeof r.period == "string" && (n[e] = {
+			let t = J(e.sanctum) ? e.sanctum : {}, n = {};
+			for (let [e, r] of Object.entries(J(t.bought) ? t.bought : {})) J(r) && typeof r.period == "string" && (n[e] = {
 				period: r.period,
-				count: Math.floor(X(r.count, 0, 0))
+				count: Math.floor(Y(r.count, 0, 0))
 			});
 			return {
-				heat: _n(t.heat),
+				heat: Q(t.heat),
 				bought: n,
-				released: Math.floor(X(t.released, 0, 0)),
-				forged: Math.floor(X(t.forged, 0, 0))
+				released: Math.floor(Y(t.released, 0, 0)),
+				forged: Math.floor(Y(t.forged, 0, 0))
 			};
 		})(),
-		camp: { level: Math.round(X(Y(e.camp) ? e.camp.level : 1, 1, 1, 10)) },
+		camp: { level: Math.round(Y(J(e.camp) ? e.camp.level : 1, 1, 1, 10)) },
 		tutorial: (() => {
-			let t = Y(e.tutorial) ? e.tutorial : {};
+			let t = J(e.tutorial) ? e.tutorial : {};
 			return {
-				step: Math.floor(X(t.step, 0, 0, 100)),
+				step: Math.floor(Y(t.step, 0, 0, 100)),
 				done: t.done === !0,
 				...t.rewarded === !0 ? { rewarded: !0 } : {}
 			};
 		})(),
-		gearRng: Math.floor(X(e.gearRng, n.gearRng, 0)) >>> 0,
-		dungeons: Object.fromEntries(Object.entries(Y(e.dungeons) ? e.dungeons : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(X(t, 0, 0, 30))])),
-		seq: Math.max(Math.round(X(e.seq, n.seq, 1)), (s?.length ?? 0) + 1),
+		gearRng: Math.floor(Y(e.gearRng, n.gearRng, 0)) >>> 0,
+		dungeons: Object.fromEntries(Object.entries(J(e.dungeons) ? e.dungeons : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(Y(t, 0, 0, 30))])),
+		seq: Math.max(Math.round(Y(e.seq, n.seq, 1)), (s?.length ?? 0) + 1),
+		seenFeatures: Array.isArray(e.seenFeatures) ? e.seenFeatures.filter((e) => typeof e == "string").slice(0, 50) : [],
 		tale: (() => {
-			let t = Y(e.tale) ? e.tale : {};
+			let t = J(e.tale) ? e.tale : {};
 			return {
-				week: Math.floor(X(t.week, -1, -1)),
+				week: Math.floor(Y(t.week, -1, -1)),
 				cleared: Array.isArray(t.cleared) ? t.cleared.filter((e) => typeof e == "number" && e >= 0 && e < 5) : [],
-				tokens: Math.floor(X(t.tokens, 0, 0)),
-				bought: Object.fromEntries(Object.entries(Y(t.bought) ? t.bought : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(X(t, 0, 0))]))
+				tokens: Math.floor(Y(t.tokens, 0, 0)),
+				bought: Object.fromEntries(Object.entries(J(t.bought) ? t.bought : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(Y(t, 0, 0))]))
 			};
 		})(),
 		research: (() => {
-			let t = Y(e.research) ? e.research : {}, n = Y(t.active) ? t.active : null;
+			let t = J(e.research) ? e.research : {}, n = J(t.active) ? t.active : null;
 			return {
-				levels: Object.fromEntries(Object.entries(Y(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && D.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(X(t, 0, 0, 5))])),
-				active: n && typeof n.id == "string" && D.some((e) => e.id === n.id) ? {
+				levels: Object.fromEntries(Object.entries(J(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && O.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(Y(t, 0, 0, 5))])),
+				active: n && typeof n.id == "string" && O.some((e) => e.id === n.id) ? {
 					id: n.id,
-					level: Math.round(X(n.level, 1, 1, 5)),
-					startAt: X(n.startAt, 0, 0),
-					endAt: X(n.endAt, 0, 0)
+					level: Math.round(Y(n.level, 1, 1, 5)),
+					startAt: Y(n.startAt, 0, 0),
+					endAt: Y(n.endAt, 0, 0)
 				} : null
 			};
 		})(),
 		rift: (() => {
-			let t = Y(e.rift) ? e.rift : {}, n = Y(t.run) ? t.run : null;
+			let t = J(e.rift) ? e.rift : {}, n = J(t.run) ? t.run : null;
 			return {
-				week: Math.floor(X(t.week, -1, -1)),
-				best: Math.floor(X(t.best, 0, 0, 12)),
+				week: Math.floor(Y(t.week, -1, -1)),
+				best: Math.floor(Y(t.best, 0, 0, 12)),
 				claimed: Array.isArray(t.claimed) ? t.claimed.filter((e) => typeof e == "number") : [],
 				run: n && Array.isArray(n.team) ? {
-					seed: Math.floor(X(n.seed, 1)),
-					layer: Math.floor(X(n.layer, -1, -1, 11)),
+					seed: Math.floor(Y(n.seed, 1)),
+					layer: Math.floor(Y(n.layer, -1, -1, 11)),
 					lane: typeof n.lane == "number" ? n.lane : null,
 					team: n.team.filter((e) => typeof e == "string").slice(0, 5),
-					hp: Object.fromEntries(Object.entries(Y(n.hp) ? n.hp : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, X(t, 0, 0, 1)])),
+					hp: Object.fromEntries(Object.entries(J(n.hp) ? n.hp : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Y(t, 0, 0, 1)])),
 					echoes: Array.isArray(n.echoes) ? n.echoes.filter((e) => typeof e == "string") : [],
-					coins: Math.floor(X(n.coins, 0, 0)),
-					pending: Y(n.pending) ? n.pending : null,
+					coins: Math.floor(Y(n.coins, 0, 0)),
+					pending: J(n.pending) ? n.pending : null,
 					...n.over === "lost" || n.over === "won" ? { over: n.over } : {}
 				} : null
 			};
 		})(),
 		relics: (() => {
-			let t = Y(e.relics) ? e.relics : {}, n = Object.fromEntries(Object.entries(Y(t.levels) ? t.levels : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(X(t, 1, 1, 5))])), r = Object.fromEntries(Object.entries(Y(t.facet) ? t.facet : {}).filter(([, e]) => e === "dawn" || e === "ash")), i = (Array.isArray(t.slots) ? t.slots : []).slice(0, 3).map((e) => typeof e == "string" ? e : null);
+			let t = J(e.relics) ? e.relics : {}, n = Object.fromEntries(Object.entries(J(t.levels) ? t.levels : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(Y(t, 1, 1, 5))])), r = Object.fromEntries(Object.entries(J(t.facet) ? t.facet : {}).filter(([, e]) => e === "dawn" || e === "ash")), i = (Array.isArray(t.slots) ? t.slots : []).slice(0, 3).map((e) => typeof e == "string" ? e : null);
 			for (; i.length < 3;) i.push(null);
 			return {
 				levels: n,
@@ -12486,42 +12565,42 @@ function Cn(e, t = Date.now()) {
 				slots: i
 			};
 		})(),
-		duos: Object.fromEntries(Object.entries(Y(e.duos) ? e.duos : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(X(t, 0, 0))])),
+		duos: Object.fromEntries(Object.entries(J(e.duos) ? e.duos : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.floor(Y(t, 0, 0))])),
 		stats: {
-			battlesWon: Math.floor(X(f.battlesWon, 0, 0)),
-			battlesLost: Math.floor(X(f.battlesLost, 0, 0)),
-			...typeof f.expeditions == "number" ? { expeditions: Math.floor(X(f.expeditions, 0, 0)) } : {},
-			...typeof f.raidBest == "number" ? { raidBest: Math.floor(X(f.raidBest, 0, 0)) } : {},
-			...typeof f.clan == "number" ? { clan: Math.floor(X(f.clan, 0, 0)) } : {}
+			battlesWon: Math.floor(Y(f.battlesWon, 0, 0)),
+			battlesLost: Math.floor(Y(f.battlesLost, 0, 0)),
+			...typeof f.expeditions == "number" ? { expeditions: Math.floor(Y(f.expeditions, 0, 0)) } : {},
+			...typeof f.raidBest == "number" ? { raidBest: Math.floor(Y(f.raidBest, 0, 0)) } : {},
+			...typeof f.clan == "number" ? { clan: Math.floor(Y(f.clan, 0, 0)) } : {}
 		},
 		settings: {
-			sound: Q(a.sound, V.sound),
-			volume: X(a.volume, V.volume, 0, 1),
-			music: Q(a.music, V.music),
-			musicVolume: X(a.musicVolume, V.musicVolume, 0, 1),
-			haptics: Q(a.haptics, V.haptics),
+			sound: Z(a.sound, H.sound),
+			volume: Y(a.volume, H.volume, 0, 1),
+			music: Z(a.music, H.music),
+			musicVolume: Y(a.musicVolume, H.musicVolume, 0, 1),
+			haptics: Z(a.haptics, H.haptics),
 			battleSpeed: Math.round(o),
-			autoBattle: Q(a.autoBattle, V.autoBattle),
-			manualUlts: Q(a.manualUlts, V.manualUlts),
-			notifications: Q(a.notifications, V.notifications),
-			locale: h
+			autoBattle: Z(a.autoBattle, H.autoBattle),
+			manualUlts: Z(a.manualUlts, H.manualUlts),
+			notifications: Z(a.notifications, H.notifications),
+			locale: g
 		}
 	};
 }
 // tools/edge/verify-battle.ts
-var wn = {
+var Tn = {
 	"Access-Control-Allow-Origin": "*",
 	"Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 	"Access-Control-Allow-Methods": "POST, OPTIONS"
 }, $ = (e, t = 200) => new Response(JSON.stringify(e), {
 	status: t,
 	headers: {
-		...wn,
+		...Tn,
 		"Content-Type": "application/json"
 	}
 });
 Deno.serve(async (t) => {
-	if (t.method === "OPTIONS") return new Response("ok", { headers: wn });
+	if (t.method === "OPTIONS") return new Response("ok", { headers: Tn });
 	try {
 		let n = Deno.env.get("SUPABASE_URL"), r = Deno.env.get("SUPABASE_ANON_KEY"), i = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), a = t.headers.get("Authorization") ?? "", { data: o } = await e(n, r, { global: { headers: { Authorization: a } } }).auth.getUser(), s = o?.user;
 		if (!s) return $({ error: "auth" }, 401);
@@ -12532,43 +12611,43 @@ Deno.serve(async (t) => {
 			won: l.won === !0,
 			actions: f,
 			surrendered: l.surrendered === !0
-		}, { data: m, error: ee } = await c.from("saves").select("data").eq("user_id", s.id).single();
-		if (ee || !m) return $({ error: "no_save" }, 400);
-		let h = Cn(mn(m.data)), g;
+		}, { data: m, error: h } = await c.from("saves").select("data").eq("user_id", s.id).single();
+		if (h || !m) return $({ error: "no_save" }, 400);
+		let g = wn(gn(m.data)), _;
 		if (u === "boss") {
 			let { data: e } = await c.from("clan_attempts").select("user_id, boss_level, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			g = sn(h, e.boss_level, e.day, Number(e.seed) >>> 0);
+			_ = cn(g, e.boss_level, e.day, Number(e.seed) >>> 0);
 		} else if (u === "war") {
 			let { data: e } = await c.from("war_attempts").select("user_id, zone, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			g = cn(h, e.zone, e.day, Number(e.seed) >>> 0);
+			_ = ln(g, e.zone, e.day, Number(e.seed) >>> 0);
 		} else if (u === "pvp") {
 			let { data: e } = await c.from("pvp_battles").select("attacker, defender, seed").eq("id", d).single();
 			if (!e || e.attacker !== s.id) return $({ error: "not_found" }, 400);
 			let { data: t } = await c.from("player_stats").select("team").eq("user_id", e.defender).single();
-			g = ln(h, t?.team ?? [], Number(e.seed) >>> 0);
+			_ = un(g, t?.team ?? [], Number(e.seed) >>> 0);
 		} else return $({ error: "bad_kind" }, 400);
-		let _ = dn(g, p), { data: v, error: y } = await (u === "boss" ? c.rpc("boss_finish_srv", {
+		let v = fn(_, p), { data: y, error: b } = await (u === "boss" ? c.rpc("boss_finish_srv", {
 			p_user: s.id,
 			p_attempt: d,
-			p_damage: _.damage
+			p_damage: v.damage
 		}) : u === "war" ? c.rpc("war_finish_srv", {
 			p_user: s.id,
 			p_attempt: d,
-			p_damage: _.damage,
-			p_win: _.won
+			p_damage: v.damage,
+			p_win: v.won
 		}) : c.rpc("pvp_finish_srv", {
 			p_user: s.id,
 			p_battle: d,
-			p_won: _.won
+			p_won: v.won
 		}));
-		return y ? $({ error: y.message }, 400) : $({
-			outcome: v,
-			verified: _.ok,
-			reason: _.reason ?? null,
-			damage: _.damage,
-			won: _.won
+		return b ? $({ error: b.message }, 400) : $({
+			outcome: y,
+			verified: v.ok,
+			reason: v.reason ?? null,
+			damage: v.damage,
+			won: v.won
 		});
 	} catch (e) {
 		return $({

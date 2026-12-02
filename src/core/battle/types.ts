@@ -193,6 +193,10 @@ export interface UnitReport {
   kills: number;
   /** Сколько ослаблений наложил на противников. */
   debuffs: number;
+  /** Сколько раз применил ульту. */
+  ults: number;
+  /** Сколько раз провёл совместный приём связки (как напарник). */
+  duos: number;
   /** Жив к концу боя. */
   alive: boolean;
 }
