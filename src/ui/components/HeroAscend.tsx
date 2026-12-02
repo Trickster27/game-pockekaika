@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { heroDef } from '@/content';
-import { AWAKEN_STAT, MAX_AWAKEN } from '@/core/stats';
+import { AWAKEN_STAT, MAX_AWAKEN, isStoryHero } from '@/core/stats';
 import {
   MAX_BOND,
   awakenChecks,
@@ -44,10 +44,10 @@ export function AwakenButton({ hero, onOpen }: { hero: OwnedHero; onOpen: () => 
   const t = useT();
   const now = useNow(1000);
   const d = heroDef(hero.heroId);
-  if (!canAwakenRarity(d.rarity))
+  if (!canAwakenRarity(d.rarity) || isStoryHero(d))
     return (
       <button type="button" className="btn" disabled>
-        {t('awaken.fromEpic')}
+        {isStoryHero(d) ? t('awaken.story') : t('awaken.fromEpic')}
       </button>
     );
   if (hero.awakenAt)

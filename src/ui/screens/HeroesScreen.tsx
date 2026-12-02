@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type TouchEvent } from 'react';
 import { HEROES, heroDef } from '@/content';
 import { maxLevel, STAT_KEYS, HERO_RARITY_ORDER, ELEMENTS, FACTIONS, ROLES } from '@/core';
-import { maxStarsOf } from '@/core/stats';
+import { isStoryHero, maxStarsOf } from '@/core/stats';
 import type { Element, Faction, HeroRarity, Role } from '@/core/types';
 import {
   setHeroSkin,
@@ -324,6 +324,7 @@ function HeroDetail({ hero, onBack, nav }: { hero: OwnedHero; onBack: () => void
           <div className="tags" style={{ marginTop: 6 }}>
             <span className="tag" style={{ color: RARITY_COLOR[d.rarity] }}>
               {t(`labels.rarity.${d.rarity}`)}
+              {isStoryHero(d) ? ` · ${t('heroes.storyTag')}` : ''}
             </span>
             <span className="tag" style={{ color: ELEMENT_COLOR[d.element] }}>
               {t(`labels.element.${d.element}`)}

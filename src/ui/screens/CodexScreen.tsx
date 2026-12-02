@@ -12,7 +12,7 @@ import {
   FACTION_BONUS,
 } from '@/core';
 import type { HeroDef } from '@/core/content';
-import { maxLevel, maxStarsOf } from '@/core/stats';
+import { isStoryHero, maxLevel, maxStarsOf } from '@/core/stats';
 import type { Element, Faction, HeroRarity, Role, Stats } from '@/core/types';
 import {
   analyzeTeam,
@@ -234,11 +234,12 @@ function CodexCard(props: {
   const bonusText = useBonusText();
   const d = props.def;
   const o = ownedInfo(save, d.id);
-  const base = baseStats(d.role, d.rarity, d.mod);
+  const story = isStoryHero(d);
+  const base = baseStats(d.role, d.rarity, d.mod, story);
   const s1 = statsAt(base, 1, RARITY_START_STARS[d.rarity]);
   // Предел героя: потолок звёзд его редкости и, если можно, полное пробуждение.
   const topStars = maxStarsOf(d.rarity);
-  const topAwaken = canAwakenRarity(d.rarity) ? 3 : 0;
+  const topAwaken = canAwakenRarity(d.rarity) && !story ? 3 : 0;
   const sMax = statsAt(base, maxLevel(topStars), topStars, topAwaken);
   const m = elementMatchups(d.element);
   const foes = enemyElements();
@@ -299,6 +300,7 @@ function CodexCard(props: {
             })}
           </p>
         )}
+        {story && <p className="cx-line cx-muted">{t('codex.storyTier')}</p>}
         {heroSources(d).map((src) => {
           const sd = scrollDef(src.id);
           return (

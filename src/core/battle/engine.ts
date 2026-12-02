@@ -5,7 +5,7 @@ import type { ActiveRelic } from '@/content/relics';
 import { DUOS, DUO_COOLDOWN, duoComboMult, duoStatMult, type DuoDef } from '@/content/duos';
 import { debuffChance, rollDamage } from '../formulas';
 import { Rng } from '../rng';
-import { baseStats, statsAt } from '../stats';
+import { baseStats, isStoryHero, statsAt } from '../stats';
 import {
   BUFFS,
   DEBUFFS,
@@ -40,9 +40,11 @@ function buildUnit(spec: UnitSpec, side: Side, slot: number, db: ContentDb, uid:
   const def = spec.kind === 'hero' ? db.hero(spec.defId) : db.enemy(spec.defId);
   if (!def) throw new Error(`Нет описания бойца: ${spec.kind}/${spec.defId}`);
   const rarity = 'rarity' in def ? def.rarity : null;
-  const awaken = spec.kind === 'hero' ? Math.max(0, Math.min(3, spec.awaken ?? (spec.awakened ? 1 : 0))) : 0;
+  const story = 'pool' in def && isStoryHero(def);
+  const awaken =
+    spec.kind === 'hero' && !story ? Math.max(0, Math.min(3, spec.awaken ?? (spec.awakened ? 1 : 0))) : 0;
   let stats = statsAt(
-    baseStats(def.role, rarity, def.mod),
+    baseStats(def.role, rarity, def.mod, story),
     spec.level,
     spec.stars ?? 1,
     awaken,

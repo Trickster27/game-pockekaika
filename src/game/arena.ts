@@ -8,7 +8,7 @@ import { RARITY_START_STARS } from './heroes';
 import { periodKey } from './shop';
 import { teamHeroes } from './battleSetup';
 import { teamPower } from './power';
-import { baseStats, power, statsAt, maxLevel, maxStarsOf } from '@/core/stats';
+import { baseStats, isStoryHero, power, statsAt, maxLevel, maxStarsOf } from '@/core/stats';
 import { countWin } from './duos';
 
 export const ARENA_DAILY_BATTLES = 5;
@@ -159,6 +159,8 @@ export function arenaOpponents(save: SaveData): ArenaOpponent[] {
               baseStats(
                 HEROES.find((h) => h.id === s.defId)!.role,
                 HEROES.find((h) => h.id === s.defId)!.rarity,
+                {},
+                isStoryHero(HEROES.find((h) => h.id === s.defId)!),
               ),
               s.level,
               s.stars,

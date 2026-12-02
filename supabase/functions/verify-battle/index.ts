@@ -8226,30 +8226,30 @@ var ae = [
 		}],
 		fx: "guard"
 	}
-], oe = [
+], D = [
 	0,
 	10,
 	30,
 	70,
 	150
 ];
-oe.length;
-function se(e) {
+D.length;
+function oe(e) {
 	let t = 1;
-	for (let n = 1; n < oe.length; n++) e >= oe[n] && (t = n + 1);
+	for (let n = 1; n < D.length; n++) e >= D[n] && (t = n + 1);
 	return t;
 }
-function ce(e) {
+function se(e) {
 	return 1 + .25 * (Math.max(1, e) - 1);
 }
-function le(e) {
+function ce(e) {
 	return 1 + .15 * (Math.max(1, e) - 1);
 }
-function ue(e) {
+function le(e) {
 	return ae.filter((t) => t.heroes.includes(e));
 }
 // src/content/mechanics.ts
-var de = {
+var ue = {
 	mist: "veil",
 	lake: "drowned",
 	forge: "molten",
@@ -8257,7 +8257,7 @@ var de = {
 	sky: "storm",
 	glass: "glass",
 	roots: "roots"
-}, D = {
+}, O = {
 	veil: .15,
 	veilPhase: .25,
 	rise: .35,
@@ -8272,7 +8272,7 @@ var de = {
 	glassCrit: 1.35,
 	split: .3,
 	rootsRaise: .5
-}, fe = [
+}, de = [
 	{
 		id: "colossus",
 		name: {
@@ -8582,11 +8582,11 @@ var de = {
 			floor: 100
 		}
 	}
-], pe = [
+], fe = [
 	1,
 	3,
 	5
-], me = 1.4, he = {
+], pe = 1.4, me = {
 	crown: {
 		name: {
 			ru: "Корона",
@@ -8624,14 +8624,14 @@ var de = {
 		icon: "💧"
 	}
 };
-function ge(e, t, n = !1) {
-	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? me : 1) * (n ? 1.2 : 1);
+function he(e, t, n = !1) {
+	return (1 + .25 * (Math.max(1, e) - 1)) * (t ? pe : 1) * (n ? 1.2 : 1);
 }
-function _e(e) {
-	return fe.find((t) => t.id === e);
+function ge(e) {
+	return de.find((t) => t.id === e);
 }
 // src/content/research.ts
-var O = [
+var k = [
 	{
 		id: "idleGold",
 		branch: "economy",
@@ -8753,11 +8753,11 @@ var O = [
 		mat: "starDust"
 	}
 ];
-function ve(e) {
-	return O.find((t) => t.id === e);
+function _e(e) {
+	return k.find((t) => t.id === e);
 }
 // src/content/tales.ts
-var ye = {
+var ve = {
 	hp: {
 		base: [
 			220,
@@ -8857,7 +8857,7 @@ var ye = {
 		],
 		perLevel: .22
 	}
-}, be = {
+}, ye = {
 	hp: [90, 160],
 	atk: [8, 14],
 	def: [7, 12],
@@ -8869,7 +8869,7 @@ var ye = {
 	critDmg: [.03, .06],
 	acc: [6, 12],
 	res: [6, 12]
-}, xe = [
+}, be = [
 	{
 		id: "fury",
 		name: "Ярость",
@@ -8957,7 +8957,7 @@ var ye = {
 			critRate: .05
 		}
 	}
-], Se = {
+], xe = {
 	hp: {
 		key: "hp",
 		pct: !1
@@ -9002,12 +9002,12 @@ var ye = {
 		key: "res",
 		pct: !1
 	}
-}, Ce = {
+}, Se = {
 	common: 0,
 	rare: 1,
 	epic: 2,
 	legendary: 3
-}, we = [
+}, Ce = [
 	{
 		id: "crypt",
 		name: "Склеп снаряжения",
@@ -9102,14 +9102,14 @@ var ye = {
 			}
 		}
 	}
-], Te = [
+], we = [
 	"mist",
 	"lake",
 	"forge",
 	"dusk",
 	"glass",
 	"sky"
-], Ee = {
+], Te = {
 	mist: [
 		["Врата Мглы", "Mist Gates"],
 		["Плачущие камни", "Weeping Stones"],
@@ -9160,7 +9160,7 @@ var ye = {
 		["Гнилая чаща", "Rotten Thicket"],
 		["Стражи сердца", "Heart Wardens"]
 	]
-}, De = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, Oe = [
+}, Ee = (e, t) => (Math.abs(e) + Math.abs(t) + Math.abs(e + t)) / 2, De = [
 	[1, 0],
 	[1, -1],
 	[0, -1],
@@ -9168,23 +9168,23 @@ var ye = {
 	[-1, 1],
 	[0, 1]
 ];
-function ke(e, t) {
+function Oe(e, t) {
 	return {
 		x: Math.sqrt(3) * (e + t / 2),
 		y: 1.5 * t
 	};
 }
-function Ae() {
+function ke() {
 	let e = [];
-	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) De(t, n) <= 3 && e.push({
+	for (let t = -3; t <= 3; t++) for (let n = -3; n <= 3; n++) Ee(t, n) <= 3 && e.push({
 		q: t,
 		r: n
 	});
 	let t = {}, n = e.map(({ q: e, r: t }) => {
-		let n = De(e, t), { x: r, y: i } = ke(e, t), a = "roots";
+		let n = Ee(e, t), { x: r, y: i } = Oe(e, t), a = "roots";
 		if (n >= 2) {
 			let e = (Math.atan2(i, r) + Math.PI * 2 + Math.PI / 6 + .01) % (Math.PI * 2);
-			a = Te[Math.floor(e / (Math.PI / 3)) % 6];
+			a = we[Math.floor(e / (Math.PI / 3)) % 6];
 		}
 		return {
 			q: e,
@@ -9194,7 +9194,7 @@ function Ae() {
 			ang: Math.atan2(i, r)
 		};
 	}).sort((e, t) => e.tier - t.tier || e.ang - t.ang).map((e) => {
-		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : Ee[e.region][(n - 1) % Ee[e.region].length] ?? ["", ""];
+		let n = t[e.region] = (t[e.region] ?? 0) + 1, r = e.tier === 4 ? ["Сердце мира", "Heart of the World"] : Te[e.region][(n - 1) % Te[e.region].length] ?? ["", ""];
 		return {
 			id: e.tier === 4 ? "heart" : `${e.region}-${n}`,
 			region: e.region,
@@ -9208,12 +9208,12 @@ function Ae() {
 			}
 		};
 	});
-	for (let e of n) e.near = Oe.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
+	for (let e of n) e.near = De.map(([t, r]) => n.find((n) => n.q === e.q + t && n.r === e.r + r)?.id).filter((e) => !!e);
 	return n;
 }
-var je = Ae();
-function Me(e) {
-	return je.find((t) => t.id === e);
+var Ae = ke();
+function je(e) {
+	return Ae.find((t) => t.id === e);
 }
 // src/content/index.ts
 for (let e of t) {
@@ -9227,18 +9227,18 @@ for (let e of t) {
 		allies: t.allies
 	});
 }
-var Ne = new Map(t.map((e) => [e.id, e])), Pe = new Map([...n, ...s].map((e) => [e.id, e])), Fe = new Map([...r, ...a].map((e) => [e.id, e])), Ie = {
-	hero: (e) => Ne.get(e),
-	enemy: (e) => Pe.get(e),
-	skill: (e) => Fe.get(e)
+var Me = new Map(t.map((e) => [e.id, e])), Ne = new Map([...n, ...s].map((e) => [e.id, e])), Pe = new Map([...r, ...a].map((e) => [e.id, e])), Fe = {
+	hero: (e) => Me.get(e),
+	enemy: (e) => Ne.get(e),
+	skill: (e) => Pe.get(e)
 };
-function Le(e) {
-	let t = Ne.get(e);
+function Ie(e) {
+	let t = Me.get(e);
 	if (!t) throw Error(`Нет героя ${e}`);
 	return t;
 }
 // src/core/elements.ts
-var Re = {
+var Le = {
 	fire: ["thorn"],
 	thorn: ["stone"],
 	stone: ["tide"],
@@ -9246,10 +9246,10 @@ var Re = {
 	light: ["dark"],
 	dark: ["light"]
 };
-function k(e, t) {
-	return Re[e].includes(t) ? "strong" : Re[t].includes(e) ? "weak" : "neutral";
+function A(e, t) {
+	return Le[e].includes(t) ? "strong" : Le[t].includes(e) ? "weak" : "neutral";
 }
-var A = {
+var j = {
 	damage: {
 		strong: 1.3,
 		weak: .8,
@@ -9265,7 +9265,7 @@ var A = {
 		weak: -.05,
 		neutral: 0
 	}
-}, j = {
+}, M = {
 	order: {
 		3: { def: .15 },
 		4: {
@@ -9321,44 +9321,44 @@ var A = {
 			res: 35
 		}
 	}
-}, ze = [
+}, Re = [
 	"hp",
 	"atk",
 	"def"
 ];
-function Be(e) {
+function ze(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) n && t.set(n, (t.get(n) ?? 0) + 1);
 	return t;
 }
-function Ve(e, t) {
-	return t >= 5 ? j[e][5] : t >= 4 ? j[e][4] : t >= 3 ? j[e][3] : null;
+function Be(e, t) {
+	return t >= 5 ? M[e][5] : t >= 4 ? M[e][4] : t >= 3 ? M[e][3] : null;
 }
-function M(e, t) {
+function N(e, t) {
 	if (!t) return e;
 	let n = { ...e };
-	for (let [e, r] of Object.entries(t)) n[e] = ze.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
+	for (let [e, r] of Object.entries(t)) n[e] = Re.includes(e) ? Math.round(n[e] * (1 + r)) : n[e] + r;
 	return n;
 }
-function He(e) {
+function Ve(e) {
 	let t = Math.max(0, e);
 	return t / (t + 600);
 }
-function Ue(e, t) {
-	let n = N(e.critRate + A.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - N(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * A.damage[e.affinity] * i * (1 - He(a)) * o;
+function He(e, t) {
+	let n = P(e.critRate + j.crit[e.affinity], 0, 1), r = t.chance(n), i = r ? 1 + Math.max(0, e.critDmg) : 1, a = e.def * (1 - P(e.defIgnore ?? 0, 0, 1)), o = t.range(.95, 1.05), s = e.power * e.multiplier * j.damage[e.affinity] * i * (1 - Ve(a)) * o;
 	return {
 		amount: Math.max(1, Math.round(s)),
 		crit: r
 	};
 }
-function We(e, t, n, r) {
-	return N(e + (t - n) / 400 + A.debuff[r], .05, 1);
+function Ue(e, t, n, r) {
+	return P(e + (t - n) / 400 + j.debuff[r], .05, 1);
 }
-function N(e, t, n) {
+function P(e, t, n) {
 	return Math.min(n, Math.max(t, e));
 }
 // src/core/stats.ts
-var Ge = {
+var We = {
 	attacker: {
 		hp: 1100,
 		atk: 125,
@@ -9399,7 +9399,7 @@ var Ge = {
 		acc: 15,
 		res: 20
 	}
-}, Ke = {
+}, Ge = {
 	common: {
 		core: .85,
 		spd: 0,
@@ -9425,11 +9425,19 @@ var Ge = {
 		spd: 12,
 		accRes: 40
 	}
-}, qe = {
+}, Ke = {
+	core: 1.55,
+	spd: 7,
+	accRes: 25
+};
+function qe(e) {
+	return e.pool === "story";
+}
+var Je = {
 	core: 1,
 	spd: 0,
 	accRes: 0
-}, Je = [
+}, Ye = [
 	{
 		k: 1,
 		spd: 0
@@ -9447,21 +9455,21 @@ var Ge = {
 		spd: 14
 	}
 ];
-function Ye(e, t, n = {}) {
-	let r = Ge[e], i = t ? Ke[t] : qe, a = (e) => Math.round(r[e] * i.core * (1 + (n[e] ?? 0)));
+function Xe(e, t, n = {}, r = !1) {
+	let i = We[e], a = r ? Ke : t ? Ge[t] : Je, o = (e) => Math.round(i[e] * a.core * (1 + (n[e] ?? 0)));
 	return {
-		hp: a("hp"),
-		atk: a("atk"),
-		def: a("def"),
-		spd: r.spd + i.spd + (n.spd ?? 0),
-		critRate: r.critRate + (n.critRate ?? 0),
-		critDmg: r.critDmg + (n.critDmg ?? 0),
-		acc: r.acc + i.accRes + (n.acc ?? 0),
-		res: r.res + i.accRes + (n.res ?? 0)
+		hp: o("hp"),
+		atk: o("atk"),
+		def: o("def"),
+		spd: i.spd + a.spd + (n.spd ?? 0),
+		critRate: i.critRate + (n.critRate ?? 0),
+		critDmg: i.critDmg + (n.critDmg ?? 0),
+		acc: i.acc + a.accRes + (n.acc ?? 0),
+		res: i.res + a.accRes + (n.res ?? 0)
 	};
 }
-function Xe(e, t, n = 1, r = 0, i = 0) {
-	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = Je[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
+function Ze(e, t, n = 1, r = 0, i = 0) {
+	let a = 1 + .07 * (Math.max(1, t) - 1), o = 1 + .12 * (Math.max(1, n) - 1), s = Ye[Math.max(0, Math.min(3, Number(r)))], c = 1 + .04 * Math.max(0, Math.min(5, i)), l = a * o * s.k * c;
 	return {
 		hp: Math.round(e.hp * l),
 		atk: Math.round(e.atk * l),
@@ -9474,14 +9482,14 @@ function Xe(e, t, n = 1, r = 0, i = 0) {
 	};
 }
 // src/core/content.ts
-var Ze = [
+var Qe = [
 	"atkUp",
 	"defUp",
 	"haste",
 	"taunt",
 	"regen",
 	"ward"
-], P = [
+], F = [
 	"stun",
 	"poison",
 	"defDown",
@@ -9490,7 +9498,7 @@ var Ze = [
 	"burn",
 	"mark",
 	"silence"
-], F = {
+], I = {
 	atkUp: .25,
 	atkDown: .25,
 	defUp: .5,
@@ -9503,23 +9511,23 @@ var Ze = [
 	burnHeal: .5,
 	mark: .25,
 	regen: .07
-}, Qe = (e) => e.effects.some((e) => e.kind === "heal"), $e = (e) => e.effects.some((e) => e.kind === "damage"), et = (e) => e.effects.some((e) => e.kind === "revive"), I = (e) => e.hp / e.stats.hp;
-function tt(e, t) {
+}, $e = (e) => e.effects.some((e) => e.kind === "heal"), et = (e) => e.effects.some((e) => e.kind === "damage"), tt = (e) => e.effects.some((e) => e.kind === "revive"), L = (e) => e.hp / e.stats.hp;
+function nt(e, t) {
 	let n = e.aliveOf(t.side), r = e.units.some((e) => e.side === t.side && !e.alive && !e.revived && !e.pooled), i = t.skills.map((e, t) => ({
 		s: e,
 		i: t
 	})).sort((e, t) => t.s.cooldown - e.s.cooldown || t.i - e.i);
 	for (let { s: a, i: o } of i) if (e.isReady(t, o)) {
-		if (et(a) && !$e(a)) {
+		if (tt(a) && !et(a)) {
 			if (r) return { skillIndex: o };
-			if (!Qe(a)) continue;
+			if (!$e(a)) continue;
 		}
-		if (Qe(a) && !$e(a)) {
-			let e = n.filter((e) => I(e) < .6);
+		if ($e(a) && !et(a)) {
+			let e = n.filter((e) => L(e) < .6);
 			if (!e.length) continue;
 			return a.target === "ally" ? {
 				skillIndex: o,
-				targetUid: e.reduce((e, t) => I(e) <= I(t) ? e : t).uid
+				targetUid: e.reduce((e, t) => L(e) <= L(t) ? e : t).uid
 			} : { skillIndex: o };
 		}
 		return a.target === "ally" ? {
@@ -9527,29 +9535,29 @@ function tt(e, t) {
 			targetUid: (n.find((e) => e.role === "attacker" && e !== t) ?? t).uid
 		} : a.target === "none" ? { skillIndex: o } : {
 			skillIndex: o,
-			targetUid: nt(e, t, a)?.uid
+			targetUid: rt(e, t, a)?.uid
 		};
 	}
 	return {
 		skillIndex: 0,
-		targetUid: nt(e, t, t.skills[0])?.uid
+		targetUid: rt(e, t, t.skills[0])?.uid
 	};
 }
-function nt(e, t, n) {
+function rt(e, t, n) {
 	let r = e.validTargets(t, n);
 	if (!r.length) return;
 	let i = (e) => {
-		let n = 1 - I(e), r = k(t.element, e.element);
+		let n = 1 - L(e), r = A(t.element, e.element);
 		return r === "strong" && (n += .35), r === "weak" && (n -= .35), e.hp < t.stats.atk * 1.5 && (n += 1), e.role === "healer" && (n += .15), n;
 	};
 	return r.reduce((e, t) => i(t) > i(e) ? t : e);
 }
 // src/core/battle/engine.ts
-var L = 1e3, rt = 300, it = 1.2, at = .5, R = {
+var R = 1e3, it = 300, at = 1.2, ot = .5, z = {
 	hp: 3.2,
 	atk: 1.15,
 	def: 1.2
-}, ot = {
+}, st = {
 	normal: {
 		hp: 1,
 		atk: 1,
@@ -9572,44 +9580,44 @@ var L = 1e3, rt = 300, it = 1.2, at = .5, R = {
 		acc: 20
 	}
 };
-function st(e, t, n, r, i) {
+function ct(e, t, n, r, i) {
 	let a = e.kind === "hero" ? r.hero(e.defId) : r.enemy(e.defId);
 	if (!a) throw Error(`Нет описания бойца: ${e.kind}/${e.defId}`);
-	let o = "rarity" in a ? a.rarity : null, s = e.kind === "hero" ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, c = Xe(Ye(a.role, o, a.mod), e.level, e.stars ?? 1, s, e.bond ?? 0), l = e.boss ?? ("boss" in a && a.boss === !0);
-	l && (c = {
-		...c,
-		hp: Math.round(c.hp * R.hp),
-		atk: Math.round(c.atk * R.atk),
-		def: Math.round(c.def * R.def)
+	let o = "rarity" in a ? a.rarity : null, s = "pool" in a && qe(a), c = e.kind === "hero" && !s ? Math.max(0, Math.min(3, e.awaken ?? +!!e.awakened)) : 0, l = Ze(Xe(a.role, o, a.mod, s), e.level, e.stars ?? 1, c, e.bond ?? 0), u = e.boss ?? ("boss" in a && a.boss === !0);
+	u && (l = {
+		...l,
+		hp: Math.round(l.hp * z.hp),
+		atk: Math.round(l.atk * z.atk),
+		def: Math.round(l.def * z.def)
 	});
-	let u = e.tier ?? "normal";
-	if (u !== "normal") {
-		let e = ot[u];
-		c = {
-			...c,
-			hp: Math.round(c.hp * e.hp),
-			atk: Math.round(c.atk * e.atk),
-			def: Math.round(c.def * e.def),
-			spd: c.spd + e.spd,
-			acc: c.acc + e.acc
+	let d = e.tier ?? "normal";
+	if (d !== "normal") {
+		let e = st[d];
+		l = {
+			...l,
+			hp: Math.round(l.hp * e.hp),
+			atk: Math.round(l.atk * e.atk),
+			def: Math.round(l.def * e.def),
+			spd: l.spd + e.spd,
+			acc: l.acc + e.acc
 		};
 	}
 	if (e.bonusPct) {
-		c = { ...c };
-		for (let [t, n] of Object.entries(e.bonusPct)) c[t] = Math.round(c[t] * (1 + n));
+		l = { ...l };
+		for (let [t, n] of Object.entries(e.bonusPct)) l[t] = Math.round(l[t] * (1 + n));
 	}
 	if (e.bonus) {
-		c = { ...c };
-		for (let [t, n] of Object.entries(e.bonus)) c[t] += n;
+		l = { ...l };
+		for (let [t, n] of Object.entries(e.bonus)) l[t] += n;
 	}
-	let d = a.skills.map((t, n) => {
+	let f = a.skills.map((t, n) => {
 		let i = r.skill(t);
 		if (!i) throw Error(`Нет навыка ${t} у ${a.id}`);
-		let o = ut(i, e.skillLv?.[n] ?? 1);
-		return s >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? ct(o, a.role) : o;
-	}), f = "passive" in a && a.passive ? s >= 3 ? lt(a.passive) : a.passive : void 0;
-	return e.hpMax && (c = {
-		...c,
+		let o = dt(i, e.skillLv?.[n] ?? 1);
+		return c >= 2 && n === a.skills.length - 1 && a.skills.length > 1 ? lt(o, a.role) : o;
+	}), p = "passive" in a && a.passive ? c >= 3 ? ut(a.passive) : a.passive : void 0;
+	return e.hpMax && (l = {
+		...l,
 		hp: Math.round(e.hpMax)
 	}), {
 		uid: i,
@@ -9623,27 +9631,27 @@ function st(e, t, n, r, i) {
 		faction: "faction" in a ? a.faction : void 0,
 		role: a.role,
 		level: e.level,
-		boss: l,
-		tier: u,
-		stats: c,
-		hp: e.hpNow == null ? Math.max(1, Math.round(c.hp * (e.hpFrac ?? 1))) : Math.max(1, Math.min(c.hp, Math.round(e.hpNow))),
+		boss: u,
+		tier: d,
+		stats: l,
+		hp: e.hpNow == null ? Math.max(1, Math.round(l.hp * (e.hpFrac ?? 1))) : Math.max(1, Math.min(l.hp, Math.round(e.hpNow))),
 		shield: 0,
 		shieldTurns: 0,
 		tm: 0,
-		skills: d,
-		cooldowns: d.map(() => 0),
+		skills: f,
+		cooldowns: f.map(() => 0),
 		statuses: [],
 		alive: !0,
 		ccImmune: e.ccImmune ?? !1,
 		thorns: Math.max(0, Math.min(.8, e.thorns ?? ("thorns" in a ? a.thorns ?? 0 : 0))),
-		...f ? { passive: f } : {},
+		...p ? { passive: p } : {},
 		...e.skin ? { skin: e.skin } : {},
 		pooled: e.hpMax != null,
 		enrage: e.enrage ?? 0,
 		enrageStacks: 0
 	};
 }
-function ct(e, t) {
+function lt(e, t) {
 	let n = e.effects.map((e) => e.kind === "damage" ? {
 		...e,
 		mult: e.mult * 1.3,
@@ -9671,7 +9679,7 @@ function ct(e, t) {
 		awakened: !0
 	};
 }
-function lt(e) {
+function ut(e) {
 	return {
 		...e,
 		...e.value == null ? {} : { value: e.kind === "thorns" ? Math.min(.6, e.value * 1.5) : e.value * 1.5 },
@@ -9679,7 +9687,7 @@ function lt(e) {
 		...e.turns == null ? {} : { turns: e.turns + 1 }
 	};
 }
-function ut(e, t) {
+function dt(e, t) {
 	let n = Math.max(1, Math.min(4, Math.floor(t)));
 	if (n === 1) return e;
 	let r = 1 + .1 * (n - 1);
@@ -9695,11 +9703,11 @@ function ut(e, t) {
 		} : e)
 	};
 }
-function z(e) {
+function B(e) {
 	let t = (t) => e.statuses.some((e) => e.id === t), n = { ...e.stats };
-	return t("atkUp") && (n.atk *= 1 + F.atkUp), t("atkDown") && (n.atk *= 1 - F.atkDown), t("defUp") && (n.def *= 1 + F.defUp), t("defDown") && (n.def *= 1 - F.defDown), t("haste") && (n.spd *= 1 + F.haste), t("slow") && (n.spd *= 1 - F.slow), n;
+	return t("atkUp") && (n.atk *= 1 + I.atkUp), t("atkDown") && (n.atk *= 1 - I.atkDown), t("defUp") && (n.def *= 1 + I.defUp), t("defDown") && (n.def *= 1 - I.defDown), t("haste") && (n.spd *= 1 + I.haste), t("slow") && (n.spd *= 1 - I.slow), n;
 }
-var dt = class {
+var ft = class {
 	constructor(e, t) {
 		this.setup = e, this.db = t, this.log = [], this.units = [], this.wave = 0, this.turn = 0, this.result = null, this.uidSeq = 0, this.damage = 0, this.damageBy = {}, this.bossTurns = 0, this.stats = /* @__PURE__ */ new Map(), this.pendingPassives = [], this.curSkill = -1, this.duos = [], this.fromPassive = !1, this.allyActions = [], this.relic = {
 			bossDmg: 0,
@@ -9708,14 +9716,14 @@ var dt = class {
 			critBurn: 0,
 			execute: 0,
 			lifesteal: 0
-		}, this.guardianUsed = !1, this.rng = new f(e.seed), this.maxTurns = e.maxTurns ?? rt;
-		let n = e.allies.map((e, n) => st(e, "ally", n, t, `a${n}`));
+		}, this.guardianUsed = !1, this.rng = new f(e.seed), this.maxTurns = e.maxTurns ?? it;
+		let n = e.allies.map((e, n) => ct(e, "ally", n, t, `a${n}`));
 		if (e.factionBonus !== !1) {
-			let t = Be(n.map((e) => e.faction));
+			let t = ze(n.map((e) => e.faction));
 			for (let r of n) {
 				if (!r.faction) continue;
-				let n = Ve(r.faction, t.get(r.faction) ?? 0);
-				n && (r.stats = M(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
+				let n = Be(r.faction, t.get(r.faction) ?? 0);
+				n && (r.stats = N(r.stats, n), r.hp = Math.round(r.stats.hp * (e.allies[r.slot]?.hpFrac ?? 1)));
 			}
 		}
 		this.units = n, e.duos !== !1 && this.initDuos(n, e.allies);
@@ -9744,7 +9752,7 @@ var dt = class {
 	spawnWave(e) {
 		let t = this.setup.waves[e] ?? [];
 		this.units = this.units.filter((e) => e.side === "ally");
-		let n = t.map((t, n) => st(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
+		let n = t.map((t, n) => ct(t, "enemy", n, this.db, `e${e}_${n}_${this.uidSeq++}`));
 		this.units.push(...n);
 		for (let e of n) this.track(e);
 		this.wave = e, this.setup.duos !== !1 && n.some((e) => e.kind === "hero") && (this.duos = this.duos.filter((e) => e.a.side === "ally"), this.initDuos(n, t)), e > 0 && this.emit({
@@ -9757,7 +9765,7 @@ var dt = class {
 		for (let n of ae) {
 			let r = e.find((e) => e.kind === "hero" && e.defId === n.heroes[0]), i = e.find((e) => e.kind === "hero" && e.defId === n.heroes[1]);
 			if (!r || !i || r.side !== i.side) continue;
-			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * ce(a);
+			let a = Math.max(t[r.slot]?.duo?.[n.id] ?? 1, t[i.slot]?.duo?.[n.id] ?? 1), o = n.value * se(a);
 			for (let e of [r, i]) {
 				let t = e.hp / Math.max(1, e.stats.hp);
 				e.stats = n.stat === "spd" ? {
@@ -9766,7 +9774,7 @@ var dt = class {
 				} : n.stat === "critRate" ? {
 					...e.stats,
 					critRate: e.stats.critRate + o
-				} : M(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
+				} : N(e.stats, { [n.stat]: o }), e.hp = Math.round(e.stats.hp * t);
 			}
 			this.duos.push({
 				def: n,
@@ -9792,7 +9800,7 @@ var dt = class {
 			let r = n.a === e ? n.b : n.a;
 			if (!r.alive || this.turn < n.readyAt || r.statuses.some((e) => e.id === "stun")) continue;
 			n.readyAt = this.turn + 3;
-			let i = le(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
+			let i = ce(n.rank), a = this.aliveOf(r.side === "ally" ? "enemy" : "ally"), o = t && t.alive && t.side !== r.side ? t : a.length ? a.reduce((e, t) => e.hp <= t.hp ? e : t) : void 0, s = n.def.effects.map((e) => e.kind === "damage" ? {
 				...e,
 				mult: e.mult * i
 			} : e.kind === "heal" || e.kind === "shield" || e.kind === "revive" ? {
@@ -9820,7 +9828,7 @@ var dt = class {
 		this.pendingPassives = [];
 		for (let e of t) {
 			let t = e.passive;
-			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(L, e.tm + (t.value ?? 0) * L)), t.kind === "startStatus" && t.status)) {
+			if (t && (t.kind === "thorns" && (e.thorns = Math.min(.8, e.thorns + (t.value ?? 0))), t.kind === "firstStrike" && (e.tm = Math.min(R, e.tm + (t.value ?? 0) * R)), t.kind === "startStatus" && t.status)) {
 				let n = t.allies ? this.aliveOf(e.side) : [e];
 				for (let r of n) this.applyStatus(e, r, t.status, t.turns ?? 2, 1);
 			}
@@ -9830,7 +9838,7 @@ var dt = class {
 		let n = e.passive;
 		if (!n) return 1;
 		let r = n.value ?? 0;
-		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => P.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
+		return n.kind === "execute" && t.hp / t.stats.hp < .35 || n.kind === "vsDebuffed" && t.statuses.some((e) => F.includes(e.id)) || n.kind === "desperate" && e.hp / e.stats.hp < .5 ? 1 + r : 1;
 	}
 	guardOf(e) {
 		let t = 0;
@@ -9841,11 +9849,11 @@ var dt = class {
 		for (; !this.result;) {
 			let e = this.units.filter((e) => e.alive), t = null, n = Infinity;
 			for (let r of e) {
-				let e = Math.max(1, z(r).spd), i = Math.max(0, (L - r.tm) / e);
+				let e = Math.max(1, B(r).spd), i = Math.max(0, (R - r.tm) / e);
 				(i < n - 1e-9 || Math.abs(i - n) <= 1e-9 && t && this.tieBreak(r, t)) && (n = i, t = r);
 			}
 			if (!t) return null;
-			for (let t of e) t.tm += Math.max(1, z(t).spd) * n;
+			for (let t of e) t.tm += Math.max(1, B(t).spd) * n;
 			if (t.tm = 0, this.turn += 1, this.turn > this.maxTurns) return this.finish("draw"), null;
 			this.emit({
 				t: "turn",
@@ -9879,7 +9887,7 @@ var dt = class {
 			}
 			if (t.alive && t.statuses.some((e) => e.id === "regen")) {
 				let e = t.hp;
-				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * F.regen)), t.hp > e && this.emit({
+				t.hp = Math.min(t.stats.hp, t.hp + this.healAmount(t, t.stats.hp * I.regen)), t.hp > e && this.emit({
 					t: "heal",
 					uid: t.uid,
 					amount: t.hp - e,
@@ -9896,19 +9904,19 @@ var dt = class {
 		return null;
 	}
 	tieBreak(e, t) {
-		let n = z(e).spd, r = z(t).spd;
+		let n = B(e).spd, r = B(t).spd;
 		return n === r ? e.side === t.side ? e.slot < t.slot : e.side === "ally" : n > r;
 	}
 	previewOrder(e) {
 		let t = this.units.filter((e) => e.alive).map((e) => ({
 			u: e,
 			tm: e.tm,
-			spd: Math.max(1, z(e).spd)
+			spd: Math.max(1, B(e).spd)
 		})), n = [];
 		for (; n.length < e && t.length;) {
 			let e = t[0], r = Infinity;
 			for (let n of t) {
-				let t = Math.max(0, (L - n.tm) / n.spd);
+				let t = Math.max(0, (R - n.tm) / n.spd);
 				(t < r - 1e-9 || Math.abs(t - r) <= 1e-9 && this.tieBreak(n.u, e.u)) && (r = t, e = n);
 			}
 			for (let e of t) e.tm += e.spd * r;
@@ -9921,7 +9929,7 @@ var dt = class {
 	}
 	healAmount(e, t) {
 		let n = e.statuses.some((e) => e.id === "burn");
-		return Math.round(t * (n ? 1 - F.burnHeal : 1));
+		return Math.round(t * (n ? 1 - I.burnHeal : 1));
 	}
 	validTargets(e, t) {
 		if (t.target === "none") return [];
@@ -9980,20 +9988,20 @@ var dt = class {
 	applyEffect(e, t, n) {
 		switch (n.kind) {
 			case "damage": {
-				let r = n.hits ?? 1, i = z(e), a = z(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
-				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + F.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
-					let e = Math.min(4, t.statuses.filter((e) => P.includes(e.id)).length);
+				let r = n.hits ?? 1, i = B(e), a = B(t), o = n.stat ?? "atk", s = o === "hp" ? e.stats.hp : i[o], c = this.passiveMult(e, t);
+				if (t.statuses.some((e) => e.id === "mark") && (c *= 1 + I.mark), n.execute && t.hp / t.stats.hp < .35 && (c *= 1 + n.execute), e.side === "ally" && t.side === "enemy" && (t.boss && this.relic.bossDmg && (c *= 1 + this.relic.bossDmg), this.relic.execute && t.hp / t.stats.hp < .35 && (c *= 1 + this.relic.execute)), n.perDebuff) {
+					let e = Math.min(4, t.statuses.filter((e) => F.includes(e.id)).length);
 					c *= 1 + n.perDebuff * e;
 				}
 				let l = 0;
 				for (let o = 0; o < r && t.alive; o++) {
-					let o = Ue({
+					let o = He({
 						power: s,
 						multiplier: n.mult / r * c,
 						def: a.def,
 						critRate: i.critRate,
 						critDmg: i.critDmg,
-						affinity: k(e.element, t.element),
+						affinity: A(e.element, t.element),
 						defIgnore: n.defIgnore
 					}, this.rng);
 					l += this.dealDamage(e, t, o.amount, o.crit);
@@ -10055,7 +10063,7 @@ var dt = class {
 				this.applyStatus(e, t, n.status, n.turns, n.chance ?? 1);
 				return;
 			case "turnMeter": {
-				let r = t.tm, i = n.amount * L;
+				let r = t.tm, i = n.amount * R;
 				if (i < 0 && t.side !== e.side && t.ccImmune) {
 					this.emit({
 						t: "immune",
@@ -10065,10 +10073,10 @@ var dt = class {
 					return;
 				}
 				if (i < 0 && t.side !== e.side) {
-					let n = We(1, z(e).acc, z(t).res, k(e.element, t.element));
+					let n = Ue(1, B(e).acc, B(t).res, A(e.element, t.element));
 					this.rng.chance(n) || (i = 0);
 				}
-				t.tm = Math.max(0, Math.min(L, t.tm + i)), this.emit({
+				t.tm = Math.max(0, Math.min(R, t.tm + i)), this.emit({
 					t: "tm",
 					uid: t.uid,
 					delta: t.tm - r,
@@ -10077,8 +10085,8 @@ var dt = class {
 				return;
 			}
 			case "cleanse": {
-				let e = t.statuses.filter((e) => P.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !P.includes(e.id)), e.length && this.emit({
+				let e = t.statuses.filter((e) => F.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !F.includes(e.id)), e.length && this.emit({
 					t: "cleanse",
 					uid: t.uid,
 					removed: e
@@ -10087,8 +10095,8 @@ var dt = class {
 			}
 			case "dispel": {
 				if (!t.alive) return;
-				let e = t.statuses.filter((e) => Ze.includes(e.id)).map((e) => e.id);
-				t.statuses = t.statuses.filter((e) => !Ze.includes(e.id));
+				let e = t.statuses.filter((e) => Qe.includes(e.id)).map((e) => e.id);
+				t.statuses = t.statuses.filter((e) => !Qe.includes(e.id));
 				let n = t.shield > 0;
 				t.shield = 0, t.shieldTurns = 0, (e.length || n) && this.emit({
 					t: "dispel",
@@ -10117,7 +10125,7 @@ var dt = class {
 			});
 			return;
 		}
-		let a = P.includes(n);
+		let a = F.includes(n);
 		if (a && t.side !== e.side && t.statuses.some((e) => e.id === "ward")) {
 			this.emit({
 				t: "status",
@@ -10129,7 +10137,7 @@ var dt = class {
 			return;
 		}
 		if (a && t.side !== e.side) {
-			let a = We(i, z(e).acc, z(t).res, k(e.element, t.element));
+			let a = Ue(i, B(e).acc, B(t).res, A(e.element, t.element));
 			if (!this.rng.chance(a)) {
 				this.emit({
 					t: "status",
@@ -10144,13 +10152,13 @@ var dt = class {
 		let o = e.uid === t.uid;
 		if (n === "poison") {
 			let i = t.statuses.filter((e) => e.id === "poison");
-			if (i.length >= F.poisonStacks) {
+			if (i.length >= I.poisonStacks) {
 				let e = i.reduce((e, t) => e.turns <= t.turns ? e : t);
 				e.turns = Math.max(e.turns, r);
 			} else t.statuses.push({
 				id: n,
 				turns: r,
-				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * F.poison, e.stats.atk * it) : t.stats.hp * F.poison) * (this.fromPassive ? at : 1))),
+				value: Math.max(1, Math.round((t.pooled || this.fromPassive && t.boss ? Math.min(t.stats.hp * I.poison, e.stats.atk * at) : t.stats.hp * I.poison) * (this.fromPassive ? ot : 1))),
 				source: e.uid,
 				fresh: o
 			});
@@ -10164,7 +10172,7 @@ var dt = class {
 				slow: "haste"
 			}[n];
 			i && (t.statuses = t.statuses.filter((e) => e.id !== i));
-			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * F.burn)) : 0;
+			let a = t.statuses.find((e) => e.id === n), s = n === "burn" ? Math.max(1, Math.round(e.stats.atk * I.burn)) : 0;
 			a ? (a.turns = Math.max(a.turns, r), a.fresh = a.fresh || o, s > a.value && (a.value = s, a.source = e.uid)) : t.statuses.push({
 				id: n,
 				turns: r,
@@ -10183,10 +10191,10 @@ var dt = class {
 	}
 	dealDamage(e, t, n, r, i = !1, a = !1) {
 		let o = this.setup.mech;
-		if (o === "glass" && !i && !a && t.side === "enemy" && e.side === "ally" && (n = Math.max(1, Math.round(n * (r ? D.glassCrit : D.glassNormal)))), o === "roots" && !i && !a && t.side === "enemy" && e.side === "ally") {
+		if (o === "glass" && !i && !a && t.side === "enemy" && e.side === "ally" && (n = Math.max(1, Math.round(n * (r ? O.glassCrit : O.glassNormal)))), o === "roots" && !i && !a && t.side === "enemy" && e.side === "ally") {
 			let r = this.aliveOf("enemy").filter((e) => e !== t);
 			if (r.length) {
-				let t = Math.floor(n * D.split / r.length);
+				let t = Math.floor(n * O.split / r.length);
 				if (t > 0) {
 					n -= t * r.length;
 					for (let n of r) this.dealDamage(e, n, t, !1, !1, !0);
@@ -10207,10 +10215,10 @@ var dt = class {
 			amount: n,
 			absorbed: c,
 			crit: r,
-			affinity: k(e.element, t.element),
+			affinity: A(e.element, t.element),
 			hp: t.hp,
 			...i ? { reflect: !0 } : {}
-		}), t.hp <= 0 && o === "drowned" && t.side === "enemy" && !t.boss && !t.rose && (t.rose = !0, t.hp = Math.max(1, Math.round(t.stats.hp * D.rise)), t.statuses = [], this.emit({
+		}), t.hp <= 0 && o === "drowned" && t.side === "enemy" && !t.boss && !t.rose && (t.rose = !0, t.hp = Math.max(1, Math.round(t.stats.hp * O.rise)), t.statuses = [], this.emit({
 			t: "mech",
 			mech: o,
 			uid: t.uid,
@@ -10235,7 +10243,7 @@ var dt = class {
 			amount: t.shield
 		}), this.applyStatus(t, t, "atkUp", 2, 1)), !t.alive && e.alive && e.side !== t.side && e.passive?.kind === "killRush") {
 			let t = e.tm;
-			e.tm = Math.min(L, e.tm + (e.passive.value ?? 0) * L), this.emit({
+			e.tm = Math.min(R, e.tm + (e.passive.value ?? 0) * R), this.emit({
 				t: "tm",
 				uid: e.uid,
 				delta: e.tm - t,
@@ -10288,14 +10296,14 @@ var dt = class {
 	afterTurn(e) {
 		if (this.setup.mech === "storm" && e.side === "enemy" && !this.result) {
 			let t = this.aliveOf("ally");
-			if (t.length && this.rng.chance(D.stormChance)) {
+			if (t.length && this.rng.chance(O.stormChance)) {
 				let n = this.rng.pick(t);
 				this.emit({
 					t: "mech",
 					mech: "storm",
 					uid: n.uid,
 					what: "storm"
-				}), this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * D.storm)), !1, !1, !0), this.checkEnd();
+				}), this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * O.storm)), !1, !1, !0), this.checkEnd();
 			}
 		}
 		if (e.side !== "enemy" || !e.boss) return;
@@ -10328,7 +10336,7 @@ var dt = class {
 						} : e.stat === "critRate" || e.stat === "critDmg" ? {
 							...n.stats,
 							[e.stat]: n.stats[e.stat] + r
-						} : M(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
+						} : N(n.stats, { [e.stat]: r }), n.hp = Math.round(n.stats.hp * t);
 					}
 					break;
 				case "startShield":
@@ -10339,7 +10347,7 @@ var dt = class {
 					});
 					break;
 				case "startTm":
-					for (let e of t) e.tm = Math.min(L, e.tm + r * L);
+					for (let e of t) e.tm = Math.min(R, e.tm + r * R);
 					break;
 				case "startRegen":
 					for (let r of t) this.applyStatus(r, r, "regen", Math.round(e.v + (n.power - 1) * 2), 1);
@@ -10353,7 +10361,7 @@ var dt = class {
 	}
 	initMech(e) {
 		let t = this.setup.mech;
-		if (t) for (let n of e) n.alive && n.side === "enemy" && (t === "veil" && (n.shield = Math.max(n.shield, Math.round(n.stats.hp * D.veil * (n.boss ? .7 : 1))), n.shieldTurns = 99, this.emit({
+		if (t) for (let n of e) n.alive && n.side === "enemy" && (t === "veil" && (n.shield = Math.max(n.shield, Math.round(n.stats.hp * O.veil * (n.boss ? .7 : 1))), n.shieldTurns = 99, this.emit({
 			t: "mech",
 			mech: t,
 			uid: n.uid,
@@ -10362,7 +10370,7 @@ var dt = class {
 			t: "shield",
 			uid: n.uid,
 			amount: n.shield
-		})), t === "molten" && !n.boss && (n.thorns = Math.max(n.thorns, D.thorns)), t === "dusk" && this.applyStatus(n, n, "regen", 99, 1));
+		})), t === "molten" && !n.boss && (n.thorns = Math.max(n.thorns, O.thorns)), t === "dusk" && this.applyStatus(n, n, "regen", 99, 1));
 	}
 	bossPhase(e) {
 		let t = this.setup.mech;
@@ -10383,27 +10391,27 @@ var dt = class {
 		switch (t) {
 			case "veil":
 			case "rift":
-				e.shield = Math.max(e.shield, Math.round(e.stats.hp * (t === "veil" ? D.veilPhase : D.riftPhase))), e.shieldTurns = 99, this.emit({
+				e.shield = Math.max(e.shield, Math.round(e.stats.hp * (t === "veil" ? O.veilPhase : O.riftPhase))), e.shieldTurns = 99, this.emit({
 					t: "shield",
 					uid: e.uid,
 					amount: e.shield
 				});
 				return;
-			case "drowned": return r(D.raise);
-			case "roots": return r(D.rootsRaise);
+			case "drowned": return r(O.raise);
+			case "roots": return r(O.rootsRaise);
 			case "molten":
 				this.applyStatus(e, e, "atkUp", 3, 1);
 				for (let t of n) this.applyStatus(e, t, "burn", 2, .8);
 				return;
 			case "dusk": {
-				let t = e.statuses.filter((e) => P.includes(e.id)).map((e) => e.id);
-				e.statuses = e.statuses.filter((e) => !P.includes(e.id)), t.length && this.emit({
+				let t = e.statuses.filter((e) => F.includes(e.id)).map((e) => e.id);
+				e.statuses = e.statuses.filter((e) => !F.includes(e.id)), t.length && this.emit({
 					t: "cleanse",
 					uid: e.uid,
 					removed: t
 				});
 				let n = e.hp;
-				e.hp = Math.min(e.stats.hp, e.hp + Math.round(e.stats.hp * D.duskPhaseHeal)), this.emit({
+				e.hp = Math.min(e.stats.hp, e.hp + Math.round(e.stats.hp * O.duskPhaseHeal)), this.emit({
 					t: "heal",
 					uid: e.uid,
 					amount: e.hp - n,
@@ -10413,7 +10421,7 @@ var dt = class {
 			}
 			case "storm":
 				this.applyStatus(e, e, "haste", 3, 1);
-				for (let t of n) this.dealDamage(e, t, Math.max(1, Math.round(t.stats.hp * D.storm)), !1, !1, !0);
+				for (let t of n) this.dealDamage(e, t, Math.max(1, Math.round(t.stats.hp * O.storm)), !1, !1, !0);
 				return;
 			case "glass":
 				e.stats = {
@@ -10441,7 +10449,7 @@ var dt = class {
 					uid: e.uid,
 					what: "blast"
 				});
-				for (let n of t) this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * D.blast)), !1, !1, !0);
+				for (let n of t) this.dealDamage(e, n, Math.max(1, Math.round(n.stats.hp * O.blast)), !1, !1, !0);
 			}
 		}
 	}
@@ -10493,22 +10501,22 @@ var dt = class {
 		for (;;) {
 			let e = this.nextActor();
 			if (!e) break;
-			let t = tt(this, e);
+			let t = nt(this, e);
 			this.act(e.uid, t.skillIndex, t.targetUid);
 		}
 		return this.result;
 	}
 };
-function ft(e, t) {
-	let n = new dt(e, t);
+function pt(e, t) {
+	let n = new ft(e, t);
 	return {
 		result: n.run(),
 		log: n.log,
 		battle: n
 	};
 }
-function pt(e, t, n, r = !1) {
-	let i = new dt(e, t), a = 0;
+function mt(e, t, n, r = !1) {
+	let i = new ft(e, t), a = 0;
 	for (;;) {
 		let e = i.nextActor();
 		if (!e) break;
@@ -10541,7 +10549,7 @@ function pt(e, t, n, r = !1) {
 				};
 			}
 		} else {
-			let t = tt(i, e);
+			let t = nt(i, e);
 			i.act(e.uid, t.skillIndex, t.targetUid);
 		}
 	}
@@ -10554,40 +10562,40 @@ function pt(e, t, n, r = !1) {
 		result: i.result
 	};
 }
-Object.keys(be);
-function mt(e) {
-	let t = ye[e.main];
-	return t ? (t.base[Ce[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
+Object.keys(ye);
+function ht(e) {
+	let t = ve[e.main];
+	return t ? (t.base[Se[e.rarity]] ?? 0) * (1 + t.perLevel * e.level) : 0;
 }
-function ht(e, t) {
+function gt(e, t) {
 	return e.items.filter((e) => e.heroUid === t);
 }
-function gt(e) {
+function _t(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.set, (t.get(n.set) ?? 0) + 1);
 	return t;
 }
-function B(e, t, n) {
-	let r = Se[t];
+function V(e, t, n) {
+	let r = xe[t];
 	if (r.pct) {
 		let t = r.key;
 		e.pct[t] = (e.pct[t] ?? 0) + n;
 	} else e.flat[r.key] = (e.flat[r.key] ?? 0) + n;
 }
-function _t(e) {
+function vt(e) {
 	let t = {
 		flat: {},
 		pct: {}
 	};
 	for (let n of e) {
-		B(t, n.main, mt(n));
-		for (let e of n.subs) B(t, e.stat, e.value);
+		V(t, n.main, ht(n));
+		for (let e of n.subs) V(t, e.stat, e.value);
 	}
-	for (let [n, r] of gt(e)) {
-		let e = xe.find((e) => e.id === n);
+	for (let [n, r] of _t(e)) {
+		let e = be.find((e) => e.id === n);
 		if (e) {
-			if (r >= 2) for (let [n, r] of Object.entries(e.two)) B(t, n, r);
-			if (r >= 4) for (let [n, r] of Object.entries(e.four)) B(t, n, r);
+			if (r >= 2) for (let [n, r] of Object.entries(e.two)) V(t, n, r);
+			if (r >= 4) for (let [n, r] of Object.entries(e.four)) V(t, n, r);
 		}
 	}
 	for (let e of [
@@ -10600,7 +10608,7 @@ function _t(e) {
 	]) t.flat[e] !== void 0 && (t.flat[e] = Math.round(t.flat[e]));
 	return t;
 }
-var vt = [
+var yt = [
 	"xpTome",
 	"starDust",
 	"awakenStone",
@@ -10614,7 +10622,7 @@ var vt = [
 	"soulEssence",
 	"awakenSigil"
 ];
-function yt() {
+function bt() {
 	return {
 		heat: {},
 		bought: {},
@@ -10622,15 +10630,15 @@ function yt() {
 		forged: 0
 	};
 }
-var V = [
+var H = [
 	"rikht",
 	"ivy",
 	"grav",
 	"chirk",
 	"dorn"
 ];
-function bt(e) {
-	return V.map((t, n) => ({
+function xt(e) {
+	return H.map((t, n) => ({
 		uid: `h${n + 1}`,
 		heroId: t,
 		level: 1,
@@ -10640,7 +10648,7 @@ function bt(e) {
 		obtainedAt: e
 	}));
 }
-var H = {
+var U = {
 	sound: !0,
 	volume: .7,
 	music: !0,
@@ -10652,17 +10660,17 @@ var H = {
 	notifications: !0,
 	locale: "ru"
 };
-function xt() {
+function St() {
 	let e = globalThis.crypto;
 	return e?.randomUUID ? e.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (e) => {
 		let t = Math.random() * 16 | 0;
 		return (e === "x" ? t : t & 3 | 8).toString(16);
 	});
 }
-function St(e = Date.now()) {
+function Ct(e = Date.now()) {
 	return {
-		version: 26,
-		saveId: xt(),
+		version: 27,
+		saveId: St(),
 		createdAt: e,
 		updatedAt: e,
 		lastSeenAt: e,
@@ -10677,11 +10685,11 @@ function St(e = Date.now()) {
 			energy: 60,
 			energyUpdatedAt: e
 		},
-		settings: { ...H },
-		heroes: bt(e),
-		team: V.map((e, t) => `h${t + 1}`),
+		settings: { ...U },
+		heroes: xt(e),
+		team: H.map((e, t) => `h${t + 1}`),
 		campaign: { stars: {} },
-		seq: V.length + 1,
+		seq: H.length + 1,
 		materials: {
 			xpTome: 5,
 			starDust: 0,
@@ -10696,7 +10704,7 @@ function St(e = Date.now()) {
 			soulEssence: 0,
 			awakenSigil: 0
 		},
-		sanctum: yt(),
+		sanctum: bt(),
 		clan: {
 			coins: 0,
 			bought: {}
@@ -10757,15 +10765,15 @@ function St(e = Date.now()) {
 			used: 0,
 			extra: 0
 		},
-		presets: Ct(),
+		presets: wt(),
 		idle: { lastClaimAt: e },
-		summon: wt(e),
+		summon: Tt(e),
 		shop: { bought: {} },
 		items: [],
 		gearRng: (e ^ 1374496523) >>> 0,
 		dungeons: {},
 		tower: { floor: 0 },
-		arena: Tt(),
+		arena: Et(),
 		quests: {
 			day: "",
 			progress: {},
@@ -10806,10 +10814,12 @@ function St(e = Date.now()) {
 			tokens: 0,
 			bought: {}
 		},
-		seenFeatures: []
+		seenFeatures: [],
+		friendPoints: 0,
+		friendShop: {}
 	};
 }
-function Ct() {
+function wt() {
 	return [
 		{
 			name: "Состав 1",
@@ -10825,7 +10835,7 @@ function Ct() {
 		}
 	];
 }
-function wt(e) {
+function Tt(e) {
 	return {
 		rng: (e ^ 2654435769) >>> 0,
 		sinceLegendary: 0,
@@ -10835,7 +10845,7 @@ function wt(e) {
 		epicPity: {}
 	};
 }
-function Tt() {
+function Et() {
 	return {
 		rating: 1e3,
 		wins: 0,
@@ -10847,7 +10857,7 @@ function Tt() {
 	};
 }
 // src/game/busy.ts
-function Et(e) {
+function Dt(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.heroes ?? []) n.awakenAt && t.add(n.uid);
 	for (let n of e.training?.slots ?? []) t.add(n.heroUid);
@@ -10855,15 +10865,15 @@ function Et(e) {
 	return t;
 }
 // src/game/research.ts
-function Dt(e, t) {
+function Ot(e, t) {
 	return Math.max(0, Math.min(5, e.research?.levels[t] ?? 0));
 }
-function U(e, t) {
-	let n = ve(t);
-	return n ? Dt(e, t) * n.per : 0;
+function W(e, t) {
+	let n = _e(t);
+	return n ? Ot(e, t) * n.per : 0;
 }
 // src/game/depth.ts
-var Ot = [
+var kt = [
 	{
 		id: "m1",
 		branch: "might",
@@ -10939,7 +10949,7 @@ var Ot = [
 		tier: 4,
 		flat: { spd: 5 }
 	}
-], kt = [
+], At = [
 	{
 		need: 3,
 		pct: .03
@@ -10953,28 +10963,28 @@ var Ot = [
 		pct: .1
 	}
 ];
-function At(e, n) {
+function jt(e, n) {
 	let r = t.filter((e) => e.faction === n && !e.pool), i = new Set(e.heroes.map((e) => e.heroId)), a = r.filter((e) => i.has(e.id)).length, o = 0;
-	for (let e of kt) a >= e.need && (o = e.pct);
+	for (let e of At) a >= e.need && (o = e.pct);
 	return {
 		have: a,
 		total: r.length,
 		pct: o
 	};
 }
-function jt(e, t) {
+function Mt(e, t) {
 	let n = {
 		flat: {},
 		pct: {}
 	};
 	for (let e of t.talents ?? []) {
-		let t = Ot.find((t) => t.id === e);
+		let t = kt.find((t) => t.id === e);
 		if (t) {
 			for (let [e, r] of Object.entries(t.pct ?? {})) n.pct[e] = (n.pct[e] ?? 0) + r;
 			for (let [e, r] of Object.entries(t.flat ?? {})) n.flat[e] = (n.flat[e] ?? 0) + r;
 		}
 	}
-	let r = At(e, Le(t.heroId).faction).pct;
+	let r = jt(e, Ie(t.heroId).faction).pct;
 	if (r > 0) for (let e of [
 		"hp",
 		"atk",
@@ -10982,7 +10992,7 @@ function jt(e, t) {
 	]) n.pct[e] = (n.pct[e] ?? 0) + r;
 	return n;
 }
-function Mt(e, t) {
+function Nt(e, t) {
 	let n = {
 		flat: { ...e.flat },
 		pct: { ...e.pct }
@@ -10992,56 +11002,56 @@ function Mt(e, t) {
 	return n;
 }
 // src/game/relics.ts
-var Nt = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
-function Pt(e) {
-	return g.filter((t) => t.stages.every((t) => Nt(e, t.id))).length;
+var Pt = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+function Ft(e) {
+	return g.filter((t) => t.stages.every((t) => Pt(e, t.id))).length;
 }
-function Ft(e, t) {
+function It(e, t) {
 	let n = t.source;
 	if (n.kind === "chapter") {
 		let t = g.find((e) => e.id === n.chapter), r = t?.stages[t.stages.length - 1];
-		return !!r && Nt(e, r.id);
+		return !!r && Pt(e, r.id);
 	}
 	if (n.kind === "branch") {
 		let t = n.path === "dawn" ? "dawn" : "ember";
-		return x.some((n) => n.path === t && n.stages.every((t) => Nt(e, t.id)));
+		return x.some((n) => n.path === t && n.stages.every((t) => Pt(e, t.id)));
 	}
 	return e.tower.floor >= n.floor;
 }
-function It(e) {
-	let t = Pt(e);
-	return pe.filter((e) => t >= e).length;
-}
-function Lt(e, t) {
-	return Math.max(1, Math.min(5, e.relics.levels[t] ?? 1));
+function Lt(e) {
+	let t = Ft(e);
+	return fe.filter((e) => t >= e).length;
 }
 function Rt(e, t) {
-	return e.relics.facet[t] ?? "dawn";
+	return Math.max(1, Math.min(5, e.relics.levels[t] ?? 1));
 }
 function zt(e, t) {
+	return e.relics.facet[t] ?? "dawn";
+}
+function Bt(e, t) {
 	return t === "dawn" ? e.story.path >= 4 : e.story.path <= -4;
 }
-function Bt(e) {
+function Vt(e) {
 	let t = {};
 	for (let n of e.relics.slots) {
-		let e = n ? _e(n) : void 0;
+		let e = n ? ge(n) : void 0;
 		e && (t[e.constellation] = (t[e.constellation] ?? 0) + 1);
 	}
 	return t;
 }
-function Vt(e) {
-	let t = It(e), n = Bt(e), r = [];
+function Ht(e) {
+	let t = Lt(e), n = Vt(e), r = [];
 	e.relics.slots.slice(0, t).forEach((t) => {
-		let i = t ? _e(t) : void 0;
-		if (!i || !Ft(e, i)) return;
-		let a = Rt(e, i.id), o = (n[i.constellation] ?? 0) >= 3;
+		let i = t ? ge(t) : void 0;
+		if (!i || !It(e, i)) return;
+		let a = zt(e, i.id), o = (n[i.constellation] ?? 0) >= 3;
 		r.push({
 			id: i.id,
 			effect: i[a],
-			power: ge(Lt(e, i.id), zt(e, a), o)
+			power: he(Rt(e, i.id), Bt(e, a), o)
 		});
 	});
-	let i = U(e, "bossDmg");
+	let i = W(e, "bossDmg");
 	i > 0 && r.push({
 		id: "research:bossDmg",
 		effect: {
@@ -11052,7 +11062,7 @@ function Vt(e) {
 	});
 	for (let [e, t] of Object.entries(n)) {
 		if (t < 2) continue;
-		let n = he[e];
+		let n = me[e];
 		r.push({
 			id: `const:${e}`,
 			effect: {
@@ -11066,7 +11076,7 @@ function Vt(e) {
 	return r;
 }
 // src/game/battleSetup.ts
-function Ht(e, t) {
+function Ut(e, t) {
 	let n = {
 		defId: e.heroId,
 		kind: "hero",
@@ -11075,16 +11085,16 @@ function Ht(e, t) {
 		awaken: e.awaken
 	};
 	if (e.bond && (n.bond = e.bond), t) {
-		let r = Mt(_t(ht(t, e.uid)), jt(t, e));
+		let r = Nt(vt(gt(t, e.uid)), Mt(t, e));
 		if (n.bonus = r.flat, n.bonusPct = r.pct, t.research) {
 			let e = {
-				atk: U(t, "atk"),
-				hp: U(t, "hp"),
-				def: U(t, "def")
+				atk: W(t, "atk"),
+				hp: W(t, "hp"),
+				def: W(t, "def")
 			};
 			n.bonusPct = { ...n.bonusPct };
 			for (let [t, r] of Object.entries(e)) r && (n.bonusPct[t] = (n.bonusPct[t] ?? 0) + r);
-			let r = U(t, "crit");
+			let r = W(t, "crit");
 			r && (n.bonus = {
 				...n.bonus,
 				critRate: (n.bonus?.critRate ?? 0) + r
@@ -11093,16 +11103,16 @@ function Ht(e, t) {
 	}
 	if (e.skillLv?.some((e) => e > 1) && (n.skillLv = [...e.skillLv]), e.skin && (n.skin = e.skin), t) {
 		let r = {};
-		for (let n of ue(e.heroId)) t.duos?.[n.id] && (r[n.id] = se(t.duos[n.id]));
+		for (let n of le(e.heroId)) t.duos?.[n.id] && (r[n.id] = oe(t.duos[n.id]));
 		Object.keys(r).length && (n.duo = r);
 	}
 	return n;
 }
-function Ut(e) {
-	let t = Et(e);
+function Wt(e) {
+	let t = Dt(e);
 	return e.team.filter((e) => !t.has(e)).map((t) => e.heroes.find((e) => e.uid === t)).filter((e) => !!e);
 }
-function Wt(e) {
+function Gt(e) {
 	return {
 		defId: e.id,
 		kind: "enemy",
@@ -11114,15 +11124,15 @@ function Wt(e) {
 		...e.thorns ? { thorns: e.thorns } : {}
 	};
 }
-function Gt(e, t, n, r) {
+function Kt(e, t, n, r) {
 	return {
 		allies: e,
-		waves: t.map((e) => e.map(Wt)),
+		waves: t.map((e) => e.map(Gt)),
 		seed: n,
 		...r ? { mech: r } : {}
 	};
 }
-var Kt = {
+var qt = {
 	attacker: {
 		stat: "atk",
 		pct: .08
@@ -11140,20 +11150,20 @@ var Kt = {
 		pct: .08
 	}
 };
-function qt(e) {
-	let t = Ut(e)[0];
+function Jt(e) {
+	let t = Wt(e)[0];
 	if (!t) return null;
-	let n = Le(t.heroId), r = Kt[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
+	let n = Ie(t.heroId), r = qt[n.role], i = n.rarity === "legendary" || n.rarity === "mythic" ? 1.5 : 1;
 	return {
 		heroId: n.id,
 		stat: r.stat,
 		pct: Math.round(r.pct * i * 1e3) / 1e3
 	};
 }
-function Jt(e) {
-	let t = qt(e), n = e.relics ? Vt(e) : [];
-	return Ut(e).map((r, i) => {
-		let a = Ht(r, e);
+function Yt(e) {
+	let t = Jt(e), n = e.relics ? Ht(e) : [];
+	return Wt(e).map((r, i) => {
+		let a = Ut(r, e);
 		return t && (a.bonusPct = {
 			...a.bonusPct,
 			[t.stat]: (a.bonusPct?.[t.stat] ?? 0) + t.pct
@@ -11161,7 +11171,7 @@ function Jt(e) {
 	});
 }
 // src/game/liveops.ts
-var Yt = g.reduce((e, t) => e + t.stages.length * 3, 0), Xt = "astral";
+var Xt = g.reduce((e, t) => e + t.stages.length * 3, 0), Zt = "astral";
 Array.from({ length: 50 }, (e, t) => {
 	let n = t + 1;
 	return {
@@ -11205,10 +11215,10 @@ Array.from({ length: 50 }, (e, t) => {
 			materials: { ore: 20 }
 		},
 		...n % 10 == 0 ? { big: !0 } : {},
-		...n === 50 ? { skin: Xt } : {}
+		...n === 50 ? { skin: Zt } : {}
 	};
 });
-var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, G = (e) => (t) => ({ shards: e * (t + 1) }), K = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), Qt = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
+var Qt = (e) => t.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroes.filter((e) => t(e.heroId)).map((e) => e.heroId)).size, K = (e) => (t) => ({ shards: e * (t + 1) }), q = (e) => (t) => ({ materials: Object.fromEntries(Object.entries(e).map(([e, n]) => [e, (n ?? 0) * (t + 1)])) }), $t = (e, t) => (e.campaign.stars[t] ?? 0) > 0;
 [
 	{
 		id: "wins",
@@ -11220,7 +11230,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			1e3,
 			3e3
 		],
-		reward: G(30),
+		reward: K(30),
 		value: (e) => e.stats.battlesWon
 	},
 	{
@@ -11234,7 +11244,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			100,
 			150
 		],
-		reward: K({
+		reward: q({
 			skillBook: 1,
 			awakenStone: 1
 		}),
@@ -11249,7 +11259,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			20,
 			30
 		],
-		reward: K({
+		reward: q({
 			ore: 40,
 			soulEssence: 20
 		}),
@@ -11262,9 +11272,9 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			15,
 			40,
 			70,
-			we.length * 30
+			Ce.length * 30
 		],
-		reward: G(60),
+		reward: K(60),
 		value: (e) => Object.values(e.dungeons).reduce((e, t) => e + t, 0)
 	},
 	{
@@ -11276,7 +11286,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			100,
 			300
 		],
-		reward: G(40),
+		reward: K(40),
 		value: (e) => e.arena.wins
 	},
 	{
@@ -11319,7 +11329,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			5e6,
 			2e7
 		],
-		reward: G(70),
+		reward: K(70),
 		value: (e) => e.stats.raidBest ?? 0
 	},
 	{
@@ -11345,8 +11355,8 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			40,
 			50
 		],
-		reward: G(50),
-		value: (e) => W(e, () => !0)
+		reward: K(50),
+		value: (e) => G(e, () => !0)
 	},
 	{
 		id: "legendary",
@@ -11357,8 +11367,8 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			6,
 			10
 		],
-		reward: G(100),
-		value: (e) => W(e, (e) => Zt(e) === "legendary")
+		reward: K(100),
+		value: (e) => G(e, (e) => Qt(e) === "legendary")
 	},
 	{
 		id: "mythic",
@@ -11369,14 +11379,14 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			4
 		],
 		reward: (e) => ({ shards: 200 * (e + 1) }),
-		value: (e) => W(e, (e) => Zt(e) === "mythic")
+		value: (e) => G(e, (e) => Qt(e) === "mythic")
 	},
 	{
 		id: "fusion",
 		cat: "heroes",
 		steps: [1, 2],
 		reward: () => ({ materials: { voidScroll: 1 } }),
-		value: (e) => W(e, (e) => t.find((t) => t.id === e)?.pool === "fusion")
+		value: (e) => G(e, (e) => t.find((t) => t.id === e)?.pool === "fusion")
 	},
 	{
 		id: "sixstar",
@@ -11399,7 +11409,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			10,
 			20
 		],
-		reward: K({ xpTome: 10 }),
+		reward: q({ xpTome: 10 }),
 		value: (e) => e.heroes.filter((e) => e.level >= 60).length
 	},
 	{
@@ -11433,7 +11443,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			3,
 			8
 		],
-		reward: K({ soulEssence: 120 }),
+		reward: q({ soulEssence: 120 }),
 		value: (e) => e.heroes.filter((e) => (e.bond ?? 0) >= 5).length
 	},
 	{
@@ -11456,7 +11466,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			5,
 			15
 		],
-		reward: G(60),
+		reward: K(60),
 		value: (e) => e.skins.filter((e) => !e.startsWith("*:")).length
 	},
 	{
@@ -11470,7 +11480,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			8
 		],
 		reward: (e) => ({ shards: 100 * (e + 1) }),
-		value: (e) => g.filter((t) => t.stages.every((t) => Qt(e, t.id))).length
+		value: (e) => g.filter((t) => t.stages.every((t) => $t(e, t.id))).length
 	},
 	{
 		id: "stars",
@@ -11480,9 +11490,9 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			80,
 			140,
 			200,
-			Yt
+			Xt
 		],
-		reward: G(40),
+		reward: K(40),
 		value: (e) => g.reduce((t, n) => t + n.stages.reduce((t, n) => t + (e.campaign.stars[n.id] ?? 0), 0), 0)
 	},
 	{
@@ -11493,7 +11503,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			8,
 			16
 		],
-		reward: G(50),
+		reward: K(50),
 		value: (e) => Object.keys(e.story.picks).length
 	},
 	{
@@ -11516,7 +11526,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			x.length
 		],
 		reward: (e) => ({ shards: 120 * (e + 1) }),
-		value: (e) => x.filter((t) => t.stages.every((t) => Qt(e, t.id))).length
+		value: (e) => x.filter((t) => t.stages.every((t) => $t(e, t.id))).length
 	},
 	{
 		id: "storyHeroes",
@@ -11527,7 +11537,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			4
 		],
 		reward: (e) => ({ materials: { awakenStone: 4 * (e + 1) } }),
-		value: (e) => W(e, (e) => t.find((t) => t.id === e)?.pool === "story")
+		value: (e) => G(e, (e) => t.find((t) => t.id === e)?.pool === "story")
 	},
 	{
 		id: "gear",
@@ -11538,7 +11548,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			15,
 			30
 		],
-		reward: K({ ore: 50 }),
+		reward: q({ ore: 50 }),
 		value: (e) => e.items.filter((e) => e.level >= 15).length
 	},
 	{
@@ -11550,7 +11560,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			18,
 			36
 		],
-		reward: G(40),
+		reward: K(40),
 		value: (e) => e.items.filter((e) => e.rarity === "legendary").length
 	},
 	{
@@ -11561,7 +11571,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			3,
 			5
 		],
-		reward: K({
+		reward: q({
 			ore: 80,
 			starDust: 10
 		}),
@@ -11579,7 +11589,7 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			50,
 			200
 		],
-		reward: K({ soulEssence: 60 }),
+		reward: q({ soulEssence: 60 }),
 		value: (e) => e.sanctum.released
 	},
 	{
@@ -11640,12 +11650,12 @@ var Zt = (e) => t.find((t) => t.id === e)?.rarity, W = (e, t) => new Set(e.heroe
 			90,
 			180
 		],
-		reward: G(60),
+		reward: K(60),
 		value: (e) => e.login.claimed
 	}
 ].reduce((e, t) => e + t.steps.length, 0), w("basic").rates, w("basic").pity.at, w("basic").floor.every, w("basic").soft.from;
 // src/game/clan.ts
-var $t = {
+var en = {
 	createCost: 25e3,
 	createMinLevel: 5,
 	nameMin: 3,
@@ -11673,29 +11683,29 @@ var $t = {
 	},
 	maxCarry: 3
 };
-function en(e) {
+function tn(e) {
 	return i[(e % 6 + 6) % 6];
 }
-function tn(e) {
+function nn(e) {
 	return Math.round(3e5 * 1.25 ** Math.max(0, e - 1));
 }
-function nn(e) {
+function rn(e) {
 	return Math.min(100, 4 + 5 * e);
 }
-function rn(e, t, n) {
+function an(e, t, n) {
 	return {
 		defId: c(t),
 		kind: "enemy",
-		level: nn(e),
+		level: rn(e),
 		boss: !0,
-		hpMax: tn(e),
+		hpMax: nn(e),
 		hpNow: Math.max(1, n),
 		ccImmune: !0,
-		enrage: $t.enrage
+		enrage: en.enrage
 	};
 }
 // src/game/war.ts
-var an = {
+var on = {
 	attacksPerDay: 2,
 	winBonus: .25,
 	garrison: {
@@ -11733,7 +11743,7 @@ var an = {
 		}
 	},
 	maxIncomeZones: 10
-}, on = {
+}, sn = {
 	mist: [
 		"wraith",
 		"hound",
@@ -11784,8 +11794,8 @@ var an = {
 		"devourer_avatar"
 	]
 };
-function sn(e, t) {
-	let n = Me(e), r = new f(p(`war:${e}:${t}`)), i = on[n.region], a = i.slice(0, 4), o = an.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
+function cn(e, t) {
+	let n = je(e), r = new f(p(`war:${e}:${t}`)), i = sn[n.region], a = i.slice(0, 4), o = on.level[n.tier], s = (e) => Array.from({ length: 5 }, (t, i) => ({
 		id: r.pick(a),
 		level: o,
 		tier: i === 0 && n.tier >= 2 ? "champion" : i < 1 + n.tier + e ? "elite" : "normal"
@@ -11810,21 +11820,21 @@ function sn(e, t) {
 	return [s(0), c];
 }
 // src/game/verify.ts
-function cn(e, t, n, r) {
+function ln(e, t, n, r) {
 	return {
-		allies: Jt(e),
-		waves: [[rn(t, en(n), tn(t))]],
+		allies: Yt(e),
+		waves: [[an(t, tn(n), nn(t))]],
 		seed: r,
-		bossTurns: $t.bossTurns
+		bossTurns: en.bossTurns
 	};
 }
-function ln(e, t, n, r) {
-	let i = Me(t);
-	return Gt(Jt(e), sn(t, n), r, de[i.region]);
+function un(e, t, n, r) {
+	let i = je(t);
+	return Kt(Yt(e), cn(t, n), r, ue[i.region]);
 }
-function un(e, t, n) {
+function dn(e, t, n) {
 	return {
-		allies: Jt(e),
+		allies: Yt(e),
 		waves: [t.map((e) => ({
 			...e,
 			kind: "hero"
@@ -11832,9 +11842,9 @@ function un(e, t, n) {
 		seed: n
 	};
 }
-var dn = 1.3;
-function fn(e, t) {
-	let n = pt(e, Ie, t.actions ?? [], !!t.surrendered);
+var fn = 1.3;
+function pn(e, t) {
+	let n = mt(e, Fe, t.actions ?? [], !!t.surrendered);
 	if (n.ok) {
 		let e = n.result.damage ?? 0, r = t.damage <= e * 1.03 ? Math.min(t.damage, Math.round(e * 1.03)) : e;
 		return {
@@ -11843,7 +11853,7 @@ function fn(e, t) {
 			won: n.result.winner === "ally"
 		};
 	}
-	let r = ft(e, Ie).result, i = Math.round((r.damage ?? 0) * dn);
+	let r = pt(e, Fe).result, i = Math.round((r.damage ?? 0) * fn);
 	return {
 		ok: !1,
 		reason: n.reason,
@@ -11852,7 +11862,7 @@ function fn(e, t) {
 	};
 }
 // src/game/features.ts
-var pn = [
+var mn = [
 	{
 		id: "training",
 		screen: "training",
@@ -11919,13 +11929,13 @@ var pn = [
 		icon: "✦",
 		level: 0
 	}
-], mn = {
+], hn = {
 	1: (e) => ({
 		...e,
 		version: 1
 	}),
 	2: (e) => {
-		let t = bt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
+		let t = xt(typeof e.updatedAt == "number" ? e.updatedAt : Date.now());
 		return {
 			...e,
 			version: 2,
@@ -11947,7 +11957,7 @@ var pn = [
 			starDust: 0,
 			awakenStone: 0
 		},
-		presets: Ct()
+		presets: wt()
 	}),
 	4: (e) => {
 		let t = typeof e.updatedAt == "number" ? e.updatedAt : Date.now(), n = {
@@ -11959,7 +11969,7 @@ var pn = [
 			version: 4,
 			materials: n,
 			idle: { lastClaimAt: t },
-			summon: wt(t),
+			summon: Tt(t),
 			shop: { bought: {} }
 		};
 	},
@@ -11974,7 +11984,7 @@ var pn = [
 		...e,
 		version: 6,
 		tower: { floor: 0 },
-		arena: Tt(),
+		arena: Et(),
 		quests: {
 			day: "",
 			progress: {},
@@ -12205,28 +12215,34 @@ var pn = [
 		}
 	}),
 	26: (e) => {
-		let t = Number(e.player?.level ?? 1), n = e.campaign?.stars ?? {}, r = pn.filter((e) => e.id === "relics" ? (n["1-10"] ?? 0) > 0 : t >= e.level).map((e) => e.id);
+		let t = Number(e.player?.level ?? 1), n = e.campaign?.stars ?? {}, r = mn.filter((e) => e.id === "relics" ? (n["1-10"] ?? 0) > 0 : t >= e.level).map((e) => e.id);
 		return {
 			...e,
 			version: 26,
 			seenFeatures: r
 		};
-	}
-}, q = class extends Error {};
-function hn(e) {
+	},
+	27: (e) => ({
+		...e,
+		version: 27,
+		friendPoints: 0,
+		friendShop: {}
+	})
+}, gn = class extends Error {};
+function _n(e) {
 	let t = e.version;
 	if (t === void 0) return 0;
-	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new q(`Некорректная версия сейва: ${String(t)}`);
+	if (typeof t != "number" || !Number.isInteger(t) || t < 0) throw new gn(`Некорректная версия сейва: ${String(t)}`);
 	return t;
 }
-function gn(e, t = 26, n = mn) {
-	let r = hn(e);
-	if (r > t) throw new q(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
+function vn(e, t = 27, n = hn) {
+	let r = _n(e);
+	if (r > t) throw new gn(`Сейв из более новой версии игры (${r} > ${t}). Обновите игру.`);
 	let i = e;
 	for (; r < t;) {
 		let e = n[r + 1];
-		if (!e) throw new q(`Нет миграции ${r} → ${r + 1}`);
-		i = e(i), r += 1, hn(i) !== r && (i = {
+		if (!e) throw new gn(`Нет миграции ${r} → ${r + 1}`);
+		i = e(i), r += 1, _n(i) !== r && (i = {
 			...i,
 			version: r
 		});
@@ -12234,7 +12250,7 @@ function gn(e, t = 26, n = mn) {
 	return i;
 }
 // src/save/validate.ts
-var J = (e) => typeof e == "object" && !!e && !Array.isArray(e), Y = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, X = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Z = (e, t) => typeof e == "boolean" ? e : t, _n = class extends Error {}, vn = [
+var J = (e) => typeof e == "object" && !!e && !Array.isArray(e), Y = (e, t, n = -Infinity, r = Infinity) => typeof e == "number" && Number.isFinite(e) ? Math.min(r, Math.max(n, e)) : t, X = (e, t) => typeof e == "string" && e.length > 0 ? e : t, Z = (e, t) => typeof e == "boolean" ? e : t, yn = class extends Error {}, bn = [
 	"common",
 	"rare",
 	"epic",
@@ -12243,7 +12259,7 @@ var J = (e) => typeof e == "object" && !!e && !Array.isArray(e), Y = (e, t, n = 
 function Q(e) {
 	return J(e) ? Object.fromEntries(Object.entries(e).filter(([, e]) => typeof e == "number" && Number.isFinite(e)).map(([e, t]) => [e, Math.max(0, Math.floor(t))])) : {};
 }
-function yn(e, t) {
+function xn(e, t) {
 	let n = J(e) ? e : {}, r = (e) => Array.isArray(e) ? e.filter((e) => typeof e == "string") : [], i = (Array.isArray(n.board) ? n.board : []).filter((e) => J(e) && typeof e.id == "string").slice(0, 24).map((e) => {
 		let n = r(e.party).filter((e) => t.has(e)), i = {
 			id: e.id,
@@ -12251,10 +12267,10 @@ function yn(e, t) {
 			hours: Y(e.hours, 1, 0, 48),
 			size: Math.round(Y(e.size, 1, 1, 5)),
 			minStars: Math.round(Y(e.minStars, 1, 1, 7)),
-			needs: (Array.isArray(e.needs) ? e.needs : []).filter(bn),
+			needs: (Array.isArray(e.needs) ? e.needs : []).filter(Sn),
 			reward: J(e.reward) ? e.reward : {}
 		};
-		return bn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
+		return Sn(e.bonus) && (i.bonus = e.bonus), e.done === !0 ? i.done = !0 : n.length && typeof e.startAt == "number" && typeof e.endAt == "number" && (i.party = n, i.startAt = e.startAt, i.endAt = e.endAt, e.bonusMet === !0 && (i.bonusMet = !0)), i;
 	});
 	return {
 		day: typeof n.day == "string" ? n.day : "",
@@ -12264,14 +12280,14 @@ function yn(e, t) {
 		board: i
 	};
 }
-function bn(e) {
+function Sn(e) {
 	return J(e) && [
 		"faction",
 		"element",
 		"role"
 	].includes(e.kind) && typeof e.value == "string";
 }
-function xn(e) {
+function Cn(e) {
 	let t = J(e) ? e : {};
 	return {
 		items: (Array.isArray(t.items) ? t.items : []).filter((e) => J(e) && typeof e.id == "string" && typeof e.title == "string").slice(-60).map((e) => ({
@@ -12288,7 +12304,7 @@ function xn(e) {
 		sent: (Array.isArray(t.sent) ? t.sent : []).filter((e) => typeof e == "string").slice(-200)
 	};
 }
-function Sn(e, t) {
+function wn(e, t) {
 	if (!Array.isArray(e)) return [];
 	let n = [], r = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
 	for (let a of e) {
@@ -12299,7 +12315,7 @@ function Sn(e, t) {
 			uid: a.uid,
 			slot: a.slot,
 			set: X(a.set, "fury"),
-			rarity: vn.includes(a.rarity) ? a.rarity : "common",
+			rarity: bn.includes(a.rarity) ? a.rarity : "common",
 			level: Math.round(Y(a.level, 0, 0, 15)),
 			main: a.main,
 			subs: Array.isArray(a.subs) ? a.subs.filter((e) => J(e) && typeof e.stat == "string").slice(0, 4).map((e) => ({
@@ -12314,7 +12330,7 @@ function Sn(e, t) {
 	}
 	return n;
 }
-function Cn(e, t) {
+function Tn(e, t) {
 	if (!Array.isArray(e)) return null;
 	let n = [], r = /* @__PURE__ */ new Set();
 	for (let i of e) J(i) && typeof i.uid == "string" && typeof i.heroId == "string" && !r.has(i.uid) && (r.add(i.uid), n.push({
@@ -12334,16 +12350,16 @@ function Cn(e, t) {
 	}));
 	return n;
 }
-function wn(e, t = Date.now()) {
-	if (!J(e)) throw new _n("Сейв должен быть объектом");
-	let n = St(t), r = J(e.player) ? e.player : {}, i = J(e.currencies) ? e.currencies : {}, a = J(e.settings) ? e.settings : {}, o = Y(a.battleSpeed, H.battleSpeed, 1, 3), s = Cn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = J(e.campaign) && J(e.campaign.stars) ? e.campaign.stars : {}, d = {};
+function En(e, t = Date.now()) {
+	if (!J(e)) throw new yn("Сейв должен быть объектом");
+	let n = Ct(t), r = J(e.player) ? e.player : {}, i = J(e.currencies) ? e.currencies : {}, a = J(e.settings) ? e.settings : {}, o = Y(a.battleSpeed, U.battleSpeed, 1, 3), s = Tn(e.heroes, t), c = new Set((s ?? n.heroes).map((e) => e.uid)), l = Array.isArray(e.team) ? [...new Set(e.team.filter((e) => typeof e == "string" && c.has(e)))].slice(0, 5) : null, u = J(e.campaign) && J(e.campaign.stars) ? e.campaign.stars : {}, d = {};
 	for (let [e, t] of Object.entries(u)) typeof t == "number" && t >= 1 && t <= 3 && (d[e] = Math.round(t));
 	let f = J(e.stats) ? e.stats : {}, p = J(e.materials) ? e.materials : {}, m = { ...n.materials };
-	for (let e of vt) m[e] = Math.floor(Y(p[e], n.materials[e], 0));
+	for (let e of yt) m[e] = Math.floor(Y(p[e], n.materials[e], 0));
 	let h = Array.isArray(e.presets) ? e.presets.slice(0, 5).map((e, t) => ({
 		name: X(J(e) ? e.name : void 0, `Состав ${t + 1}`).slice(0, 20),
 		uids: J(e) && Array.isArray(e.uids) ? e.uids.filter((e) => typeof e == "string" && c.has(e)).slice(0, 5) : []
-	})) : n.presets, g = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : H.locale, _ = J(e.idle) ? e.idle : {}, v = J(e.summon) ? e.summon : {}, y = J(e.shop) && J(e.shop.bought) ? e.shop.bought : {}, b = {};
+	})) : n.presets, g = a.locale === "en" || a.locale === "uk" || a.locale === "ru" ? a.locale : U.locale, _ = J(e.idle) ? e.idle : {}, v = J(e.summon) ? e.summon : {}, y = J(e.shop) && J(e.shop.bought) ? e.shop.bought : {}, b = {};
 	for (let [e, t] of Object.entries(y)) J(t) && typeof t.period == "string" && (b[e] = {
 		period: t.period,
 		count: Math.floor(Y(t.count, 0, 0))
@@ -12380,7 +12396,7 @@ function wn(e, t = Date.now()) {
 			epicPity: Q(v.epicPity)
 		},
 		shop: { bought: b },
-		items: Sn(e.items, c),
+		items: wn(e.items, c),
 		tower: { floor: Math.floor(Y(J(e.tower) ? e.tower.floor : 0, 0, 0)) },
 		arena: (() => {
 			let t = J(e.arena) ? e.arena : {};
@@ -12455,7 +12471,7 @@ function wn(e, t = Date.now()) {
 			};
 		})(),
 		achievements: Array.isArray(e.achievements) ? e.achievements.filter((e) => typeof e == "string") : [],
-		expeditions: yn(e.expeditions, c),
+		expeditions: xn(e.expeditions, c),
 		raid: (() => {
 			let t = J(e.raid) ? e.raid : {};
 			return {
@@ -12480,7 +12496,7 @@ function wn(e, t = Date.now()) {
 				picks: r
 			};
 		})(),
-		mail: xn(e.mail),
+		mail: Cn(e.mail),
 		trial: (() => {
 			let t = J(e.trial) ? e.trial : {}, n = J(t.best) ? t.best : {};
 			return {
@@ -12515,6 +12531,11 @@ function wn(e, t = Date.now()) {
 		gearRng: Math.floor(Y(e.gearRng, n.gearRng, 0)) >>> 0,
 		dungeons: Object.fromEntries(Object.entries(J(e.dungeons) ? e.dungeons : {}).filter(([, e]) => typeof e == "number").map(([e, t]) => [e, Math.round(Y(t, 0, 0, 30))])),
 		seq: Math.max(Math.round(Y(e.seq, n.seq, 1)), (s?.length ?? 0) + 1),
+		friendPoints: Math.floor(Y(e.friendPoints, 0, 0, 1e5)),
+		friendShop: Object.fromEntries(Object.entries(J(e.friendShop) ? e.friendShop : {}).filter(([, e]) => J(e) && typeof e.period == "string" && typeof e.count == "number").map(([e, t]) => [e, {
+			period: t.period,
+			count: Math.floor(Y(t.count, 0, 0))
+		}])),
 		seenFeatures: Array.isArray(e.seenFeatures) ? e.seenFeatures.filter((e) => typeof e == "string").slice(0, 50) : [],
 		tale: (() => {
 			let t = J(e.tale) ? e.tale : {};
@@ -12528,8 +12549,8 @@ function wn(e, t = Date.now()) {
 		research: (() => {
 			let t = J(e.research) ? e.research : {}, n = J(t.active) ? t.active : null;
 			return {
-				levels: Object.fromEntries(Object.entries(J(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && O.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(Y(t, 0, 0, 5))])),
-				active: n && typeof n.id == "string" && O.some((e) => e.id === n.id) ? {
+				levels: Object.fromEntries(Object.entries(J(t.levels) ? t.levels : {}).filter(([e, t]) => typeof t == "number" && k.some((t) => t.id === e)).map(([e, t]) => [e, Math.round(Y(t, 0, 0, 5))])),
+				active: n && typeof n.id == "string" && k.some((e) => e.id === n.id) ? {
 					id: n.id,
 					level: Math.round(Y(n.level, 1, 1, 5)),
 					startAt: Y(n.startAt, 0, 0),
@@ -12574,33 +12595,33 @@ function wn(e, t = Date.now()) {
 			...typeof f.clan == "number" ? { clan: Math.floor(Y(f.clan, 0, 0)) } : {}
 		},
 		settings: {
-			sound: Z(a.sound, H.sound),
-			volume: Y(a.volume, H.volume, 0, 1),
-			music: Z(a.music, H.music),
-			musicVolume: Y(a.musicVolume, H.musicVolume, 0, 1),
-			haptics: Z(a.haptics, H.haptics),
+			sound: Z(a.sound, U.sound),
+			volume: Y(a.volume, U.volume, 0, 1),
+			music: Z(a.music, U.music),
+			musicVolume: Y(a.musicVolume, U.musicVolume, 0, 1),
+			haptics: Z(a.haptics, U.haptics),
 			battleSpeed: Math.round(o),
-			autoBattle: Z(a.autoBattle, H.autoBattle),
-			manualUlts: Z(a.manualUlts, H.manualUlts),
-			notifications: Z(a.notifications, H.notifications),
+			autoBattle: Z(a.autoBattle, U.autoBattle),
+			manualUlts: Z(a.manualUlts, U.manualUlts),
+			notifications: Z(a.notifications, U.notifications),
 			locale: g
 		}
 	};
 }
 // tools/edge/verify-battle.ts
-var Tn = {
+var Dn = {
 	"Access-Control-Allow-Origin": "*",
 	"Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 	"Access-Control-Allow-Methods": "POST, OPTIONS"
 }, $ = (e, t = 200) => new Response(JSON.stringify(e), {
 	status: t,
 	headers: {
-		...Tn,
+		...Dn,
 		"Content-Type": "application/json"
 	}
 });
 Deno.serve(async (t) => {
-	if (t.method === "OPTIONS") return new Response("ok", { headers: Tn });
+	if (t.method === "OPTIONS") return new Response("ok", { headers: Dn });
 	try {
 		let n = Deno.env.get("SUPABASE_URL"), r = Deno.env.get("SUPABASE_ANON_KEY"), i = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), a = t.headers.get("Authorization") ?? "", { data: o } = await e(n, r, { global: { headers: { Authorization: a } } }).auth.getUser(), s = o?.user;
 		if (!s) return $({ error: "auth" }, 401);
@@ -12613,22 +12634,22 @@ Deno.serve(async (t) => {
 			surrendered: l.surrendered === !0
 		}, { data: m, error: h } = await c.from("saves").select("data").eq("user_id", s.id).single();
 		if (h || !m) return $({ error: "no_save" }, 400);
-		let g = wn(gn(m.data)), _;
+		let g = En(vn(m.data)), _;
 		if (u === "boss") {
 			let { data: e } = await c.from("clan_attempts").select("user_id, boss_level, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			_ = cn(g, e.boss_level, e.day, Number(e.seed) >>> 0);
+			_ = ln(g, e.boss_level, e.day, Number(e.seed) >>> 0);
 		} else if (u === "war") {
 			let { data: e } = await c.from("war_attempts").select("user_id, zone, day, seed").eq("id", d).single();
 			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			_ = ln(g, e.zone, e.day, Number(e.seed) >>> 0);
+			_ = un(g, e.zone, e.day, Number(e.seed) >>> 0);
 		} else if (u === "pvp") {
 			let { data: e } = await c.from("pvp_battles").select("attacker, defender, seed").eq("id", d).single();
 			if (!e || e.attacker !== s.id) return $({ error: "not_found" }, 400);
 			let { data: t } = await c.from("player_stats").select("team").eq("user_id", e.defender).single();
-			_ = un(g, t?.team ?? [], Number(e.seed) >>> 0);
+			_ = dn(g, t?.team ?? [], Number(e.seed) >>> 0);
 		} else return $({ error: "bad_kind" }, 400);
-		let v = fn(_, p), { data: y, error: b } = await (u === "boss" ? c.rpc("boss_finish_srv", {
+		let v = pn(_, p), { data: y, error: b } = await (u === "boss" ? c.rpc("boss_finish_srv", {
 			p_user: s.id,
 			p_attempt: d,
 			p_damage: v.damage

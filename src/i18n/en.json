@@ -246,6 +246,7 @@
     }
   },
   "heroes": {
+    "storyTag": "story",
     "title": "Heroes",
     "all": "All",
     "owned": "{n} of {total}",
@@ -717,6 +718,7 @@
     "hint": "Counting level, stars, awakening and equipped gear"
   },
   "codex": {
+    "storyTier": "Story hero: weaker than summoned legendaries (×1.55 vs ×1.9) and cannot awaken. A strong early pick with a lower ceiling than summoned heroes.",
     "title": "Hero Codex",
     "button": "Codex",
     "sub": "All heroes of Kaelmor: {owned} of {total} owned",
@@ -1683,6 +1685,7 @@
     "rosequartz": "Rose Quartz"
   },
   "awaken": {
+    "story": "Story hero — cannot awaken",
     "badge": "Ritual",
     "fromEpic": "Awakening: epic and above",
     "claim": "Claim awakening {n}",

@@ -20,6 +20,15 @@ export const RARITY_MULT: Record<HeroRarity, { core: number; spd: number; accRes
   legendary: { core: 1.9, spd: 9, accRes: 30 },
   mythic: { core: 2.45, spd: 12, accRes: 40 },
 };
+/**
+ * Сюжетные герои (pool 'story': искупленные боссы с троп Зари) — своя ступень силы: выше эпических,
+ * но ниже легендарных из свитков, и без пробуждения. Иначе пройденные главы давали бы то же,
+ * что удача или покупка в призыве.
+ */
+export const STORY_MULT = { core: 1.55, spd: 7, accRes: 25 };
+export function isStoryHero(def: { pool?: string }): boolean {
+  return def.pool === 'story';
+}
 /** Враги считаются без поправки редкости. */
 const ENEMY_MULT = { core: 1, spd: 0, accRes: 0 };
 
@@ -58,9 +67,14 @@ export function heroLevelCap(rarity: HeroRarity, stars: number): number {
 }
 
 /** Базовые характеристики с учётом роли, редкости (null — враг) и личного модификатора. */
-export function baseStats(role: Role, rarity: HeroRarity | null, mod: Partial<Stats> = {}): Stats {
+export function baseStats(
+  role: Role,
+  rarity: HeroRarity | null,
+  mod: Partial<Stats> = {},
+  story = false,
+): Stats {
   const b = ROLE_BASE[role];
-  const r = rarity ? RARITY_MULT[rarity] : ENEMY_MULT;
+  const r = story ? STORY_MULT : rarity ? RARITY_MULT[rarity] : ENEMY_MULT;
   const pct = (k: 'hp' | 'atk' | 'def') => Math.round(b[k] * r.core * (1 + (mod[k] ?? 0)));
   return {
     hp: pct('hp'),

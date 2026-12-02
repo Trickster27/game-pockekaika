@@ -1,4 +1,4 @@
-import { baseStats, power, statsAt } from '@/core/stats';
+import { baseStats, isStoryHero, power, statsAt } from '@/core/stats';
 import { TIER_MULT } from '@/core/battle';
 import { enemyDef, heroDef } from '@/content';
 import type { StageDef } from '@/content/campaign';
@@ -11,7 +11,14 @@ import { researchValue } from './research';
 /** Характеристики героя; если передан сейв — вместе со снаряжением. */
 export function heroStats(h: OwnedHero, save?: SaveData) {
   const d = heroDef(h.heroId);
-  const s = statsAt(baseStats(d.role, d.rarity, d.mod), h.level, h.stars, h.awaken, h.bond ?? 0);
+  const story = isStoryHero(d);
+  const s = statsAt(
+    baseStats(d.role, d.rarity, d.mod, story),
+    h.level,
+    h.stars,
+    story ? 0 : h.awaken,
+    h.bond ?? 0,
+  );
   if (!save) return s;
   const g = applyGear(s, mergeBonus(gearBonus(heroItems(save, h.uid)), depthBonus(save, h)));
   // Ратные исследования Архива входят в силу (как и в бою — через heroSpec).

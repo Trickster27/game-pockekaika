@@ -1,4 +1,12 @@
-import { AWAKEN_MIN_RARITY, MAX_AWAKEN, MAX_STARS, heroLevelCap, maxLevel, maxStarsOf } from '@/core/stats';
+import {
+  AWAKEN_MIN_RARITY,
+  MAX_AWAKEN,
+  MAX_STARS,
+  heroLevelCap,
+  isStoryHero,
+  maxLevel,
+  maxStarsOf,
+} from '@/core/stats';
 import { heroDef } from '@/content';
 import type { HeroRarity } from '@/core/types';
 import { MAX_TEAM, type OwnedHero, type SaveData } from '@/save/schema';
@@ -174,8 +182,10 @@ export function canAwakenRarity(r: HeroRarity): boolean {
 
 /** Цена следующей ступени пробуждения героя (null — пробуждать нельзя или уже III). */
 export function awakenCost(h: OwnedHero): AwakenStage | null {
-  const r = heroDef(h.heroId).rarity;
-  if (!canAwakenRarity(r) || h.awaken >= MAX_AWAKEN) return null;
+  const d = heroDef(h.heroId);
+  const r = d.rarity;
+  // Сюжетные герои не пробуждаются — это их потолок ниже легендарных из свитков.
+  if (!canAwakenRarity(r) || isStoryHero(d) || h.awaken >= MAX_AWAKEN) return null;
   const st = AWAKEN_STAGES[h.awaken]!;
   const k = r === 'epic' ? 0.6 : r === 'mythic' ? 1.5 : 1;
   const round = (x: number, step: number) => Math.round((x * k) / step) * step;

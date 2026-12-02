@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 354 теста, ~3 с
+npx vitest run         # 358 тестов, ~3 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -58,6 +58,8 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
   (обычный 4★, редкий 5★); пробуждение I–III — ритуал на часы, `src/game/heroes.ts` (`AWAKEN_STAGES`),
   в бою II усиливает ульту (`awakenSkill`), III — пассивку (`awakenPassive`) в `engine.ts`.
   Святилище душ (растворение, горнило с «жаром», лавка эссенции) — `src/game/sanctum.ts`.
+  **Сюжетные герои** (`pool: 'story'`, тропы Зари: Ирма, Ашкар, Варкан, Никсара) — не в свитках, своя ступень силы
+  `STORY_MULT` (×1,55: между эпиком и легендаркой), без пробуждения (`isStoryHero` в `stats.ts`; учтено в движке, силе, арене, кодексе).
   Призыв: мягкая гарантия и вторая гарантия редкости (`soft`, `floor` в `content/scrolls.ts`, `ratesAt`).
 - **Движок боя**: `src/core/battle/engine.ts` — детерминирован по seed. Пассивки героев (`initPassives`,
   `passiveMult`, `guardOf`, lifesteal/onHit/healBoost/lastStand/killRush), шипы (`thorns`, событие с `reflect`,
