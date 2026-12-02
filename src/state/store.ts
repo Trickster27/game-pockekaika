@@ -138,7 +138,24 @@ export const useGame = create<GameState>((set, get) => ({
   summary: null,
   showSummary: (summary) => set({ summary }),
   story: null,
-  playStory: (story) => set({ story }),
+  playStory: (story) =>
+    set((s) => {
+      // Уже идёт или ждёт показа другая сцена (например, развязка после босса): новую — следом за ней,
+      // а не вместо. Иначе вступление следующей главы затирало несыгранную развязку с выбором тропы.
+      const cur = s.story;
+      if (story && cur && !cur.replay && cur.id !== story.id) {
+        return {
+          story: {
+            ...cur,
+            then: () => {
+              cur.then?.();
+              get().playStory(story);
+            },
+          },
+        };
+      }
+      return { story };
+    }),
   repeat: null,
   setRepeat: (repeat) => set({ repeat }),
   updateSave: (mutator) => {

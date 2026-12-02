@@ -114,7 +114,7 @@ export function StoryOverlay() {
   if (!req || !scene) return null;
 
   const close = () => {
-    if (!req.replay) markStorySeen(scene.id);
+    if (!req.replay || pick) markStorySeen(scene.id);
     playStory(null);
     setI(-1);
     setShown(0);
@@ -133,7 +133,7 @@ export function StoryOverlay() {
         setShown(0);
         return;
       }
-      if (req.replay) return close();
+      // В повторе из «Летописи» выбрать можно, только если выбор ещё не сделан (сцену когда-то пропустили).
       setChoosing(true);
       return;
     }
@@ -181,7 +181,7 @@ export function StoryOverlay() {
         onClick={(e) => {
           e.stopPropagation();
           // Пропуск не пропускает выбор: сразу к нему.
-          if (scene.choice && !pick && !req.replay && extra.length === 0) {
+          if (scene.choice && !pick && extra.length === 0) {
             setI(Math.max(0, lines.length - 1));
             setShown(Number.MAX_SAFE_INTEGER);
             setChoosing(true);

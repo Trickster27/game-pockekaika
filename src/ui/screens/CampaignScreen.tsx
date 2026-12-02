@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
-import { chronicle } from '@/state/story';
-import { useMemo, useState } from 'react';
+import { chronicle, missedChoice } from '@/state/story';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CHAPTERS,
   PATH_THRESHOLD,
@@ -71,6 +71,16 @@ export default function CampaignScreen() {
   const tp = teamPower(save);
 
   const locale = useI18n((s) => s.locale);
+  // Пропущенный выбор после босса главы — показать снова (без него не откроется тропа главы).
+  const playStory = useGame((s) => s.playStory);
+  const storyOpen = useGame((s) => !!s.story);
+  const picks = Object.keys(save.story.picks).length;
+  useEffect(() => {
+    if (storyOpen) return;
+    const m = missedChoice();
+    if (m) playStory({ id: m.id });
+  }, [picks, storyOpen, playStory]);
+
   const pickChapter = (n: number) => {
     setChapter(n);
     const first = CHAPTERS[n - 1]!.stages;

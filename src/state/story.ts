@@ -26,6 +26,25 @@ export function storyAfterStage(stageId: string) {
   if (s && unseen(s.id)) useGame.getState().playStory({ id: s.id });
 }
 
+/**
+ * Пропущенная развязка с выбором: босс главы побеждён, а выбор так и не сделан (сцену затёрла другая
+ * или игрок вышел из игры). Без выбора не открывается тропа главы — показываем такую сцену снова.
+ */
+export function missedChoice(): StoryScene | null {
+  const save = useGame.getState().save;
+  if (!save) return null;
+  return (
+    STORY.find(
+      (s) =>
+        s.trigger === 'outro' &&
+        !!s.choice &&
+        !save.story.picks[s.id] &&
+        (save.campaign.stars[s.stage] ?? 0) > 0 &&
+        !stageById(s.stage)?.branch,
+    ) ?? null
+  );
+}
+
 export function markStorySeen(id: string) {
   useGame.getState().updateSave((s) => {
     if (!s.story.seen.includes(id)) s.story.seen.push(id);
