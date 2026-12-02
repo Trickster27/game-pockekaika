@@ -1,5 +1,6 @@
 import {
   ALL_STAGES,
+  BRANCH_STAGES,
   CHAPTERS,
   CLAN_BOSSES,
   CLAN_BOSS_SKILLS,
@@ -26,7 +27,7 @@ const GROUPS: Record<string, readonly Obj[]> = {
   enemy: [...ENEMIES, ...CLAN_BOSSES] as unknown as Obj[],
   skill: [...SKILLS, ...CLAN_BOSS_SKILLS] as unknown as Obj[],
   chapter: CHAPTERS as unknown as Obj[],
-  stage: ALL_STAGES as unknown as Obj[],
+  stage: [...ALL_STAGES, ...BRANCH_STAGES] as unknown as Obj[],
   dungeon: DUNGEONS as unknown as Obj[],
   set: SETS as unknown as Obj[],
   scroll: SCROLLS as unknown as Obj[],

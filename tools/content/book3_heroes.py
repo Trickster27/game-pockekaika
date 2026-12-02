@@ -52,10 +52,10 @@ hero('yagna', 'Ягна', 'Yagna', 'Болотная ведьма', 'Witch of th
      'Жила в топях задолго до гнили и знает каждую травинку. Говорит, что яд и лекарство — одна трава, всё дело в дозе.',
      'She lived in the marshes long before the rot and knows every blade of grass. She says poison and cure are the same herb — it is all in the dose.',
      pv('healBoost', ['Знахарка', 'Лечение сильнее на 20%.'], ['Herbalist', 'Healing is 20% stronger.'], value=0.2),
-     [sk('yag_dart', 'Шип болиголова', 'Hemlock Thorn', 'Удар; отравляет.', 'A strike; poisons.', 0, 'enemy', 'poison', D(1.1), S('poison', 2, 0.5)),
+     [sk('yag_dart', 'Шип болиголова', 'Hemlock Thorn', 'Удар; может отравить.', 'A strike; may poison.', 0, 'enemy', 'poison', D(1.0), S('poison', 2, 0.2)),
       sk('yag_brew', 'Болотный отвар', 'Marsh Brew', 'Лечит союзников и даёт регенерацию.', 'Heals allies and gives regeneration.', 3, 'none', 'heal', H(0.18, to=AA), S('regen', 2, to=AA)),
-      sk('yag_three', 'Три травы', 'Three Herbs', 'Очищает и лечит союзников, травит врагов.', 'Cleanses and heals allies, poisons the foes.', 4, 'none', 'heal',
-         CL(to=AA), H(0.15, to=AA), S('poison', 2, 0.6, to=AE))])
+      sk('yag_three', 'Три травы', 'Three Herbs', 'Очищает и лечит союзников, может отравить врагов.', 'Cleanses and heals allies, may poison the foes.', 5, 'none', 'heal',
+         CL(to=AA), H(0.15, to=AA), S('poison', 2, 0.25, to=AE))])
 
 hero('freya', 'Фрея', 'Freya', 'Мастер шестерён', 'Mistress of Gears', 'forge', 'stone', 'legendary', 'support',
      {'spd': 8, 'acc': 20},
@@ -111,7 +111,7 @@ hero('kain', 'Каин', 'Kain', 'Пустотный клинок', 'Void Blade'
      'A former courtier of the Void Court whom the void spat out — too bitter to swallow. Now he cuts down those who once ate him.',
      pv('lifesteal', ['Голод клинка', 'Атаки лечат на 15% нанесённого урона.'], ['Hungry Blade', 'Attacks heal for 15% of damage dealt.'], value=0.15),
      [sk('kn_slash', 'Пустой разрез', 'Hollow Cut', 'Удар с вампиризмом.', 'A strike with lifesteal.', 0, 'enemy', 'slash', D(1.9, lifesteal=0.15)),
-      sk('kn_devour', 'Пожрать свет', 'Devour Light', 'Снимает усиления и бьёт.', 'Strips buffs and strikes.', 3, 'enemy', 'slash', DP(), D(1.8)),
+      sk('kn_devour', 'Пожрать свет', 'Devour Light', 'Пустота проходит сквозь врагов: снимает с них усиления и ранит всех.', 'The void passes through the foes: strips their buffs and wounds them all.', 3, 'none', 'slash', DP(to=AE), D(1.05, to=AE)),
       sk('kn_inside', 'Пустота внутри', 'The Void Within', 'Огромный удар: сильнее по ослабленным, казнит раненых.', 'A huge blow: stronger on the debuffed, executes the wounded.', 4, 'enemy', 'slash',
          D(2.9, perDebuff=0.12, execute=0.4))])
 

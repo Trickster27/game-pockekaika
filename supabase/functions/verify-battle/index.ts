@@ -407,18 +407,18 @@ var t = [
 	{
 		id: "yag_dart",
 		name: "Шип болиголова",
-		desc: "Удар; отравляет.",
+		desc: "Удар; может отравить.",
 		cooldown: 0,
 		target: "enemy",
 		fx: "poison",
 		effects: [{
 			kind: "damage",
-			mult: 1.1
+			mult: 1
 		}, {
 			kind: "status",
 			status: "poison",
 			turns: 2,
-			chance: .5
+			chance: .2
 		}]
 	},
 	{
@@ -442,8 +442,8 @@ var t = [
 	{
 		id: "yag_three",
 		name: "Три травы",
-		desc: "Очищает и лечит союзников, травит врагов.",
-		cooldown: 4,
+		desc: "Очищает и лечит союзников, может отравить врагов.",
+		cooldown: 5,
 		target: "none",
 		fx: "heal",
 		effects: [
@@ -461,7 +461,7 @@ var t = [
 				to: "allEnemies",
 				status: "poison",
 				turns: 2,
-				chance: .6
+				chance: .25
 			}
 		]
 	},
@@ -761,13 +761,17 @@ var t = [
 	{
 		id: "kn_devour",
 		name: "Пожрать свет",
-		desc: "Снимает усиления и бьёт.",
+		desc: "Пустота проходит сквозь врагов: снимает с них усиления и ранит всех.",
 		cooldown: 3,
-		target: "enemy",
+		target: "none",
 		fx: "slash",
-		effects: [{ kind: "dispel" }, {
+		effects: [{
+			kind: "dispel",
+			to: "allEnemies"
+		}, {
 			kind: "damage",
-			mult: 1.8
+			mult: 1.05,
+			to: "allEnemies"
 		}]
 	},
 	{

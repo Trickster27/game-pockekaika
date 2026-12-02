@@ -21,7 +21,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 368 тестов, ~4 с
+npx vitest run         # 375 тестов, ~4 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 

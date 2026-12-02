@@ -45,8 +45,9 @@
   font: 700 11px/18px var(--body);
 }
 .cx-chance {
+  /* В верхнем углу под уровнем: внизу карточки он закрывал имя героя. */
   position: absolute;
-  bottom: 24px;
+  top: 28px;
   right: 4px;
   padding: 0 4px;
   border-radius: 6px;

@@ -51,6 +51,9 @@
   border-color: var(--gold);
   background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 14%, var(--panel)), var(--panel));
 }
+.floor .helper-btn {
+  grid-column: 1 / -1;
+}
 .floor.is-done {
   opacity: 0.6;
 }
@@ -262,6 +265,10 @@
 }
 .tower-affix b {
   color: #ffd0c8;
+  /* .tower-hero b — крупный номер этажа; описание особенности остаётся строкой текста. */
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
 }
 .tower-ms {
   display: grid;

@@ -129,4 +129,46 @@ describe('Книги III–IV: главы 9–18', () => {
       expect(h.pool === undefined || h.pool === 'gold', id).toBe(true);
     }
   });
+
+  it('вся цепочка: выбор после босса → тропа → искупленный герой (главы 9, 10, 13, 15)', async () => {
+    const { applyStageResult, isBranchOpen, isStageUnlocked } = await import('@/game');
+    const { createNewSave } = await import('@/save/schema');
+    const win = { winner: 'ally', stars: 3 } as import('@/core/battle').BattleResult;
+    for (const [ch, flag, br, hero] of [
+      [9, 'c9.warm', 'b9d', 'morana_dawn'],
+      [10, 'c10.forgive', 'b10d', 'orvin_dawn'],
+      [13, 'c13.lift', 'b13d', 'irel_dawn'],
+      [15, 'c15.dream', 'b15d', 'ignar_dawn'],
+    ] as const) {
+      const s = createNewSave(1_800_000_000_000);
+      for (let c = 1; c <= ch; c++) for (let i = 1; i <= 10; i++) s.campaign.stars[`${c}-${i}`] = 3;
+      const b = BRANCHES.find((x) => x.id === br)!;
+      expect(isBranchOpen(s, b)).toBe(false);
+      s.story.flags.push(flag);
+      expect(isBranchOpen(s, b)).toBe(true);
+      // Вторая тропа главы закрыта навсегда.
+      expect(isStageUnlocked(s, `b${ch}e-1`)).toBe(false);
+      applyStageResult(s, `${br}-1`, win);
+      applyStageResult(s, `${br}-2`, win);
+      const r = applyStageResult(s, `${br}-3`, win);
+      expect(r.branch?.heroUid, br).toBeTruthy();
+      expect(s.heroes.filter((h) => h.heroId === hero)).toHaveLength(1);
+    }
+  });
+
+  it('финал: после босса 18-й главы открывается выбранная концовка, вторая — нет', async () => {
+    const { isBranchOpen, isStageUnlocked } = await import('@/game');
+    const { createNewSave } = await import('@/save/schema');
+    const s = createNewSave(1_800_000_000_000);
+    for (let c = 1; c <= 18; c++) for (let i = 1; i <= 10; i++) s.campaign.stars[`${c}-${i}`] = 3;
+    s.story.flags.push('c18.newsun');
+    expect(
+      isBranchOpen(
+        s,
+        BRANCHES.find((x) => x.id === 'b18d')!,
+      ),
+    ).toBe(true);
+    expect(isStageUnlocked(s, 'b18d-1')).toBe(true);
+    expect(isStageUnlocked(s, 'b18e-1')).toBe(false);
+  });
 });

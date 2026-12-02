@@ -271,13 +271,13 @@ export const HERO_SKILLS_B3: SkillDef[] = [
   {
     id: 'yag_dart',
     name: 'Шип болиголова',
-    desc: 'Удар; отравляет.',
+    desc: 'Удар; может отравить.',
     cooldown: 0,
     target: 'enemy',
     fx: 'poison',
     effects: [
-      { kind: 'damage', mult: 1.1 },
-      { kind: 'status', status: 'poison', turns: 2, chance: 0.5 },
+      { kind: 'damage', mult: 1.0 },
+      { kind: 'status', status: 'poison', turns: 2, chance: 0.2 },
     ],
   },
   {
@@ -295,14 +295,14 @@ export const HERO_SKILLS_B3: SkillDef[] = [
   {
     id: 'yag_three',
     name: 'Три травы',
-    desc: 'Очищает и лечит союзников, травит врагов.',
-    cooldown: 4,
+    desc: 'Очищает и лечит союзников, может отравить врагов.',
+    cooldown: 5,
     target: 'none',
     fx: 'heal',
     effects: [
       { kind: 'cleanse', to: 'allAllies' },
       { kind: 'heal', to: 'allAllies', pct: 0.15 },
-      { kind: 'status', to: 'allEnemies', status: 'poison', turns: 2, chance: 0.6 },
+      { kind: 'status', to: 'allEnemies', status: 'poison', turns: 2, chance: 0.25 },
     ],
   },
   {
@@ -489,11 +489,14 @@ export const HERO_SKILLS_B3: SkillDef[] = [
   {
     id: 'kn_devour',
     name: 'Пожрать свет',
-    desc: 'Снимает усиления и бьёт.',
+    desc: 'Пустота проходит сквозь врагов: снимает с них усиления и ранит всех.',
     cooldown: 3,
-    target: 'enemy',
+    target: 'none',
     fx: 'slash',
-    effects: [{ kind: 'dispel' }, { kind: 'damage', mult: 1.8 }],
+    effects: [
+      { kind: 'dispel', to: 'allEnemies' },
+      { kind: 'damage', mult: 1.05, to: 'allEnemies' },
+    ],
   },
   {
     id: 'kn_inside',

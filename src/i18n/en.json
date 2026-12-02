@@ -1241,7 +1241,7 @@
   "depth": {
     "lv": "lv. {n}/{max}",
     "power": "power +{n}%",
-    "upgrade": "Upgrade: {books} books · {gold} gold",
+    "upgrade": "Upgrade: skill books ×{books} · {gold} gold",
     "cdNote": "cooldown −1",
     "skillUp": "Skill upgraded to level {n}",
     "talents": "Talents",

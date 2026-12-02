@@ -28,9 +28,43 @@ function lookup(tree: Tree | undefined, key: string): string | undefined {
   return typeof cur === 'string' ? cur : undefined;
 }
 
+/** Английское единственное число после «1»: «1 heroes» → «1 hero». */
+const EN_SINGULAR: Record<string, string> = {
+  heroes: 'hero',
+  shards: 'shard',
+  coins: 'coin',
+  times: 'time',
+  battles: 'battle',
+  wins: 'win',
+  points: 'point',
+  trophies: 'trophy',
+  expeditions: 'expedition',
+  steps: 'step',
+  days: 'day',
+  attacks: 'attack',
+  zones: 'zone',
+  tomes: 'tome',
+  books: 'book',
+  floors: 'floor',
+  stars: 'star',
+  turns: 'turn',
+  hours: 'hour',
+  minutes: 'minute',
+  members: 'member',
+  items: 'item',
+  scrolls: 'scroll',
+  summons: 'summon',
+  levels: 'level',
+};
+const EN_ONE = new RegExp(`(^|[^\\d.,])1 (${Object.keys(EN_SINGULAR).join('|')})\\b`, 'g');
+
 export function translate(locale: LocaleId, key: string, params?: Record<string, string | number>): string {
   const raw = lookup(DICTS[locale], key) ?? lookup(DICTS.ru, key) ?? key;
-  return params ? raw.replace(/\{(\w+)\}/g, (_, p: string) => String(params[p] ?? `{${p}}`)) : raw;
+  if (!params) return raw;
+  const out = raw.replace(/\{(\w+)\}/g, (_, p: string) => String(params[p] ?? `{${p}}`));
+  return locale === 'en'
+    ? out.replace(EN_ONE, (_, pre: string, w: string) => `${pre}1 ${EN_SINGULAR[w]}`)
+    : out;
 }
 
 interface I18nState {

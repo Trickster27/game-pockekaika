@@ -55,3 +55,36 @@ describe('английский язык', () => {
     expect(SLOT_NAME.weapon).toBe(slot);
   });
 });
+
+describe('английское число', () => {
+  it('после единицы — единственное число, после 21 и 11 — нет', async () => {
+    const { translate } = await import('@/i18n');
+    expect(translate('en', 'depth.upgrade', { books: 1, gold: '5,000' })).toBe(
+      'Upgrade: skill books ×1 · 5,000 gold',
+    );
+    expect(translate('en', 'events.mission.summon', { n: 1 })).toBe('Summon 1 hero');
+    expect(translate('en', 'events.mission.summon', { n: 21 })).toBe('Summon 21 heroes');
+    expect(translate('en', 'events.mission.summon', { n: 11 })).toBe('Summon 11 heroes');
+    expect(translate('ru', 'events.mission.summon', { n: 1 })).not.toContain('hero');
+  });
+
+  it('у всего контента (герои, враги, навыки, главы, этапы и тропы) есть английский текст', async () => {
+    const { ALL_STAGES, BRANCH_STAGES, CHAPTERS, ENEMIES, HEROES, SKILLS } = await import('@/content');
+    const en = (await import('@/content/en.json')).default as Record<string, string>;
+    const miss: string[] = [];
+    const need = (k: string, v: unknown) => typeof v === 'string' && !en[k] && miss.push(k);
+    for (const h of HEROES)
+      for (const f of ['name', 'title', 'lore'] as const) need(`hero.${h.id}.${f}`, h[f]);
+    for (const e of ENEMIES) need(`enemy.${e.id}.name`, e.name);
+    for (const s of SKILLS) {
+      need(`skill.${s.id}.name`, s.name);
+      need(`skill.${s.id}.desc`, s.desc);
+    }
+    for (const c of CHAPTERS) {
+      need(`chapter.${c.id}.name`, c.name);
+      need(`chapter.${c.id}.desc`, c.desc);
+    }
+    for (const s of [...ALL_STAGES, ...BRANCH_STAGES]) need(`stage.${s.id}.name`, s.name);
+    expect(miss).toEqual([]);
+  });
+});
