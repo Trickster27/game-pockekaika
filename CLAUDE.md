@@ -134,7 +134,10 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
   отпечаток исходников (`tools/edge/inputs.json`, `fingerprint.mjs`), тест `tests/edge.test.ts` падает, если функция устарела;
   сейв новее функции она читает без миграции, сбой функции клиент показывает как `server_error`.
   Служебный ключ функция берёт так: секрет `KAELMOR_SERVICE_KEY` (владелец задаёт сам в Edge Functions → Secrets) →
-  `SUPABASE_SECRET_KEYS` (новые ключи sb_secret) → старый `SUPABASE_SERVICE_ROLE_KEY`. С неверным ключом арена давала `no_save`. Выключатель — `game_config.verify_battles`. Подозрительные сейвы — `save_flags`, `_suspect()`.
+  `SUPABASE_SECRET_KEYS` (новые ключи sb_secret) → старый `SUPABASE_SERVICE_ROLE_KEY`. **Таблицам, созданным через SQL,
+  Supabase не выдаёт прав даже service_role** — `0010_service_grants.sql` даёт ей чтение saves/pvp_battles/player_stats/
+  clan_attempts/war_attempts (без него функция получала `permission denied` и проверка боёв не работала с самого начала).
+  Новые таблицы, которые читает функция, — сразу `grant select … to service_role`. Выключатель — `game_config.verify_battles`. Подозрительные сейвы — `save_flags`, `_suspect()`.
 - **Постепенное открытие разделов** (`game/features.ts`): уровень игрока открывает тренировку (3), подземелья (4),
   экспедиции (6), башню (8), арену (10), Архив (12), кланы (14), Святилище (16), рейд (20), Разлом (24); Реликварий —
   босс 1-й главы. `go()` в store не пускает в закрытый раздел; карточка «Открыто новое» — `FeatureUnlock`;
@@ -214,7 +217,7 @@ cd android && ./gradlew assembleDebug   # → app/build/outputs/apk/debug/app-de
   пробуждение/узы в защите арены, потолок силы 400 тыс., война кланов, **обнуление прогресса всех игроков**) владельцем
   **выполнен** (декабрь 2026). `0007_verify.sql` (проверка боёв, пометки сейвов) — генератор `tools/sql/gen0007.py`,
   отдан владельцу вместе с Edge Function. `0008_friend_help.sql` — помощь друзей. `0009_clan_news.sql` — новости клана (генератор `tools/sql/gen0009.py`).
-  0007–0009 владельцем **выполнены** (декабрь 2026). Edge Function развёрнута: имя в панели `verify-battle`,
+  0007–0009 владельцем **выполнены** (декабрь 2026). `0010_service_grants.sql` — отдан владельцу (декабрь 2026). Edge Function развёрнута: имя в панели `verify-battle`,
   но адрес (slug) — `dynamic-handler`; клиент берёт его из `VITE_VERIFY_FN` в `.env.production`. При повторном
   развёртывании — обновлять эту же функцию (Edit), а не создавать новую. Собирается `tools/sql/gen0006.py` — править генератор, не файл. SQL-сценарий войны — `supabase/tests/war_scenario.sql`. Локально SQL гонять через stdin
   (`su postgres -c "psql -d <db>" < file`): права на папку scratchpad сбрасываются.
