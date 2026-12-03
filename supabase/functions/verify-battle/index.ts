@@ -10020,12 +10020,12 @@ var x = y.map((e, t) => ({
 	stages: Array.from({ length: 10 }, (n, r) => b(e, t + 1, r + 1))
 }));
 x.flatMap((e) => e.stages);
-var ee = [];
-function te(e) {
-	for (let t of e) ee.some((e) => e.id === t.id) || ee.push(t);
+var S = [];
+function ee(e) {
+	for (let t of e) S.some((e) => e.id === t.id) || S.push(t);
 }
 // src/content/branches.ts
-var ne = [
+var te = [
 	{
 		id: "b7d",
 		chapter: 7,
@@ -10691,7 +10691,7 @@ var ne = [
 		boss: "devourer"
 	}
 ];
-function re(e) {
+function ne(e) {
 	let t = x[e.chapter - 1], n = t.stages.at(-1), r = n.waves.flat().find((e) => e.boss), i = [...new Set(t.stages.flatMap((e) => e.waves.flat()).filter((e) => !e.boss).map((e) => e.id))], a = new _(v(`branch:${e.id}`)), o = e.stageNames.map((t, o) => {
 		let s = e.chapter >= 16 ? -(e.chapter - 15) * 9 : 2, c = r.level + s + o * 2, l = [];
 		for (let t = 0; t < 3; t++) {
@@ -10782,10 +10782,10 @@ function re(e) {
 		stages: o
 	};
 }
-var S = ne.map(re);
-te(S.flatMap((e) => e.stages));
+var C = te.map(ne);
+ee(C.flatMap((e) => e.stages));
 // src/content/scrolls.ts
-var C = (e) => !e.pool, w = (e) => e.rarity !== "common", ie = [
+var w = (e) => !e.pool, re = (e) => e.rarity !== "common", ie = [
 	{
 		id: "basic",
 		material: "scroll",
@@ -10798,7 +10798,7 @@ var C = (e) => !e.pool, w = (e) => e.rarity !== "common", ie = [
 			epic: .07,
 			legendary: .005
 		},
-		pool: C,
+		pool: w,
 		pity: {
 			rarity: "legendary",
 			at: 200
@@ -10823,7 +10823,7 @@ var C = (e) => !e.pool, w = (e) => e.rarity !== "common", ie = [
 			epic: .08,
 			legendary: .005
 		},
-		pool: (e) => C(e) && w(e),
+		pool: (e) => w(e) && re(e),
 		pity: {
 			rarity: "legendary",
 			at: 180
@@ -10848,7 +10848,7 @@ var C = (e) => !e.pool, w = (e) => e.rarity !== "common", ie = [
 			epic: .1,
 			legendary: .015
 		},
-		pool: (e, t) => C(e) && w(e) && e.faction === t,
+		pool: (e, t) => w(e) && re(e) && e.faction === t,
 		pity: {
 			rarity: "legendary",
 			at: 100
@@ -10874,7 +10874,7 @@ var C = (e) => !e.pool, w = (e) => e.rarity !== "common", ie = [
 			epic: .11,
 			legendary: .015
 		},
-		pool: (e) => C(e) && w(e) && (e.element === "light" || e.element === "dark") || e.pool === "void",
+		pool: (e) => w(e) && re(e) && (e.element === "light" || e.element === "dark") || e.pool === "void",
 		pity: {
 			rarity: "legendary",
 			at: 90
@@ -10899,7 +10899,7 @@ var C = (e) => !e.pool, w = (e) => e.rarity !== "common", ie = [
 			legendary: .15,
 			mythic: .015
 		},
-		pool: (e) => C(e) && (e.rarity === "epic" || e.rarity === "legendary") || e.pool === "gold",
+		pool: (e) => w(e) && (e.rarity === "epic" || e.rarity === "legendary") || e.pool === "gold",
 		pity: {
 			rarity: "mythic",
 			at: 50
@@ -17583,7 +17583,7 @@ function Wt(e, t) {
 	}
 	if (n.kind === "branch") {
 		let t = n.path === "dawn" ? "dawn" : "ember";
-		return S.some((n) => n.path === t && n.stages.every((t) => Ht(e, t.id)));
+		return C.some((n) => n.path === t && n.stages.every((t) => Ht(e, t.id)));
 	}
 	return e.tower.floor >= n.floor;
 }
@@ -18097,10 +18097,10 @@ var sn = (e) => i.find((t) => t.id === e)?.rarity, G = (e, t) => new Set(e.heroe
 			1,
 			4,
 			9,
-			new Set(S.map((e) => e.chapter)).size
+			new Set(C.map((e) => e.chapter)).size
 		],
 		reward: (e) => ({ shards: 120 * (e + 1) }),
-		value: (e) => S.filter((t) => t.stages.every((t) => cn(e, t.id))).length
+		value: (e) => C.filter((t) => t.stages.every((t) => cn(e, t.id))).length
 	},
 	{
 		id: "storyHeroes",
@@ -19227,58 +19227,83 @@ var Fn = {
 Deno.serve(async (t) => {
 	if (t.method === "OPTIONS") return new Response("ok", { headers: Fn });
 	try {
-		let n = Deno.env.get("SUPABASE_URL"), r = Deno.env.get("SUPABASE_ANON_KEY"), i = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), a = t.headers.get("Authorization") ?? "", { data: o } = await e(n, r, { global: { headers: { Authorization: a } } }).auth.getUser(), s = o?.user;
-		if (!s) return $({ error: "auth" }, 401);
-		let c = e(n, i, { auth: { persistSession: !1 } }), l = await t.json(), u = String(l.kind), d = Number(l.id), f = Array.isArray(l.actions) ? l.actions.slice(0, 3e3) : [];
-		for (let e of f) if (!Array.isArray(e) || typeof e[0] != "number" || e[1] !== null && typeof e[1] != "string") return $({ error: "bad_actions" }, 400);
-		let p = {
-			damage: Math.max(0, Math.floor(Number(l.damage) || 0)),
-			won: l.won === !0,
-			actions: f,
-			surrendered: l.surrendered === !0
-		}, { data: m, error: h } = await c.from("saves").select("data").eq("user_id", s.id).single();
-		if (h || !m) return $({ error: "no_save" }, 400);
-		let g;
-		try {
-			g = En(m.data);
-		} catch {
-			g = m.data;
+		let n = Deno.env.get("SUPABASE_URL"), r = Deno.env.get("SUPABASE_ANON_KEY"), i = Deno.env.get("KAELMOR_SERVICE_KEY") || ((e) => {
+			try {
+				let t = JSON.parse(Deno.env.get(e) ?? "");
+				return typeof t == "object" && t ? t.default ?? Object.values(t)[0] : void 0;
+			} catch {
+				return;
+			}
+		})("SUPABASE_SECRET_KEYS") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), a = t.headers.get("Authorization") ?? "", o = e(n, r, { global: { headers: { Authorization: a } } }), { data: s } = await o.auth.getUser(), c = s?.user;
+		if (!c) return $({ error: "auth" }, 401);
+		let l = e(n, i, { auth: { persistSession: !1 } }), u = await t.json(), d = String(u.kind), f = Number(u.id), p = Array.isArray(u.actions) ? u.actions.slice(0, 3e3) : [];
+		for (let e of p) if (!Array.isArray(e) || typeof e[0] != "number" || e[1] !== null && typeof e[1] != "string") return $({ error: "bad_actions" }, 400);
+		let m = {
+			damage: Math.max(0, Math.floor(Number(u.damage) || 0)),
+			won: u.won === !0,
+			actions: p,
+			surrendered: u.surrendered === !0
+		}, { data: h, error: g } = await l.from("saves").select("data").eq("user_id", c.id).maybeSingle();
+		if (g || !h) {
+			let e = await o.from("saves").select("data").eq("user_id", c.id).maybeSingle();
+			if (e.data && (h = e.data), !h) return $({
+				error: "no_save",
+				detail: g?.message ?? e.error?.message ?? "нет строки"
+			}, 400);
 		}
-		let _ = Pn(g), v;
-		if (u === "boss") {
-			let { data: e } = await c.from("clan_attempts").select("user_id, boss_level, day, seed").eq("id", d).single();
-			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			v = _n(_, e.boss_level, e.day, Number(e.seed) >>> 0);
-		} else if (u === "war") {
-			let { data: e } = await c.from("war_attempts").select("user_id, zone, day, seed").eq("id", d).single();
-			if (!e || e.user_id !== s.id) return $({ error: "not_found" }, 400);
-			v = vn(_, e.zone, e.day, Number(e.seed) >>> 0);
-		} else if (u === "pvp") {
-			let { data: e } = await c.from("pvp_battles").select("attacker, defender, seed").eq("id", d).single();
-			if (!e || e.attacker !== s.id) return $({ error: "not_found" }, 400);
-			let { data: t } = await c.from("player_stats").select("team").eq("user_id", e.defender).single();
-			v = yn(_, t?.team ?? [], Number(e.seed) >>> 0);
+		let _;
+		try {
+			_ = En(h.data);
+		} catch {
+			_ = h.data;
+		}
+		let v = Pn(_), y;
+		if (d === "boss") {
+			let { data: e, error: t } = await l.from("clan_attempts").select("user_id, boss_level, day, seed").eq("id", f).maybeSingle();
+			if (!e || e.user_id !== c.id) return $({
+				error: "not_found",
+				detail: t?.message ?? "attempt"
+			}, 400);
+			y = _n(v, e.boss_level, e.day, Number(e.seed) >>> 0);
+		} else if (d === "war") {
+			let { data: e, error: t } = await l.from("war_attempts").select("user_id, zone, day, seed").eq("id", f).maybeSingle();
+			if (!e || e.user_id !== c.id) return $({
+				error: "not_found",
+				detail: t?.message ?? "attempt"
+			}, 400);
+			y = vn(v, e.zone, e.day, Number(e.seed) >>> 0);
+		} else if (d === "pvp") {
+			let { data: e, error: t } = await l.from("pvp_battles").select("attacker, defender, seed").eq("id", f).maybeSingle();
+			if (!e || e.attacker !== c.id) return $({
+				error: "not_found",
+				detail: t?.message ?? "battle"
+			}, 400);
+			let { data: n } = await l.from("player_stats").select("team").eq("user_id", e.defender).single();
+			y = yn(v, n?.team ?? [], Number(e.seed) >>> 0);
 		} else return $({ error: "bad_kind" }, 400);
-		let y = xn(v, p), { data: b, error: x } = await (u === "boss" ? c.rpc("boss_finish_srv", {
-			p_user: s.id,
-			p_attempt: d,
-			p_damage: y.damage
-		}) : u === "war" ? c.rpc("war_finish_srv", {
-			p_user: s.id,
-			p_attempt: d,
-			p_damage: y.damage,
-			p_win: y.won
-		}) : c.rpc("pvp_finish_srv", {
-			p_user: s.id,
-			p_battle: d,
-			p_won: y.won
+		let b = xn(y, m), { data: x, error: S } = await (d === "boss" ? l.rpc("boss_finish_srv", {
+			p_user: c.id,
+			p_attempt: f,
+			p_damage: b.damage
+		}) : d === "war" ? l.rpc("war_finish_srv", {
+			p_user: c.id,
+			p_attempt: f,
+			p_damage: b.damage,
+			p_win: b.won
+		}) : l.rpc("pvp_finish_srv", {
+			p_user: c.id,
+			p_battle: f,
+			p_won: b.won
 		}));
-		return x ? $({ error: x.message }, 400) : $({
-			outcome: b,
-			verified: y.ok,
-			reason: y.reason ?? null,
-			damage: y.damage,
-			won: y.won
+		return S ? $({
+			error: S.message,
+			detail: "rpc"
+		}, 400) : $({
+			outcome: x,
+			verified: b.ok,
+			reason: b.reason ?? null,
+			damage: b.damage,
+			won: b.won
 		});
 	} catch (e) {
 		return $({

@@ -588,7 +588,11 @@ export class SupabaseOnlineBackend implements OnlineBackend {
             'server_error',
             `${res.status} ${(j as { detail?: string } | null)?.detail ?? j?.error ?? ''}`.trim(),
           );
-        fail({ message: j.error });
+        const jd = j as { error: string; detail?: string };
+        // Ошибки SQL-функций (already, verify_required…) — как обычно; сбои чтения базы — с технической причиной.
+        if (jd.detail && (jd.detail !== 'rpc' || !SERVER_ERROR_CODES.includes(jd.error as OnlineErrorCode)))
+          throw new OnlineError('server_error', `${res.status} ${jd.error}: ${jd.detail}`);
+        fail({ message: jd.error });
       }
       return null;
     } catch (e) {
