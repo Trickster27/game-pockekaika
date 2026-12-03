@@ -88,7 +88,10 @@ export function errorText(e: unknown): string {
   if (e instanceof OnlineError) {
     const k = `online.err.${e.code}`;
     const t = tr(k);
-    return t === k ? e.message : t;
+    if (t === k) return e.message;
+    // Для сбоев сервера показываем и техническую причину: по ней видно, что именно сломалось.
+    const why = e.message && e.message !== e.code ? e.message.slice(0, 120) : '';
+    return (e.code === 'network' || e.code === 'server_error') && why ? `${t} (${why})` : t;
   }
   return e instanceof Error ? e.message : String(e);
 }
