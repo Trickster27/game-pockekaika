@@ -582,7 +582,10 @@ export class SupabaseOnlineBackend implements OnlineBackend {
         const res = error.context as Response;
         if (res.status === 404) return null;
         const j = (await res.json().catch(() => null)) as { error?: string } | null;
-        fail({ message: j?.error ?? 'server' });
+        // Сбой самой функции — не «нет связи»: так проще понять, что функцию пора пересобрать.
+        if (res.status >= 500 || !j?.error || j.error === 'server')
+          throw new OnlineError('server_error', j?.error);
+        fail({ message: j.error });
       }
       return null;
     } catch (e) {

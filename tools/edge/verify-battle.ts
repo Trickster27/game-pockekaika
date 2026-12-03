@@ -42,7 +42,15 @@ Deno.serve(async (req: Request) => {
 
     const { data: sv, error: se } = await admin.from('saves').select('data').eq('user_id', user.id).single();
     if (se || !sv) return json({ error: 'no_save' }, 400);
-    const save = normalizeSave(migrate(sv.data));
+    // Сейв из версии игры новее этой функции (функцию забыли пересобрать) не должен ронять проверку:
+    // берём то, что функция понимает, — отряд, снаряжение и бонусы читаются из знакомых полей.
+    let raw;
+    try {
+      raw = migrate(sv.data);
+    } catch {
+      raw = sv.data;
+    }
+    const save = normalizeSave(raw);
 
     let setup;
     if (kind === 'boss') {

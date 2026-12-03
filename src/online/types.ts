@@ -69,7 +69,8 @@ export type OnlineErrorCode =
   | 'helper_limit'
   | 'same_password'
   | 'weak_password'
-  | 'reauth';
+  | 'reauth'
+  | 'server_error';
 
 /** Коды, которые сервер присылает текстом исключения. */
 export const SERVER_ERROR_CODES: readonly OnlineErrorCode[] = [
@@ -95,6 +96,7 @@ export const SERVER_ERROR_CODES: readonly OnlineErrorCode[] = [
   'same_password',
   'weak_password',
   'reauth',
+  'server_error',
 ];
 
 export class OnlineError extends Error {

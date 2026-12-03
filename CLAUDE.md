@@ -22,7 +22,7 @@
 npm run build          # tsc -b + vite build — строже, чем tsc --noEmit; деплой падает именно на нём
 npx eslint src tests   # правила react-hooks: нельзя Date.now() в рендере — брать now из useNow()
 npx prettier --write src tests
-npx vitest run         # 381 тест, ~4 с
+npx vitest run         # 383 теста, ~4 с
 gh run list --limit 1  # статус деплоя после пуша
 ```
 
@@ -129,8 +129,10 @@ npx vite preview --outDir <scratch>/demo-dist --port 4174
   `bossSetup/warSetup/pvpSetup` (`game/verify.ts`) — одинаково на телефоне и в Edge Function `verify-battle`, которая
   переигрывает бой по ходам (`BattleResult.actions`, `replayBattle`) и вызывает `*_finish_srv` (миграция 0007).
   Исходник функции — `tools/edge/verify-battle.ts`, сборка — `node tools/edge/build.mjs` → `supabase/functions/verify-battle/index.ts`.
-  **После любых правок боя/контента функцию пересобрать и заново развернуть**, иначе честные бои будут резаться до
-  «авто-бой ×1,3». Выключатель — `game_config.verify_battles`. Подозрительные сейвы — `save_flags`, `_suspect()`.
+  **После любых правок боя/контента/сейва функцию пересобрать и заново развернуть**, иначе честные бои режутся до
+  «авто-бой ×1,3», а при новой версии сейва старая функция падала («Нет связи» на арене, декабрь 2026). Теперь в сборку вшит
+  отпечаток исходников (`tools/edge/inputs.json`, `fingerprint.mjs`), тест `tests/edge.test.ts` падает, если функция устарела;
+  сейв новее функции она читает без миграции, сбой функции клиент показывает как `server_error`. Выключатель — `game_config.verify_battles`. Подозрительные сейвы — `save_flags`, `_suspect()`.
 - **Постепенное открытие разделов** (`game/features.ts`): уровень игрока открывает тренировку (3), подземелья (4),
   экспедиции (6), башню (8), арену (10), Архив (12), кланы (14), Святилище (16), рейд (20), Разлом (24); Реликварий —
   босс 1-й главы. `go()` в store не пускает в закрытый раздел; карточка «Открыто новое» — `FeatureUnlock`;
