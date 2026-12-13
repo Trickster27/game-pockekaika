@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/philosopher/cyrillic-700.css';
 import '@fontsource/philosopher/latin-700.css';
@@ -12,7 +12,10 @@ import { App } from './ui/App';
 import { boot } from './state/boot';
 import { registerPwa } from './pwa';
 
-void boot();
+// Служебный просмотр 3D-моделей: /viewer или ?viewer (грузится отдельно, игра не запускается).
+const isViewer = /\/viewer\/?$/.test(location.pathname) || new URLSearchParams(location.search).has('viewer');
+
+if (!isViewer) void boot();
 
 // Демо-сборка: доступ к состоянию для автопроверок экранов (Playwright). В настоящей сборке нет.
 if (import.meta.env.MODE === 'demo') {
@@ -22,8 +25,16 @@ if (import.meta.env.MODE === 'demo') {
 }
 registerPwa();
 
+const ModelViewer = lazy(() => import('./ui/viewer/ModelViewer'));
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {isViewer ? (
+      <Suspense fallback={null}>
+        <ModelViewer />
+      </Suspense>
+    ) : (
+      <App />
+    )}
   </StrictMode>,
 );

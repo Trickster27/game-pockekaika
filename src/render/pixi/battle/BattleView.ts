@@ -29,6 +29,9 @@ import { SIGNATURE_FX, playSignature, type Kit } from './signatures';
 import { tr, useI18n } from '@/i18n';
 import { duoDef } from '@/content/duos';
 import { mechDef, type MechId } from '@/content/mechanics';
+import { loadCatalog, threeDisabled, type Catalog } from '@/render/three/catalog';
+import type { BattleStage3D, UnitState } from '@/render/three/battle3d';
+import type { ClipName } from '@/render/three/CharacterView';
 
 /** События, на которых заканчивается «пачка» последствий навыка или механики. */
 const STOP: string[] = ['turn', 'skill', 'duo', 'mech', 'wave', 'end', 'start'];
@@ -122,6 +125,8 @@ interface UnitView {
   bars: Graphics;
   icons: Container;
   label?: Text;
+  /** Боец нарисован 3D-моделью (2D-спрайт остаётся невидимым — для нажатий). */
+  m3d?: boolean;
 }
 
 interface Particle {
@@ -188,6 +193,14 @@ export class BattleView {
   private flashColor = '#ffffff';
   private amb = 0;
   private destroyed = false;
+  /** 3D-слой: фон главы и модели под прозрачным Pixi (создаётся, когда в бою есть хоть одна модель). */
+  private s3?: BattleStage3D;
+  private s3Loading?: Promise<void>;
+  private catalog: Catalog | null = null;
+  private bgCanvas?: HTMLCanvasElement;
+  private bgKey = '';
+  private states = new Map<string, UnitState>();
+  private host!: HTMLElement;
   private onVis = () => (document.hidden ? this.app.ticker.stop() : this.app.ticker.start());
 
   private constructor(private readonly opts: BattleViewOptions) {}
@@ -198,6 +211,9 @@ export class BattleView {
     await app.init({
       resizeTo: host,
       background: 0x15122a,
+      // Контекст с прозрачностью: под Pixi может встать 3D-слой (фон главы рисует свой спрайт, так что
+      // без 3D картинка та же). Флаг alpha контекста задаётся только при создании.
+      backgroundAlpha: 0,
       antialias: true,
       autoDensity: true,
       resolution: Math.min(2, window.devicePixelRatio || 1),
@@ -206,6 +222,7 @@ export class BattleView {
     app.ticker.maxFPS = 60;
     host.appendChild(app.canvas);
     v.app = app;
+    v.host = host;
     const bg = new Sprite(sceneTexture(opts.scene));
     v.bg = bg;
     v.world.addChild(bg, v.layerFxUnder, v.layerUnits, v.layerFx, v.layerUi);
@@ -227,6 +244,8 @@ export class BattleView {
     this.destroyed = true;
     document.removeEventListener('visibilitychange', this.onVis);
     for (const t of this.timers) t.res();
+    this.s3?.dispose();
+    this.bgCanvas?.remove();
     this.app.destroy({ removeView: true }, { children: true });
   }
 
@@ -263,6 +282,104 @@ export class BattleView {
     this.bg.width = tw * sb;
     this.bg.height = th * sb;
     this.bg.position.set(FIELD.width / 2 - (tw * sb) / 2, floor - th * sb);
+    if (this.s3) this.layout3d(w, h, k, wx, wy);
+  }
+
+  // ———————————————————— 3D-слой ————————————————————
+
+  /** Фон главы — на своём холсте под 3D (Pixi сверху прозрачный). Перерисовка только при смене размеров. */
+  private layout3d(w: number, h: number, k: number, wx: number, wy: number) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.s3!.layout(w, h, dpr, k, wx, wy);
+    const c = this.bgCanvas!;
+    const key = [w, h, k, wx, wy, dpr].map((n) => n.toFixed(2)).join();
+    if (key === this.bgKey) return;
+    this.bgKey = key;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    const src = this.bg.texture.source.resource as CanvasImageSource | undefined;
+    if (!ctx || !src) return;
+    ctx.fillStyle = '#15122a';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(
+      src,
+      (wx + this.bg.x * k) * dpr,
+      (wy + this.bg.y * k) * dpr,
+      this.bg.width * k * dpr,
+      this.bg.height * k * dpr,
+    );
+  }
+
+  /** Загрузить модели бойцов, у которых они есть; первый раз — собрать стопку холстов. */
+  private async load3d(units: BattleUnit[]) {
+    if (threeDisabled()) return;
+    this.catalog ??= await loadCatalog();
+    const cat = this.catalog;
+    const need = [...new Set(units.map((u) => u.art))].filter((a) => cat?.models[a]);
+    if (!cat || !need.length || this.destroyed) return;
+    if (!this.s3) {
+      this.s3Loading ??= (async () => {
+        const { BattleStage3D } = await import('@/render/three/battle3d');
+        if (this.destroyed) return;
+        const s3 = new BattleStage3D(Math.min(2, window.devicePixelRatio || 1));
+        const bg = document.createElement('canvas');
+        for (const c of [bg, s3.canvas])
+          Object.assign(c.style, {
+            position: 'absolute',
+            left: '0',
+            top: '0',
+            width: '100%',
+            height: '100%',
+            pointerEvents: 'none',
+          });
+        if (getComputedStyle(this.host).position === 'static') this.host.style.position = 'relative';
+        Object.assign(this.app.canvas.style, { position: 'relative', zIndex: '1' });
+        this.host.insertBefore(s3.canvas, this.app.canvas);
+        this.host.insertBefore(bg, s3.canvas);
+        this.app.renderer.background.alpha = 0;
+        this.bg.visible = false;
+        this.bgCanvas = bg;
+        this.s3 = s3;
+        this.layout();
+      })();
+      await this.s3Loading;
+    }
+    if (this.s3) await this.s3.preload(need.map((a) => [a, cat.models[a]!]));
+  }
+
+  /** Поставить 3D-модель вместо 2D-спрайта (если модель есть и загружена). */
+  private async attach3d(v: UnitView, u: BattleUnit) {
+    const meta = this.catalog?.models[u.art];
+    if (!this.s3 || !meta) return;
+    const m = skinPixiMatrix(u.skin);
+    const skin = m ? [m[0]!, m[1]!, m[2]!, m[5]!, m[6]!, m[7]!, m[10]!, m[11]!, m[12]!] : undefined;
+    const unit = await this.s3.add(v.uid, u.art, meta, u.side, v.x, v.top, skin);
+    if (!unit || this.destroyed || !this.views.has(v.uid)) {
+      if (unit) this.s3.remove(v.uid);
+      return;
+    }
+    v.m3d = true;
+    v.shadow.visible = false;
+    const body = v.root.children[3] as Container;
+    for (const c of body.children) if (c !== v.sprite) c.visible = false;
+    v.sprite.alpha = 0;
+  }
+
+  /** Клип 3D-модели (если боец в 3D); target — к кому повернуться. */
+  private act3d(v: UnitView, clip: ClipName, target?: UnitView) {
+    if (!v.m3d || !this.s3) return;
+    this.s3.act(
+      v.uid,
+      clip,
+      target ? { x: v.x, y: v.y } : undefined,
+      target ? { x: target.x, y: target.y } : undefined,
+    );
+  }
+
+  /** Победа: живые бойцы стороны празднуют (3D — клип victory). */
+  celebrate(side: 'ally' | 'enemy') {
+    for (const v of this.views.values()) if (v.side === side && v.alive) this.act3d(v, 'victory');
   }
 
   // ———————————————————— время ————————————————————
@@ -303,20 +420,23 @@ export class BattleView {
 
   /** Создаёт виды для всех бойцов боя (союзники + текущая волна). */
   async setUnits(units: BattleUnit[]) {
-    await this.loadArt(units.map((u) => u.art));
+    await Promise.all([this.loadArt(units.map((u) => u.art)), this.load3d(units)]);
     for (const v of [...this.views.values()]) this.removeView(v);
     const allies = units.filter((u) => u.side === 'ally');
     const enemies = units.filter((u) => u.side === 'enemy');
-    allies.forEach((u, i) => this.addView(u, ALLY_POS[Math.min(i, 4)]!));
-    this.placeEnemies(enemies);
+    const added = allies.map((u, i) => [this.addView(u, ALLY_POS[Math.min(i, 4)]!), u] as const);
+    added.push(...this.placeEnemies(enemies));
+    await Promise.all(added.map(([v, u]) => this.attach3d(v, u)));
   }
 
   private placeEnemies(enemies: BattleUnit[]) {
     const layout = ENEMY_LAYOUT[Math.min(5, enemies.length)]!;
-    enemies.forEach((u, i) => this.addView(u, EP[layout[i] ?? 'bc']!));
+    return enemies.map((u, i) => [this.addView(u, EP[layout[i] ?? 'bc']!), u] as const);
   }
 
   private removeView(v: UnitView) {
+    this.s3?.remove(v.uid);
+    this.states.delete(v.uid);
     v.root.destroy({ children: true });
     v.bars.destroy();
     v.icons.destroy({ children: true });
@@ -648,11 +768,12 @@ export class BattleView {
           const old = [...this.views.values()].filter((v) => v.side === 'enemy');
           for (const v of old) this.removeView(v);
           const fresh = e.spawned.map((uid) => battle.unit(uid)).filter((u): u is BattleUnit => !!u);
-          await this.loadArt(fresh.map((u) => u.art));
-          this.placeEnemies(fresh);
+          await Promise.all([this.loadArt(fresh.map((u) => u.art)), this.load3d(fresh)]);
+          await Promise.all(this.placeEnemies(fresh).map(([v, u]) => this.attach3d(v, u)));
           for (const uid of e.spawned) {
             const v = this.views.get(uid);
             if (!v) continue;
+            this.act3d(v, 'spawn');
             v.alpha = 0;
             v.pulse = 0.5;
             void this.tween((x) => (v.alpha = x), 0, 1, 350);
@@ -676,6 +797,11 @@ export class BattleView {
           i++;
           break;
         }
+        case 'end':
+          // 3D: победители празднуют (клип victory держит последнюю позу)
+          if (e.winner !== 'draw') this.celebrate(e.winner);
+          i++;
+          break;
         default:
           i++;
       }
@@ -838,6 +964,7 @@ export class BattleView {
       switch (e.t) {
         case 'damage': {
           v.flash = 1;
+          if (e.hp > 0) this.act3d(v, e.crit ? 'hit_crit' : 'hit');
           const dir = v.side === 'enemy' ? -1 : 1;
           v.oy += dir * 7;
           v.hit = e.crit ? 1.4 : 1;
@@ -951,6 +1078,8 @@ export class BattleView {
     const d = Math.hypot(dx, dy) || 1;
     const f = Math.max(0, (d - 52) / d);
     const dir = dx >= 0 ? 1 : -1;
+    // 3D: удар клипа attack приходится на 0,29 с — ровно когда рывок 120 + 170 мс доходит до цели
+    this.act3d(actor, 'attack', target);
     await this.tween((x) => (actor.lean = x), 0, -0.18 * dir, 120, easeOut);
     for (let i = 0; i < 4; i++) setTimeoutGame(this, 30 * i, () => this.ghost(actor, color));
     void this.tween((x) => (actor.lean = x), -0.18 * dir, 0.12 * dir, 170, easeIn);
@@ -977,7 +1106,9 @@ export class BattleView {
     arc: number,
     kind: 'arrow' | 'orb',
   ) {
-    void this.tween((x) => (actor.pulse = x), 1, 1.07, 200);
+    // 3D: выпуск attack_ranged на 0,22 с — как у вылета снаряда
+    this.act3d(actor, 'attack_ranged', foes[0]);
+    void this.tween((x) => (actor.pulse = x), actor.m3d ? 1 : 1.07, actor.m3d ? 1 : 1.07, 200);
     // Прицелиться: рука с луком/посохом вытягивается вперёд, после выстрела — отдача.
     void this.tween((x) => (actor.aim = x), 0, 1, 200, easeOut);
     setTimeoutGame(this, 220, () => {
@@ -1010,6 +1141,10 @@ export class BattleView {
 
   /** Где сейчас рука/оружие персонажа на экране (с учётом позы). Без рига — над центром. */
   private handPos(v: UnitView): { x: number; y: number } {
+    if (v.m3d) {
+      const h = this.s3?.hand(v.uid);
+      if (h) return h;
+    }
     if (!v.hand) return { x: v.x + v.ox, y: v.y + v.oy - v.top * 0.6 };
     let [hx, hy] = v.hand;
     const w = v.rig?.find((r) => r.part.role === 'weapon');
@@ -1026,6 +1161,7 @@ export class BattleView {
 
   /** Поза заклинания: рука с оружием/посохом поднимается, у руки вспыхивает свет, под ногами — круг. */
   private castPose(actor: UnitView, color: string, hold = 340) {
+    this.act3d(actor, 'skill');
     void this.tween((x) => (actor.cast = x), actor.cast, 1, 220, easeOut).then(() =>
       setTimeoutGame(this, hold, () => void this.tween((x) => (actor.cast = x), 1, 0, 260, easeInOut)),
     );
@@ -1074,6 +1210,8 @@ export class BattleView {
 
   private async charge(actor: UnitView, colors: string[]) {
     this.castPose(actor, colors[0]!);
+    // 3D: ульта (пик 0,42 с) поверх позы каста
+    this.act3d(actor, 'ult');
     void this.tween((x) => (actor.pulse = x), 1, 1.1, 330);
     void this.tween((x) => (actor.oy = x), actor.oy, -10, 300, easeOut).then(() =>
       this.tween((x) => (actor.oy = x), -10, 0, 260, easeInOut),
@@ -1612,6 +1750,7 @@ export class BattleView {
 
   /** Павший встаёт: столп света, части возвращаются на место. */
   private reviveView(v: UnitView, hp: number) {
+    this.act3d(v, 'revive');
     v.alive = true;
     v.dying = 0;
     v.hp = hp;
@@ -1650,13 +1789,17 @@ export class BattleView {
     v.statuses = [];
     v.shield = 0;
     v.flash = 1;
-    if (v.rig) {
+    if (v.m3d) {
+      // 3D: клип смерти (0,85 с), тело лежит ещё полсекунды и тает
+      this.act3d(v, 'death');
+      setTimeoutGame(this, 1300, () => void this.tween((x) => (v.alpha = x), v.alpha, 0, 400, easeIn));
+    } else if (v.rig) {
       // «Живой» персонаж распадается на части: каждая отлетает по-своему и гаснет.
       for (const r of v.rig) r.fall = { vx: rand(-40, 40), vy: rand(-50, -10), vr: rand(-1.6, 1.6) };
       void this.tween((x) => (v.dying = x), 0, 1, 850, easeOut).then(() => (v.alpha = 0));
     } else setTimeoutGame(this, 60, () => void this.tween((x) => (v.alpha = x), 1, 0, 90, easeIn));
     const colors = [ELEMENT_COLOR[v.element], '#3b2d55', '#cfc8e2', '#2c2440', '#ffffff'];
-    for (let i = 0; i < (v.rig ? 14 : 30); i++) {
+    for (let i = 0; i < (v.m3d ? 6 : v.rig ? 14 : 30); i++) {
       const r = rand(4, 10);
       const g = new Graphics()
         .poly([rand(-r, r), rand(-r, r), rand(-r, r), rand(-r, r), rand(-r, r), rand(-r, r)])
@@ -1911,6 +2054,24 @@ export class BattleView {
     this.layout();
     this.world.x += sx * this.world.scale.x;
     this.world.y += sy * this.world.scale.y;
+    if (this.s3) {
+      // тряска экрана — сдвигом холстов (как у Pixi-мира)
+      const tf = sx || sy ? `translate(${sx * this.world.scale.x}px, ${sy * this.world.scale.y}px)` : '';
+      this.s3.canvas.style.transform = tf;
+      this.bgCanvas!.style.transform = tf;
+      for (const v of this.views.values()) {
+        if (!v.m3d) continue;
+        let st = this.states.get(v.uid);
+        if (!st) this.states.set(v.uid, (st = { x: 0, y: 0, pulse: 1, alpha: 1, flash: 0, stunned: false }));
+        st.x = v.x + v.ox;
+        st.y = v.y + v.oy;
+        st.pulse = v.pulse;
+        st.alpha = v.alpha;
+        st.flash = v.flash;
+        st.stunned = v.alive && v.statuses.includes('stun');
+      }
+      this.s3.frame(dt, this.states);
+    }
     this.flashA = Math.max(0, this.flashA - dt * 0.0011);
     this.flashG.clear();
     if (this.flashA > 0.005)
