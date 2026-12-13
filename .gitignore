@@ -20,3 +20,8 @@ ios/App/App/capacitor.config.json
 ios/App/Pods
 ios/App/build
 ios/DerivedData
+
+# 3D: исходники .blend собираются скриптами art/blender (флаг --save-blend), окружение bpy
+art/source/*.blend
+.venv-bpy
+__pycache__
