@@ -33,7 +33,7 @@ BUILDS = {
     'normal': dict(sh=0.13, hip=0.06, leg=1.00, head=1.00, girth=1.00),
     'slim': dict(sh=0.115, hip=0.055, leg=1.04, head=0.98, girth=0.88),
     'heavy': dict(sh=0.165, hip=0.075, leg=0.94, head=0.95, girth=1.30),
-    'dwarf': dict(sh=0.17, hip=0.08, leg=0.62, head=1.15, girth=1.35),
+    'dwarf': dict(sh=0.20, hip=0.095, leg=0.58, head=1.2, girth=1.6),  # коренастый: плечи как дверь
     'small': dict(sh=0.12, hip=0.06, leg=0.80, head=1.30, girth=1.00),  # бесёнок, гоблин, ребёнок
 }
 
@@ -74,17 +74,35 @@ class Humanoid:
             j[f'shoulder_{side}'] = P(sx * sh, 0, shoulder_z)
             j[f'elbow_{side}'] = P(sx * (sh + 0.03 * H), 0.01 * H, shoulder_z - arm)
             j[f'wrist_{side}'] = P(sx * (sh + 0.045 * H), -0.015 * H, shoulder_z - arm - fore)
-            j[f'hand_end_{side}'] = P(sx * (sh + 0.05 * H), -0.02 * H, shoulder_z - arm - fore - 0.055 * s)
+            j[f'hand_end_{side}'] = P(sx * (sh + 0.05 * H), -0.02 * H, shoulder_z - arm - fore - 0.06 * H)
             j[f'hip_{side}'] = P(sx * hip, 0, hz - 0.02 * s)
             j[f'knee_{side}'] = P(sx * hip * 1.05, -0.01 * H, (hz - 0.02 * s) * 0.52)
             j[f'ankle_{side}'] = P(sx * hip * 1.05, 0.005 * H, 0.045 * s)
             j[f'toe_{side}'] = P(sx * hip * 1.05, -0.06 * s, 0.0)
         self.girth = b['girth']
         self.s = s
+        for side in ('L', 'R'):
+            o, x, y, z = self.hand_frame(side)
+            # Точка хвата: рукоять проходит поперёк кулака (вдоль оси «вперёд»), между ладонью и пальцами.
+            j[f'grip_{side}'] = o + x * (-0.010 * H) + z * (0.040 * H)
+
+    def hand_frame(self, side: str):
+        """Оси кисти в покое: начало — запястье; z — вдоль кисти к костяшкам, x — тыльная сторона
+        (от тела), y — вперёд (к большому пальцу). Все векторы — мир."""
+        j = self.j
+        sx = 1 if side == 'L' else -1
+        o = j[f'wrist_{side}']
+        z = (j[f'hand_end_{side}'] - o).normalized()
+        x = Vector((sx, 0, 0))
+        x = (x - z * x.dot(z)).normalized()
+        y = z.cross(x) if side == 'L' else x.cross(z)
+        if y.y > 0:
+            y = -y
+        return o, x, y.normalized(), z
 
     def bones(self) -> list[tuple[str, Vector, Vector, str | None]]:
         j = self.j
-        fwd = Vector((0, -0.10 * self.s, 0))
+        fwd = Vector((0, -0.06 * self.height, 0))
         out = [
             ('root', j['root'], j['root'] + Vector((0, 0.15 * self.s, 0)), None),
             ('hips', j['hips'], j['spine'], 'root'),
@@ -99,8 +117,8 @@ class Humanoid:
                 (f'upper_arm_{s}', j[f'shoulder_{s}'], j[f'elbow_{s}'], f'clavicle_{s}'),
                 (f'forearm_{s}', j[f'elbow_{s}'], j[f'wrist_{s}'], f'upper_arm_{s}'),
                 (f'hand_{s}', j[f'wrist_{s}'], j[f'hand_end_{s}'], f'forearm_{s}'),
-                # оружие держится в кулаке и по умолчанию смотрит вперёд
-                (f'prop_{s}', j[f'hand_end_{s}'], j[f'hand_end_{s}'] + fwd, f'hand_{s}'),
+                # оружие: кость от центра кулака вдоль рукояти — поперёк ладони, вперёд
+                (f'prop_{s}', j[f'grip_{s}'], j[f'grip_{s}'] + fwd, f'hand_{s}'),
                 (f'thigh_{s}', j[f'hip_{s}'], j[f'knee_{s}'], 'hips'),
                 (f'shin_{s}', j[f'knee_{s}'], j[f'ankle_{s}'], f'thigh_{s}'),
                 (f'foot_{s}', j[f'ankle_{s}'], j[f'toe_{s}'], f'shin_{s}'),

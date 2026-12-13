@@ -16,7 +16,7 @@
 ```bash
 npm run models                                   # все модели
 npm run models -- --only knight,elf              # выборочно (остальной каталог сохраняется)
-npm run models -- --dev                          # плюс служебные (манекен)
+npm run models -- --dev                          # плюс служебные модели (dev: True)
 blender -b -P art/blender/build_all.py -- --only knight   # то же через установленный Blender
 ```
 
@@ -77,7 +77,7 @@ root ─ hips ─┬─ spine ─ chest ─┬─ neck ─ head
 | `roar` | 0,80 | 0,40 | | **только боссы**: ярость, вторая фаза | `enrage`, `mech: phase` |
 
 Обязательны все клипы, кроме `roar` (обязателен у боссов). Проверяют `build_all.py` и тест `tests/models.test.ts`.
-Позы задаются в смысловых углах (`anim.py`: `fwd/out/twist` у конечностей, `fwd/side/turn` у торса), стандартный набор — `anim.humanoid_clips(stance=melee|caster|ranged|unarmed, style=…)`. Индивидуальность героя — добавки (`extra`) и свои ключи поверх стандарта.
+Позы задаются в `motion.py`: углы торса (`fwd/side/turn`), цели стоп (IK ног), цели кистей в осях груди (`gripR@` — центр кулака, `aimR@` — ось оружия, `edgeR@` — куда смотрит лезвие/грань, `elbowR@` — куда отвести локоть), взгляд головы на цель (`look`). Набор клипов — «мувсет» по типу оружия: `lib/movesets/sword_shield.py`, `claws.py`, `hammer2h.py`. Индивидуальность героя — свои ключи поверх стойки (`motion.over`).
 
 ## 5. Материалы и палитра
 

@@ -2,10 +2,81 @@
  "version": 1,
  "fps": 30,
  "models": {
-  "_mannequin": {
-   "file": "_mannequin.glb",
+  "demon": {
+   "file": "demon.glb",
    "kind": "hero",
-   "tris": 640,
+   "tris": 4230,
+   "height": 1.95,
+   "clips": {
+    "idle": {
+     "dur": 2.4,
+     "impact": null,
+     "loop": true
+    },
+    "attack": {
+     "dur": 0.65,
+     "impact": 0.29,
+     "loop": false
+    },
+    "attack_ranged": {
+     "dur": 0.7,
+     "impact": 0.22,
+     "loop": false
+    },
+    "skill": {
+     "dur": 0.82,
+     "impact": 0.22,
+     "loop": false
+    },
+    "ult": {
+     "dur": 1.0,
+     "impact": 0.42,
+     "loop": false
+    },
+    "hit": {
+     "dur": 0.3,
+     "impact": 0.0,
+     "loop": false
+    },
+    "hit_crit": {
+     "dur": 0.42,
+     "impact": 0.0,
+     "loop": false
+    },
+    "stunned": {
+     "dur": 1.2,
+     "impact": null,
+     "loop": true
+    },
+    "death": {
+     "dur": 0.85,
+     "impact": null,
+     "loop": false
+    },
+    "revive": {
+     "dur": 0.7,
+     "impact": null,
+     "loop": false
+    },
+    "spawn": {
+     "dur": 0.8,
+     "impact": null,
+     "loop": false
+    },
+    "victory": {
+     "dur": 1.6,
+     "impact": null,
+     "loop": false
+    }
+   },
+   "style": "bob",
+   "stance": "claws",
+   "bytes": 183908
+  },
+  "knight": {
+   "file": "knight.glb",
+   "kind": "hero",
+   "tris": 3986,
    "height": 1.8,
    "clips": {
     "idle": {
@@ -67,15 +138,82 @@
      "dur": 1.6,
      "impact": null,
      "loop": false
+    }
+   },
+   "style": "bob",
+   "stance": "sword_shield",
+   "bytes": 168520
+  },
+  "torvald": {
+   "file": "torvald.glb",
+   "kind": "hero",
+   "tris": 3910,
+   "height": 1.45,
+   "clips": {
+    "idle": {
+     "dur": 3.2,
+     "impact": null,
+     "loop": true
     },
-    "roar": {
+    "attack": {
+     "dur": 0.65,
+     "impact": 0.29,
+     "loop": false
+    },
+    "attack_ranged": {
+     "dur": 0.7,
+     "impact": 0.22,
+     "loop": false
+    },
+    "skill": {
+     "dur": 0.82,
+     "impact": 0.22,
+     "loop": false
+    },
+    "ult": {
+     "dur": 1.0,
+     "impact": 0.42,
+     "loop": false
+    },
+    "hit": {
+     "dur": 0.3,
+     "impact": 0.0,
+     "loop": false
+    },
+    "hit_crit": {
+     "dur": 0.42,
+     "impact": 0.0,
+     "loop": false
+    },
+    "stunned": {
+     "dur": 1.2,
+     "impact": null,
+     "loop": true
+    },
+    "death": {
+     "dur": 0.85,
+     "impact": null,
+     "loop": false
+    },
+    "revive": {
+     "dur": 0.7,
+     "impact": null,
+     "loop": false
+    },
+    "spawn": {
      "dur": 0.8,
-     "impact": 0.4,
+     "impact": null,
+     "loop": false
+    },
+    "victory": {
+     "dur": 1.6,
+     "impact": null,
      "loop": false
     }
    },
-   "dev": true,
-   "bytes": 66316
+   "style": "heavy",
+   "stance": "hammer2h",
+   "bytes": 159804
   }
  }
 }

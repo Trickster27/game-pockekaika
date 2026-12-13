@@ -110,10 +110,10 @@ def linear(c: str) -> tuple[float, float, float]:
     return tuple(f(v) for v in rgb(c))
 
 
-def palette_for(faction: str = 'order', element: str = 'light', skin: str = 'fair', **over: str) -> dict[str, str]:
+def palette_for(faction: str = 'order', elem: str = 'light', skin: str = 'fair', **over: str) -> dict[str, str]:
     """Палитра персонажа: база фракции + стихия + переопределения."""
     f = FACTION[faction]
-    el = ELEMENT[element]
+    el = ELEMENT[elem]
     p = {
         'outline': OUTLINE,
         'skin': SKIN_TONES.get(skin, skin),

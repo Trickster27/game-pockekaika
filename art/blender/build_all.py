@@ -9,7 +9,7 @@
     --draco         сжать геометрию Draco прямо в Blender (по умолчанию — meshopt на шаге оптимизации)
     --no-optimize   не запускать tools/models/optimize.mjs (meshopt + квантование)
     --save-blend    сохранить исходник .blend в art/source/
-    --dev           включить служебные модели (манекен)
+    --dev           включить служебные модели (dev: True в MODELS)
 
 Итог: public/assets/models/<ключ>.glb и public/assets/models/catalog.json, отчёт бюджета в консоли.
 """
@@ -130,7 +130,9 @@ def main():
             print('[warn] node не найден — GLB оставлены без сжатия meshopt')
     for key in built:
         catalog['models'][key]['bytes'] = os.path.getsize(os.path.join(OUT, f'{key}.glb'))
-    catalog['models'] = dict(sorted(catalog['models'].items()))
+    # записи моделей, которых больше нет в исходниках (или их GLB удалён), из каталога убираются
+    catalog['models'] = {k: v for k, v in sorted(catalog['models'].items())
+                         if k in specs and os.path.exists(os.path.join(OUT, v['file']))}
     with open(CATALOG, 'w', encoding='utf-8') as f:
         json.dump(catalog, f, ensure_ascii=False, indent=1)
         f.write('\n')
